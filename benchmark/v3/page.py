@@ -98,7 +98,7 @@ open(OUT + "/index.html", "w", encoding="utf8").write(f'''<!doctype html>
 <p class="fine">Two things changed: how strongly the app weighs common and local species, fitted on the other half of the photos, and 208 species that were missing a warning. We found those gaps in these very photos, so the drop in missing warnings looks a little better than it would on new ones.</p></section>
 <section class="tint"><div class="wrap"><h2>Limits, and how to check us</h2>
 <ul class="plain"><li>The photos come from iNaturalist, where people photograph for identification. A hurried photo will do worse.</li><li>The names were agreed on by iNaturalist users, mostly from photos. Some will be wrong.</li><li>{1 - known:.0%} of the photos show species that are not on our list. They count as wrong.</li><li>Our model learned from iNaturalist photos too, but from before these were posted.</li><li>This was measured on a computer with the app’s model, list and rules, not on a phone.</li></ul>
-<p>One command repeats the measurement. It downloads the model and the photos, and writes the same tables:</p><pre><code>git clone https://github.com/rootofarch/rucksage
+<p>One command repeats the measurement. It downloads the model and the photos, and counts everything again. We did that on a fresh machine: all rates stayed within about half a percentage point, but the first guess differed on 273 of the 6,044 photos, because the compressed model rounds differently from one processor to another.</p><pre><code>git clone https://github.com/rootofarch/rucksage
 cd rucksage/benchmark/v3
 pip install numpy onnxruntime pillow
 python measure.py --fresh</code></pre>

@@ -12,6 +12,8 @@ python measure.py --fresh    # model (307 MB) and photos (about 1 GB), one to tw
 python measure.py            # only the scoring, from the stored image vectors: one minute
 ```
 
+We tried it on a fresh machine: all rates stayed within about half a percentage point, but the first guess differed on 273 of the 6,044 photos, because the compressed model rounds differently from one processor to another.
+
 It prints the tables and writes `results.csv` (every answer) and `summary.json`. `RUCKSAGE_SRC=/path` measures the species list of
 another version, `RUCKSAGE_VERSION=0.2` uses the weights of 0.2.
 

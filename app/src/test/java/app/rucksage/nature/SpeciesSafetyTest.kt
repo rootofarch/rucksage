@@ -32,7 +32,8 @@ class SpeciesSafetyTest {
         val similar = File("src/main/assets/nature/similar.tsv").bufferedReader().use { SpeciesExtras.parseSimilar(it) }
         assertTrue(similar.size > 100)
         assertTrue(similar.values.flatten().all { all[it].danger.isNotBlank() })
-        for (n in listOf("Lactarius deliciosus", "Cantharellus cibarius", "Agaricus campestris", "Morchella esculenta", "Allium ursinum")) {
+        for (n in listOf("Lactarius deliciosus", "Cantharellus cibarius", "Agaricus campestris", "Morchella esculenta", "Allium ursinum",
+            "Armillaria mellea", "Daucus carota", "Amanita rubescens", "Macrolepiota procera", "Chlorophyllum rhacodes", "Symphytum officinale", "Vaccinium myrtillus", "Sambucus nigra", "Gentiana lutea", "Pleurotus ostreatus")) {
             val partners = Distinguish.partners(n)
             assertTrue(n, partners.isNotEmpty() && partners.all { sp(it).danger.isNotBlank() })
             assertTrue(n, partners.all { Distinguish.text(n, it) != null && Distinguish.text(it, n) != null })

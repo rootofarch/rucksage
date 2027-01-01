@@ -720,3 +720,13 @@
 733|Algumas espécies mortais reconhecem-se pelo bolbo na base. Desenterra com cuidado e lava as mãos a seguir.
 734|Não vejo claramente nenhum ser vivo. Aproxima-te para que a planta, o cogumelo ou o animal preencha a foto.
 735|A foto corresponde a várias espécies.
+736|Os cogumelos-do-mel soltam esporos brancos, muitas vezes visíveis como pó sobre os chapéus de baixo, e têm pequenas escamas no centro do chapéu. A galerina mortal tem o chapéu liso e esporos castanho-ferrugem. Os dois crescem em grupos na madeira: verifica cada cogumelo, um por um.
+737|A cenoura-brava tem caules com pelos e sem manchas. A cicuta tem caules ocos, sem pelos e com manchas roxas. Nas plantas jovens as manchas são fracas e fáceis de não ver.
+738|O amanita-avermelhado fica rosa a vermelho onde é danificado, e o seu anel é estriado por cima. O amanita-pantera continua branco, o seu anel é liso e os flocos do chapéu são de um branco puro.
+739|O parasol tem um padrão de pele de cobra no pé e esporos brancos. O parasol-de-esporos-verdes tem o pé liso e esporos verdes. As suas lâminas só ficam verdes com a idade.
+740|Só a cor dos esporos os separa com segurança: branco a creme no parasol-felpudo, verde no parasol-de-esporos-verdes. As lâminas só ficam verdes com a idade. Uma foto não chega para isto.
+741|As folhas de confrei têm a borda lisa, as de dedaleira têm dentes finos. Antes da floração é muito difícil distingui-las. O confrei também pode fazer mal ao fígado: não faças chá com nenhuma das duas.
+742|Os mirtilos não brilham e crescem num arbusto baixo de 60 cm no máximo. A beladona chega a 2 m de altura e as suas bagas pretas são brilhantes. Bastam algumas para matar.
+743|O sabugueiro-preto é um arbusto lenhoso ou uma árvore pequena com cachos de bagas pendentes. O sabugueiro-anão não é lenhoso, chega a cerca de 1,5 m e os seus cachos de bagas ficam direitos para cima.
+744|Na genciana-amarela as folhas do caule estão em pares opostos. No heléboro-branco (Veratrum album) alternam ao longo do caule e têm pelos por baixo. Antes da floração é fácil confundi-las.
+745|Os cogumelos-ostra têm carne grossa e crescem quase sempre em madeira de árvores de folha larga. As asas-de-anjo têm carne muito fina e flexível e crescem em madeira de coníferas.

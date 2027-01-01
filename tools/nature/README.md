@@ -30,4 +30,9 @@ schreibt `similar.tsv`. `photos.py <ordner> 48` schreibt `photos.pack` und `phot
 
 Unterscheidungsmerkmale (`Distinguish` in `SpeciesExtras.kt`): Milchlinge (wildfooduk.com), Pfifferling/Ölbaumpilz (Missouri
 Department of Conservation, University of Florida IFAS), Champignon/Knollenblätterpilz (MDC, Beaty Museum UBC),
-Morchel/Lorchel (Bay Area Mycological Society), Bärlauch (BfR, AGES). Noch nicht von einer Fachperson geprüft.
+Morchel/Lorchel (Bay Area Mycological Society), Bärlauch (BfR, AGES). Hallimasch/Gifthäubling (MDC, Beaty Museum
+UBC), Wilde Möhre/Schierling (Penn State, Michigan State und Ohio State University Extension), Perlpilz/Pantherpilz (First Nature,
+wildfooduk.com), Parasol und Safranschirmling/Grünsporschirmling (MDC, University of Florida IFAS, University of Colorado),
+Beinwell/Fingerhut (Woodland Trust, Cornell, BMJ Case Reports, MSKCC), Heidelbeere/Tollkirsche (BfR, Techniker Krankenkasse),
+Holunder/Zwergholunder (Öko-Test, utopia.de), Enzian/Germer (Ann Med Interne 1985, University of Virginia, guterboden.de),
+Austernseitling/Ohrförmiger Seitling (First Nature, Messiah University, Beaty Museum UBC). Noch nicht von einer Fachperson geprüft.

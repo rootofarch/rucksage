@@ -721,3 +721,13 @@
 733|Bazı ölümcül türler sapın dibindeki yumrudan tanınır. Dikkatle kaz, sonra ellerini yıka.
 734|Net görünen bir canlı göremiyorum. Yaklaş; bitki, mantar veya hayvan fotoğrafı doldursun.
 735|Fotoğraf birden fazla türe uyuyor.
+736|Bal mantarlarının spor tozu beyazdır, çoğu kez alttaki şapkaların üstünde toz gibi görünür; şapkanın ortasında küçük pullar vardır. Ölümcül Galerina'nın şapkası pürüzsüz, spor tozu pas kahverengisidir. İkisi de odun üzerinde kümeler hâlinde büyür: her mantarı tek tek kontrol et.
+737|Yabani havucun sapı tüylü ve lekesizdir. Baldıranın sapı tüysüz, içi boş ve mor lekelidir. Genç bitkilerde lekeler soluktur ve kolayca gözden kaçar.
+738|Kızaran gelin mantarı zedelenen yerlerinde pembeden kırmızıya döner, halkasının üstü olukludur. Köygöçüren (Amanita pantherina) beyaz kalır, halkası düzdür ve şapkasındaki pullar bembeyazdır.
+739|Dedekülahı mantarının sapında yılan derisi deseni vardır, spor tozu beyazdır. Yeşil şemsiye mantarının sapı düz, spor tozu yeşildir. Lamelleri ancak yaşlanınca yeşerir.
+740|Bunları güvenilir biçimde yalnızca spor tozu ayırır: kızaran şemsiye mantarında beyaz-krem, yeşil şemsiye mantarında yeşil. Lameller ancak yaşlanınca yeşerir. Bunun için fotoğraf yetmez.
+741|Kara kafesotu yapraklarının kenarı düzdür, yüksük otu yapraklarının kenarı ince dişlidir. Çiçek açmadan önce ikisini ayırmak çok zordur. Kara kafesotu da karaciğere zarar verebilir: ikisinden de çay yapma.
+742|Yaban mersini parlak değildir ve en fazla 60 cm'lik alçak bir çalıda yetişir. Güzelavrat otu 2 m'ye kadar uzar, siyah meyveleri parlaktır. Birkaç tanesi bile öldürebilir.
+743|Kara mürver odunsu bir çalı veya küçük ağaçtır, meyve salkımları aşağı sarkar. Cüce mürver odunsu değildir, yaklaşık 1,5 m'ye ulaşır ve meyve salkımları dik durur.
+744|Sarı afatta (Gentiana lutea) sap yaprakları karşılıklı çiftler hâlindedir. Akçöplemede (Veratrum album) yapraklar sapta sırayla dizilir ve altları tüylüdür. Çiçek açmadan önce ikisi kolayca karıştırılır.
+745|İstiridye mantarının eti kalındır ve neredeyse hep yapraklı ağaç odununda büyür. Zehirli istiridye mantarının eti çok ince ve esnektir, iğne yapraklı ağaç odununda büyür.

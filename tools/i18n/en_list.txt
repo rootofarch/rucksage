@@ -734,3 +734,13 @@
 733|Some deadly species are recognised by the bulb at the base. Dig carefully and wash your hands afterwards.
 734|I cannot clearly see a living thing. Move closer so that the plant, mushroom or animal fills the photo.
 735|The photo fits several species.
+736|Honey mushrooms drop white spore powder, often seen as a dusting on the lower caps, and have small scales in the centre of the cap. The funeral bell has a smooth cap and rusty brown spore powder. Both grow in clusters on wood: check every single mushroom.
+737|Wild carrot has hairy stems without spots. Poison hemlock has hairless, hollow stems with purple spots. On young plants the spots are faint and easy to miss.
+738|The blusher turns pink to red where it is damaged, and its ring is grooved on top. The panther cap stays white, its ring is smooth and the flecks on its cap are pure white.
+739|The parasol has a snakeskin pattern on its stem and white spore powder. The green-spored parasol has a smooth stem and green spore powder. Its gills turn green only with age.
+740|Only the spore powder separates them reliably: white to cream in the shaggy parasol, green in the green-spored parasol. The gills turn green only with age. A photo is not enough for this.
+741|Comfrey leaves have a smooth edge, foxglove leaves are finely toothed. Before flowering the two are very hard to tell apart. Comfrey can harm the liver too: do not make tea from either.
+742|Bilberries are not shiny and grow on a low shrub of at most 60 cm. Deadly nightshade grows up to 2 m tall and its black berries are glossy. Just a few of them can kill.
+743|Black elder is a woody shrub or small tree with hanging clusters of berries. Dwarf elder is not woody, grows to about 1.5 m, and its clusters of berries stand upright.
+744|On yellow gentian the stem leaves sit in opposite pairs. On white hellebore they alternate along the stem and are hairy underneath. Before flowering the two are easily confused.
+745|Oyster mushrooms have thick flesh and almost always grow on broadleaf wood. Angel wings have very thin, pliable flesh and grow on conifer wood.

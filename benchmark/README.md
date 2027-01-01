@@ -53,6 +53,11 @@ rules were chosen on "tune" and are reported on "test", so the app never saw the
 **"Sure" starts at 95% now** (was 85%). Right when sure: 98.6% on random finds, 96.6% on poisonous ones (genus 99%). The goal
 of 97% on poisonous finds was met on the tune half (97.7%) and narrowly missed here.
 
+We kept the limit at 95%. On the tune half a stricter one did not help: from 98% on, "sure" was right in 97.1% of the poisonous
+finds instead of 97.7%, and it was said for 15% of them instead of 25%. What remains is mostly a sister species of the same genus.
+For safety it matters more whether a warning appears: of 370 poisonous finds the app was sure about, 9 had the wrong name, and 3
+of those showed no warning (both halves together).
+
 **Several photos** (539 finds): first guess 68.8% with one photo, 73.5% with all of them, and no poisonous find without a
 warning (281). On poisonous mushrooms the first guess stays below the goal of 70%.
 
@@ -83,6 +88,7 @@ python 7_gate.py          # fails if the safety numbers get worse (limits.json)
 
 python 2b_run_v2.py          # second set from meta2.json (made by 1b_fetch_v2.py)
 python 8_warning_levels.py   # choose thresholds on "tune", report on "test"
+python 10_sure_level.py      # would a stricter limit for "sure" help?
 python 9_photo_quality.py DIR # blur, darkness, objects (DIR: imagenette2-320/val)
 ```
 

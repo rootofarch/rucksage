@@ -720,3 +720,13 @@
 733|Certaines espèces mortelles se reconnaissent au bulbe à la base du pied. Déterre-le avec précaution, puis lave-toi les mains.
 734|Je ne vois clairement aucun être vivant. Approche-toi pour que la plante, le champignon ou l’animal remplisse la photo.
 735|La photo correspond à plusieurs espèces.
+736|Les armillaires libèrent des spores blanches, souvent visibles comme une poussière sur les chapeaux du dessous, et ont de petites écailles au centre du chapeau. La galère marginée a un chapeau lisse et des spores brun rouille. Les deux poussent en touffes sur le bois : vérifie chaque champignon un par un.
+737|La carotte sauvage a des tiges poilues sans taches. La grande ciguë a des tiges creuses, sans poils, avec des taches pourpres. Sur les jeunes plantes, les taches sont pâles et faciles à manquer.
+738|L’amanite rougissante devient rose à rouge là où elle est abîmée, et son anneau est strié sur le dessus. L’amanite panthère reste blanche, son anneau est lisse et les flocons de son chapeau sont d’un blanc pur.
+739|La coulemelle a un motif en peau de serpent sur le pied et des spores blanches. La lépiote à spores vertes a un pied lisse et des spores vertes. Ses lames ne verdissent qu’avec l’âge.
+740|Seule la couleur des spores les sépare de façon fiable : blanc à crème chez la lépiote déguenillée, vert chez la lépiote à spores vertes. Les lames ne verdissent qu’avec l’âge. Une photo ne suffit pas pour cela.
+741|Les feuilles de consoude ont un bord lisse, celles de digitale sont finement dentées. Avant la floraison, il est très difficile de les distinguer. La consoude peut aussi abîmer le foie : ne fais de tisane avec aucune des deux.
+742|Les myrtilles ne brillent pas et poussent sur un arbrisseau bas de 60 cm au plus. La belladone atteint 2 m de haut et ses baies noires sont brillantes. Quelques-unes suffisent pour tuer.
+743|Le sureau noir est un arbuste ligneux ou un petit arbre dont les grappes de baies pendent. Le sureau yèble n’est pas ligneux, atteint environ 1,5 m et ses grappes de baies sont dressées.
+744|Chez la gentiane jaune, les feuilles de la tige sont opposées par paires. Chez le vératre blanc, elles alternent le long de la tige et sont poilues dessous. Avant la floraison, on les confond facilement.
+745|Les pleurotes ont une chair épaisse et poussent presque toujours sur du bois de feuillus. Les ailes d’ange ont une chair très mince et souple et poussent sur du bois de conifères.

@@ -35,7 +35,7 @@ is useful without them.
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-settings-dark.webp"><img src="docs/img/screen-settings-light.webp" width="19%" alt="Drawing: settings with the online features turned off"></picture>
 </p>
 
-These are drawings of the current development version (0.2.0-dev), made with the colours and texts of the app; they follow
+These are drawings of version 0.2, made with the colours and texts of the app; they follow
 your light or dark theme. The mushrooms in them are drawn, the app shows your photo and real example photos. The script is in
 [`tools/drawings`](tools/drawings/draw.py). Still planned: saving finds to the map.
 

@@ -720,3 +720,13 @@
 733|Algunas especies mortales se reconocen por el bulbo de la base. Desentiérrala con cuidado y lávate las manos después.
 734|No veo con claridad ningún ser vivo. Acércate para que la planta, la seta o el animal llene la foto.
 735|La foto encaja con varias especies.
+736|Las armillarias sueltan esporas blancas, que a menudo se ven como polvo sobre los sombreros de abajo, y tienen pequeñas escamas en el centro del sombrero. La galerina mortal tiene el sombrero liso y esporas de color marrón óxido. Las dos crecen en grupos sobre madera: revisa cada seta una por una.
+737|La zanahoria silvestre tiene tallos con pelos y sin manchas. La cicuta tiene tallos huecos, sin pelos y con manchas moradas. En las plantas jóvenes las manchas son tenues y es fácil no verlas.
+738|La amanita rojiza se vuelve de rosa a roja donde se daña, y su anillo está estriado por arriba. La amanita pantera se queda blanca, su anillo es liso y las escamas del sombrero son de un blanco puro.
+739|El parasol tiene un dibujo de piel de serpiente en el pie y esporas blancas. El parasol de esporas verdes tiene el pie liso y esporas verdes. Sus láminas solo se ponen verdes con la edad.
+740|Solo el color de las esporas los separa con seguridad: de blanco a crema en el parasol desgreñado, verde en el parasol de esporas verdes. Las láminas solo se ponen verdes con la edad. Una foto no basta para esto.
+741|Las hojas de consuelda tienen el borde liso; las de dedalera, finamente dentado. Antes de florecer es muy difícil distinguirlas. La consuelda también puede dañar el hígado: no hagas infusión con ninguna de las dos.
+742|Los arándanos no brillan y crecen en un arbusto bajo de 60 cm como máximo. La belladona llega a 2 m de altura y sus bayas negras son brillantes. Unas pocas pueden matar.
+743|El saúco negro es un arbusto leñoso o árbol pequeño con racimos de bayas que cuelgan. El yezgo no es leñoso, llega a 1,5 m más o menos y sus racimos de bayas están erguidos.
+744|En la genciana amarilla las hojas del tallo están en pares opuestos. En el eléboro blanco (Veratrum album) se alternan a lo largo del tallo y tienen pelos por debajo. Antes de florecer es fácil confundirlas.
+745|Las setas de ostra tienen carne gruesa y crecen casi siempre sobre madera de árboles de hoja ancha. Las alas de ángel tienen carne muy fina y flexible y crecen sobre madera de coníferas.

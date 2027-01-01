@@ -18,7 +18,10 @@ is useful without them.
 - **It is measured in the open.** On photos of poisonous mushrooms the first guess is right about 65% of the time, and the
   warning is missing in 0.9% (343 photos of species that were not used to set the rules). [All numbers and scripts](benchmark/README.md)
 
-**Status:** early development, no release yet. You can build it yourself, see [Building](#building).
+**[Download Rucksage 0.2.0 (APK, 167 MB)](https://github.com/rootofarch/rucksage/releases/download/v0.2.0/Rucksage-0.2.0.apk)** · [What is new](https://github.com/rootofarch/rucksage/releases/tag/v0.2.0)
+
+Android 10 or newer, 64-bit ARM. Android asks once whether your browser may install apps. Rucksage is in early development;
+you can also build it yourself, see [Building](#building).
 
 ## What it looks like
 

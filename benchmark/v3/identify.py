@@ -1,6 +1,6 @@
 """The app's identification, replayed in Python: centre crop, 224 px, BioCLIP 2 (int8), species list, bonus for the country of the photo."""
 import json, os, struct, urllib.request
-import numpy as np, onnxruntime as ort
+import numpy as np
 from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ASSETS = os.path.join(os.environ.get("RUCKSAGE_SRC", os.path.join(HERE, "../..")), "app/src/main/assets/")
@@ -52,6 +52,7 @@ def bonus(r):
     return _bonus[r["id"]]
 
 def model(path="model.onnx"):
+    import onnxruntime as ort   # only needed for photos, not for the scoring
     if not os.path.exists(path): print("downloading the model (307 MB)"); urllib.request.urlretrieve(MODEL_URL, path + ".part"); os.rename(path + ".part", path)
     return ort.InferenceSession(path)
 

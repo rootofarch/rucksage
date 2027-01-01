@@ -3,7 +3,7 @@ Schreibt species.emb / species.tsv (gleiches Format wie bisher) nach OUT."""
 import json, struct, sys, os, collections
 import numpy as np
 sys.path.insert(0, "/home/claude/nature")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksack/app/src/main/assets/nature"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksage/app/src/main/assets/nature"
 recs = json.load(open("world_records.json"))
 gbif = json.load(open("gbif_world.json"))
 

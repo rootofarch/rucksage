@@ -6,7 +6,7 @@
 -keep class com.getkeepsafe.relinker.** { *; }
 
 # Eigene JNI-Brücke zu llama.cpp
--keep class app.rucksack.ai.LlamaNative { *; }
+-keep class app.rucksage.ai.LlamaNative { *; }
 -keepclasseswithmembernames class * {
     native <methods>;
 }

@@ -1,7 +1,7 @@
 import json, urllib.request, urllib.parse, random, os, time
 recs = {r["name"] for r in json.load(open("world_records.json"))}
 places = {"USA": 1, "Australia": 6744, "Brazil": 6878, "South Africa": 6986, "India": 6681, "Japan": 6737, "Mexico": 6793, "Kenya": 7042}
-UA = {"User-Agent": "Rucksack-dev"}
+UA = {"User-Agent": "Rucksage-dev"}
 random.seed(3)
 meta = []
 for pname, pid in places.items():

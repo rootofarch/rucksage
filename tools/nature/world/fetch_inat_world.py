@@ -6,7 +6,7 @@ import json, sys, time, urllib.request, urllib.parse
 
 GROUPS = sys.argv[2].split(",")
 MIN_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-UA = "Rucksack-dev/0.4 (offline field guide; contact via github)"
+UA = "Rucksage-dev/0.4 (offline field guide; contact via github)"
 
 
 def get(params):

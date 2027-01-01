@@ -10,7 +10,7 @@ species.tsv: scientific \t german \t english \t group \t inat id \t danger note 
 import json, struct, sys
 import numpy as np
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksack/app/src/main/assets/nature"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksage/app/src/main/assets/nature"
 
 # Bekannte giftige oder gefährliche Arten Mitteleuropas (kurze Hinweise für die App)
 DANGER = {

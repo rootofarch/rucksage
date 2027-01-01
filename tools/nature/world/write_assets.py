@@ -2,7 +2,7 @@
 import json, struct, sys, os
 import numpy as np
 sys.path.insert(0, "/home/claude/nature")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksack/app/src/main/assets/nature"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksage/app/src/main/assets/nature"
 src = open("/home/claude/nature/build_assets.py").read()
 ns = {}
 exec(src.split("def swiss")[0].split('OUT = ')[0] + "\n" + src[src.index("DANGER = {"):src.index("def swiss")], ns)

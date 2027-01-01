@@ -12,7 +12,7 @@ python 4_warning_rules.py # farklı uyarı kuralları
 python 5_multi_photo.py   # çoklu fotoğraf
 ```
 
-Betikler bu klasörden çalıştırılır ve uygulamanın verisini bir üst klasörde arar. Başka bir sürümü ölçmek için `RUCKSACK=/yol` ver.
+Betikler bu klasörden çalıştırılır ve uygulamanın verisini bir üst klasörde arar. Başka bir sürümü ölçmek için `RUCKSAGE_SRC=/yol` ver.
 `meta.json` bu ölçümdeki fotoğrafların bağlantı, lisans ve atıflarını; `res.json` tek tek sonuçları içerir. Aynı seti yeniden ölçmek için `1_fetch.py`'yi atlayıp `meta.json`'daki `url`'leri `img/<id>.jpg` olarak indir.
 Fotoğraflar buraya eklenmedi, çoğu CC BY-NC lisanslı.
 

@@ -15,7 +15,7 @@ import argparse, gzip, json, os, re, shutil, subprocess, sys, time
 
 import osmium
 
-UA = "Rucksack-places-build/2 (monthly, GitHub Actions; github.com/9pat8/rucksack)"
+UA = "Rucksage-places-build/2 (monthly, GitHub Actions; github.com/rootofarch/rucksage)"
 
 PAIRS = [
     ("amenity", "hospital"), ("amenity", "pharmacy"), ("amenity", "doctors"), ("amenity", "clinic"),
@@ -150,7 +150,7 @@ def write(out_dir, iso, elements, stamp):
             old = json.load(f)["elements"]
         seen = {(e["type"], e["id"]) for e in elements}
         elements = elements + [e for e in old if (e["type"], e["id"]) not in seen]
-    doc = {"version": 0.6, "generator": "Rucksack places build (OpenStreetMap planet)",
+    doc = {"version": 0.6, "generator": "Rucksage places build (OpenStreetMap planet)",
            "osm3s": {"timestamp_osm_base": stamp, "copyright": "© OpenStreetMap contributors, ODbL"},
            "elements": elements}
     with gzip.open(path, "wt", encoding="utf-8", compresslevel=9) as f:

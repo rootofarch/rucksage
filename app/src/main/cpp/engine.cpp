@@ -1,4 +1,4 @@
-// Rucksack – lokale KI-Engine auf Basis von llama.cpp (MIT-lizenziert).
+// Rucksage – lokale KI-Engine auf Basis von llama.cpp (MIT-lizenziert).
 // Aufbau angelehnt an das offizielle Beispiel examples/llama.android von llama.cpp.
 #include "engine.h"
 

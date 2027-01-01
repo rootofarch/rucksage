@@ -1,4 +1,4 @@
-// Rucksack – lokale KI-Engine auf Basis von llama.cpp
+// Rucksage – lokale KI-Engine auf Basis von llama.cpp
 // Unabhängig von JNI, damit sie auch auf dem PC getestet werden kann.
 #pragma once
 

@@ -1,7 +1,7 @@
 """Resolve unmatched iNaturalist names via the GBIF backbone -> gbif_match.json"""
 import json, urllib.request, urllib.parse, concurrent.futures as cf, time
 
-UA = {"User-Agent": "Rucksack-dev/0.4 (offline field guide)"}
+UA = {"User-Agent": "Rucksage-dev/0.4 (offline field guide)"}
 KINGDOM = {"Plantae": "Plantae", "Fungi": "Fungi"}
 
 

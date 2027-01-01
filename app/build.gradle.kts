@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.rucksack"
+    namespace = "app.rucksage"
     compileSdk = 36
     ndkVersion = "28.2.13676358"
 
@@ -48,12 +48,12 @@ android {
 
     signingConfigs {
         create("release") {
-            val ks = System.getenv("RUCKSACK_KEYSTORE")
+            val ks = System.getenv("RUCKSAGE_KEYSTORE")
             if (ks != null) {
                 storeFile = file(ks)
-                storePassword = System.getenv("RUCKSACK_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("RUCKSACK_KEY_ALIAS")
-                keyPassword = System.getenv("RUCKSACK_KEY_PASSWORD")
+                storePassword = System.getenv("RUCKSAGE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RUCKSAGE_KEY_ALIAS")
+                keyPassword = System.getenv("RUCKSAGE_KEY_PASSWORD")
             }
         }
     }
@@ -64,7 +64,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (System.getenv("RUCKSACK_KEYSTORE") != null) {
+            if (System.getenv("RUCKSAGE_KEYSTORE") != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }

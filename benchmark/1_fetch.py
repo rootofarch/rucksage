@@ -32,7 +32,7 @@ for g in ("Plantae", "Fungi"):
             if r and r["truth"] not in have and r["id"] not in seen and len(have) < 300:
                 have.add(r["truth"]); seen.add(r["id"]); out.append(r)
     print(g, len(have), flush=True)
-rows = [l.rstrip("\n").split("\t") for l in open(os.environ.get("RUCKSACK","..")+"/app/src/main/assets/nature/species.tsv", encoding="utf8") if l.strip()]
+rows = [l.rstrip("\n").split("\t") for l in open(os.environ.get("RUCKSAGE_SRC","..")+"/app/src/main/assets/nature/species.tsv", encoding="utf8") if l.strip()]
 tox = [r for r in rows if len(r) > 6 and r[3] in ("Pflanze", "Pilz") and re.search("deadly|poisonous", r[6]) and "when raw" not in r[6]]
 random.shuffle(tox)
 print("toxic candidates", len(tox), flush=True)

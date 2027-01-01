@@ -6,7 +6,7 @@ have = {r["name"] for r in recs}
 GROUP = {"Plantae": "Plantae", "Fungi": "Fungi", "Aves": "Aves", "Mammalia": "Mammalia", "Reptilia": "Reptilia",
          "Amphibia": "Amphibia", "Insecta": "Insecta", "Arachnida": "Arachnida", "Mollusca": "Mollusca",
          "Actinopterygii": "Actinopterygii"}
-UA = {"User-Agent": "Rucksack-dev"}
+UA = {"User-Agent": "Rucksage-dev"}
 def taxa(name, locale):
     q = {"q": name, "rank": "species", "locale": locale, "per_page": 5}
     d = json.load(urllib.request.urlopen(urllib.request.Request("https://api.inaturalist.org/v1/taxa?" + urllib.parse.urlencode(q), headers=UA), timeout=60))

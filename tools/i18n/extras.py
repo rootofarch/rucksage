@@ -1,6 +1,6 @@
 """Texte, die nicht direkt in tr("…", "…") stehen: Aufzählungen, Kontinente, Tiergruppen, KI-Modelle, Warnhinweise."""
 import json, os, re
-J = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/java/app/rucksack/")
+J = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/java/app/rucksage/")
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/assets/")
 out = set()
 src = open(J + "ui/Root.kt").read()

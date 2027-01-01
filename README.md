@@ -93,8 +93,8 @@ Requirements: JDK 17+, Android SDK (platform 36, build tools 36), NDK `28.2.1367
 ./gradlew :app:assembleRelease    # or assembleDebug
 ```
 
-Signing is optional and configured through environment variables (`RUCKSACK_KEYSTORE`,
-`RUCKSACK_KEYSTORE_PASSWORD`, `RUCKSACK_KEY_ALIAS`, `RUCKSACK_KEY_PASSWORD`). The signing key itself is not part of
+Signing is optional and configured through environment variables (`RUCKSAGE_KEYSTORE`,
+`RUCKSAGE_KEYSTORE_PASSWORD`, `RUCKSAGE_KEY_ALIAS`, `RUCKSAGE_KEY_PASSWORD`). The signing key itself is not part of
 this repository. Without a key you get an unsigned release APK; `assembleDebug` is always installable.
 
 On GitHub, `.github/workflows/build.yml` builds the APKs automatically, and `.github/workflows/places.yml`
@@ -104,7 +104,7 @@ prepares the emergency places once a month.
 
 ```
 app/src/main/cpp/            engine.cpp (llama.cpp chat with prefix cache), jni.cpp
-app/src/main/java/app/rucksack/
+app/src/main/java/app/rucksage/
   ai/       AiEngine (chat + Wikipedia sources), LlamaNative, Models (recommendations)
   nature/   NatureEngine (download, identification), Encoder (ONNX), SpeciesTable, Preprocess
   wiki/     WikiLibrary (ZIM files, search, sharing), ZimWeb (articles for the WebView), KiwixCatalog, TextTools
@@ -120,7 +120,7 @@ tools/places/                monthly emergency places per country (Python, osmiu
 tools/i18n/                  translation tables
 ```
 
-Storage on the phone: `Android/data/app.rucksack/files/zim` and `…/models`. You can also copy your own ZIM or
+Storage on the phone: `Android/data/app.rucksage/files/zim` and `…/models`. You can also copy your own ZIM or
 GGUF files there (e.g. via USB from a PC).
 
 Important: when the app is uninstalled, Android deletes these folders too. Always install updates over the

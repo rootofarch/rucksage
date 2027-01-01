@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # «secrets» darf nicht direkt in «if:» stehen
-      HAS_KEY: ${{ secrets.RUCKSACK_KEYSTORE_BASE64 != '' }}
+      HAS_KEY: ${{ secrets.RUCKSAGE_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,14 +30,14 @@ jobs:
       - name: Signierschlüssel einrichten
         if: env.HAS_KEY == 'true'
         env:
-          KS: ${{ secrets.RUCKSACK_KEYSTORE_BASE64 }}
-        run: echo "$KS" | base64 -d > "$RUNNER_TEMP/rucksack.jks" && echo "RUCKSACK_KEYSTORE=$RUNNER_TEMP/rucksack.jks" >> "$GITHUB_ENV"
+          KS: ${{ secrets.RUCKSAGE_KEYSTORE_BASE64 }}
+        run: echo "$KS" | base64 -d > "$RUNNER_TEMP/rucksage.jks" && echo "RUCKSAGE_KEYSTORE=$RUNNER_TEMP/rucksage.jks" >> "$GITHUB_ENV"
 
       - name: Bauen
         env:
-          RUCKSACK_KEYSTORE_PASSWORD: ${{ secrets.RUCKSACK_KEYSTORE_PASSWORD }}
-          RUCKSACK_KEY_ALIAS: ${{ secrets.RUCKSACK_KEY_ALIAS }}
-          RUCKSACK_KEY_PASSWORD: ${{ secrets.RUCKSACK_KEY_PASSWORD }}
+          RUCKSAGE_KEYSTORE_PASSWORD: ${{ secrets.RUCKSAGE_KEYSTORE_PASSWORD }}
+          RUCKSAGE_KEY_ALIAS: ${{ secrets.RUCKSAGE_KEY_ALIAS }}
+          RUCKSAGE_KEY_PASSWORD: ${{ secrets.RUCKSAGE_KEY_PASSWORD }}
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug
 
       - uses: actions/upload-artifact@v4

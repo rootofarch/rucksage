@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project("rucksack_ai" LANGUAGES C CXX)
+project("rucksage_ai" LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,11 +20,11 @@ set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../third_party/llama.cpp)
 set(LLAMA_BUILD_MTMD ON CACHE BOOL "" FORCE)
 add_subdirectory(${LLAMA_SRC} build-llama)
 
-add_library(rucksack_ai SHARED engine.cpp jni.cpp)
-target_compile_options(rucksack_ai PRIVATE -Wno-deprecated-declarations)
-target_include_directories(rucksack_ai PRIVATE
+add_library(rucksage_ai SHARED engine.cpp jni.cpp)
+target_compile_options(rucksage_ai PRIVATE -Wno-deprecated-declarations)
+target_include_directories(rucksage_ai PRIVATE
         ${LLAMA_SRC}/include
         ${LLAMA_SRC}/common
         ${LLAMA_SRC}/ggml/include
         ${LLAMA_SRC}/tools/mtmd)
-target_link_libraries(rucksack_ai llama llama-common mtmd android log)
+target_link_libraries(rucksage_ai llama llama-common mtmd android log)

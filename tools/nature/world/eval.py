@@ -1,6 +1,6 @@
 import json, numpy as np, collections, sys, os
 meta = json.load(open("test_meta.json")); F = np.load("test_feats.npz")["f"]
-R = json.load(open("/home/claude/rucksack/app/src/main/assets/maps/regions.json"))
+R = json.load(open("/home/claude/rucksage/app/src/main/assets/maps/regions.json"))
 def contains(P, lon, lat):
     inside = False
     for p in P:

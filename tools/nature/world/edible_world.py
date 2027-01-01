@@ -19,7 +19,7 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 
 TSV = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "../../../app/src/main/assets/nature/species.tsv")
 CACHE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "edible_cache")
-UA = "RucksackBuild/0.10 (offline survival app; build script)"
+UA = "RucksageBuild/0.10 (offline survival app; build script)"
 LANGS = ["de", "en", "zh", "hi", "es", "ar", "fr", "bn", "pt", "ru"]
 
 

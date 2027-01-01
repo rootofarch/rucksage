@@ -11,3 +11,7 @@ signing/
 *.pass
 __pycache__/
 tools/nature/world/edible_cache/
+
+benchmark/img/
+benchmark/*.npy
+benchmark/*.onnx

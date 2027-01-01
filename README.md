@@ -20,17 +20,24 @@ is useful without them.
 
 **Status:** early development, no release yet. You can build it yourself, see [Building](#building).
 
-## Where it is going
+## What it looks like
 
 <p align="center">
-<img src="docs/img/design-home.webp" width="24%" alt="Design of the home screen">
-<img src="docs/img/design-capture.webp" width="24%" alt="Design of taking several photos of a mushroom">
-<img src="docs/img/design-sure.webp" width="24%" alt="Design of a confident result with a poison warning">
-<img src="docs/img/design-unknown.webp" width="24%" alt="Design of the result I don't know this one">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-home-dark.webp"><img src="docs/img/screen-home-light.webp" width="19%" alt="Drawing: home screen with the take photo button, map, species and handbook"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-result-dark.webp"><img src="docs/img/screen-result-light.webp" width="19%" alt="Drawing: fly agaric result with a poison warning"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-unknown-dark.webp"><img src="docs/img/screen-unknown-light.webp" width="19%" alt="Drawing: result I do not know with the warning to treat it as deadly"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-lookalikes-dark.webp"><img src="docs/img/screen-lookalikes-light.webp" width="19%" alt="Drawing: saffron milkcap with its poisonous look-alikes and how to tell them apart"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-map-dark.webp"><img src="docs/img/screen-map-light.webp" width="19%" alt="Drawing: offline map of Europe"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-nature-dark.webp"><img src="docs/img/screen-nature-light.webp" width="19%" alt="Drawing: nature tab with tips and species by country"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-maps-dark.webp"><img src="docs/img/screen-maps-light.webp" width="19%" alt="Drawing: offline map downloads and emergency places"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-library-dark.webp"><img src="docs/img/screen-library-light.webp" width="19%" alt="Drawing: library with the emergency handbook"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-ai-dark.webp"><img src="docs/img/screen-ai-light.webp" width="19%" alt="Drawing: optional AI assistant with models to download"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-settings-dark.webp"><img src="docs/img/screen-settings-light.webp" width="19%" alt="Drawing: settings with the online features turned off"></picture>
 </p>
 
-These are designs, not screenshots. Up to four photos per find, a clear "I do not know", example photos and look-alikes
-are already in the code. The full look of these screens and saving finds to the map are planned.
+These are drawings of the current development version (0.2.0-dev), made with the colours and texts of the app; they follow
+your light or dark theme. The mushrooms in them are drawn, the app shows your photo and real example photos. The script is in
+[`tools/drawings`](tools/drawings/draw.py). Still planned: saving finds to the map.
 
 The interface is available in 11 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
 Bengali, Portuguese, Russian and Turkish. The handbook exists in English, German and Turkish. Species names:

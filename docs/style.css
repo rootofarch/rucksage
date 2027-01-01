@@ -40,6 +40,14 @@ h1{font-size:clamp(44px,6.6vw,80px);line-height:.98}
 .phones img{width:100%;height:auto;border-radius:clamp(18px,3vw,34px);border:6px solid var(--deep)}
 .phones img+img{margin-top:44px}
 .phones figcaption{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.screens{padding-bottom:96px}.screens .fine{margin-top:36px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.head h2{margin:0}
+.theme{display:flex;background:var(--cream);border-radius:26px;padding:4px}
+.theme button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:var(--deep);font:600 16px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--forest);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.grid figure{margin:0}.grid img{display:block;width:100%;height:auto;border-radius:clamp(18px,2.4vw,28px);border:5px solid var(--deep)}
+.grid figcaption{margin-top:12px;font-size:16px;line-height:1.4;color:var(--muted)}
 .results{background:var(--cream);padding-block:88px}
 .lead{font-size:20px;line-height:1.5;max-width:36em;margin-top:18px}
 table{width:100%;border-collapse:collapse;margin:40px 0 20px;font-variant-numeric:tabular-nums}
@@ -62,3 +70,4 @@ footer .wrap{display:flex;flex-direction:column;gap:22px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);row-gap:28px;padding-top:12px}.pack{width:min(330px,86%)}.tools{grid-template-columns:1fr 1fr;margin-top:4px}.honest{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:72px}.results,.parts{padding-block:64px}dl{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:520px){.wrap{padding-inline:20px}.bar nav{gap:16px;font-size:15px}.tools button{padding:14px;font-size:15px}.phones{gap:12px}.phones img{border-width:4px}th,td{padding-right:10px;font-size:16px}tbody th{width:38%}td[style]{width:36%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:860px){.screens{padding-bottom:64px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.grid figcaption{font-size:15px}.grid img{border-width:4px}}

@@ -127,6 +127,9 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         mapView.getMapAsync { m ->
             map = m
             m.uiSettings.isCompassEnabled = true
+            // unter die Knopfreihe, sonst verdeckt «Was lebt hier?» den Kompass
+            val dp = ctx.resources.displayMetrics.density
+            m.uiSettings.setCompassMargins(0, (68 * dp).toInt(), (12 * dp).toInt(), 0)
             m.uiSettings.isAttributionEnabled = true
             m.uiSettings.isLogoEnabled = false
             m.cameraPosition = loadCamera(ctx)

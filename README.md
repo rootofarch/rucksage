@@ -19,7 +19,7 @@ is useful without them.
   warning appears in 0.9% (642 photos of species that were not used to set the rules).
   [All results](https://rootofarch.github.io/rucksage/results/), and [how to repeat them](benchmark/v3/README.md)
 
-**[Download Rucksage 0.2.0 (APK, 167 MB)](https://github.com/rootofarch/rucksage/releases/download/v0.2.0/Rucksage-0.2.0.apk)** · [What is new](https://github.com/rootofarch/rucksage/releases/tag/v0.2.0)
+**[Download Rucksage 0.3.0 (APK, 167 MB)](https://github.com/rootofarch/rucksage/releases/download/v0.3.0/Rucksage-0.3.0.apk)** · [What is new](https://github.com/rootofarch/rucksage/releases/tag/v0.3.0)
 
 Android 10 or newer, 64-bit ARM. Android asks once whether your browser may install apps. Rucksage is in early development;
 you can also build it yourself, see [Building](#building).

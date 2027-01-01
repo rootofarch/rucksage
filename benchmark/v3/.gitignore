@@ -1,0 +1,8 @@
+photos/
+models/
+model.onnx
+model.onnx.part
+compare_*.npz
+compare_inat21_names.json
+__pycache__/
+.draw.html

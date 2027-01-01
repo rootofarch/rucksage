@@ -1,5 +1,8 @@
 # Identification benchmark
 
+**The current measurement is [v3](v3/README.md): 6,044 balanced photos, [results as a page](https://rootofarch.github.io/rucksage/results/),
+one command to repeat it.** Below are the two earlier sets, kept as they were. Their scripts use the weights of version 0.2.
+
 First measurement, 1 January 2027. It replays the app's recognition on a computer: centre crop, 224 px, BioCLIP 2 (int8),
 the app's species list, and its bonus for species known from the country (+3) or continent (+1.5) of the photo.
 

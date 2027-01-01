@@ -49,7 +49,7 @@
 <p>A wrong name said with confidence is worse than no name. When a photo fits several species, Rucksage stops at what it can tell, and warns if one of them is dangerous.</p>
 <p>It never tells you that your find is safe to eat. For 77 well-known species it mentions that reference works list them as edible, always with the note that a photo is no reason to eat anything.</p>
 </div>
-<figure class="phones"><img src="img/screen-result-light.webp" width="390" height="844" alt="Drawing of a confident result: fly agaric, with a warning that it is poisonous"><img src="img/screen-unknown-light.webp" width="390" height="844" alt="Drawing of an uncertain result titled I do not know, with a warning to treat it as deadly"><figcaption>Drawings of version 0.2.</figcaption></figure>
+<figure class="phones"><img src="img/screen-result-light.webp" width="390" height="844" alt="Drawing of a confident result: fly agaric, with a warning that it is poisonous"><img src="img/screen-unknown-light.webp" width="390" height="844" alt="Drawing of an uncertain result titled I do not know, with a warning to treat it as deadly"><figcaption>Drawings of the app.</figcaption></figure>
 </section>
 
 <section class="wrap screens" id="screens">
@@ -64,22 +64,23 @@
 <figure><img src="img/screen-ai-light.webp" width="390" height="844" loading="lazy" alt="Drawing: optional AI assistant with models to download"><figcaption>The AI assistant is optional</figcaption></figure>
 <figure><img src="img/screen-settings-light.webp" width="390" height="844" loading="lazy" alt="Drawing: settings with the online features turned off"><figcaption>Online features stay off until you turn them on</figcaption></figure>
 </div>
-<p class="fine">Drawn with the colours and texts of version 0.2. In the app you see your own photo and real example photos.</p>
+<p class="fine">Drawn with the colours and texts of the app. In the app you see your own photo and real example photos.</p>
 </section>
 
 <section class="results" id="results"><div class="wrap">
 <h2>We publish the misses too</h2>
-<p class="lead">We ran the app’s recognition method on 2,301 finds from iNaturalist, posted in 2026. These rows show the 1,079 whose species we did not use to set the rules. Poisonous mushrooms are the hardest, and the numbers show it.</p>
+<p class="lead">We ran the app’s identification on 6,044 photos from six continents and all seasons. These rows show the 3,046 whose species we did not use to set the rules.</p>
 <table>
-<thead><tr><th scope="col">Photos of</th><th scope="col">First guess is right</th><th scope="col">No danger card shown</th></tr></thead>
+<thead><tr><th scope="col">Photos of</th><th scope="col">First guess is the right species</th><th scope="col">Poisonous, but no warning</th></tr></thead>
 <tbody>
-<tr><th scope="row">Random plants <small>236 photos</small></th><td style="--v:82"><span>82%</span></td><td class="na">does not apply</td></tr>
-<tr><th scope="row">Random mushrooms <small>341 photos</small></th><td style="--v:70"><span>70%</span></td><td class="na">does not apply</td></tr>
-<tr><th scope="row">Poisonous plants <small>200 photos</small></th><td style="--v:85"><span>85%</span></td><td>1.4%</td></tr>
-<tr><th scope="row">Poisonous mushrooms <small>302 photos</small></th><td style="--v:66"><span>66%</span></td><td>0.9%</td></tr>
+<tr><th scope="row">Poisonous mushrooms <small>642 photos</small></th><td style="--v:78"><span>78%</span></td><td>0.9%</td></tr>
+<tr><th scope="row">Other mushrooms <small>838 photos</small></th><td style="--v:70"><span>70%</span></td><td class=na>does not apply</td></tr>
+<tr><th scope="row">Poisonous plants <small>788 photos</small></th><td style="--v:82"><span>82%</span></td><td>1.4%</td></tr>
+<tr><th scope="row">Other plants <small>778 photos</small></th><td style="--v:72"><span>72%</span></td><td class=na>does not apply</td></tr>
 </tbody>
 </table>
-<p class="fine">The opposite mistake happens too: on harmless mushrooms the danger card appeared without need in 13% of 278 photos. Measured on a computer with the app’s model and species list, not yet on phones. <a href="https://github.com/rootofarch/rucksage/tree/main/benchmark">Method, scripts and every single result</a></p>
+<p class="fine">The opposite mistake happens too: a warning appeared without need on 18% of the other mushrooms and 9% of the other plants. Measured on a computer with the app’s model and species list, not yet on phones.</p>
+<p class="cta"><a class="solid" href="results/">See all results, and the species it confuses</a></p>
 </div></section>
 
 <section class="wrap parts" id="parts">

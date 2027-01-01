@@ -1,4 +1,5 @@
-# Measures the recognition with the same 762 photos whenever its data changes, and for every version.
+# Checks the identification whenever its data changes, and for every version, on the fixed set of 6,044 photos.
+# Normally from the stored image vectors (a minute). "Run workflow" with "fresh" downloads the model and all photos again.
 name: Benchmark
 
 on:
@@ -8,9 +9,15 @@ on:
     paths:
       - "app/src/main/assets/nature/species.*"
       - "app/src/main/assets/nature/range.bin"
-      - "benchmark/**"
+      - "app/src/main/assets/maps/regions.json"
+      - "benchmark/v3/**"
       - ".github/workflows/benchmark.yml"
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Download the model and all photos again (one to two hours)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,32 +25,28 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     defaults:
       run:
-        working-directory: benchmark
+        working-directory: benchmark/v3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install onnxruntime numpy pillow
-      - name: Model
+      - name: Measure
+        env:
+          FRESH: ${{ inputs.fresh && '--fresh' || '' }}
         run: |
-          curl -fL --retry 5 -o m.onnx https://huggingface.co/chichama/bioclip-2-onnx-int8/resolve/aedd6fb54160bdca757abb027993744604f55323/bioclip2-image-int8.onnx
-      - name: Same photos as last time
-        run: python 0_same_photos.py
-      - name: Recognise
-        run: python 2_run.py
-      - name: Report
-        run: |
-          python 3_report.py | tee report.txt
-          python 7_gate.py | tee -a report.txt
+          python measure.py $FRESH | tee report.txt
+          python gate.py | tee -a report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: benchmark
           path: |
-            benchmark/res.json
-            benchmark/report.txt
+            benchmark/v3/results.csv
+            benchmark/v3/summary.json
+            benchmark/v3/report.txt

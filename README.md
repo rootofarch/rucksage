@@ -15,8 +15,9 @@ is useful without them.
 - **It stays on your phone.** No account, no tracking. The internet is only used for downloads you start yourself, and
   downloads wait for Wi-Fi unless you allow mobile data. Online AI (Gemini, with your own key) and an online map exist as
   options. Both are off until you turn them on, and the app first says what leaves the phone.
-- **It is measured in the open.** On photos of poisonous mushrooms the first guess is right about 65% of the time, and the
-  warning is missing in 0.9% (343 photos of species that were not used to set the rules). [All numbers and scripts](benchmark/README.md)
+- **It is measured in the open.** On photos of poisonous mushrooms the first guess is the right species 78% of the time, and no
+  warning appears in 0.9% (642 photos of species that were not used to set the rules).
+  [All results](https://rootofarch.github.io/rucksage/results/), and [how to repeat them](benchmark/v3/README.md)
 
 **[Download Rucksage 0.2.0 (APK, 167 MB)](https://github.com/rootofarch/rucksage/releases/download/v0.2.0/Rucksage-0.2.0.apk)** · [What is new](https://github.com/rootofarch/rucksage/releases/tag/v0.2.0)
 
@@ -38,7 +39,7 @@ you can also build it yourself, see [Building](#building).
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-settings-dark.webp"><img src="docs/img/screen-settings-light.webp" width="19%" alt="Drawing: settings with the online features turned off"></picture>
 </p>
 
-These are drawings of version 0.2, made with the colours and texts of the app; they follow
+These are drawings of the app, made with the colours and texts of the app; they follow
 your light or dark theme. The mushrooms in them are drawn, the app shows your photo and real example photos. The script is in
 [`tools/drawings`](tools/drawings/draw.py). Still planned: saving finds to the map.
 

@@ -1,0 +1,8081 @@
+{
+"poisonous_photos": 4542,
+"first_without_warning_species": 436,
+"still_warned": 394,
+"pairs": [
+{
+"poisonous": "Chlorophyllum lilaceum",
+"other": "Leucoagaricus rubrotinctus",
+"photos": 10,
+"first": 6,
+"close": 8,
+"warned": 6,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"ruby dapperling"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"346600594",
+"348795097",
+"369115719"
+]
+},
+{
+"poisonous": "Russula torulosa",
+"other": "Russula sardonia",
+"photos": 7,
+"first": 5,
+"close": 6,
+"warned": 5,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brawny Brittlegill",
+"Primrose Brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+337998092,
+333413479,
+420902772
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Parasola conopilea",
+"photos": 18,
+"first": 3,
+"close": 6,
+"warned": 3,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"conical brittlestem"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"376386397",
+"404613775",
+"342997322"
+]
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Koelreuteria elegans",
+"photos": 30,
+"first": 2,
+"close": 5,
+"warned": 2,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"flamegold rain tree"
+],
+"warning": "poisonous fruit",
+"examples": [
+"408193965",
+"402366307"
+]
+},
+{
+"poisonous": "Conocybe aurea",
+"other": "Agrocybe pediades",
+"photos": 8,
+"first": 2,
+"close": 3,
+"warned": 2,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Golden Conecap",
+"Common Fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"364381366",
+"365724380"
+]
+},
+{
+"poisonous": "Hebeloma mesophaeum",
+"other": "Agrocybe pediades",
+"photos": 3,
+"first": 2,
+"close": 3,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Veiled Poisonpie",
+"Common Fieldcap"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"362417453",
+"404783502"
+]
+},
+{
+"poisonous": "Russula olivacea",
+"other": "Russula xerampelina",
+"photos": 7,
+"first": 2,
+"close": 3,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Olive Brittlegill",
+"Shellfish-scented Russula"
+],
+"warning": "poisonous when raw",
+"examples": [
+"380855557",
+406765894
+]
+},
+{
+"poisonous": "Psilocybe cubensis",
+"other": "Stropharia rugosoannulata",
+"photos": 32,
+"first": 2,
+"close": 3,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Magic Mushroom",
+"Wine-cap Stropharia"
+],
+"warning": "poisonous",
+"examples": [
+"377069534",
+422103035
+]
+},
+{
+"poisonous": "Gymnopus dryophilus",
+"other": "Gymnopus aquosus",
+"photos": 16,
+"first": 2,
+"close": 3,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Oak-loving Gymnopus",
+"watery toughshank"
+],
+"warning": "poisonous",
+"examples": [
+350183153,
+413547577
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Agrocybe pediades",
+"photos": 18,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"Common Fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"346577712",
+"362850867"
+]
+},
+{
+"poisonous": "Chlorophyllum lilaceum",
+"other": "Agaricus subrutilescens",
+"photos": 10,
+"first": 2,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Wine-colored Agaricus"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"410818868",
+"408210327"
+]
+},
+{
+"poisonous": "Chlorophyllum lilaceum",
+"other": "Stropharia rugosoannulata",
+"photos": 10,
+"first": 2,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Wine-cap Stropharia"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418416724",
+"339347078"
+]
+},
+{
+"poisonous": "Russula torulosa",
+"other": "Russula atropurpurea",
+"photos": 7,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brawny Brittlegill",
+"Purple Brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+"333130081",
+413437766
+]
+},
+{
+"poisonous": "Candolleomyces candolleanus",
+"other": "Agrocybe praecox",
+"photos": 30,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Pale Brittlestem",
+"Spring Fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+"365679490",
+"361265895"
+]
+},
+{
+"poisonous": "Hebeloma victoriense",
+"other": "Cyclocybe parasitica",
+"photos": 4,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Tawaka"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"337770163",
+"352120441"
+]
+},
+{
+"poisonous": "Russula foetens",
+"other": "Russula grata",
+"photos": 9,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Stinking Brittlegill",
+"Almond-scented Russula"
+],
+"warning": "poisonous",
+"examples": [
+390585990,
+383056386
+]
+},
+{
+"poisonous": "Caloboletus radicans",
+"other": "Boletus reticulatus",
+"photos": 9,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Rooting Bolete",
+"Summer Bolete"
+],
+"warning": "poisonous",
+"examples": [
+397776720,
+402812259
+]
+},
+{
+"poisonous": "Tricholoma pardinum",
+"other": "Agaricus deardorffensis",
+"photos": 6,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Spotted tricholoma",
+"California flat-top agaricus"
+],
+"warning": "poisonous",
+"examples": [
+405879966,
+404477829
+]
+},
+{
+"poisonous": "Inocybe lacera",
+"other": "Lyophyllum anthracophilum",
+"photos": 10,
+"first": 2,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"torn fibrecap",
+"Charcoal Domecap"
+],
+"warning": "poisonous",
+"examples": [
+397323431,
+369640099
+]
+},
+{
+"poisonous": "Agaricus moelleri",
+"other": "Agaricus impudicus",
+"photos": 12,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Inky Agaricus",
+"Tufted Wood Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+413583462,
+415318387
+]
+},
+{
+"poisonous": "Inocybe flocculosa",
+"other": "Typhrasa gossypina",
+"photos": 7,
+"first": 2,
+"close": 2,
+"warned": 2,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"fleecy fibrecap",
+"wrinkled psathyrella"
+],
+"warning": "poisonous",
+"examples": [
+372154779,
+391004062
+]
+},
+{
+"poisonous": "Clavulina coralloides",
+"other": "Clavulina rugosa",
+"photos": 19,
+"first": 1,
+"close": 6,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Coral Fungus",
+"wrinkled club fungus"
+],
+"warning": "poisonous when raw",
+"examples": [
+"400382629"
+]
+},
+{
+"poisonous": "Macrolepiota procera",
+"other": "Macrolepiota rhodosperma",
+"photos": 14,
+"first": 1,
+"close": 4,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Parasol",
+""
+],
+"warning": "poisonous when raw",
+"examples": [
+"395731581"
+]
+},
+{
+"poisonous": "Pluteus salicinus",
+"other": "Pluteus cervinus",
+"photos": 8,
+"first": 1,
+"close": 4,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Willow Shield",
+"Deer Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+397889510
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Psathyrella corrugis",
+"photos": 18,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"red edge brittlestem"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"419194945"
+]
+},
+{
+"poisonous": "Cerbera manghas",
+"other": "Mangifera indica",
+"photos": 12,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Grey Milkwood",
+"Indian mango"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"363937643"
+]
+},
+{
+"poisonous": "Agaricus xanthodermus",
+"other": "Agaricus sylvicola",
+"photos": 18,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow Stainer",
+"Wood Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"334977848"
+]
+},
+{
+"poisonous": "Coprinopsis atramentaria",
+"other": "Coprinus comatus",
+"photos": 20,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Common Ink Cap",
+"Shaggy Mane"
+],
+"warning": "poisonous",
+"examples": [
+"347028950"
+]
+},
+{
+"poisonous": "Gymnopus dryophilus",
+"other": "Rhodocollybia butyracea",
+"photos": 16,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Oak-loving Gymnopus",
+"Buttery Collybia"
+],
+"warning": "poisonous",
+"examples": [
+"397357476"
+]
+},
+{
+"poisonous": "Euphorbia milii",
+"other": "Ixora coccinea",
+"photos": 15,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Crown-of-Thorns",
+"Jungle flame"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"411142299"
+]
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Azadirachta indica",
+"photos": 30,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"Neem"
+],
+"warning": "poisonous fruit",
+"examples": [
+"368405749"
+]
+},
+{
+"poisonous": "Hura crepitans",
+"other": "Ceiba pentandra",
+"photos": 14,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbox Tree",
+"Kapok Tree"
+],
+"warning": "poisonous sap, exploding fruit",
+"examples": [
+"410467280"
+]
+},
+{
+"poisonous": "Hydnum rufescens",
+"other": "Hydnum umbilicatum",
+"photos": 6,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Terracotta Hedgehog",
+"depressed hedgehog"
+],
+"warning": "poisonous when raw",
+"examples": [
+390579526
+]
+},
+{
+"poisonous": "Agaricus hondensis",
+"other": "Agaricus augustus",
+"photos": 6,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Felt-ringed Agaricus",
+"The Prince"
+],
+"warning": "poisonous",
+"examples": [
+336291932
+]
+},
+{
+"poisonous": "Mycena pura",
+"other": "Mycena luteovariegata",
+"photos": 13,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Lilac Bonnet",
+""
+],
+"warning": "poisonous",
+"examples": [
+411068285
+]
+},
+{
+"poisonous": "Russula nobilis",
+"other": "Russula lepida",
+"photos": 8,
+"first": 1,
+"close": 3,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Beechwood Sickener",
+""
+],
+"warning": "poisonous",
+"examples": [
+416132593
+]
+},
+{
+"poisonous": "Cortinarius trivialis",
+"other": "Phlegmacium caligatum",
+"photos": 6,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"girdled webcap",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"418454861"
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Marasmius oreades",
+"photos": 18,
+"first": 1,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"fairy ring marasmius"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"364959386"
+]
+},
+{
+"poisonous": "Amanita magniverrucata",
+"other": "Calvatia sculpta",
+"photos": 3,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Pinecone Amanita",
+"Sculpted Puffball"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"336832826"
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Lepista tarda",
+"photos": 8,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+""
+],
+"warning": "highly poisonous",
+"examples": [
+"420678975"
+]
+},
+{
+"poisonous": "Cerbera odollam",
+"other": "Plumeria rubra",
+"photos": 12,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Pong Pong",
+"Mexican Plumeria"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"416142981"
+]
+},
+{
+"poisonous": "Juniperus sabina",
+"other": "Juniperus pseudosabina",
+"photos": 8,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"savin juniper",
+"Turkestan juniper"
+],
+"warning": "highly poisonous",
+"examples": [
+"341663412"
+]
+},
+{
+"poisonous": "Conium maculatum",
+"other": "Anthriscus sylvestris",
+"photos": 12,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"poison hemlock",
+"Cow Parsley"
+],
+"warning": "deadly poisonous",
+"examples": [
+"377119575"
+]
+},
+{
+"poisonous": "Cerbera odollam",
+"other": "Barringtonia asiatica",
+"photos": 12,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Pong Pong",
+"Fish Poison Tree"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"358223873"
+]
+},
+{
+"poisonous": "Collybia phyllophila",
+"other": "Cuphophyllus virgineus",
+"photos": 7,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Frosty Funnel",
+"Snowy Waxcap"
+],
+"warning": "highly poisonous",
+"examples": [
+416080994
+]
+},
+{
+"poisonous": "Chlorophyllum agaricoides",
+"other": "Lycoperdon utriforme",
+"photos": 6,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"puffball parasol",
+"Mosaic puffball"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"348898111"
+]
+},
+{
+"poisonous": "Coprinopsis atramentaria",
+"other": "Coprinopsis lagopus",
+"photos": 20,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Common Ink Cap",
+"hare's foot inkcap"
+],
+"warning": "poisonous",
+"examples": [
+"416689537"
+]
+},
+{
+"poisonous": "Tricholoma album",
+"other": "Hygrophorus eburneus",
+"photos": 7,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Knight",
+"Cowboy's Handkerchief"
+],
+"warning": "poisonous",
+"examples": [
+379060481
+]
+},
+{
+"poisonous": "Clavulina coralloides",
+"other": "Ramariopsis kunzei",
+"photos": 19,
+"first": 1,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Coral Fungus",
+"white coral fungus"
+],
+"warning": "poisonous when raw",
+"examples": [
+402322537
+]
+},
+{
+"poisonous": "Hypholoma subviride",
+"other": "Mycena chlorophos",
+"photos": 10,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"green pepe"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"414720684"
+]
+},
+{
+"poisonous": "Russula nobilis",
+"other": "Russula sanguinea",
+"photos": 8,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Beechwood Sickener",
+"bloody brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+"386690150"
+]
+},
+{
+"poisonous": "Russula foetens",
+"other": "Russula decolorans",
+"photos": 9,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Stinking Brittlegill",
+"Copper Brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+"389938858"
+]
+},
+{
+"poisonous": "Psilocybe alutacea",
+"other": "Protostropharia semiglobata",
+"photos": 4,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Dung Roundhead"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"354101224"
+]
+},
+{
+"poisonous": "Euonymus europaeus",
+"other": "Euonymus atropurpureus",
+"photos": 15,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Spindle",
+"wahoo"
+],
+"warning": "poisonous",
+"examples": [
+"420527934"
+]
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Xanthosoma robustum",
+"photos": 9,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+"elephant ear"
+],
+"warning": "poisonous when raw",
+"examples": [
+"374623702"
+]
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Acer negundo",
+"photos": 30,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"box elder"
+],
+"warning": "poisonous fruit",
+"examples": [
+353195167
+]
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Caladium bicolor",
+"photos": 9,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+"Heart of Jesus"
+],
+"warning": "poisonous when raw",
+"examples": [
+"383402734"
+]
+},
+{
+"poisonous": "Jatropha curcas",
+"other": "Thespesia populnea",
+"photos": 16,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Barbados Nut",
+"Indian tulip tree"
+],
+"warning": "seeds poisonous",
+"examples": [
+"404949305"
+]
+},
+{
+"poisonous": "Senecio macroglossus",
+"other": "Hedera helix",
+"photos": 5,
+"first": 1,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Wax Vine",
+"common ivy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"364666968"
+]
+},
+{
+"poisonous": "Jatropha curcas",
+"other": "Carica papaya",
+"photos": 16,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Barbados Nut",
+"Papaya"
+],
+"warning": "seeds poisonous",
+"examples": [
+"338163983"
+]
+},
+{
+"poisonous": "Thuja occidentalis",
+"other": "Thuja plicata",
+"photos": 7,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"northern whitecedar",
+"western redcedar"
+],
+"warning": "poisonous",
+"examples": [
+405488315
+]
+},
+{
+"poisonous": "Tapinella atrotomentosa",
+"other": "Tapinella panuoides",
+"photos": 18,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Velvet-footed Tap",
+"Oyster Rollrim"
+],
+"warning": "poisonous",
+"examples": [
+394000726
+]
+},
+{
+"poisonous": "Russula luteotacta",
+"other": "Russula pseudointegra",
+"photos": 6,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"scarlet brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+383040991
+]
+},
+{
+"poisonous": "Russula olivacea",
+"other": "Russula cyanoxantha",
+"photos": 7,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Olive Brittlegill",
+"Charcoal Burner"
+],
+"warning": "poisonous when raw",
+"examples": [
+386883575
+]
+},
+{
+"poisonous": "Ramaria formosa",
+"other": "Ramaria subbotrytis",
+"photos": 2,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "poisonous",
+"examples": [
+363744635
+]
+},
+{
+"poisonous": "Mycena cyanorhiza",
+"other": "Mycena amicta",
+"photos": 3,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Bluefoot Bonnet"
+],
+"warning": "poisonous",
+"examples": [
+409494815
+]
+},
+{
+"poisonous": "Suillellus queletii",
+"other": "Suillellus comptus",
+"photos": 6,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Deceiving Bolete",
+""
+],
+"warning": "poisonous when raw",
+"examples": [
+399657968
+]
+},
+{
+"poisonous": "Lactarius torminosus",
+"other": "Lactarius deliciosus",
+"photos": 8,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Woolly Milkcap",
+"saffron milkcap"
+],
+"warning": "poisonous",
+"examples": [
+396862189
+]
+},
+{
+"poisonous": "Entoloma rhodopolium",
+"other": "Pluteus cervinus",
+"photos": 6,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Wood Pinkgill",
+"Deer Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+349624408
+]
+},
+{
+"poisonous": "Trametopsis cervina",
+"other": "Donkia pulcherrima",
+"photos": 12,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Deer-colored Trametes",
+""
+],
+"warning": "poisonous",
+"examples": [
+410634682
+]
+},
+{
+"poisonous": "Peziza arvernensis",
+"other": "Phylloscypha phyllogena",
+"photos": 5,
+"first": 1,
+"close": 2,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Common Brown Cup"
+],
+"warning": "poisonous when raw",
+"examples": [
+394345963
+]
+},
+{
+"poisonous": "Aethusa cynapium",
+"other": "Torilis japonica",
+"photos": 4,
+"first": 1,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Fool's parsley",
+"upright hedge-parsley"
+],
+"warning": "poisonous",
+"examples": [
+390312218
+]
+},
+{
+"poisonous": "Galerina uncialis",
+"other": "Tubaria furfuracea",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Sandy Bell",
+"scurfy twiglet"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"419855260"
+]
+},
+{
+"poisonous": "Cortinarius olens",
+"other": "Rhizopogon occidentalis",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"362882059"
+]
+},
+{
+"poisonous": "Amanita junquillea",
+"other": "Calocybe gambosa",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"jewelled amanita",
+"St. George's Mushroom"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"341691036"
+]
+},
+{
+"poisonous": "Inocybe dulcamara",
+"other": "Agrocybe pediades",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"",
+"Common Fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"360610505"
+]
+},
+{
+"poisonous": "Pholiotina arrhenii",
+"other": "Leratiomyces squamosus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"ringed conecap",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"358535435"
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Lepista luscina",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+"spotted blewit"
+],
+"warning": "highly poisonous",
+"examples": [
+"410251165"
+]
+},
+{
+"poisonous": "Cortinarius trivialis",
+"other": "Hygrophoropsis aurantiaca",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"girdled webcap",
+"False Chanterelle"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"405422083"
+]
+},
+{
+"poisonous": "Amanita calyptroderma",
+"other": "Stropharia ambigua",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Coccora",
+"Questionable Stropharia"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"420517883"
+]
+},
+{
+"poisonous": "Tricholoma equestre",
+"other": "Floccularia albolanaripes",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Yellow Knight",
+""
+],
+"warning": "highly poisonous",
+"examples": [
+"418644628"
+]
+},
+{
+"poisonous": "Galerina marginata",
+"other": "Deconica montana",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Funeral Bell",
+"mountain moss deconica"
+],
+"warning": "deadly poisonous",
+"examples": [
+"338501441"
+]
+},
+{
+"poisonous": "Amanita ocreata",
+"other": "Agaricus campestris",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Western Destroying Angel",
+"Meadow Mushroom"
+],
+"warning": "deadly poisonous",
+"examples": [
+"342688911"
+]
+},
+{
+"poisonous": "Conocybe aurea",
+"other": "Mycena crocea",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Golden Conecap",
+"Walnut Mycena"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"378276428"
+]
+},
+{
+"poisonous": "Amanita wellsii",
+"other": "Harrya chromipes",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Salmon Amanita",
+"Chrome-footed Bolete"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"398169335"
+]
+},
+{
+"poisonous": "Cortinarius armillatus",
+"other": "Battarrea phalloides",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"red-banded webcap",
+"Sandy Stilt-puffball"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"418795448"
+]
+},
+{
+"poisonous": "Cortinarius saturninus",
+"other": "Tubaria furfuracea",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"",
+"scurfy twiglet"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"338351345"
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Marasmius vagus",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"Wandering Creamsicle"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"371782881"
+]
+},
+{
+"poisonous": "Conocybe aurea",
+"other": "Marasmius vagus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Golden Conecap",
+"Wandering Creamsicle"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"412677169"
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Collybiopsis subpruinosa",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"412098586"
+]
+},
+{
+"poisonous": "Cortinarius sanguineus",
+"other": "Laccaria fraterna",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"bloodred webcap",
+"gumtree deceiver"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"338462380"
+]
+},
+{
+"poisonous": "Cortinarius livido-ochraceus",
+"other": "Hygrophorus limacinus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"wrinkled webcap",
+"ebony woodwax"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"420145664"
+]
+},
+{
+"poisonous": "Pleurocybella porrigens",
+"other": "Pleurotus djamor",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"angel's wings",
+"Pink Oyster Mushroom"
+],
+"warning": "deadly poisonous",
+"examples": [
+"358754715"
+]
+},
+{
+"poisonous": "Cortinarius pholideus",
+"other": "Cystoderma jasonis",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"scaly webcap",
+"pine powdercap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"334741958"
+]
+},
+{
+"poisonous": "Galerina hypnorum",
+"other": "Rickenella fibula",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Moss Bell",
+"Orange Moss Navel"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"339571295"
+]
+},
+{
+"poisonous": "Cortinarius iodes",
+"other": "Russula cyanoxantha",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Viscid Violet Cort",
+"Charcoal Burner"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"389705245"
+]
+},
+{
+"poisonous": "Amanita verna",
+"other": "Volvopluteus gloiocephalus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Mushroom",
+"Stubble Rosegill"
+],
+"warning": "deadly poisonous",
+"examples": [
+"409257958"
+]
+},
+{
+"poisonous": "Inocybe obscuroides",
+"other": "Lacrymaria asperospora",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"358360129"
+]
+},
+{
+"poisonous": "Inocybe sindonia",
+"other": "Collybiopsis subpruinosa",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"beige fibrecap",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"358360102"
+]
+},
+{
+"poisonous": "Amanita rubescens",
+"other": "Calvatia craniiformis",
+"photos": 22,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"blusher",
+"Brain puffball"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"418076478"
+]
+},
+{
+"poisonous": "Conocybe aurea",
+"other": "Parasola conopilea",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Golden Conecap",
+"conical brittlestem"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"410533817"
+]
+},
+{
+"poisonous": "Conocybe aurea",
+"other": "Bolbitius titubans",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Golden Conecap",
+"yellow fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"419546302"
+]
+},
+{
+"poisonous": "Taxus baccata",
+"other": "Cephalotaxus harringtonia",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"common yew",
+"Japanese Plum-yew"
+],
+"warning": "highly poisonous",
+"examples": [
+"334733520"
+]
+},
+{
+"poisonous": "Digitalis obscura",
+"other": "Lavandula stoechas",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Spanish Rusty Foxglove",
+"topped lavender"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"374024431"
+]
+},
+{
+"poisonous": "Abrus precatorius",
+"other": "Eysenhardtia texana",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"rosary pea",
+"Texas Kidneywood"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"397479701"
+]
+},
+{
+"poisonous": "Brugmansia sanguinea",
+"other": "Solanum lycopersicum",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Red Angel's Trumpet",
+"tomato"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"355457219"
+]
+},
+{
+"poisonous": "Brugmansia suaveolens",
+"other": "Ochroma pyramidale",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"night bells",
+"Balsa Tree"
+],
+"warning": "highly poisonous",
+"examples": [
+"388894363"
+]
+},
+{
+"poisonous": "Oenanthe javanica",
+"other": "Salvia hayatae",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Java water-dropwort",
+"Alishan Sage"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"333375616"
+]
+},
+{
+"poisonous": "Digitalis ferruginea",
+"other": "Verbascum thapsus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Rusty Foxglove",
+"great mullein"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"335367902"
+]
+},
+{
+"poisonous": "Taxus cuspidata",
+"other": "Nothofagus betuloides",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Japanese yew",
+"Magellanic beech"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"362678651"
+]
+},
+{
+"poisonous": "Oenanthe silaifolia",
+"other": "Daucus carota",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Narrow-leaved Water-dropwort",
+"wild carrot"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"350344984"
+]
+},
+{
+"poisonous": "Juniperus sabina",
+"other": "Diphasiastrum tristachyum",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"savin juniper",
+"blue clubmoss"
+],
+"warning": "highly poisonous",
+"examples": [
+"339856285"
+]
+},
+{
+"poisonous": "Veratrum nigrum",
+"other": "Trachycarpus fortunei",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Black False-hellebore",
+"Chusan Palm"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"401522993"
+]
+},
+{
+"poisonous": "Aconitum leucostomum",
+"other": "Veronica longifolia",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Lucid Monkshood",
+"Long-leaved Speedwell"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"414018578"
+]
+},
+{
+"poisonous": "Strychnos pungens",
+"other": "Tapinanthus rubromarginatus",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Green Monkey Orange",
+"Lighted Matches"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"394616769"
+]
+},
+{
+"poisonous": "Colchicum eucomoides",
+"other": "Wurmbea marginata",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Green Men-in-a-Boat",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"378784416"
+]
+},
+{
+"poisonous": "Abrus precatorius",
+"other": "Caesalpinia pulcherrima",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"rosary pea",
+"peacock flower"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"417409939"
+]
+},
+{
+"poisonous": "Cerbera floribunda",
+"other": "Austrocallerya megasperma",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Cassowary Plum",
+"Native Wisteria"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"382374465"
+]
+},
+{
+"poisonous": "Coriaria angustissima",
+"other": "Lagenophora pumila",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"376431281"
+]
+},
+{
+"poisonous": "Abrus precatorius",
+"other": "Galactia striata",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"rosary pea",
+"Florida Hammock Milkpea"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"345467798"
+]
+},
+{
+"poisonous": "Brugmansia arborea",
+"other": "Ipomoea indica",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Angel's Trumpet",
+"oceanblue morning glory"
+],
+"warning": "highly poisonous",
+"examples": [
+"395721326"
+]
+},
+{
+"poisonous": "Conocybe tenera",
+"other": "Parasola plicatilis",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"common conecap",
+"pleated inkcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+"407765595"
+]
+},
+{
+"poisonous": "Cerbera odollam",
+"other": "Artocarpus heterophyllus",
+"photos": 12,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Pong Pong",
+"Jackfruit"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+"350980995"
+]
+},
+{
+"poisonous": "Mallocybe unicolor",
+"other": "Agrocybe pediades",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"",
+"Common Fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+394494931
+]
+},
+{
+"poisonous": "Amanita junquillea",
+"other": "Coprinellus bipellis",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"jewelled amanita",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+341401599
+]
+},
+{
+"poisonous": "Collybia dealbata",
+"other": "Coprinopsis uliginicola",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Ivory Funnel",
+""
+],
+"warning": "highly poisonous",
+"examples": [
+340111933
+]
+},
+{
+"poisonous": "Collybia dealbata",
+"other": "Melanoleuca verrucipes",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Ivory Funnel",
+"Warty Knight"
+],
+"warning": "highly poisonous",
+"examples": [
+418571045
+]
+},
+{
+"poisonous": "Trichoderma cornu-damae",
+"other": "Pluteus aurantiorugosus",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"poison fire coral",
+"flame shield"
+],
+"warning": "deadly poisonous – avoid touching",
+"examples": [
+394860098
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Lepista subconnexa",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+"clustered clitocybe"
+],
+"warning": "highly poisonous",
+"examples": [
+414000720
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Pleurotus eryngii",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+"King Trumpet Mushroom"
+],
+"warning": "highly poisonous",
+"examples": [
+333997677
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Lactarius spinosulus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+"Lilacscale Milkcap"
+],
+"warning": "highly poisonous",
+"examples": [
+419303306
+]
+},
+{
+"poisonous": "Collybia rivulosa",
+"other": "Infundibulicybe mediterranea",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Fool's Funnel",
+""
+],
+"warning": "highly poisonous",
+"examples": [
+418752032
+]
+},
+{
+"poisonous": "Lepiota subincarnata",
+"other": "Macrolepiota phaeodisca",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"fatal dapperling",
+""
+],
+"warning": "deadly poisonous",
+"examples": [
+417969116
+]
+},
+{
+"poisonous": "Lepiota subincarnata",
+"other": "Collybiopsis peronata",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"fatal dapperling",
+"Wood Woolly-foot"
+],
+"warning": "deadly poisonous",
+"examples": [
+412861499
+]
+},
+{
+"poisonous": "Cortinarius gentilis",
+"other": "Aureonarius limonius",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"conifer webcap",
+"sunset webcap"
+],
+"warning": "deadly poisonous",
+"examples": [
+337644195
+]
+},
+{
+"poisonous": "Cortinarius gentilis",
+"other": "Crassisporium funariophilum",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"conifer webcap",
+""
+],
+"warning": "deadly poisonous",
+"examples": [
+413255817
+]
+},
+{
+"poisonous": "Pholiotina rugosa",
+"other": "Rhizomarasmius pyrrhocephalus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Common Conecap",
+"Hairy Long Stem Marasmius"
+],
+"warning": "deadly poisonous",
+"examples": [
+335008372
+]
+},
+{
+"poisonous": "Collybia phyllophila",
+"other": "Leucocybe candicans",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Frosty Funnel",
+""
+],
+"warning": "highly poisonous",
+"examples": [
+404239660
+]
+},
+{
+"poisonous": "Collybia phyllophila",
+"other": "Ripartites tricholoma",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"Frosty Funnel",
+"bearded seamine"
+],
+"warning": "highly poisonous",
+"examples": [
+422419522
+]
+},
+{
+"poisonous": "Inosperma erubescens",
+"other": "Cantharellus coccolobae",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"deadly fibrecap",
+"Flamingo Chanterelle"
+],
+"warning": "highly poisonous",
+"examples": [
+364061011
+]
+},
+{
+"poisonous": "Strychnos nux-vomica",
+"other": "Diospyros melanoxylon",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Strychnine Tree",
+"Tendu"
+],
+"warning": "seeds deadly poisonous",
+"examples": [
+394745042
+]
+},
+{
+"poisonous": "Cicuta virosa",
+"other": "Ranunculus repens",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Cowbane",
+"Creeping buttercup"
+],
+"warning": "deadly poisonous",
+"examples": [
+380027474
+]
+},
+{
+"poisonous": "Cicuta virosa",
+"other": "Sium suave",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Cowbane",
+"water parsnip"
+],
+"warning": "deadly poisonous",
+"examples": [
+390147065
+]
+},
+{
+"poisonous": "Brugmansia arborea",
+"other": "Bauhinia variegata",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Angel's Trumpet",
+"Orchid tree"
+],
+"warning": "highly poisonous",
+"examples": [
+367274540
+]
+},
+{
+"poisonous": "Laburnum alpinum",
+"other": "Larix decidua",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Alpine Laburnum",
+"European larch"
+],
+"warning": "highly poisonous",
+"examples": [
+416916410
+]
+},
+{
+"poisonous": "Oenanthe crocata",
+"other": "Helosciadium nodiflorum",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Hemlock Water-dropwort",
+"Fool's Watercress"
+],
+"warning": "deadly poisonous",
+"examples": [
+346198991
+]
+},
+{
+"poisonous": "Juniperus sabina",
+"other": "Juniperus foetidissima",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"savin juniper",
+"foetid juniper"
+],
+"warning": "highly poisonous",
+"examples": [
+377418452
+]
+},
+{
+"poisonous": "Atropa bella-donna",
+"other": "Solanum tuberosum",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Deadly Nightshade",
+"potato"
+],
+"warning": "highly poisonous",
+"examples": [
+376008021
+]
+},
+{
+"poisonous": "Colchicum autumnale",
+"other": "Allium ursinum",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Autumn Crocus",
+"Ramsons"
+],
+"warning": "deadly poisonous (mistaken for wild garlic)",
+"examples": [
+355409896
+]
+},
+{
+"poisonous": "Colchicum autumnale",
+"other": "Dactylorhiza incarnata",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"Autumn Crocus",
+"Early Marsh-orchid"
+],
+"warning": "deadly poisonous (mistaken for wild garlic)",
+"examples": [
+357530300
+]
+},
+{
+"poisonous": "Coriaria myrtifolia",
+"other": "Bosea yervamora",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"ink plant",
+""
+],
+"warning": "genus includes deadly poisonous species",
+"examples": [
+392108866
+]
+},
+{
+"poisonous": "Scleroderma citrinum",
+"other": "Boletus aereus",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"common earthball",
+"Bronze Bolete"
+],
+"warning": "poisonous",
+"examples": [
+"380981006"
+]
+},
+{
+"poisonous": "Hebeloma lindae",
+"other": "Rhodocybe gemina",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"tan pinkgill"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333318815"
+]
+},
+{
+"poisonous": "Lactarius chrysorrheus",
+"other": "Lactarius deliciosus",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellowdrop Milkcap",
+"saffron milkcap"
+],
+"warning": "poisonous",
+"examples": [
+"419498928"
+]
+},
+{
+"poisonous": "Pluteus salicinus",
+"other": "Crepidotus mollis",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Willow Shield",
+"Peeling Oysterling"
+],
+"warning": "poisonous",
+"examples": [
+"418267980"
+]
+},
+{
+"poisonous": "Mycena pura",
+"other": "Mycena seynii",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Lilac Bonnet",
+""
+],
+"warning": "poisonous",
+"examples": [
+"419858442"
+]
+},
+{
+"poisonous": "Chlorophyllum agaricoides",
+"other": "Calvatia booniana",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"puffball parasol",
+"Western Giant Puffball"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"367983545"
+]
+},
+{
+"poisonous": "Entoloma lividoalbum",
+"other": "Lyophyllum decastes",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Fried Chicken Mushroom"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"366462642"
+]
+},
+{
+"poisonous": "Hebeloma lindae",
+"other": "Suillus bellinii",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Champagne Bolete"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"345358249"
+]
+},
+{
+"poisonous": "Chlorophyllum agaricoides",
+"other": "Phallus impudicus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"puffball parasol",
+"common stinkhorn"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"369270951"
+]
+},
+{
+"poisonous": "Entoloma undatum",
+"other": "Arrhenia spathulata",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"395771181"
+]
+},
+{
+"poisonous": "Lacrymaria lacrymabunda",
+"other": "Agrocybe praecox",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"weeping widow",
+"Spring Fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+"381621707"
+]
+},
+{
+"poisonous": "Lactarius chrysorrheus",
+"other": "Lactarius acerrimus",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellowdrop Milkcap",
+"two spored milkcap"
+],
+"warning": "poisonous",
+"examples": [
+"387137729"
+]
+},
+{
+"poisonous": "Tricholoma inocybeoides",
+"other": "Dermoloma cuneifolium",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Common Crazed Cap"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"385949639"
+]
+},
+{
+"poisonous": "Inocybe geophylla",
+"other": "Pluteus exilis",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Fibrecap",
+"Western Deer Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"420792560"
+]
+},
+{
+"poisonous": "Inocybe lacera",
+"other": "Suillus salmonicolor",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"torn fibrecap",
+"Slippery Jill"
+],
+"warning": "poisonous",
+"examples": [
+"421382564"
+]
+},
+{
+"poisonous": "Hypholoma lateritium",
+"other": "Psathyrella piluliformis",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brick Cap",
+"Common Stump Brittlestem"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"419331738"
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Pholiota aurivella",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+"Golden Pholiota"
+],
+"warning": "poisonous",
+"examples": [
+"334463170"
+]
+},
+{
+"poisonous": "Psilocybe ovoideocystidiata",
+"other": "Agrocybe putaminum",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Psychedelic Ovoid Mushroom",
+"Mulch Fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+"334992704"
+]
+},
+{
+"poisonous": "Entoloma formosum",
+"other": "Mycena galericulata",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Pretty Pinkgill",
+"common bonnet"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"420969836"
+]
+},
+{
+"poisonous": "Agaricus xanthodermus",
+"other": "Agaricus augustus",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow Stainer",
+"The Prince"
+],
+"warning": "poisonous",
+"examples": [
+"342468100"
+]
+},
+{
+"poisonous": "Imleria badia",
+"other": "Baorangia bicolor",
+"photos": 22,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Bay Bolete",
+"two-colored bolete"
+],
+"warning": "poisonous",
+"examples": [
+"382781750"
+]
+},
+{
+"poisonous": "Imleria badia",
+"other": "Xanthoconium affine",
+"photos": 22,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Bay Bolete",
+"spotted bolete"
+],
+"warning": "poisonous",
+"examples": [
+"390389506"
+]
+},
+{
+"poisonous": "Scleroderma citrinum",
+"other": "Calvatia craniiformis",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"common earthball",
+"Brain puffball"
+],
+"warning": "poisonous",
+"examples": [
+"394444756"
+]
+},
+{
+"poisonous": "Laetiporus sulphureus",
+"other": "Pleurotus citrinopileatus",
+"photos": 29,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"chicken of the woods",
+"Golden Oyster Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"402984488"
+]
+},
+{
+"poisonous": "Scleroderma areolatum",
+"other": "Daldinia childiae",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Leopard Earthball",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"396971336"
+]
+},
+{
+"poisonous": "Tricholoma batschii",
+"other": "Pholiota velaglutinosa",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"414599693"
+]
+},
+{
+"poisonous": "Lactarius repraesentaneus",
+"other": "Lactarius psammicola",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Purple-staining Bearded Milk Cap",
+""
+],
+"warning": "poisonous",
+"examples": [
+"409315349"
+]
+},
+{
+"poisonous": "Psilocybe caerulipes",
+"other": "Hypomyces papulasporae",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Blue-foot",
+""
+],
+"warning": "poisonous",
+"examples": [
+"401997487"
+]
+},
+{
+"poisonous": "Psilocybe ovoideocystidiata",
+"other": "Psathyrella corrugis",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Psychedelic Ovoid Mushroom",
+"red edge brittlestem"
+],
+"warning": "poisonous",
+"examples": [
+"413329992"
+]
+},
+{
+"poisonous": "Lepiota castanea",
+"other": "Lentinus arcularius",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Chestnut Dapperling",
+"Spring Polypore"
+],
+"warning": "poisonous",
+"examples": [
+"398426949"
+]
+},
+{
+"poisonous": "Tricholoma colossus",
+"other": "Austrocortinarius australiensis",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"411213725"
+]
+},
+{
+"poisonous": "Armillaria gallica",
+"other": "Rhodotus palmatus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Bulbous Honey Fungus",
+"Wrinkled Peach"
+],
+"warning": "poisonous when raw",
+"examples": [
+"409066906"
+]
+},
+{
+"poisonous": "Hypholoma subviride",
+"other": "Tricholomopsis aurea",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"339998258"
+]
+},
+{
+"poisonous": "Tapinella atrotomentosa",
+"other": "Heimiomyces tenuipes",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Velvet-footed Tap",
+"Orange Faint Foot Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"420735267"
+]
+},
+{
+"poisonous": "Laetiporus portentosus",
+"other": "Volvariella bombycina",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"white punk",
+"Silky Rosegill"
+],
+"warning": "poisonous when raw",
+"examples": [
+"364546348"
+]
+},
+{
+"poisonous": "Psilocybe caerulescens",
+"other": "Agrocybe rivulosa",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"wrinkled fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+"347234177"
+]
+},
+{
+"poisonous": "Laetiporus portentosus",
+"other": "Pseudoinonotus dryadeus",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"white punk",
+"oak bracket"
+],
+"warning": "poisonous when raw",
+"examples": [
+"411623792"
+]
+},
+{
+"poisonous": "Hypholoma frowardii",
+"other": "Heimiomyces tenuipes",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Orange Faint Foot Mushroom"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333273740"
+]
+},
+{
+"poisonous": "Entoloma cuneatum",
+"other": "Collybiopsis villosipes",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"338146473"
+]
+},
+{
+"poisonous": "Inocybe geophylla",
+"other": "Tympanella galanthina",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Fibrecap",
+""
+],
+"warning": "poisonous",
+"examples": [
+"338462387"
+]
+},
+{
+"poisonous": "Entoloma undatum",
+"other": "Lentinus tigrinus",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Tiger Sawgill"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"347217007"
+]
+},
+{
+"poisonous": "Suillellus luridus",
+"other": "Suillellus comptus",
+"photos": 12,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Lurid Bolete",
+""
+],
+"warning": "poisonous when raw",
+"examples": [
+"339047476"
+]
+},
+{
+"poisonous": "Tricholoma batschii",
+"other": "Phlegmacium caligatum",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333282276"
+]
+},
+{
+"poisonous": "Tricholoma batschii",
+"other": "Suillus mediterraneensis",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"335247398"
+]
+},
+{
+"poisonous": "Entoloma vernum",
+"other": "Pseudoclitocybe cyathiformis",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"The Goblet"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"360248159"
+]
+},
+{
+"poisonous": "Paxillus involutus",
+"other": "Suillus luteus",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brown Roll-Rim",
+"Purple-veiled Slippery Jack"
+],
+"warning": "poisonous",
+"examples": [
+"365673752"
+]
+},
+{
+"poisonous": "Chlorophyllum agaricoides",
+"other": "Lycoperdon pratense",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"puffball parasol",
+"Meadow Puffball"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"346803347"
+]
+},
+{
+"poisonous": "Gymnopus dryophilus",
+"other": "Gymnopus subsulphureus",
+"photos": 16,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Oak-loving Gymnopus",
+""
+],
+"warning": "poisonous",
+"examples": [
+"366296529"
+]
+},
+{
+"poisonous": "Entoloma sepium",
+"other": "Volvopluteus gloiocephalus",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Stubble Rosegill"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"349223947"
+]
+},
+{
+"poisonous": "Entoloma aprile",
+"other": "Lyophyllum decastes",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"april pinkgill",
+"Fried Chicken Mushroom"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"334157757"
+]
+},
+{
+"poisonous": "Entoloma sepium",
+"other": "Lyophyllum decastes",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Fried Chicken Mushroom"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"354128636"
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Tricholomopsis aurea",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+""
+],
+"warning": "poisonous",
+"examples": [
+"359142167"
+]
+},
+{
+"poisonous": "Lactarius torminosus",
+"other": "Lactarius trivialis",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Woolly Milkcap",
+"tacked milkcap"
+],
+"warning": "poisonous",
+"examples": [
+"395186349"
+]
+},
+{
+"poisonous": "Russula nobilis",
+"other": "Boletellus obscurecoccineus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Beechwood Sickener",
+"rhubarb bolete"
+],
+"warning": "poisonous",
+"examples": [
+"387519913"
+]
+},
+{
+"poisonous": "Candolleomyces candolleanus",
+"other": "Cystoderma carcharias",
+"photos": 30,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Pale Brittlestem",
+"Pearly Powdercap"
+],
+"warning": "poisonous",
+"examples": [
+"333293086"
+]
+},
+{
+"poisonous": "Tricholoma argyraceum",
+"other": "Hygrophorus agathosmus",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Almond woodwax"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"390239677"
+]
+},
+{
+"poisonous": "Coprinopsis atramentaria",
+"other": "Coprinopsis alopecia",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Common Ink Cap",
+"distinguished inkcap"
+],
+"warning": "poisonous",
+"examples": [
+"392383332"
+]
+},
+{
+"poisonous": "Hypholoma fasciculare",
+"other": "Heimiomyces tenuipes",
+"photos": 33,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Sulphur Tuft",
+"Orange Faint Foot Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"415418055"
+]
+},
+{
+"poisonous": "Coprinellus micaceus",
+"other": "Schizophyllum commune",
+"photos": 40,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"mica cap",
+"splitgill mushroom"
+],
+"warning": "poisonous",
+"examples": [
+"400732461"
+]
+},
+{
+"poisonous": "Tricholoma sulphureum",
+"other": "Boletus edulis",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Sulphur Knight",
+"King Bolete"
+],
+"warning": "poisonous",
+"examples": [
+"411886167"
+]
+},
+{
+"poisonous": "Leucocoprinus cretaceus",
+"other": "Macrolepiota dolichaula",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"white chalk mushroom",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"414535508"
+]
+},
+{
+"poisonous": "Tricholoma focale",
+"other": "Neolentinus lepideus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Necklace Tricholoma",
+"Trainwrecker"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"362486616"
+]
+},
+{
+"poisonous": "Leucocoprinus fragilissimus",
+"other": "Parasola plicatilis",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Fragile Dapperling",
+"pleated inkcap"
+],
+"warning": "poisonous",
+"examples": [
+"389413807"
+]
+},
+{
+"poisonous": "Laetiporus sulphureus",
+"other": "Abortiporus biennis",
+"photos": 29,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"chicken of the woods",
+"Blushing Rosette"
+],
+"warning": "poisonous",
+"examples": [
+"348032536"
+]
+},
+{
+"poisonous": "Panaeolus cinctulus",
+"other": "Collybiopsis luxurians",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Banded Mottlegill",
+"Luxury Caps"
+],
+"warning": "poisonous",
+"examples": [
+"417909401"
+]
+},
+{
+"poisonous": "Chlorophyllum brunneum",
+"other": "Macrolepiota clelandii",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Shaggy Parasol",
+"Graceful Parasol"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"420467051"
+]
+},
+{
+"poisonous": "Candolleomyces candolleanus",
+"other": "Psathyrella microrhiza",
+"photos": 30,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Pale Brittlestem",
+"rootlet brittlestem"
+],
+"warning": "poisonous",
+"examples": [
+"336055562"
+]
+},
+{
+"poisonous": "Psilocybe cubensis",
+"other": "Protostropharia semiglobata",
+"photos": 32,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Magic Mushroom",
+"Dung Roundhead"
+],
+"warning": "poisonous",
+"examples": [
+"335488275"
+]
+},
+{
+"poisonous": "Panaeolus cyanescens",
+"other": "Leratiomyces squamosus",
+"photos": 31,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Blue Meanies",
+""
+],
+"warning": "poisonous",
+"examples": [
+"334733366"
+]
+},
+{
+"poisonous": "Hebeloma victoriense",
+"other": "Austrocortinarius australiensis",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"350598499"
+]
+},
+{
+"poisonous": "Entoloma viridomarginatum",
+"other": "Tetrapyrgos nigripes",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Black-stalked Marasmius"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"360459078"
+]
+},
+{
+"poisonous": "Gymnopilus eucalyptorum",
+"other": "Favolaschia claudopus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"orange pore fungus"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"388699241"
+]
+},
+{
+"poisonous": "Scleroderma cepa",
+"other": "Austropaxillus infundibuliformis",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Onion Earthball",
+"yellow funnel rollrim"
+],
+"warning": "poisonous",
+"examples": [
+"377686932"
+]
+},
+{
+"poisonous": "Tricholoma eucalypticum",
+"other": "Leucopaxillus eucalyptorum",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"377062493"
+]
+},
+{
+"poisonous": "Clavulina coralloides",
+"other": "Ramaria filicicola",
+"photos": 19,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Coral Fungus",
+""
+],
+"warning": "poisonous when raw",
+"examples": [
+"369512542"
+]
+},
+{
+"poisonous": "Panaeolus papilionaceus",
+"other": "Parasola conopilea",
+"photos": 27,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Petticoat Mottlegill",
+"conical brittlestem"
+],
+"warning": "poisonous",
+"examples": [
+"416809345"
+]
+},
+{
+"poisonous": "Senecio vulgaris",
+"other": "Matricaria discoidea",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common groundsel",
+"pineapple-weed"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"337099182"
+]
+},
+{
+"poisonous": "Ambrosia artemisiifolia",
+"other": "Lappula squarrosa",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common ragweed",
+"two-rowed stickseed"
+],
+"warning": "pollen causes strong allergies",
+"examples": [
+"334279953"
+]
+},
+{
+"poisonous": "Senecio leucanthemifolius",
+"other": "Packera tampicana",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chamomile-leaved Groundsel",
+"Great Plains Ragwort"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"340564115"
+]
+},
+{
+"poisonous": "Matteuccia struthiopteris",
+"other": "Thelypteris palustris",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"ostrich fern",
+"marsh fern"
+],
+"warning": "poisonous when raw",
+"examples": [
+"333138595"
+]
+},
+{
+"poisonous": "Euonymus europaeus",
+"other": "Prunus cerasus",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Spindle",
+"Sour Cherry"
+],
+"warning": "poisonous",
+"examples": [
+"338307073"
+]
+},
+{
+"poisonous": "Sorbus aucuparia",
+"other": "Betula alleghaniensis",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European mountain ash",
+"yellow birch"
+],
+"warning": "berries poisonous when raw",
+"examples": [
+"334334486"
+]
+},
+{
+"poisonous": "Rhododendron luteum",
+"other": "Tulipa sylvestris",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Yellow Azalea",
+"Wild Tulip"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"365830724"
+]
+},
+{
+"poisonous": "Paris quadrifolia",
+"other": "Anemonoides ranunculoides",
+"photos": 12,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Herb Paris",
+"Yellow Anemone"
+],
+"warning": "poisonous",
+"examples": [
+"360948604"
+]
+},
+{
+"poisonous": "Rhododendron luteum",
+"other": "Tridactylina kirilowii",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Yellow Azalea",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"422700158"
+]
+},
+{
+"poisonous": "Senecio propinquus",
+"other": "Oreochrysum parryi",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Parry's goldenrod"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"335231700"
+]
+},
+{
+"poisonous": "Pastinaca sativa",
+"other": "Torilis japonica",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"wild parsnip",
+"upright hedge-parsley"
+],
+"warning": "sap causes skin burns in sunlight",
+"examples": [
+"397144226"
+]
+},
+{
+"poisonous": "Jacobaea erucifolia",
+"other": "Tripolium pannonicum",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Hoary Ragwort",
+"Sea Aster"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"411567658"
+]
+},
+{
+"poisonous": "Quercus robur",
+"other": "Quercus petraea",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"English oak",
+"sessile oak"
+],
+"warning": "poisonous when raw",
+"examples": [
+"409280020"
+]
+},
+{
+"poisonous": "Toxicodendron radicans",
+"other": "Hamamelis virginiana",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"eastern poison ivy",
+"american witch-hazel"
+],
+"warning": "severe skin rash on contact",
+"examples": [
+"341257658"
+]
+},
+{
+"poisonous": "Euphorbia myrsinites",
+"other": "Linaria dalmatica",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Donkey Tail",
+"Balkan toadflax"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"340693961"
+]
+},
+{
+"poisonous": "Aristolochia trilobata",
+"other": "Carica papaya",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Papaya"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"422421014"
+]
+},
+{
+"poisonous": "Pastinaca sativa",
+"other": "Heuchera richardsonii",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"wild parsnip",
+"prairie alumroot"
+],
+"warning": "sap causes skin burns in sunlight",
+"examples": [
+"420105092"
+]
+},
+{
+"poisonous": "Zigadenus glaberrimus",
+"other": "Melanthium woodii",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbog Death Camas",
+"Wood's bunchflower"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"350661642"
+]
+},
+{
+"poisonous": "Senecio blochmaniae",
+"other": "Erigeron blochmaniae",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Blochman's ragwort",
+"Blochman's leafy daisy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333116856"
+]
+},
+{
+"poisonous": "Prunus laurocerasus",
+"other": "Annona glabra",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Cherry laurel",
+"Pond Apple"
+],
+"warning": "poisonous",
+"examples": [
+"336747089"
+]
+},
+{
+"poisonous": "Senecio integerrimus",
+"other": "Packera cana",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Tall western groundsel",
+"woolly groundsel"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"356334281"
+]
+},
+{
+"poisonous": "Jatropha cardiophylla",
+"other": "Colubrina viridis",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"heartleaf limberbush",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"392646966"
+]
+},
+{
+"poisonous": "Jatropha cardiophylla",
+"other": "Thespesia populnea",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"heartleaf limberbush",
+"Indian tulip tree"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"397252571"
+]
+},
+{
+"poisonous": "Senecio blochmaniae",
+"other": "Baccharis salicifolia",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Blochman's ragwort",
+"mule fat"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"405706219"
+]
+},
+{
+"poisonous": "Rhododendron maximum",
+"other": "Melaleuca quinquenervia",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"great rhododendron",
+"Broad-leaved paperbark"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"404038088"
+]
+},
+{
+"poisonous": "Hura crepitans",
+"other": "Hura polyandra",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbox Tree",
+""
+],
+"warning": "poisonous sap, exploding fruit",
+"examples": [
+"402940014"
+]
+},
+{
+"poisonous": "Viburnum opulus",
+"other": "Acer platanoides",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"guelder-rose",
+"Norway maple"
+],
+"warning": "berries poisonous when raw",
+"examples": [
+"403326560"
+]
+},
+{
+"poisonous": "Senecio filaginoides",
+"other": "Gutierrezia californica",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"California matchweed"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"337829304"
+]
+},
+{
+"poisonous": "Senecio filaginoides",
+"other": "Heterolepis aliena",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Common Rockdaisy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"419336391"
+]
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Xanthosoma undipes",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+"Mickey Mouse taro"
+],
+"warning": "poisonous when raw",
+"examples": [
+"338516166"
+]
+},
+{
+"poisonous": "Senecio pampeanus",
+"other": "Thymophylla pentachaeta",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Parralena"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"337424812"
+]
+},
+{
+"poisonous": "Phaseolus vulgaris",
+"other": "Canavalia rosea",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Common Bean",
+"Beach Bean"
+],
+"warning": "poisonous when raw",
+"examples": [
+"335212582"
+]
+},
+{
+"poisonous": "Senecio smithii",
+"other": "Rumex obtusifolius",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Magellan Ragwort",
+"broad-leaved dock"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"351224899"
+]
+},
+{
+"poisonous": "Senecio smithii",
+"other": "Petasites frigidus",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Magellan Ragwort",
+"Arctic Butterbur"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333300286"
+]
+},
+{
+"poisonous": "Senecio sylvaticus",
+"other": "Hulsea nana",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Heath Groundsel",
+"little hulsea"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418318309"
+]
+},
+{
+"poisonous": "Senecio madagascariensis",
+"other": "Acanthostyles buniifolius",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Madagascar Ragwort",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"346170882"
+]
+},
+{
+"poisonous": "Senecio clivicola",
+"other": "Tanacetum vulgare",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Common Tansy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"358083062"
+]
+},
+{
+"poisonous": "Senecio candidans",
+"other": "Berardia lanuginosa",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Angel Wings",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"347835048"
+]
+},
+{
+"poisonous": "Senecio brasiliensis",
+"other": "Bidens subalternans",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Greater Beggarticks"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"365544992"
+]
+},
+{
+"poisonous": "Ambrosia artemisiifolia",
+"other": "Artemisia stechmanniana",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common ragweed",
+""
+],
+"warning": "pollen causes strong allergies",
+"examples": [
+"363049623"
+]
+},
+{
+"poisonous": "Aristolochia vaginans",
+"other": "Ipomoea batatas",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chilean Birthwort",
+"sweet potato"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"349415471"
+]
+},
+{
+"poisonous": "Senecio subulatus",
+"other": "Picradeniopsis absinthifolia",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"hairyseed bahia"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"379754752"
+]
+},
+{
+"poisonous": "Phaseolus acutifolius",
+"other": "Macroptilium lathyroides",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"tepary bean",
+"Phasey Bean"
+],
+"warning": "poisonous when raw",
+"examples": [
+"379383022"
+]
+},
+{
+"poisonous": "Ambrosia artemisiifolia",
+"other": "Ambrosia psilostachya",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common ragweed",
+"western ragweed"
+],
+"warning": "pollen causes strong allergies",
+"examples": [
+"391131850"
+]
+},
+{
+"poisonous": "Aristolochia vaginans",
+"other": "Heliotropium curassavicum",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chilean Birthwort",
+"alkali heliotrope"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"379441875"
+]
+},
+{
+"poisonous": "Senecio brasiliensis",
+"other": "Vernonanthura nudiflora",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"417448237"
+]
+},
+{
+"poisonous": "Senecio chionogeton",
+"other": "Halenia weddelliana",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"deer's antlers"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"416955764"
+]
+},
+{
+"poisonous": "Senecio bonariensis",
+"other": "Silphium terebinthinaceum",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"prairie dock"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"408032958"
+]
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Swietenia macrophylla",
+"photos": 30,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"Big-leaf Mahogany"
+],
+"warning": "poisonous fruit",
+"examples": [
+"336075074"
+]
+},
+{
+"poisonous": "Toxicodendron succedaneum",
+"other": "Fraxinus insularis",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Japanese wax tree",
+"Chinese flowering ash"
+],
+"warning": "severe skin rash on contact",
+"examples": [
+"347274061"
+]
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Alocasia macrorrhizos",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+"giant taro"
+],
+"warning": "poisonous when raw",
+"examples": [
+"353332864"
+]
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Alocasia odora",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+"Asian Taro"
+],
+"warning": "poisonous when raw",
+"examples": [
+"346119487"
+]
+},
+{
+"poisonous": "Daphne glomerata",
+"other": "Primula ruprechtii",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"365951176"
+]
+},
+{
+"poisonous": "Daphne pontica",
+"other": "Daphnopsis racemosa",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"411132042"
+]
+},
+{
+"poisonous": "Daphne arisanensis",
+"other": "Denhamia disperma",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"orange boxwood"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"376105489"
+]
+},
+{
+"poisonous": "Jatropha curcas",
+"other": "Coccinia grandis",
+"photos": 16,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Barbados Nut",
+"Ivy gourd"
+],
+"warning": "seeds poisonous",
+"examples": [
+"401482620"
+]
+},
+{
+"poisonous": "Euphorbia acanthothamnos",
+"other": "Sarcopoterium spinosum",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Greek spiny spurge",
+"Spiny Burnet"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"338470971"
+]
+},
+{
+"poisonous": "Aristolochia contorta",
+"other": "Cynanchum acutum",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Northern Dutchman's Pipe",
+"Stranglewort"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"415584960"
+]
+},
+{
+"poisonous": "Hura crepitans",
+"other": "Cordia subcordata",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbox Tree",
+"Kerosene Tree"
+],
+"warning": "poisonous sap, exploding fruit",
+"examples": [
+"416468613"
+]
+},
+{
+"poisonous": "Aristolochia contorta",
+"other": "Paliurus spina-christi",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Northern Dutchman's Pipe",
+"Jerusalem Thorn"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"412090428"
+]
+},
+{
+"poisonous": "Senecio pterophorus",
+"other": "Lupinus cosentinii",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Shoddy Ragwort",
+"Sandplain lupine"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"335112626"
+]
+},
+{
+"poisonous": "Euphorbia gregaria",
+"other": "Cynanchum viminale",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Karas Milkbush",
+"Caustic Vine"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"333039852"
+]
+},
+{
+"poisonous": "Robinia pseudoacacia",
+"other": "Leucosidea sericea",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"black locust",
+"Ouhout"
+],
+"warning": "poisonous",
+"examples": [
+"368460246"
+]
+},
+{
+"poisonous": "Senecio oxyriifolius",
+"other": "Eriospermum mackenii",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Nasturtium Ragwort",
+"Redsheath Woolseed"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"351934287"
+]
+},
+{
+"poisonous": "Adenium multiflorum",
+"other": "Pachypodium saundersii",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"impala lily",
+"Kudu Lily"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"363307159"
+]
+},
+{
+"poisonous": "Senecio consanguineus",
+"other": "Oenothera laciniata",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Starvation Groundsel",
+"cutleaf evening primrose"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"376488266"
+]
+},
+{
+"poisonous": "Prunus laurocerasus",
+"other": "Magnolia virginiana",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Cherry laurel",
+"sweetbay magnolia"
+],
+"warning": "poisonous",
+"examples": [
+"391467904"
+]
+},
+{
+"poisonous": "Euphorbia mauritanica",
+"other": "Pteronia paniculata",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Yellow Milkbush",
+"Common Gumbush"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"379173315"
+]
+},
+{
+"poisonous": "Senecio inornatus",
+"other": "Eriogonum longifolium",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Swamp Ragwort",
+"Longleaf Buckwheat"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"409404920"
+]
+},
+{
+"poisonous": "Senecio erubescens",
+"other": "Cirsium vulgare",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Blushing Ragwort",
+"Bull Thistle"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418202943"
+]
+},
+{
+"poisonous": "Senecio macroglossus",
+"other": "Felicia amelloides",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Wax Vine",
+"Coastal Blue Felicia"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"412449618"
+]
+},
+{
+"poisonous": "Senecio coronatus",
+"other": "Erythrina zeyheri",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Woolly Grassveld Ragwort",
+"Ploegbreker"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"412799309"
+]
+},
+{
+"poisonous": "Senecio inornatus",
+"other": "Rumex crispus",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Swamp Ragwort",
+"curled dock"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418435540"
+]
+},
+{
+"poisonous": "Euphorbia natalensis",
+"other": "Phymaspermum acerosum",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Wild Spurge",
+"Grassveld Sheepdaisy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418213574"
+]
+},
+{
+"poisonous": "Senecio macroglossus",
+"other": "Hedera canariensis",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Wax Vine",
+"Canary Islands Ivy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"421036836"
+]
+},
+{
+"poisonous": "Euphorbia phylloclada",
+"other": "Aizoon africanum",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"Kraalbush"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"418079741"
+]
+},
+{
+"poisonous": "Euphorbia tetragona",
+"other": "Washingtonia robusta",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Honey Naboom",
+"Mexican Fan Palm"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"419070332"
+]
+},
+{
+"poisonous": "Aristolochia praevenosa",
+"other": "Diploglottis australis",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"birdwing butterfly vine",
+"Native Tamarind"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"338402533"
+]
+},
+{
+"poisonous": "Senecio glomeratus",
+"other": "Alyssum alyssoides",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Cutleaf burnweed",
+"Small Alison"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"420136091"
+]
+},
+{
+"poisonous": "Senecio biserratus",
+"other": "Cakile maritima",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Jagged Fireweed",
+"European Searocket"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"421510691"
+]
+},
+{
+"poisonous": "Senecio esleri",
+"other": "Euryops chrysanthemoides",
+"photos": 2,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Hairy-legs Groundsel",
+"Paris Daisy"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"375619208"
+]
+},
+{
+"poisonous": "Pastinaca sativa",
+"other": "Geum urbanum",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"wild parsnip",
+"Wood Avens"
+],
+"warning": "sap causes skin burns in sunlight",
+"examples": [
+"372540312"
+]
+},
+{
+"poisonous": "Euphorbia paralias",
+"other": "Spinifex sericeus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sea Spurge",
+"Beach Spinifex"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"375064009"
+]
+},
+{
+"poisonous": "Dendrocnide excelsa",
+"other": "Broussonetia papyrifera",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Giant Stinging Tree",
+"Paper mulberry"
+],
+"warning": "very painful stinging hairs",
+"examples": [
+"399791979"
+]
+},
+{
+"poisonous": "Sambucus nigra",
+"other": "Quercus suber",
+"photos": 16,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European black elderberry",
+"cork oak"
+],
+"warning": "berries poisonous when raw",
+"examples": [
+"404590570"
+]
+},
+{
+"poisonous": "Ilex aquifolium",
+"other": "Pultenaea daphnoides",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European holly",
+"Large-leaf Bush Pea"
+],
+"warning": "berries poisonous",
+"examples": [
+"412330245"
+]
+},
+{
+"poisonous": "Senecio odoratus",
+"other": "Roldana petasitis",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Scented Groundsel",
+"velvet groundsel"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"416277962"
+]
+},
+{
+"poisonous": "Anacardium occidentale",
+"other": "Dillenia indica",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"cashew",
+"elephant apple"
+],
+"warning": "nut shell strongly irritates the skin (raw)",
+"examples": [
+"356738609"
+]
+},
+{
+"poisonous": "Euphorbia tithymaloides",
+"other": "Erythrina flabelliformis",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Devil's Backbone",
+"Western coral bean"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"358239716"
+]
+},
+{
+"poisonous": "Hura crepitans",
+"other": "Carica papaya",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbox Tree",
+"Papaya"
+],
+"warning": "poisonous sap, exploding fruit",
+"examples": [
+"338046481"
+]
+},
+{
+"poisonous": "Solanum viarum",
+"other": "Solanum lycopersicum",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"tropical soda-apple",
+"tomato"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"411351294"
+]
+},
+{
+"poisonous": "Robinia pseudoacacia",
+"other": "Breynia vitis-idaea",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"black locust",
+"officinal breynia"
+],
+"warning": "poisonous",
+"examples": [
+"358221594"
+]
+},
+{
+"poisonous": "Lablab purpureus",
+"other": "Neustanthus phaseoloides",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Hyacinth bean",
+"tropical kudzu"
+],
+"warning": "poisonous when raw",
+"examples": [
+"356301396"
+]
+},
+{
+"poisonous": "Entoloma serrulatum",
+"other": "Tetrapyrgos nigripes",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Blue Edge Pinkgill",
+"Black-stalked Marasmius"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"412407183"
+]
+},
+{
+"poisonous": "Entoloma quadratum",
+"other": "Marasmius vagus",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"salmon pinkgill",
+"Wandering Creamsicle"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"408293934"
+]
+},
+{
+"poisonous": "Euphorbia pulcherrima",
+"other": "Neolamarckia cadamba",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Poinsettia",
+"Burflower-tree"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+"351899386"
+]
+},
+{
+"poisonous": "Infundibulicybe gibba",
+"other": "Lentinus sajor-caju",
+"photos": 12,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Common Funnel",
+"Funnel Woodcap"
+],
+"warning": "poisonous",
+"examples": [
+"416560848"
+]
+},
+{
+"poisonous": "Jatropha curcas",
+"other": "Sicyos edulis",
+"photos": 16,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Barbados Nut",
+"Chayote"
+],
+"warning": "seeds poisonous",
+"examples": [
+"342164138"
+]
+},
+{
+"poisonous": "Senecio vulgaris",
+"other": "Erodium moschatum",
+"photos": 18,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common groundsel",
+"musk stork's-bill"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+419723603
+]
+},
+{
+"poisonous": "Euphorbia jenisseiensis",
+"other": "Vaccinium uliginosum",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"",
+"bog bilberry"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+419698458
+]
+},
+{
+"poisonous": "Euphorbia palustris",
+"other": "Salix purpurea",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Marsh Spurge",
+"Purple Willow"
+],
+"warning": "genus includes poisonous species",
+"examples": [
+377202640
+]
+},
+{
+"poisonous": "Gymnopilus luteofolius",
+"other": "Lactarius rufulus",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow-gilled Gymnopilus",
+"Southern Candy Cap"
+],
+"warning": "poisonous",
+"examples": [
+405239846
+]
+},
+{
+"poisonous": "Leratiomyces ceres",
+"other": "Leccinum longicurvipes",
+"photos": 30,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Chip Cherries",
+""
+],
+"warning": "poisonous",
+"examples": [
+336637643
+]
+},
+{
+"poisonous": "Candolleomyces candolleanus",
+"other": "Hohenbuehelia petaloides",
+"photos": 30,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Pale Brittlestem",
+"Shoehorn Oyster"
+],
+"warning": "poisonous",
+"examples": [
+350163996
+]
+},
+{
+"poisonous": "Agaricus californicus",
+"other": "Coprinopsis uliginicola",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"California Agaricus",
+""
+],
+"warning": "poisonous",
+"examples": [
+337301151
+]
+},
+{
+"poisonous": "Rubroboletus satanas",
+"other": "Boletus aereus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Devil's Bolete",
+"Bronze Bolete"
+],
+"warning": "poisonous",
+"examples": [
+399497948
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Cyptotrama asprata",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+"Golden-scruffy Collybia"
+],
+"warning": "poisonous",
+"examples": [
+338314841
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Pholiota communis",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+""
+],
+"warning": "poisonous",
+"examples": [
+366969193
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Pleuroflammula subsulphurea",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+""
+],
+"warning": "poisonous",
+"examples": [
+389135578
+]
+},
+{
+"poisonous": "Gymnopilus sapineus",
+"other": "Laccaria laccata",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Scaly Rustgill",
+"deceiver"
+],
+"warning": "poisonous",
+"examples": [
+341185263
+]
+},
+{
+"poisonous": "Psilocybe caerulescens",
+"other": "Hypomyces cervinigenus",
+"photos": 13,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "poisonous",
+"examples": [
+374118946
+]
+},
+{
+"poisonous": "Rubroboletus legaliae",
+"other": "Boletus reticulatus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"bilious bolete",
+"Summer Bolete"
+],
+"warning": "poisonous",
+"examples": [
+379072872
+]
+},
+{
+"poisonous": "Russula luteotacta",
+"other": "Lactifluus rugatus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "poisonous",
+"examples": [
+421957001
+]
+},
+{
+"poisonous": "Russula olivacea",
+"other": "Russula faginea",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Olive Brittlegill",
+""
+],
+"warning": "poisonous when raw",
+"examples": [
+396677779
+]
+},
+{
+"poisonous": "Inocybe geophylla",
+"other": "Cuphophyllus virgineus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Fibrecap",
+"Snowy Waxcap"
+],
+"warning": "poisonous",
+"examples": [
+411986206
+]
+},
+{
+"poisonous": "Inocybe geophylla",
+"other": "Stropharia ambigua",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Fibrecap",
+"Questionable Stropharia"
+],
+"warning": "poisonous",
+"examples": [
+415215680
+]
+},
+{
+"poisonous": "Psilocybe pelliculosa",
+"other": "Mycena aurantiomarginata",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Goldenedge bonnet"
+],
+"warning": "poisonous",
+"examples": [
+421975230
+]
+},
+{
+"poisonous": "Hebeloma crustuliniforme",
+"other": "Hygrophorus roseobrunneus",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Poison Pie",
+"Rosy Brown Waxy Cap"
+],
+"warning": "poisonous",
+"examples": [
+341715525
+]
+},
+{
+"poisonous": "Hebeloma crustuliniforme",
+"other": "Lactarius alnicola",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Poison Pie",
+"golden milkcap"
+],
+"warning": "poisonous",
+"examples": [
+417774082
+]
+},
+{
+"poisonous": "Panaeolus cinctulus",
+"other": "Cyclocybe parasitica",
+"photos": 20,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Banded Mottlegill",
+"Tawaka"
+],
+"warning": "poisonous",
+"examples": [
+422518818
+]
+},
+{
+"poisonous": "Inocybe godeyi",
+"other": "Gliophorus psittacinus",
+"photos": 1,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Parrot Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+369355020
+]
+},
+{
+"poisonous": "Mycena cyanorhiza",
+"other": "Mycena tenerrima",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"frosty bonnet"
+],
+"warning": "poisonous",
+"examples": [
+359965890
+]
+},
+{
+"poisonous": "Mycena cyanorhiza",
+"other": "Mycena pseudocorticola",
+"photos": 3,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Steely Bonnet"
+],
+"warning": "poisonous",
+"examples": [
+411413139
+]
+},
+{
+"poisonous": "Mycena rosella",
+"other": "Atheniella aurantiidisca",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"pink bonnet",
+"tangerine bonnet"
+],
+"warning": "poisonous",
+"examples": [
+416062877
+]
+},
+{
+"poisonous": "Mycena rosella",
+"other": "Atheniella adonis",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"pink bonnet",
+"Scarlet Bonnet"
+],
+"warning": "poisonous",
+"examples": [
+405050299
+]
+},
+{
+"poisonous": "Agaricus placomyces",
+"other": "Pluteus petasatus",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"inky mushroom",
+"scaly shield"
+],
+"warning": "poisonous",
+"examples": [
+373692219
+]
+},
+{
+"poisonous": "Agaricus placomyces",
+"other": "Agaricus deardorffensis",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"inky mushroom",
+"California flat-top agaricus"
+],
+"warning": "poisonous",
+"examples": [
+396002367
+]
+},
+{
+"poisonous": "Caloboletus radicans",
+"other": "Caloboletus marshii",
+"photos": 9,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Rooting Bolete",
+"Ben's Bitter Bolete"
+],
+"warning": "poisonous",
+"examples": [
+410076587
+]
+},
+{
+"poisonous": "Psilocybe weraroa",
+"other": "Psathyrella microrhiza",
+"photos": 8,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"rootlet brittlestem"
+],
+"warning": "poisonous",
+"examples": [
+366898823
+]
+},
+{
+"poisonous": "Tricholoma album",
+"other": "Clitopilus prunulus",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Knight",
+"Sweetbread Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+399856724
+]
+},
+{
+"poisonous": "Agaricus hondensis",
+"other": "Agaricus sylvicola",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Felt-ringed Agaricus",
+"Wood Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+422237058
+]
+},
+{
+"poisonous": "Suillellus queletii",
+"other": "Neoboletus erythropus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Deceiving Bolete",
+"Dotted Stem Bolete"
+],
+"warning": "poisonous when raw",
+"examples": [
+400729656
+]
+},
+{
+"poisonous": "Armillaria cepistipes",
+"other": "Apioperdon pyriforme",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"mullet honey fungus",
+"Pear-shaped Puffball"
+],
+"warning": "poisonous when raw",
+"examples": [
+413132594
+]
+},
+{
+"poisonous": "Tricholoma pardinum",
+"other": "Lyophyllum loricatum",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Spotted tricholoma",
+"gristly domecap"
+],
+"warning": "poisonous",
+"examples": [
+404627461
+]
+},
+{
+"poisonous": "Morchella vulgaris",
+"other": "Sparassis spathulata",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Eastern cauliflower mushroom"
+],
+"warning": "poisonous when raw",
+"examples": [
+352509999
+]
+},
+{
+"poisonous": "Scleroderma citrinum",
+"other": "Apioperdon pyriforme",
+"photos": 17,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"common earthball",
+"Pear-shaped Puffball"
+],
+"warning": "poisonous",
+"examples": [
+408837328
+]
+},
+{
+"poisonous": "Lacrymaria lacrymabunda",
+"other": "Agrocybe pediades",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"weeping widow",
+"Common Fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+416339907
+]
+},
+{
+"poisonous": "Lacrymaria lacrymabunda",
+"other": "Marasmius oreades",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"weeping widow",
+"fairy ring marasmius"
+],
+"warning": "poisonous",
+"examples": [
+403058317
+]
+},
+{
+"poisonous": "Morchella tomentosa",
+"other": "Neolentinus ponderosus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Gray Morel",
+"Giant Sawgill"
+],
+"warning": "poisonous when raw",
+"examples": [
+371973217
+]
+},
+{
+"poisonous": "Amanita aprica",
+"other": "Calbovista subsculpta",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Sunshine Amanita",
+"Sculptured Puffball"
+],
+"warning": "poisonous",
+"examples": [
+358485965
+]
+},
+{
+"poisonous": "Entoloma rhodopolium",
+"other": "Pluteus petasatus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Wood Pinkgill",
+"scaly shield"
+],
+"warning": "poisonous",
+"examples": [
+400315259
+]
+},
+{
+"poisonous": "Psilocybe aztecorum",
+"other": "Agrocybe pediades",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Common Fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+373991934
+]
+},
+{
+"poisonous": "Psilocybe aztecorum",
+"other": "Rhizomarasmius pyrrhocephalus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Hairy Long Stem Marasmius"
+],
+"warning": "poisonous",
+"examples": [
+400496055
+]
+},
+{
+"poisonous": "Inocybe lilacina",
+"other": "Mycena luteovariegata",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Lilac Fibrecap",
+""
+],
+"warning": "poisonous",
+"examples": [
+413356903
+]
+},
+{
+"poisonous": "Inocybe lilacina",
+"other": "Gymnopus iocephalus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Lilac Fibrecap",
+""
+],
+"warning": "poisonous",
+"examples": [
+402453543
+]
+},
+{
+"poisonous": "Psilocybe azurescens",
+"other": "Pholiota velaglutinosa",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Flying Saucers",
+""
+],
+"warning": "poisonous",
+"examples": [
+416465247
+]
+},
+{
+"poisonous": "Amanita farinosa",
+"other": "Mycena subcaerulea",
+"photos": 11,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"American Floury Amanita",
+""
+],
+"warning": "poisonous",
+"examples": [
+392689303
+]
+},
+{
+"poisonous": "Inocybe lacera",
+"other": "Flammulaster muricatus",
+"photos": 10,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"torn fibrecap",
+""
+],
+"warning": "poisonous",
+"examples": [
+372005211
+]
+},
+{
+"poisonous": "Lactarius vinaceorufescens",
+"other": "Russula compacta",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow-latex Milkcap",
+"Fishbiscuit Russula"
+],
+"warning": "poisonous",
+"examples": [
+395324162
+]
+},
+{
+"poisonous": "Lactarius vinaceorufescens",
+"other": "Neolentinus kauffmanii",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow-latex Milkcap",
+""
+],
+"warning": "poisonous",
+"examples": [
+407032304
+]
+},
+{
+"poisonous": "Inocybe corydalina",
+"other": "Coprinopsis lagopus",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"greenflush fibrecap",
+"hare's foot inkcap"
+],
+"warning": "poisonous",
+"examples": [
+408257280
+]
+},
+{
+"poisonous": "Inocybe corydalina",
+"other": "Ripartites tricholoma",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"greenflush fibrecap",
+"bearded seamine"
+],
+"warning": "poisonous",
+"examples": [
+401551364
+]
+},
+{
+"poisonous": "Inocybe corydalina",
+"other": "Calocybe gambosa",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"greenflush fibrecap",
+"St. George's Mushroom"
+],
+"warning": "poisonous",
+"examples": [
+341158751
+]
+},
+{
+"poisonous": "Coprinopsis picacea",
+"other": "Coprinus calyptratus",
+"photos": 21,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Magpie Inkcap",
+"Star-capped Coprinus"
+],
+"warning": "poisonous",
+"examples": [
+411015041
+]
+},
+{
+"poisonous": "Lactifluus piperatus",
+"other": "Russula brevipes",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Peppery Milkcap",
+"Short-stemmed Russula"
+],
+"warning": "poisonous",
+"examples": [
+391953143
+]
+},
+{
+"poisonous": "Lactifluus piperatus",
+"other": "Leucopaxillus albissimus",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Peppery Milkcap",
+"Large White Leucopax"
+],
+"warning": "poisonous",
+"examples": [
+365482658
+]
+},
+{
+"poisonous": "Lactifluus piperatus",
+"other": "Russula delica",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Peppery Milkcap",
+"milk-white brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+364472074
+]
+},
+{
+"poisonous": "Trametopsis cervina",
+"other": "Gloeophyllum sepiarium",
+"photos": 12,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Deer-colored Trametes",
+"Conifer Mazegill"
+],
+"warning": "poisonous",
+"examples": [
+416313863
+]
+},
+{
+"poisonous": "Inocybe flocculosa",
+"other": "Agrocybe rivulosa",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"fleecy fibrecap",
+"wrinkled fieldcap"
+],
+"warning": "poisonous",
+"examples": [
+387354223
+]
+},
+{
+"poisonous": "Inocybe flocculosa",
+"other": "Coprinopsis uliginicola",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"fleecy fibrecap",
+""
+],
+"warning": "poisonous",
+"examples": [
+386988688
+]
+},
+{
+"poisonous": "Peziza arvernensis",
+"other": "Otidea onotica",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"hare's ear"
+],
+"warning": "poisonous when raw",
+"examples": [
+396066248
+]
+},
+{
+"poisonous": "Peziza arvernensis",
+"other": "Humaria hemisphaerica",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Brown-haired White Cup"
+],
+"warning": "poisonous when raw",
+"examples": [
+346969524
+]
+},
+{
+"poisonous": "Lactarius repraesentaneus",
+"other": "Russula delica",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Purple-staining Bearded Milk Cap",
+"milk-white brittlegill"
+],
+"warning": "poisonous",
+"examples": [
+416924861
+]
+},
+{
+"poisonous": "Phaseolus acutifolius",
+"other": "Passiflora tenuiloba",
+"photos": 5,
+"first": 1,
+"close": 1,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"tepary bean",
+"birdwing passionflower"
+],
+"warning": "poisonous when raw",
+"examples": [
+406252693
+]
+},
+{
+"poisonous": "Fagus sylvatica",
+"other": "Celtis australis",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European beech",
+"Nettle tree"
+],
+"warning": "poisonous when raw",
+"examples": [
+359953336
+]
+},
+{
+"poisonous": "Fagus sylvatica",
+"other": "Carpinus betulus",
+"photos": 7,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European beech",
+"European Hornbeam"
+],
+"warning": "poisonous when raw",
+"examples": [
+353553150
+]
+},
+{
+"poisonous": "Quercus mongolica",
+"other": "Quercus acutissima",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Mongolian Oak",
+"Sawtooth oak"
+],
+"warning": "poisonous when raw",
+"examples": [
+336936302
+]
+},
+{
+"poisonous": "Hura crepitans",
+"other": "Cochlospermum vitifolium",
+"photos": 14,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Sandbox Tree",
+"Buttercup Tree"
+],
+"warning": "poisonous sap, exploding fruit",
+"examples": [
+418733667
+]
+},
+{
+"poisonous": "Quercus robur",
+"other": "Cotoneaster lucidus",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"English oak",
+"Shiny Cotoneaster"
+],
+"warning": "poisonous when raw",
+"examples": [
+398427631
+]
+},
+{
+"poisonous": "Quercus robur",
+"other": "Populus deltoides",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"English oak",
+"Eastern Cottonwood"
+],
+"warning": "poisonous when raw",
+"examples": [
+358045467
+]
+},
+{
+"poisonous": "Quercus robur",
+"other": "Tilia cordata",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"English oak",
+"Little-leaf Linden"
+],
+"warning": "poisonous when raw",
+"examples": [
+416292896
+]
+},
+{
+"poisonous": "Prunus laurocerasus",
+"other": "Prunus caroliniana",
+"photos": 15,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Cherry laurel",
+"Carolina laurelcherry"
+],
+"warning": "poisonous",
+"examples": [
+353148650
+]
+},
+{
+"poisonous": "Aethusa cynapium",
+"other": "Chaerophyllum temulum",
+"photos": 4,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Fool's parsley",
+"Rough chervil"
+],
+"warning": "poisonous",
+"examples": [
+351087951
+]
+},
+{
+"poisonous": "Phaseolus vulgaris",
+"other": "Ipomoea batatas",
+"photos": 6,
+"first": 1,
+"close": 1,
+"warned": 1,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Common Bean",
+"sweet potato"
+],
+"warning": "poisonous when raw",
+"examples": [
+363369862
+]
+},
+{
+"poisonous": "Hygrocybe conica",
+"other": "Hygrocybe cinereifolia",
+"photos": 19,
+"first": 0,
+"close": 14,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Witch's Hat",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Chelidonium majus",
+"other": "Chelidonium asiaticum",
+"photos": 13,
+"first": 0,
+"close": 12,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Greater celandine",
+"Asian celandine"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Sorbus aucuparia",
+"other": "Sorbus sibirica",
+"photos": 13,
+"first": 0,
+"close": 10,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"European mountain ash",
+"Siberian mountain ash"
+],
+"warning": "berries poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Xanthosoma sagittifolium",
+"other": "Xanthosoma violaceum",
+"photos": 9,
+"first": 0,
+"close": 6,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Arrowleaf Elephant's Ear",
+""
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Hygrocybe conica",
+"other": "Hygrocybe nigrescens",
+"photos": 19,
+"first": 0,
+"close": 5,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Witch's Hat",
+"blackening wax-cap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Quercus mongolica",
+"other": "Quercus dentata",
+"photos": 6,
+"first": 0,
+"close": 5,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Mongolian Oak",
+"Daimyo Oak"
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Russula torulosa",
+"other": "Russula xerampelina",
+"photos": 7,
+"first": 0,
+"close": 5,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brawny Brittlegill",
+"Shellfish-scented Russula"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Coprinellus micaceus",
+"other": "Parasola auricoma",
+"photos": 40,
+"first": 0,
+"close": 4,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"mica cap",
+"goldenhaired inkcap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Lactarius torminosus",
+"other": "Lactarius intermedius",
+"photos": 8,
+"first": 0,
+"close": 4,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Woolly Milkcap",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Stropharia aeruginosa",
+"other": "Stropharia caerulea",
+"photos": 8,
+"first": 0,
+"close": 4,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Verdigris Agaric",
+"Blue Roundhead"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Psilocybe ovoideocystidiata",
+"other": "Agrocybe praecox",
+"photos": 11,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Psychedelic Ovoid Mushroom",
+"Spring Fieldcap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Agaricus xanthodermus",
+"other": "Agaricus campestris",
+"photos": 18,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Yellow Stainer",
+"Meadow Mushroom"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Chlorophyllum lilaceum",
+"other": "Macrolepiota capelariae",
+"photos": 10,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Gymnopilus purpuratus",
+"other": "Tubaria rufofulva",
+"photos": 14,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Burgundy Wood Tubaria"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Russula luteotacta",
+"other": "Russula lepida",
+"photos": 6,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Hydnum rufescens",
+"other": "Hydnum repandum",
+"photos": 6,
+"first": 0,
+"close": 3,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Terracotta Hedgehog",
+"Wood Hedgehog"
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Conocybe apala",
+"other": "Bolbitius titubans",
+"photos": 21,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"milky conecap",
+"yellow fieldcap"
+],
+"warning": "genus includes deadly poisonous species",
+"examples": []
+},
+{
+"poisonous": "Trichoderma cornu-damae",
+"other": "Xylaria polymorpha",
+"photos": 13,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pilz",
+"names": [
+"poison fire coral",
+"dead man's fingers"
+],
+"warning": "deadly poisonous – avoid touching",
+"examples": []
+},
+{
+"poisonous": "Digitalis purpurea",
+"other": "Verbascum thapsus",
+"photos": 23,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"purple foxglove",
+"great mullein"
+],
+"warning": "highly poisonous",
+"examples": []
+},
+{
+"poisonous": "Conium maculatum",
+"other": "Chaerophyllum bulbosum",
+"photos": 12,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"poison hemlock",
+"Parsnip Chervil"
+],
+"warning": "deadly poisonous",
+"examples": []
+},
+{
+"poisonous": "Cicuta maculata",
+"other": "Sium suave",
+"photos": 7,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 2,
+"group": "Pflanze",
+"names": [
+"water hemlock",
+"water parsnip"
+],
+"warning": "deadly poisonous",
+"examples": []
+},
+{
+"poisonous": "Coprinellus micaceus",
+"other": "Coprinellus saccharinus",
+"photos": 40,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"mica cap",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Clavulina coralloides",
+"other": "Helminthosphaeria clavariarum",
+"photos": 19,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"White Coral Fungus",
+""
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Hygrocybe conica",
+"other": "Hygrocybe singeri",
+"photos": 19,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Witch's Hat",
+"Western Witch's Hat"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Chlorophyllum lilaceum",
+"other": "Panus strigellus",
+"photos": 10,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Panaeolus cyanescens",
+"other": "Protostropharia semiglobata",
+"photos": 31,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Blue Meanies",
+"Dung Roundhead"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Russula torulosa",
+"other": "Russula bresadolae",
+"photos": 7,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Brawny Brittlegill",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Hypholoma subviride",
+"other": "Favolaschia manipularis",
+"photos": 10,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"luminous porecap"
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Agaricus moelleri",
+"other": "Agaricus augustus",
+"photos": 12,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Inky Agaricus",
+"The Prince"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Coprinopsis picacea",
+"other": "Coprinellus flocculosus",
+"photos": 21,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Magpie Inkcap",
+"flocculose inkcap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Imleria badia",
+"other": "Boletus edulis",
+"photos": 22,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Bay Bolete",
+"King Bolete"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Coprinellus micaceus",
+"other": "Coprinellus domesticus",
+"photos": 40,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"mica cap",
+"Firerug Inkcap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Entoloma viridomarginatum",
+"other": "Arrhenia chlorocyanea",
+"photos": 3,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"Verdigris Navel"
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Senecio candidans",
+"other": "Brachyglottis haastii",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Angel Wings",
+""
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Lantana camara",
+"other": "Lantana horrida",
+"photos": 33,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"common lantana",
+""
+],
+"warning": "poisonous berries and leaves",
+"examples": []
+},
+{
+"poisonous": "Toxicodendron succedaneum",
+"other": "Tetradium glabrifolium",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Japanese wax tree",
+""
+],
+"warning": "severe skin rash on contact",
+"examples": []
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Cardiospermum halicacabum",
+"photos": 30,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"Lesser Balloon Vine"
+],
+"warning": "poisonous fruit",
+"examples": []
+},
+{
+"poisonous": "Melia azedarach",
+"other": "Koelreuteria paniculata",
+"photos": 30,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"Chinaberry",
+"golden rain tree"
+],
+"warning": "poisonous fruit",
+"examples": []
+},
+{
+"poisonous": "Euphorbia balsamifera",
+"other": "Kleinia neriifolia",
+"photos": 8,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"balsam spurge",
+"Canary Islands Candle-Plant"
+],
+"warning": "genus includes poisonous species",
+"examples": []
+},
+{
+"poisonous": "Rubroboletus legaliae",
+"other": "Imperator rhodopurpureus",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"bilious bolete",
+"Oldrose Bolete"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Russula olivacea",
+"other": "Russula variata",
+"photos": 7,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Olive Brittlegill",
+"Variable Russula"
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Ramaria formosa",
+"other": "Ramaria praecox",
+"photos": 2,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+""
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Rubroboletus rhodoxanthus",
+"other": "Imperator rhodopurpureus",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"ruddy bolete",
+"Oldrose Bolete"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Suillellus queletii",
+"other": "Neoboletus xanthopus",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Deceiving Bolete",
+"false yellow bolete"
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Scleroderma citrinum",
+"other": "Pseudoboletus parasiticus",
+"photos": 17,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"common earthball",
+"Parasitic Bolete"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Entoloma rhodopolium",
+"other": "Megacollybia platyphylla",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Wood Pinkgill",
+"European Platterful Mushroom"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Lactifluus piperatus",
+"other": "Calocybe gambosa",
+"photos": 6,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Peppery Milkcap",
+"St. George's Mushroom"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Peziza arvernensis",
+"other": "Otidea alutacea",
+"photos": 5,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"",
+"tan ear"
+],
+"warning": "poisonous when raw",
+"examples": []
+},
+{
+"poisonous": "Lactarius repraesentaneus",
+"other": "Lactarius scrobiculatus",
+"photos": 7,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pilz",
+"names": [
+"Purple-staining Bearded Milk Cap",
+"spotted milkcap"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Narcissus pseudonarcissus",
+"other": "Narcissus bicolor",
+"photos": 8,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"wild daffodil",
+"Two-coloured Daffodil"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Narcissus pseudonarcissus",
+"other": "Narcissus pallidiflorus",
+"photos": 8,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"wild daffodil",
+"Pale-flowered Daffodil"
+],
+"warning": "poisonous",
+"examples": []
+},
+{
+"poisonous": "Phaseolus acutifolius",
+"other": "Strophostyles helvola",
+"photos": 5,
+"first": 0,
+"close": 2,
+"warned": 0,
+"severity": 1,
+"group": "Pflanze",
+"names": [
+"tepary bean",
+"trailing fuzzy-bean"
+],
+"warning": "poisonous when raw",
+"examples": []
+}
+]
+}

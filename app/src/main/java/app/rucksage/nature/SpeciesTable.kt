@@ -112,8 +112,8 @@ data class Ranking(
     enum class Level { SURE, POSSIBLE, UNKNOWN }
 
     /**
-     * Drei ehrliche Ergebnisse. Messung (benchmark/): unter 50 % stimmte die Art nur bei 27 %, die Gattung bei 54 % der Fotos;
-     * ab 95 % stimmte die Art bei giftigen Funden in 97 %, bei zufälligen in 99 %.
+     * Drei ehrliche Ergebnisse. Messung (benchmark/v3): unter 50 % stimmte die Art nur bei 34 %, die Gattung bei 56 % der Fotos;
+     * ab 95 % stimmte die Art bei 97 %, die Gattung bei 99 %.
      */
     val level: Level
         get() {
@@ -220,8 +220,8 @@ class SpeciesTable private constructor(
     fun byName(scientific: String): Species? = species.firstOrNull { it.scientific == scientific }
 
     companion object {
-        const val LOGIT_SCALE = 100f
-        const val PRIOR_WEIGHT = 0.5f
+        const val LOGIT_SCALE = 90f
+        const val PRIOR_WEIGHT = 0.4f
 
         /** So viele Kandidaten werden auf Gefahren geprüft */
         const val RISK_DEPTH = 20

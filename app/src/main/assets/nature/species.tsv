@@ -226,7 +226,7 @@ Oncopeltus fasciatus		Large Milkweed Bug	Insekt	55556
 Nerodia sipedon	Siegelring-Schwimmnatter	Common Watersnake	Reptil	29305
 Dactylis glomerata	Gewöhnliches Knäuelgras	orchard grass	Pflanze	52720			Domuz Ayrığı		p
 Phyciodes tharos		Pearl Crescent	Insekt	52925
-Sambucus racemosa	Roter Holunder	red-berried elder	Pflanze	57824
+Sambucus racemosa	Roter Holunder	red-berried elder	Pflanze	57824	Beeren roh giftig	berries poisonous when raw
 Corthylio calendula	Rubingoldhähnchen	Ruby-crowned Kinglet	Vogel	1289388			Yakut tepeli çalı kuşu
 Nymphalis antiopa	Trauermantel	Mourning Cloak	Insekt	56832			Sarı Bandlı Kadife
 Pinus sylvestris	Waldkiefer	Scots pine	Pflanze	58722			Sarıçam
@@ -388,7 +388,7 @@ Saponaria officinalis	Gewöhnliches Seifenkraut	common soapwort	Pflanze	56154			
 Lithobates pipiens	Leopardfrosch	Northern Leopard Frog	Amphibie	66003
 Cephalanthus occidentalis	Westlicher Knopfbusch	buttonbush	Pflanze	52763
 Melanerpes formicivorus	Eichelspecht	Acorn Woodpecker	Vogel	18209			Palamut ağaçkakanı
-Solanum carolinense	Carolina-Nachtschatten	Carolina horsenettle	Pflanze	52899
+Solanum carolinense	Carolina-Nachtschatten	Carolina horsenettle	Pflanze	52899	Gattung mit giftigen Arten	genus includes poisonous species
 Icterus galbula	Baltimoretrupial	Baltimore Oriole	Vogel	9346			Baltimor turpiyalı
 Callicarpa americana	Amerikanische Schönfrucht	American beautyberry	Pflanze	49193
 Fragaria vesca	Wald-Erdbeere	woodland strawberry	Pflanze	50298			Dağ Çileği	e	f
@@ -464,7 +464,7 @@ Otospermophilus beecheyi	Kalifornischer Ziesel	California Ground Squirrel	Säuge
 Himantopus himantopus	Stelzenläufer	Black-winged Stilt	Vogel	4835			Bayağı uzunbacak
 Trillium grandiflorum	Grossblütige Waldlilie	large white trillium	Pflanze	55402
 Gaillardia pulchella	Kurzlebige Kokardenblume	firewheel	Pflanze	51768			Gayret Çiçeği
-Sambucus canadensis	Kanadischer Holunder	American black elderberry	Pflanze	84300
+Sambucus canadensis	Kanadischer Holunder	American black elderberry	Pflanze	84300	Beeren roh giftig	berries poisonous when raw
 Catharus guttatus	Einsiedlerdrossel	Hermit Thrush	Vogel	12890			Münzevi Bülbül Ardıcı
 Geum urbanum	Echte Nelkenwurz	Wood Avens	Pflanze	55891			Meryemotu
 Actitis hypoleucos	Flussuferläufer	Common Sandpiper	Vogel	3978			Dere düdükçünü
@@ -480,7 +480,7 @@ Sterna hirundo	Fluss-Seeschwalbe	Common Tern	Vogel	4450			Bayağı sumru
 Vaccinium myrtillus	Heidelbeere	common bilberry	Pflanze	127029			Yaban mersini	e
 Asplenium trichomanes	Dunkelstieliger Streifenfarn	maidenhair spleenwort	Pflanze	75609			Saçakotu
 Pantherophis alleghaniensis	Gelbe Erdnatter	Central Ratsnake	Reptil	1661279
-Solanum elaeagnifolium		silverleaf nightshade	Pflanze	79137			Gümüşi İtüzümü
+Solanum elaeagnifolium		silverleaf nightshade	Pflanze	79137	Gattung mit giftigen Arten	genus includes poisonous species	Gümüşi İtüzümü
 Egretta tricolor	Dreifarbenreiher	Tricolored Heron	Vogel	4938			Louisiana balıkçılı
 Sympetrum vicinum		Autumn Meadowhawk	Insekt	68139
 Pilosella aurantiaca	Orangerotes Habichtskraut	orange hawkweed	Pflanze	711103			Turuncu şahin otu
@@ -735,7 +735,7 @@ Struthiopteris spicant	Rippenfarn	deer fern	Pflanze	774894			Tarak Eğreltisi
 Datura stramonium	Gemeiner Stechapfel	jimsonweed	Pflanze	55854	stark giftig	highly poisonous	Boru Çiçeği
 Lathyrus latifolius	Breitblättrige Platterbse	broad-leaved sweet pea	Pflanze	61009			Sonsuz Bezelye
 Lasiommata megera	Mauerfuchs	Wall Brown	Insekt	147298			Küçük Esmerboncuk
-Nicotiana glauca	Blaugrüner Tabak	tree tobacco	Pflanze	58334			Yabani Tütün
+Nicotiana glauca	Blaugrüner Tabak	tree tobacco	Pflanze	58334	Tödlich giftig	deadly poisonous	Yabani Tütün
 Tringa totanus	Rotschenkel	Common Redshank	Vogel	3879			Kızılbacak
 Acanthis flammea	Birkenzeisig	Redpoll	Vogel	145300			Kuzey keten kuşu
 Thuja occidentalis	Abendländischer Lebensbaum	northern whitecedar	Pflanze	54037	giftig	poisonous	Batı mazısı
@@ -1165,7 +1165,7 @@ Catharanthus roseus	Madagaskar-Immergrün	Madagascar Periwinkle	Pflanze	62924			
 Anthrenus verbasci	Wollkrautblütenkäfer	Varied Carpet Beetle	Insekt	120113			Alaca Renkli Halı Böceği
 Teucrium canadense		American germander	Pflanze	64547
 Ipomoea purpurea	Himmelblaue Prunkwinde	common morning-glory	Pflanze	52344			Kahkaha çiçeği
-Sambucus cerulea	Blauer Holunder	blue elder	Pflanze	143799
+Sambucus cerulea	Blauer Holunder	blue elder	Pflanze	143799	Beeren roh giftig	berries poisonous when raw
 Ericameria nauseosa		Rubber Rabbitbrush	Pflanze	57934
 Opuntia ficus-indica	Gewöhnlicher Feigenkaktus	Indian fig opuntia	Pflanze	64119			Hint inciri
 Stelgidopteryx serripennis	Graukehlschwalbe	Northern Rough-winged Swallow	Vogel	11970			Kuzeyli sert kanatlı kırlangıç
@@ -1197,7 +1197,7 @@ Hemidactylus mabouia	Hausgecko	Tropical House Gecko	Reptil	68492
 Persicaria amphibia	Wasser-Knöterich	water smartweed	Pflanze	78450			Yerdeğiştiren
 Odontotaenius disjunctus		Horned Passalus Beetle	Insekt	122214
 Crocothemis servilia	Orientfeuerlibelle	Scarlet Skimmer	Insekt	52055
-Desarmillaria caespitosa		Ringless Honey Mushroom	Pilz	1238700
+Desarmillaria caespitosa		Ringless Honey Mushroom	Pilz	1238700	Roh giftig	poisonous when raw
 Coleomegilla maculata		Spotted Pink Lady Beetle	Insekt	126267
 Geranium molle	Zottiger Storchschnabel	Dove's-foot crane's-bill	Pflanze	53076			Yumuşak Itır
 Pentaglottis sempervirens	Ausdauernde Ochsenzunge	Green Alkanet	Pflanze	166466
@@ -1902,7 +1902,7 @@ Volucella pellucens	Gemeine Waldschwebfliege	Pellucid Hover Fly	Insekt	52480
 Idia aemula		Common Idia Moth	Insekt	127460
 Amaurornis phoenicurus	Weissbrustkielralle	White-breasted Waterhen	Vogel	199			Ak Göğüslü Suyelvesi
 Rhytisma acerinum	Ahorn-Runzelschorf	Black Tar Spot	Pilz	130935
-Solanum mauritianum	Wollblütiger Nachtschatten	bugweed	Pflanze	133287
+Solanum mauritianum	Wollblütiger Nachtschatten	bugweed	Pflanze	133287	Gattung mit giftigen Arten	genus includes poisonous species
 Castanea dentata	Amerikanische Kastanie	American chestnut	Pflanze	49186			Kuzey Amerika Kestanesi		pf
 Bombus sonorus		Sonoran Bumble Bee	Insekt	57690					s
 Eurema hecabe		Common Grass Yellow	Insekt	51614
@@ -1922,7 +1922,7 @@ Podiceps grisegena	Rothalstaucher	Red-necked Grebe	Vogel	4224			Kızıl boyunlu 
 Idaea dimidiata	Braungewinkelter Zwergspanner	Single-dotted Wave	Insekt	205231			Tek Noktalı Dalgalı Mühendis
 Auriparus flaviceps	Goldköpfchen	Verdin	Vogel	7603			Altın Başlı Çulhakuşu
 Melampyrum nemorosum	Hain-Wachtelweizen	Wood Cow-wheat	Pflanze	57500
-Solanum rostratum	Stachel-Nachtschatten	buffalo-bur	Pflanze	62642			Buffalo Dikeni
+Solanum rostratum	Stachel-Nachtschatten	buffalo-bur	Pflanze	62642	Gattung mit giftigen Arten	genus includes poisonous species	Buffalo Dikeni
 Anasaitis canosus		Twin-flagged Jumping Spider	Spinnentier	311233
 Acacia dealbata	Silberakazie	Silver wattle	Pflanze	53343			Gümüşi akasya		p
 Poa annua	Einjähriges Rispengras	Annual Meadow-grass	Pflanze	52808			Salkım Otu		p
@@ -2107,7 +2107,7 @@ Vanessa annabella		West Coast Lady	Insekt	50786
 Meconema thalassinum	Gemeine Eichenschrecke	Oak Bush-cricket	Insekt	119170
 Circaea lutetiana	Grosses Hexenkraut	enchanter's-nightshade	Pflanze	51843			Kankurutan
 Endotricha flammealis	Geflammter Kleinzünsler	Rosy Tabby	Insekt	205154
-Solanum americanum		American black nightshade	Pflanze	59035			İt Üzümü
+Solanum americanum		American black nightshade	Pflanze	59035	Gattung mit giftigen Arten	genus includes poisonous species	İt Üzümü
 Phyllopalpus pulchellus		Red-headed Bush Cricket	Insekt	84403
 Bolbitius titubans	Goldmistpilz	yellow fieldcap	Pilz	55474
 Schistocerca americana		American Bird Grasshopper	Insekt	69736
@@ -2345,7 +2345,7 @@ Phalaropus lobatus	Odinshühnchen	Red-necked Phalarope	Vogel	3959			Deniz düdü
 Pteridium pinetorum	Kiefernwald- Adlerfarn	pinewood bracken	Pflanze	841645
 Verbascum nigrum	Schwarze Königskerze	Dark Mullein	Pflanze	56164
 Apalone ferox	Florida-Weichschildkröte	Florida Softshell Turtle	Reptil	39566
-Solanum emulans		eastern black nightshade	Pflanze	1038940
+Solanum emulans		eastern black nightshade	Pflanze	1038940	Gattung mit giftigen Arten	genus includes poisonous species
 Camponotus castaneus		Chestnut Carpenter Ant	Insekt	129272
 Junonia almana		Peacock Pansy	Insekt	51654
 Acer spicatum	Vermont-Ahorn	Mountain Maple	Pflanze	116361
@@ -2452,7 +2452,7 @@ Quercus kelloggii	Kalifornische Schwarzeiche	California black oak	Pflanze	49919	
 Rhyothemis variegata	Buntscheckiger Schöntuer	Common Picture Wing	Insekt	82001
 Larus glaucescens	Beringmöwe	Glaucous-winged Gull	Vogel	4399			Buz rengi martı
 Croton setiger		turkey mullein	Pflanze	154156
-Eranthis hyemalis	Winterling	Winter Aconite	Pflanze	56871			Sarıkokulu
+Eranthis hyemalis	Winterling	Winter Aconite	Pflanze	56871	giftig	poisonous	Sarıkokulu
 Anemone berlandieri		Tenpetal Anemone	Pflanze	141532
 Pulsatilla patens	Finger-Kuhschelle	eastern pasqueflower	Pflanze	127860
 Amorpha juglandis		Walnut Sphinx	Insekt	84023
@@ -2734,7 +2734,7 @@ Centaurea montana	Berg-Flockenblume	Perennial Cornflower	Pflanze	48984
 Luthrodes pandava		Plains Cupid	Insekt	1097646
 Heracleum sibiricum	Grünblühende Bärenklau	Siberian hogweed	Pflanze	1455203					u
 Epacris impressa		Common Heath	Pflanze	59926
-Lantana strigocamara		Lantana	Pflanze	370492			Bahama Ağaç Minesi
+Lantana strigocamara		Lantana	Pflanze	370492	Giftige Beeren und Blätter	poisonous berries and leaves	Bahama Ağaç Minesi
 Gracupica nigricollis	Schwarzhalsstar	Black-collared Starling	Vogel	145098			Sarı Yanaklı Sığırcık
 Lonicera tatarica	Tataren-Heckenkirsche	Tatarian honeysuckle	Pflanze	77836			Tatar Hanımeli
 Calvia quatuordecimguttata	Vierzehntropfiger Marienkäfer	Cream-spotted Ladybird	Insekt	69203
@@ -2980,7 +2980,7 @@ Cycnia tenera		Delicate Cycnia Moth	Insekt	143043
 Pyrochroa coccinea	Scharlachroter Feuerkäfer	Black-headed Cardinal Beetle	Insekt	51680
 Patagioenas picazuro	Picazurotaube	Picazuro Pigeon	Vogel	3102			Pikazuro güvercini
 Misumenoides formosipes		White-banded Crab Spider	Spinnentier	62035
-Laetiporus cincinnatus		White-pored Chicken of the Woods	Pilz	487301
+Laetiporus cincinnatus		White-pored Chicken of the Woods	Pilz	487301	Roh giftig	poisonous when raw
 Mopalia muscosa		Mossy Chiton	Weichtier	117633
 Echinocactus horizonthalonius		Devilshead	Pflanze	162172
 Polytrichum formosum	Schönes Frauenhaarmoos	Bank Haircap Moss	Pflanze	68290			Koca Börklüce
@@ -3008,7 +3008,7 @@ Papilio palamedes		Palamedes Swallowtail	Insekt	68232
 Rhipidura fuliginosa	Neuseeland-Fächerschwanz	New Zealand Fantail	Vogel	244276			Yeni Zelanda Katmerkuyruğu
 Misumessus oblongus		American Green Crab Spider	Spinnentier	172392
 Volatinia jacarina	Jacarinitangare	Blue-black Grassquit	Vogel	10288			Lacivert tangara
-Solanum diphyllum		twoleaf nightshade	Pflanze	169060
+Solanum diphyllum		twoleaf nightshade	Pflanze	169060	Gattung mit giftigen Arten	genus includes poisonous species
 Anthanassa texana		Texan Crescent	Insekt	132339
 Ceratophyllum demersum	Raues Hornblatt	coontail	Pflanze	60997			Kınalı Suboynuzu
 Passiflora suberosa		corkystem passionflower	Pflanze	129327
@@ -3247,7 +3247,7 @@ Xanthogaleruca luteola	Ulmenblattkäfer	Elm Leaf Beetle	Insekt	233683			Karaağa
 Lacanobia oleracea	Gemüseeule	Bright-line Brown-eye	Insekt	322129
 Pedicularis groenlandica		Elephant's-Head lousewort	Pflanze	59780
 Corvus ossifragus	Fischkrähe	Fish Crow	Vogel	8001			Balıkçı karga
-Laetiporus gilbertsonii		Western Hardwood Sulphur Shelf	Pilz	120154
+Laetiporus gilbertsonii		Western Hardwood Sulphur Shelf	Pilz	120154	Roh giftig	poisonous when raw
 Asclepias oenotheroides		Zizotes milkweed	Pflanze	158753
 Calotropis gigantea	Kronenblume	crown flower	Pflanze	67574
 Punica granatum	Granatapfel	pomegranate	Pflanze	58300			Nar	e	f
@@ -3620,7 +3620,7 @@ Glycyrrhiza lepidota		Wild Licorice	Pflanze	58896			Yabani Meyan
 Inonotus obliquus	Schiefer Schillerporling	chaga	Pilz	127021
 Bombus vancouverensis		Vancouver Bumble Bee	Insekt	1020304					s
 Anthochaera chrysoptera	Zimtflügelhonigfresser	Little Wattlebird	Vogel	12626			Kızıl Kanatlı Balkuşu
-Solanum dimidiatum		western horsenettle	Pflanze	79136
+Solanum dimidiatum		western horsenettle	Pflanze	79136	Gattung mit giftigen Arten	genus includes poisonous species
 Phacelia crenulata		Notch-leaf Scorpionweed	Pflanze	49345
 Anthus spinoletta	Bergpieper	Water Pipit	Vogel	13713			Dağ incir kuşu
 Pseudevernia furfuracea	Baummoos	tree moss	Pilz	175355			Itır Likeni
@@ -4329,7 +4329,7 @@ Ceanothus americanus		New Jersey tea	Pflanze	129315
 Euphorbia heterophylla		painted spurge	Pflanze	162829	Gattung mit giftigen Arten	genus includes poisonous species	Cin Sütleğen		c
 Illeis galbula		Fungus-eating ladybird	Insekt	207648
 Cistus monspeliensis	Montpellier-Zistrose	Montpellier Cistus	Pflanze	76363			Pamukluk
-Morchella americana		American yellow morel	Pilz	462132
+Morchella americana		American yellow morel	Pilz	462132	Roh giftig	poisonous when raw
 Zanthoxylum americanum		northern prickly ash	Pflanze	54836
 Passiflora edulis	Passionsfrucht	common passionfruit	Pflanze	51446			Maruçya
 Cornus racemosa		gray dogwood	Pflanze	320160
@@ -4428,7 +4428,7 @@ Turdus amaurochalinus	Rahmbauchdrossel	Creamy-bellied Thrush	Vogel	12710			Krem 
 Piper excelsum		Kawakawa	Pflanze	404899
 Acanthurus coeruleus	Blauer Doktorfisch	Atlantic Blue Tang	Fisch	121196
 Pogona barbata	Östliche Bartagame	Eastern Bearded Dragon	Reptil	31419
-Nicotiana obtusifolia		desert tobacco	Pflanze	78220
+Nicotiana obtusifolia		desert tobacco	Pflanze	78220	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Phrynosoma blainvillii	Texas-Krötenechse	Blainville's Horned Lizard	Reptil	146354
 Phyllodoce empetriformis		pink mountainheath	Pflanze	78560
 Melitaea athalia	Wachtelweizen-Scheckenfalter	Heath Fritillary	Insekt	132875			Amannisa
@@ -4653,7 +4653,7 @@ Papilio demodocus	Zitrus-Schwalbenschwanz	Citrus Swallowtail	Insekt	68469			Nare
 Mentha canadensis		Canada mint	Pflanze	77991			Kanada Nanesi
 Muscicapa dauurica	Brauner Fliegenschnäpper	Asian Brown Flycatcher	Vogel	512431			Kahverengi Sinekkapan
 Pseudoscleropodium purum	Gemeines Grünstängelmoos	Neat Feather-moss	Pflanze	123645			Kiremitçe
-Solanum sisymbriifolium	Klebriger Nachtschatten	Red Buffalo-bur	Pflanze	79143			Baldırcan
+Solanum sisymbriifolium	Klebriger Nachtschatten	Red Buffalo-bur	Pflanze	79143	Gattung mit giftigen Arten	genus includes poisonous species	Baldırcan
 Clinocottus analis	Wollige Groppe	Woolly Sculpin	Fisch	117533
 Potamogeton crispus	Krauses Laichkraut	Curly-leaf Pondweed	Pflanze	78707			Susümbülü
 Trichodes alvearius	Zottiger Bienenkäfer	Bee-eating Beetle	Insekt	55047
@@ -4681,7 +4681,7 @@ Bombus nevadensis		Nevada Bumble Bee	Insekt	341001					s
 Dacnis cayana	Blaukopfpitpit	Blue Dacnis	Vogel	10506			Mavi daknis
 Arion vulgaris	Spanische Wegschnecke	Spanish Slug	Weichtier	54583			İspanyol Salyangozu
 Ipomoea quamoclit	Zypressen-Prunkwinde	Cypress Vine	Pflanze	126869			Servi Sarmaşığı
-Solanum chenopodioides	Zierlicher Nachtschatten	tall nightshade	Pflanze	336677
+Solanum chenopodioides	Zierlicher Nachtschatten	tall nightshade	Pflanze	336677	Gattung mit giftigen Arten	genus includes poisonous species
 Haemorhous cassinii	Cassingimpel	Cassin's Finch	Vogel	199839			Cassin Çütresi
 Brachydiplax chalybea		Oriental Blue Dasher	Insekt	95964
 Euchrysops cnejus		Gram Blue	Insekt	125551
@@ -4932,7 +4932,7 @@ Triteleia hyacinthina		white brodiaea	Pflanze	57132
 Calytrix tetragona		Fringe Myrtle	Pflanze	83626
 Trillium cernuum		nodding trillium	Pflanze	169984
 Woodwardia fimbriata		giant chain fern	Pflanze	52685
-Solanum douglasii		greenspot nightshade	Pflanze	64105
+Solanum douglasii		greenspot nightshade	Pflanze	64105	Gattung mit giftigen Arten	genus includes poisonous species
 Brenthis ino	Mädesüss-Perlmuttfalter	Lesser Marbled Fritillary	Insekt	334985			Küçük Brentis
 Carassius auratus	Goldfisch	Goldfish	Fisch	58612			Japon balığı
 Vernonia gigantea		Tall Ironweed	Pflanze	127037
@@ -5335,7 +5335,7 @@ Anax parthenope	Kleine Königslibelle	Lesser Emperor	Insekt	94048			Küçük Kra
 Chrysoteuchia topiarius		Topiary Grass-veneer	Insekt	321779
 Athene brama	Brahmakauz	Spotted Owlet	Vogel	20012			Hint Kukumavı
 Clematis occidentalis		Purple Clematis	Pflanze	117512
-Solanum laciniatum		kangaroo-apple	Pflanze	328092
+Solanum laciniatum		kangaroo-apple	Pflanze	328092	Gattung mit giftigen Arten	genus includes poisonous species
 Vitex rotundifolia		Beach Vitex	Pflanze	126845
 Polymnia canadensis		leafcup	Pflanze	85383
 Kaniska canace	Blauer Admiral	Blue Admiral	Insekt	125589
@@ -5675,7 +5675,7 @@ Argya striata	Dschungeldrossling	Jungle Babbler	Vogel	1289423			Çalılık Yedik
 Phacelia bipinnatifida		Purple Phacelia	Pflanze	166558
 Atta texana		Texas Leafcutter Ant	Insekt	151794
 Platycryptus californicus		California Flattened Jumping Spider	Spinnentier	228315
-Sambucus javanica		Chinese elder	Pflanze	474166
+Sambucus javanica		Chinese elder	Pflanze	474166	Beeren roh giftig	berries poisonous when raw
 Trachea atriplicis	Meldeneule	Orache Moth	Insekt	125049
 Clintonia andrewsiana		Andrews' Clintonia	Pflanze	51647
 Camponotus consobrinus		Banded Sugar Ant	Insekt	201978
@@ -5802,7 +5802,7 @@ Paliurus spina-christi	Gemeiner Stechdorn	Jerusalem Thorn	Pflanze	129282			Kara�
 Leratiomyces percevalii	Holzmulch-Klebkopf	Mulch Maids	Pilz	129323
 Drosera aberrans		scented sundew	Pflanze	143292
 Senecio viscosus	Klebriges Greiskraut	Sticky Groundsel	Pflanze	126892	Gattung mit giftigen Arten	genus includes poisonous species
-Solanum seaforthianum	Kartoffelranke	Brazilian Nightshade	Pflanze	169083
+Solanum seaforthianum	Kartoffelranke	Brazilian Nightshade	Pflanze	169083	Gattung mit giftigen Arten	genus includes poisonous species
 Myioborus miniatus	Larven-Waldsänger	Slate-throated Whitestart	Vogel	9457			Kül rengi ötleğen
 Lactarius alnicola		golden milkcap	Pilz	54599				x
 Juncus compressus	Platthalm-Binse	Flattened Rush	Pflanze	164258
@@ -5967,7 +5967,7 @@ Tachymarptis melba	Alpensegler	Alpine Swift	Vogel	72516			Ak karınlı ebabil
 Rhipidura javanica	Malaienfächerschwanz	Sunda Pied-Fantail	Vogel	8141
 Canavalia rosea	Strandbohne	Beach Bean	Pflanze	131242
 Tanacetum corymbosum	Straussblütige Wucherblume	Scentless Feverfew	Pflanze	338368
-Leucocoprinus leucothites	Rosablättriger Egerlingsschirmling	White Dapperling	Pilz	1558279			Yalancı Çayır Mantarı
+Leucocoprinus leucothites	Rosablättriger Egerlingsschirmling	White Dapperling	Pilz	1558279	Gattung mit giftigen Arten	genus includes poisonous species	Yalancı Çayır Mantarı
 Lambertia formosa		Mountain Devil	Pflanze	83616
 Halmus chalybeus		Steelblue Lady Beetle	Insekt	244625
 Sericomyia silentis	Grosse Torf-Schwebfliege	Yellow-barred Peat Hover Fly	Insekt	70190
@@ -6714,7 +6714,7 @@ Cettia cetti	Seidensänger	Cetti's Warbler	Vogel	116858			Kamış bülbülü
 Trillium flexipes		drooping trillium	Pflanze	116722
 Tadarida brasiliensis	Mexikanische Bulldoggfledermaus	Mexican Free-tailed Bat	Säugetier	41301
 Verbascum phoeniceum	Violette Königskerze	Purple Mullein	Pflanze	170141			Mor sığırkuyruğu
-Solanum viarum		tropical soda-apple	Pflanze	169088
+Solanum viarum		tropical soda-apple	Pflanze	169088	Gattung mit giftigen Arten	genus includes poisonous species
 Puccinia malvacearum	Malvenrost	Hollyhock Rust	Pilz	343592
 Navanax inermis		California Aglaja	Weichtier	49848
 Puschkinia scilloides	Kegelblume	striped squill	Pflanze	128724			Serhişing
@@ -6787,7 +6787,7 @@ Paleacrita vernata		Spring Cankerworm Moth	Insekt	176124
 Trillium catesbaei		bashful wakerobin	Pflanze	169983
 Purshia stansburyana		Stansbury's Cliffrose	Pflanze	78787
 Lathyrus hirsutus	Haarfrüchtige Platterbse	Hairy Vetchling	Pflanze	61006			Kabamürdümük
-Solanum umbelliferum		bluewitch nightshade	Pflanze	50639
+Solanum umbelliferum		bluewitch nightshade	Pflanze	50639	Gattung mit giftigen Arten	genus includes poisonous species
 Artemisia stelleriana		Hoary Mugwort	Pflanze	158724					p
 Tragelaphus angasii	Flachlandnyala	Nyala	Säugetier	42342			Nyala
 Gelastocoris oculatus		Big-eyed Toad Bug	Insekt	53497
@@ -6846,7 +6846,7 @@ Triboniophorus graeffei		Red Triangle Slug	Weichtier	369073
 Odorrana swinhoana	Swinhoe-Braunfrosch	Swinhoe's frog	Amphibie	66264
 Tortrix viridana	Eichenwickler	Green Oak Tortrix	Insekt	344782			Yeşil Meşe Bükücüsü
 Cordulia shurtleffii		American Emerald	Insekt	98430
-Laetiporus conifericola		Conifer Chicken of the Woods	Pilz	118057
+Laetiporus conifericola		Conifer Chicken of the Woods	Pilz	118057	Roh giftig	poisonous when raw
 Araneus angulatus	Gehörnte Kreuzspinne	Angular Orbweaver Spider	Spinnentier	121769
 Scutellaria mexicana		Paperbag Bush	Pflanze	79018
 Buchnera floridana		Florida bluehearts	Pflanze	287356
@@ -8044,7 +8044,7 @@ Papilio bianor		Chinese Peacock Swallowtail	Insekt	68352
 Antrostomus vociferus	Schwarzkehlnachtschwalbe	Eastern Whip-poor-will	Vogel	199837			Islıkçı Çobanaldatan
 Symphytum caucasicum	Kaukasus-Beinwell	Caucasian Comfrey	Pflanze	245575			Mavi Karakafesotu
 Anemone hortensis	Stern-Anemone	broad-leaved anemone	Pflanze	59267			Gülâle
-Solanum erianthum		potato tree	Pflanze	133286
+Solanum erianthum		potato tree	Pflanze	133286	Gattung mit giftigen Arten	genus includes poisonous species
 Tachyphonus coronatus	Krontangare	Ruby-crowned Tanager	Vogel	10079			Yakut taçlı tangara
 Psophodes olivaceus	Schwarzschopfflöter	Eastern Whipbird	Vogel	117077
 Sula brewsteri		Cocos Booby	Vogel	1578501
@@ -8211,7 +8211,7 @@ Pyrola picta		white-veined wintergreen	Pflanze	62239
 Aporophyla nigra	Schwarze Glattrückeneule	Black Rustic	Insekt	342909
 Pinus torreyana		Torrey pine	Pflanze	78587			Torrey Çamı
 Sempervivum globiferum	Gewöhnliche Fransenhauswurz	Rolling Hen-and-chicks	Pflanze	909393			Gelindüğmesi
-Solanum triquetrum		Texas nightshade	Pflanze	169087
+Solanum triquetrum		Texas nightshade	Pflanze	169087	Gattung mit giftigen Arten	genus includes poisonous species
 Bibio marci	Märzfliege	Hawthorn Fly	Insekt	56096
 Lomographa temerata	Schattenbinden-Weissspanner	Clouded Silver	Insekt	319745
 Peperomia pellucida		Pepper elder	Pflanze	166494
@@ -8228,7 +8228,7 @@ Lycopus americanus		American bugleweed	Pflanze	60206
 Synedrella nodiflora		Nodeweed	Pflanze	169500
 Paravaejovis spinigerus		Stripe-tailed Scorpion	Spinnentier	424747
 Mycena epipterygia	Dehnbarer Helmling	Yellowleg Bonnet	Pilz	179107				x
-Nicotiana plumbaginifolia		Tex-Mex tobacco	Pflanze	165705
+Nicotiana plumbaginifolia		Tex-Mex tobacco	Pflanze	165705	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Sinistrofulgur sinistrum		Lightning Whelk	Weichtier	503453
 Salicornia pacifica		Pacific Glasswort	Pflanze	78931
 Torenia concolor		Lesser Torenia	Pflanze	559770
@@ -8534,7 +8534,7 @@ Helleborus orientalis	Orientalische Nieswurz	Lenten-rose	Pflanze	126550	Gattung 
 Sesbania cannabina		Sesbania Pea	Pflanze	138580
 Aliger gigas		Queen Conch	Weichtier	1099504			Dev Kulağı
 Micranthes stellaris	Stern-Steinbrech	Hairy Kidney-wort	Pflanze	357948
-Solanum linnaeanum	Sodomsapfel	Yellow Bitter-apple	Pflanze	363523
+Solanum linnaeanum	Sodomsapfel	Yellow Bitter-apple	Pflanze	363523	Gattung mit giftigen Arten	genus includes poisonous species
 Escobaria missouriensis		Missouri Foxtail Cactus	Pflanze	162733
 Grewia occidentalis		Crossberry	Pflanze	334567
 Malachius aeneus	Grosser Blasenkäfer	Scarlet Malachite Beetle	Insekt	82061			Büyük Malahitböceği
@@ -9232,7 +9232,7 @@ Lycium carolinianum		Christmas berry	Pflanze	133327
 Acanthopleura granulata		West Indian Fuzzy Chiton	Weichtier	49514
 Guepinia helvelloides	Fleischroter Gallerttrichter	Apricot Jelly	Pilz	348814
 Parmotrema hypotropum		powdered ruffle lichen	Pilz	155091
-Laetiporus portentosus		white punk	Pilz	355947
+Laetiporus portentosus		white punk	Pilz	355947	Roh giftig	poisonous when raw
 Lepidospartum squamatum		California Broomsage	Pflanze	58010
 Noccaea fendleri		Fendler's pennycress	Pflanze	78224
 Alysicarpus vaginalis		White Moneywort	Pflanze	131566
@@ -9448,7 +9448,7 @@ Phlogophora iris		Olive Angle Shades	Insekt	124181
 Tangara gyrola	Rötelkopftangare	Bay-headed Tanager	Vogel	9556			Kızıl başlı tangara
 Thericium vulgatum	Gewöhnliche Nadelschnecke	Horn Shell	Weichtier	1636936			Deniz Minaresi
 Lithobates septentrionalis	Nerzfrosch	Mink Frog	Amphibie	66007
-Leucocoprinus cepistipes	Zwiebelfüssiger Faltenschirmling	onion-stalk parasol	Pilz	328202
+Leucocoprinus cepistipes	Zwiebelfüssiger Faltenschirmling	onion-stalk parasol	Pilz	328202	Gattung mit giftigen Arten	genus includes poisonous species
 Oenanthe sarmentosa		water parsley	Pflanze	60127	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Saltera sarcocolla		Salter	Pflanze	449753
 Lactophrys triqueter	Perlen-Kofferfisch	Smooth Trunkfish	Fisch	577603
@@ -9716,7 +9716,7 @@ Haemanthus coccineus		Spotted Bloodlily	Pflanze	410993
 Stictoleptura canadensis		Red-shouldered Pine Borer	Insekt	199944
 Cyperus dentatus		toothed flatsedge	Pflanze	161429
 Ceratosoma amoenum		Clown Doris	Weichtier	418514
-Armillaria gallica	Fleischfarbener Hallimasch	Bulbous Honey Fungus	Pilz	118401			Şiş Balmantarı	x
+Armillaria gallica	Fleischfarbener Hallimasch	Bulbous Honey Fungus	Pilz	118401	Roh giftig	poisonous when raw	Şiş Balmantarı	x
 Eupeodes luniger	Mondfleck-Feldschwebfliege	Black-tailed Aphideater	Insekt	210336
 Bouteloua rigidiseta		Texas grama	Pflanze	159359
 Trichocereus chiloensis		Quisco	Pflanze	861978
@@ -10003,7 +10003,7 @@ Testudo marginata	Breitrand-Schildkröte	Marginated Tortoise	Reptil	40038
 Carex cherokeensis		Cherokee sedge	Pflanze	135269
 Heliconius sara		Sara Longwing	Insekt	84115
 Ophiorrhiza japonica		Japanese Ophiorrhiza	Pflanze	603383
-Gymnopilus ventricosus		Western Jumbo Gym	Pilz	348809
+Gymnopilus ventricosus		Western Jumbo Gym	Pilz	348809	Gattung mit giftigen Arten	genus includes poisonous species
 Anastomus lamelligerus	Mohrenklaffschnabel	African Openbill	Vogel	4776			Afrika Aralık Gagalı Leylekgili
 Sciurus brasiliensis		Brazilian Squirrel	Säugetier	1546001
 Sida ciliaris		bracted fanpetals	Pflanze	168925
@@ -10392,7 +10392,7 @@ Dumortiera hirsuta		Dumortier's Liverwort	Pflanze	162151
 Protaetia speciosissima	Grosser Rosenkäfer	Big Rose-chafer	Insekt	746753
 Ficus coronata		creek sandpaper fig	Pflanze	369424
 Diplacus brevipes		wide-throated yellow monkeyflower	Pflanze	771814
-Solanum capsicoides		Cockroach Berry	Pflanze	169055
+Solanum capsicoides		Cockroach Berry	Pflanze	169055	Gattung mit giftigen Arten	genus includes poisonous species
 Diospyros eriantha		woolly-flowered persimmon	Pflanze	596515
 Chroicocephalus bulleri	Maorimöwe	Black-billed Gull	Vogel	144505			Yeni Zelanda martısı
 Leucorrhinia rubicunda	Nordische Moosjungfer	Ruby Whiteface	Insekt	134099
@@ -10612,7 +10612,7 @@ Traminda aventiaria		Asian Cross-lined Wave Moth	Insekt	203869
 Barbitistes serricauda	Laubholz-Säbelschrecke	Common Saw Bush-cricket	Insekt	473905
 Heliconia bihai	Scharlachrote Hummerschere	Lobster Claw Heliconia	Pflanze	163639
 Lygropia rivulalis		Bog Lygropia Moth	Insekt	205236
-Solanum chrysotrichum		giant devil's-fig	Pflanze	280917
+Solanum chrysotrichum		giant devil's-fig	Pflanze	280917	Gattung mit giftigen Arten	genus includes poisonous species
 Ardenna creatopus	Rosafusssturmtaucher	Pink-footed Shearwater	Vogel	475115			Şili yelkovanı
 Barkleyanthus salicifolius		Willow Ragwort	Pflanze	159174
 Syndemis afflictana		Gray Leafroller Moth	Insekt	232135
@@ -10995,7 +10995,7 @@ Heliconius ethilla		Ethilia Longwing	Insekt	338569
 Croton punctatus		Beach Croton	Pflanze	127254
 Syngonanthus flavidulus		Yellow Hatpins	Pflanze	169501
 Wahlenbergia marginata		southern rockbell	Pflanze	170285
-Solanum campylacanthum		bitter-apple	Pflanze	594568
+Solanum campylacanthum		bitter-apple	Pflanze	594568	Gattung mit giftigen Arten	genus includes poisonous species
 Attacus atlas	Atlasspinner	Atlas Moth	Insekt	125071
 Parus monticolus	Bergkohlmeise	Green-backed Tit	Vogel	13596
 Glareola maldivarum	Orientbrachschwalbe	Oriental Pratincole	Vogel	4601
@@ -11824,7 +11824,7 @@ Spiranthes ovalis		Oval Ladies' Tresses	Pflanze	129778
 Clitarchus hookeri		Smooth Stick Insect	Insekt	362333
 Fringillaria sahari	Hausammer	House Bunting	Vogel	1720300			Ev Çintesi
 Cryptogramma crispa	Krauser Rollfarn	parsley fern	Pflanze	84229
-Solanum xanti		purple nightshade	Pflanze	79146
+Solanum xanti		purple nightshade	Pflanze	79146	Gattung mit giftigen Arten	genus includes poisonous species
 Grevillea buxifolia		Grey Spider Flower	Pflanze	83382
 Spalgis epius		Apefly	Insekt	144190
 Idaea tacturata		Dot-lined Wave	Insekt	222168
@@ -12710,7 +12710,7 @@ Aleimma loeflingiana		Yellow Oak Button	Insekt	333904
 Epimelissodes obliquus		Oblique Longhorn Bee	Insekt	1630911
 Boaedon capensis	Südafrikanische Hausschlange	Cape House Snake	Reptil	539396
 Acer opalus	Schneeball-Ahorn	Italian maple	Pflanze	198881			İtalyan Akçaağacı
-Sambucus sibirica	Sibirischer Holunder	Siberian elder	Pflanze	765404
+Sambucus sibirica	Sibirischer Holunder	Siberian elder	Pflanze	765404	Beeren roh giftig	berries poisonous when raw
 Locustella luscinioides	Rohrschwirl	Savi's Warbler	Vogel	116940			Bataklık kamışçını
 Metrosideros diffusa		white climbing rātā	Pflanze	366729
 Sphacelodes vulneraria		Hübner's Olive	Insekt	324108
@@ -12734,7 +12734,7 @@ Odontonema tubaeforme		Firespike	Pflanze	281140
 Aenetus virescens		Pūriri moth	Insekt	409639
 Empidonax alnorum	Erlentyrann	Alder Flycatcher	Vogel	16620
 Lomatium martindalei		coast range lomatium	Pflanze	77816
-Solanum furcatum		forked nightshade	Pflanze	79138
+Solanum furcatum		forked nightshade	Pflanze	79138	Gattung mit giftigen Arten	genus includes poisonous species
 Nertera granadensis		Beadplant	Pflanze	165694			Boncuk Bitkisi
 Cassinia aculeata		Australian Tauhinu	Pflanze	323103
 Sericulus chrysocephalus	Gelbnackenlaubenvogel	Regent Bowerbird	Vogel	14547
@@ -12805,7 +12805,7 @@ Puffinus opisthomelas	Schwarzsteisssturmtaucher	Black-vented Shearwater	Vogel	41
 Apantesis proxima		Mexican Tiger Moth	Insekt	321459
 Scytinotus longinquus		Rosy Oysterling	Pilz	498511
 Cecropis cucullata	Kapschwalbe	Greater Striped Swallow	Vogel	144791			Çizgili büyük kırlangıç
-Armillaria ostoyae	Dunkler Hallimasch	Honey Mushroom	Pilz	192381			Külahlı Balmantarı	x
+Armillaria ostoyae	Dunkler Hallimasch	Honey Mushroom	Pilz	192381	Roh giftig	poisonous when raw	Külahlı Balmantarı	x
 Felimare picta		Regal Sea Goddess	Weichtier	469400
 Pantoporia hordonia		Common Lascar	Insekt	146910
 Tipula maxima	Riesenschnake	Giant cranefly	Insekt	359317
@@ -13526,7 +13526,7 @@ Crocothemis nigrifrons		Black-headed Skimmer	Insekt	199451
 Pogonias cromis	Adlerfisch	Black Drum	Fisch	57814			Siyah tambur
 Arum cylindraceum	Südöstlicher Aronstab	Mountain Arum	Pflanze	51608	Gattung mit giftigen Arten	genus includes poisonous species	Bilakama
 Cytinus hypocistis	Gelber Zistrosenwürger	Yellow Cytinus	Pflanze	338649			Inekmemesi
-Leucocoprinus cretaceus		white chalk mushroom	Pilz	525049
+Leucocoprinus cretaceus		white chalk mushroom	Pilz	525049	Gattung mit giftigen Arten	genus includes poisonous species
 Leucorrhinia pectoralis	Grosse Moosjungfer	Large White-faced Darter	Insekt	55403
 Zephyranthes candida	Reinweisse Zephirblume	White rain-lily	Pflanze	170415			Beyaz zıpçıktı
 Breynia vitis-idaea		officinal breynia	Pflanze	428033
@@ -13551,7 +13551,7 @@ Pinguicula moranensis	Geschwänztes Fettkraut		Pflanze	273836
 Searsia pallens		Ribbed Kunirhus	Pflanze	593905
 Rhizomnium punctatum	Punktiertes Wurzelsternmoos	Dotted Thyme-moss	Pflanze	127031
 Festuca rubra	Gewöhnlicher Rot-Schwingel	red fescue	Pflanze	61061			Kızıl Yumak		p
-Solanum villosum	Gelbroter Nachtschatten	red nightshade	Pflanze	83970			Damat Sirkeni
+Solanum villosum	Gelbroter Nachtschatten	red nightshade	Pflanze	83970	Gattung mit giftigen Arten	genus includes poisonous species	Damat Sirkeni
 Riccia sorocarpa	Staubfrüchtiges Sternlebermoos	Common Crystalwort	Pflanze	56420
 Columbella rustica	Schlichte Täubchenschnecke	Rustic Dove-shell	Weichtier	448231
 Eupatorium formosanum		ground qalanis	Pflanze	569803
@@ -13892,7 +13892,7 @@ Rhytisma punctatum		Speckled Tar Spot	Pilz	333838
 Rhynocoris erythropus	Mediterrane Mordwanze		Insekt	327210
 Fraxinus anomala	Einblättrige Esche	single-leaf ash	Pflanze	77167					p
 Acanalonia servillei			Insekt	323059
-Armillaria novae-zelandiae		Austral Honey Mushroom	Pilz	381276
+Armillaria novae-zelandiae		Austral Honey Mushroom	Pilz	381276	Roh giftig	poisonous when raw
 Melithreptus brevirostris	Braunkopfhonigschmecker	Brown-headed Honeyeater	Vogel	12254
 Rosa pendulina	Alpen-Hagrose	Alpine Rose	Pflanze	198887
 Salix lanata	Woll-Weide	Woolly Willow	Pflanze	324812
@@ -13948,7 +13948,7 @@ Agastache nepetoides		yellow giant hyssop	Pflanze	129634
 Asparagus cochinchinensis		Wild Asparagus	Pflanze	462199
 Erynnis zarucco		Zarucco Duskywing	Insekt	219499
 Stephenia natalica		Natal Acraea	Insekt	1482438
-Morchella punctipes		Half-free Morel	Pilz	133684
+Morchella punctipes		Half-free Morel	Pilz	133684	Roh giftig	poisonous when raw
 Buceros bicornis	Doppelhornvogel	Great Hornbill	Vogel	5536			Büyük Boynuzgaga
 Camptostoma obsoletum	Gelbkehlfliegenstecher	Southeastern Beardless-Tyrannulet	Vogel	16972
 Azima tetracantha		Needle Bush	Pflanze	184447
@@ -14386,7 +14386,7 @@ Badamia exclamationis		Brown Awl	Insekt	196806
 Phytotoma rara	Rotschwanz-Pflanzenmäher	Rufous-tailed Plantcutter	Vogel	8901
 Holbrookia elegans		Elegant Earless Lizard	Reptil	36347
 Torquigener pleurogramma		Weeping Toadfish	Fisch	243810
-Solanum africanum		drunken berry	Pflanze	526198
+Solanum africanum		drunken berry	Pflanze	526198	Gattung mit giftigen Arten	genus includes poisonous species
 Tomostima cuneifolia		wedgeleaf draba	Pflanze	1138678
 Cyanocorax affinis	Schwarzbrust-Blaurabe	Black-chested Jay	Vogel	8479			Kara göğüslü mavi karga
 Fallopia baldschuanica	Schlingknöterich	Bukhara Fleeceflower	Pflanze	77128			Tacikistan Asması
@@ -15096,7 +15096,7 @@ Trochodendron aralioides		Cartwheel Tree	Pflanze	429716			Teker Ağacı
 Taphrina robinsoniana		Eastern American alder tongue gall fungus	Pilz	334457
 Chrysomus icterocephalus	Gelbkopfstärling	Yellow-hooded Blackbird	Vogel	69688			Sarı başlıklı karatavuk
 Tockus erythrorhynchus	Rotschnabeltoko	Northern Red-billed Hornbill	Vogel	203820
-Nicotiana tabacum	Virginischer Tabak	Cultivated tobacco	Pflanze	873768			Tütün
+Nicotiana tabacum	Virginischer Tabak	Cultivated tobacco	Pflanze	873768	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species	Tütün
 Lyonetia clerkella	Obstbaumminiermotte	Apple Leafminer	Insekt	207527			Kiraz Yaprak Galerigüvesi
 Molorchus minor	Dunkelschenkliger Kurzdeckenbock	spruce shortwing beetle	Insekt	497423
 Pyrrhia umbra	Umbra-Sonneneule	Bordered Sallow	Insekt	324314
@@ -15331,12 +15331,12 @@ Camponotus vicinus		Bicolored Carpenter Ant	Insekt	68959
 Delta esuriens		Okinawa Mud Wasp	Insekt	318793
 Acanthoxyla prasina		Prickly Stick Insect	Insekt	384872
 Herennia multipuncta		Ornamental Tree Trunk Spider	Spinnentier	147245
-Gymnopilus penetrans	Gemeiner Flämmling	Common Rustgill	Pilz	194304
+Gymnopilus penetrans	Gemeiner Flämmling	Common Rustgill	Pilz	194304	Gattung mit giftigen Arten	genus includes poisonous species
 Arachis pintoi		pinto peanut	Pflanze	327712
 Phoenicurus leucocephalus	Weisskopfrotschwanz	White-capped Redstart	Vogel	145070
 Furcifer pardalis	Pantherchamäleon	Panther Chameleon	Reptil	33004
 Solenostomus paradoxus	Harlekin-Geisterpfeifenfisch	Ornate Ghostpipefish	Fisch	119394
-Solanum aviculare		New Zealand nightshade	Pflanze	79135
+Solanum aviculare		New Zealand nightshade	Pflanze	79135	Gattung mit giftigen Arten	genus includes poisonous species
 Helianthus grosseserratus		sawtooth sunflower	Pflanze	163617					p
 Neottia bifolia		Southern Twayblade	Pflanze	209199
 Veronica plebeia		Australian Speedwell	Pflanze	353889
@@ -15746,7 +15746,7 @@ Fazia micrura		Diamond Spottail	Insekt	740096
 Desmognathus conanti		Spotted Dusky Salamander	Amphibie	27392
 Mimosa borealis		pink mimosa	Pflanze	165394
 Utricularia foliosa		Leafy Bladderwort	Pflanze	170084
-Solanum stelligerum		devil's needles	Pflanze	353797
+Solanum stelligerum		devil's needles	Pflanze	353797	Gattung mit giftigen Arten	genus includes poisonous species
 Ranunculus cantoniensis		Chinese Buttercup	Pflanze	538174					c
 Tapera naevia	Streifenkuckuck	Striped Cuckoo	Vogel	1989
 Furnarius cinnamomeus	Weissbauchtöpfer	Pacific Hornero	Vogel	1507412
@@ -16090,7 +16090,7 @@ Ledebouria luteola		highveld African hyacinth	Pflanze	569177
 Chimarocephala pacifica		Painted Meadow Grasshopper	Insekt	155258
 Poecilasthena schistaria		Kanuka looper	Insekt	395387
 Tenebrio molitor	Mehlkäfer	Yellow Mealworm Beetle	Insekt	131970			Un kurdu
-Solanum hindsianum		Baja California nightshade	Pflanze	56239
+Solanum hindsianum		Baja California nightshade	Pflanze	56239	Gattung mit giftigen Arten	genus includes poisonous species
 Ceanothus spinosus		greenbark ceanothus	Pflanze	64126
 Tetraneuris acaulis		Stemless Four-nerved Daisy	Pflanze	79337
 Urtica chamaedryoides		heartleaf nettle	Pflanze	170079					c
@@ -16375,7 +16375,7 @@ Sympetrum frequens		Autumn Darter	Insekt	428674
 Empidonax oberholseri	Buschtyrann	Dusky Flycatcher	Vogel	16621
 Hierococcyx varius	Wechselkuckuck	Common Hawk-Cuckoo	Vogel	144575
 Androsace villosa	Zottiger Mannsschild	Robust Rock Jasmine	Pflanze	207816			Catili
-Solanum crispum		Chilean potato vine	Pflanze	406068
+Solanum crispum		Chilean potato vine	Pflanze	406068	Gattung mit giftigen Arten	genus includes poisonous species
 Suaeda nigra		Mojave Seablite	Pflanze	79286
 Libellula flavida		Yellow-sided Skimmer	Insekt	104576
 Aegithalos glaucogularis	Silberkehl-Schwanzmeise	Silver-throated Tit	Vogel	339693			Gri Gerdanlı Uzunkuyruk
@@ -16402,7 +16402,7 @@ Dipsacus strigosus	Schlanke Karde	yellowflower teasel	Pflanze	155487
 Dolomedes fimbriatus	Gerandete Jagdspinne	Raft Spider	Spinnentier	121778
 Pedicularis contorta		curved-beak lousewort	Pflanze	78368
 Billardiera scandens		Apple Berry	Pflanze	321079
-Solanum prinophyllum		Forest Nightshade	Pflanze	353798
+Solanum prinophyllum		Forest Nightshade	Pflanze	353798	Gattung mit giftigen Arten	genus includes poisonous species
 Sceptridium biternatum		sparse-lobed grapefern	Pflanze	364152
 Olearia arborescens		Common tree daisy	Pflanze	366692
 Tabernaemontana pandacaqui		Banana Bush	Pflanze	369351
@@ -16794,7 +16794,7 @@ Triquetrella papillata			Pflanze	353829
 Crinifer piscator	Schwarzschwanzlärmvogel	Western Plantain-eater	Vogel	7248			Batı Plantinci Turakogili
 Strix occidentalis	Fleckenkauz	Spotted Owl	Vogel	19959
 Philothamnus semivariegatus	Gefleckte Buschschlange	Spotted Bush Snake	Reptil	29073
-Solanum laxum	Jasminblütiger Nachtschatten	potato vine	Pflanze	128667			Patates Asması
+Solanum laxum	Jasminblütiger Nachtschatten	potato vine	Pflanze	128667	Gattung mit giftigen Arten	genus includes poisonous species	Patates Asması
 Ehrharta calycina	Ausdauerndes Veldtgras	Perennial Veldtgrass	Pflanze	76766
 Cleora cinctaria	Ringfleck-Rindenspanner	Ringed Carpet	Insekt	483355
 Sideroxylon celastrinum		Coma	Pflanze	133315
@@ -16913,7 +16913,7 @@ Polytremis lubricans		Contiguous Swift	Insekt	323095
 Aurinia saxatilis	Felsen-Steinkraut	Gold-dust	Pflanze	64616			Ege İncisi
 Earias clorana	Weiden-Kahneulchen	Cream-bordered Green Pea	Insekt	357834
 Lasius niger	Schwarze Wegameise	Black Garden Ant	Insekt	55213			Siyah Bahçe Karıncası
-Solanum parishii		Parish's nightshade	Pflanze	56116
+Solanum parishii		Parish's nightshade	Pflanze	56116	Gattung mit giftigen Arten	genus includes poisonous species
 Salix laevigata		red willow	Pflanze	58319
 Syngrapha rectangula	Syngrapha rectangula demaculata	Salt-and-pepper Looper Moth	Insekt	232156
 Cycloneda emarginata			Insekt	481777
@@ -17055,7 +17055,7 @@ Calochortus tiburonensis		Tiburon mariposa lily	Pflanze	57392
 Vallesia glabra		Pearlberry	Pflanze	62894
 Acacia redolens		vanilla-scented wattle	Pflanze	75254					p
 Patersonia occidentalis		Purple Flag	Pflanze	145396
-Solanum houstonii		Sierra Madre nightshade	Pflanze	280942
+Solanum houstonii		Sierra Madre nightshade	Pflanze	280942	Gattung mit giftigen Arten	genus includes poisonous species
 Sidneya tenuifolia		Skeletonleaf Goldeneye	Pflanze	828844
 Leotia viscosa		Chicken Lips	Pilz	348808
 Arcinella cornuta		Spiny Jewel Box	Weichtier	208860
@@ -17291,7 +17291,7 @@ Camponotus intrepidus		Giant Sugar Ant	Insekt	423541
 Aulacorhynchus albivitta	Weisskehlarassari	Southern Emerald-Toucanet	Vogel	558484			And tukaneti
 Lycopodium lagopus	Einähriger Keulenbärlapp	arctic stag's-horn clubmoss	Pflanze	82390
 Casuarina cunninghamiana		River sheoak	Pflanze	160233			Cunningham Demir Ağacı
-Morchella importuna		Landscaping Black Morel	Pilz	487375
+Morchella importuna		Landscaping Black Morel	Pilz	487375	Roh giftig	poisonous when raw
 Billardiera fusiformis		Australian Bluebell	Pflanze	560124
 Hippodamia quinquesignata		American Five-spotted Lady Beetle	Insekt	221380
 Nipponoserica peregrina			Insekt	321689
@@ -17508,7 +17508,7 @@ Peribatodes secundaria	Nadelholz-Rindenspanner	Feathered Beauty	Insekt	324190
 Dalopius marginatus	Gestreifter Forstschnellkäfer	margined click beetle	Insekt	174025
 Autographa pulchrina	Ziest-Silbereule	Beautiful Golden Υ	Insekt	460243
 Nephrotoma crocata	Gelbbindige Schnake		Insekt	464062
-Morchella snyderi		Natural Black Morel	Pilz	473933
+Morchella snyderi		Natural Black Morel	Pilz	473933	Roh giftig	poisonous when raw
 Aphelocoma insularis	Inselhäher	Island Scrub-Jay	Vogel	7845			Adalı çalı kargası
 Ficus ingens		red-leaved fig	Pflanze	340123
 Archidendron lucidum		Chinese apes-earring	Pflanze	427929
@@ -18187,7 +18187,7 @@ Kadenia dubia	Sumpf-Brenndolde	snow parsley	Pflanze	865871
 Eucalyptus polyanthemos		Silver Dollar Gum	Pflanze	58207
 Oedipoda germanica	Rotflügelige Ödlandschrecke	Red-winged Grasshopper	Insekt	448144
 Opuntia macrocentra		Black-spined Pricklypear	Pflanze	47895
-Nicotiana attenuata		Coyote Tobacco	Pflanze	59034
+Nicotiana attenuata		Coyote Tobacco	Pflanze	59034	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Carex crus-corvi		Ravenfoot Sedge	Pflanze	159924
 Cabera erythemaria		Yellow-dusted Cream Moth	Insekt	205194
 Spilosoma vagans		Wandering Tiger Moth	Insekt	209783
@@ -18494,7 +18494,7 @@ Pacificanthia rotundicollis		Rotund-collared Soldier Beetle	Insekt	455349
 Lachnolaimus maximus	Eber-Lippfisch	Hogfish	Fisch	49432
 Plecotus auritus	Braunes Langohr	Brown Long-eared Bat	Säugetier	40416			Kahverengi Uzun Kulaklı Yarasa
 Ctenium aromaticum		Toothache grass	Pflanze	131640
-Sambucus mexicana		Blue Elderberry	Pflanze	1203426
+Sambucus mexicana		Blue Elderberry	Pflanze	1203426	Beeren roh giftig	berries poisonous when raw
 Aulacophora nigripennis			Insekt	348672
 Coelophora saucia			Insekt	705039
 Asemosyrphus mexicanus		Southern Sickleleg	Insekt	1144252
@@ -18819,7 +18819,7 @@ Canis lupaster	Wolfschakal	African Wolf	Säugetier	825289			Afrika Kurdu
 Gowidon longirostris	Langnasenagame	Long-nosed Dragon	Reptil	539757
 Araneus cavaticus		Barn Orbweaver	Spinnentier	143959
 Nerita picea		Hawaiian Black Nerite	Weichtier	143947
-Solanum nitidibaccatum		green nightshade	Pflanze	406080
+Solanum nitidibaccatum		green nightshade	Pflanze	406080	Gattung mit giftigen Arten	genus includes poisonous species
 Amanita caesarea	Kaiserling	Caesar's mushroom	Pilz	204588	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species	İmparator mantarı
 Clytra quadripunctata	Vierpunkt-Ameisenblattkäfer	Four Spotted Leaf Beetle	Insekt	466055
 Aeginetia indica		Indian Broomrape	Pflanze	84830
@@ -19090,7 +19090,7 @@ Osmanthus heterophyllus		holly olive	Pflanze	404400			Osmantus
 Gluvia dorsalis		Iberian Solifugid	Spinnentier	466946
 Quercus incana		bluejack oak	Pflanze	125847					p
 Stemodia verticillata		Whorled Twintip	Pflanze	282976
-Sambucus gaudichaudiana		White Elderberry	Pflanze	538228
+Sambucus gaudichaudiana		White Elderberry	Pflanze	538228	Beeren roh giftig	berries poisonous when raw
 Boana punctata	Tupfenlaubfrosch	Polka-dot Tree Frog	Amphibie	555145
 Trachycardium egmontianum		Florida Prickly Cockle	Weichtier	232770
 Sargocentron caudimaculatum	Silberfleck-Husarenfisch	Tailspot Squirrelfish	Fisch	53573
@@ -20069,7 +20069,7 @@ Elymus glaucus		blue wild rye	Pflanze	52791
 Gunnera insignis	Mammutblatt	poor man's umbrella	Pflanze	154855
 Abutilon incanum		pelotazo	Pflanze	157843
 Hypochaeris chillensis		Brazilian Cat's-ear	Pflanze	336585
-Solanum lyratum		lyreleaf nightshade	Pflanze	367802
+Solanum lyratum		lyreleaf nightshade	Pflanze	367802	Gattung mit giftigen Arten	genus includes poisonous species
 Pterostylis grandiflora		cobra greenhood	Pflanze	370788
 Tiedemannia filiformis		Water Cowbane	Pflanze	482408
 Sinodendron rugosum		Rugose Stag Beetle	Insekt	321486
@@ -20468,7 +20468,7 @@ Gladiolus imbricatus	Wiesen-Siegwurz	Turkish Marsh Gladiolus	Pflanze	465207
 Odontotarsus purpureolineatus	Harlekinwanze	Large purple streaked shieldbug	Insekt	371562
 Pectocarya recurvata		Arched-nut Pectocarya	Pflanze	78366
 Boronia pinnata		Pink Boronia	Pflanze	83391
-Nicotiana longiflora		long-flower tobacco	Pflanze	165704
+Nicotiana longiflora		long-flower tobacco	Pflanze	165704	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Quercus hemisphaerica		Sand Laurel Oak	Pflanze	167652					p
 Eupatorium pubescens		roundleaf thoroughwort	Pflanze	204184
 Helastia cinerearia			Insekt	390322
@@ -20676,7 +20676,7 @@ Itame vincularia			Insekt	319207
 Aplos simplex	Amerikanische Käferzikade		Insekt	750918
 Passiflora ciliata		fringed passionflower	Pflanze	166205
 Xyris caroliniana		Carolina Yellow-eyed Grass	Pflanze	170358
-Solanum virginianum	Thai-Aubergine	Surattense Nightshade	Pflanze	339965					f
+Solanum virginianum	Thai-Aubergine	Surattense Nightshade	Pflanze	339965	Gattung mit giftigen Arten	genus includes poisonous species			f
 Piper hederaceum		Australian Pepper Vine	Pflanze	369561
 Eurocephalus anguitimens	Weissscheitelwürger	Southern White-crowned Shrike	Vogel	12060
 Chlidonias albostriatus	Graubauchseeschwalbe	Black-fronted Tern	Vogel	144538			Maori bıyıklı sumrusu
@@ -20803,7 +20803,7 @@ Incilius mazatlanensis		Sinaloa toad	Amphibie	65847
 Trochosa sepulchralis			Spinnentier	466725
 Anteaeolidiella chromosoma		Colorful Aeolid	Weichtier	533048
 Paraplesiops meleagris		Southern Blue Devil	Fisch	513495
-Solanum triflorum	Dreiblütiger Nachtschatten	Cutleaf Nightshade	Pflanze	79144
+Solanum triflorum	Dreiblütiger Nachtschatten	Cutleaf Nightshade	Pflanze	79144	Gattung mit giftigen Arten	genus includes poisonous species
 Staphylinus erythropterus			Insekt	231469
 Perna perna		Brown Mussel	Weichtier	199357
 Comarostaphylis diversifolia		summer holly	Pflanze	76423
@@ -20980,7 +20980,7 @@ Syssphinx bicolor		Honey Locust Moth	Insekt	81588
 Ligyrus gibbosus		Carrot Beetle	Insekt	1430438
 Irpex rosettiformis		poretooth rosette	Pilz	1412045
 Anolis allisoni	Allisons Anolis	Allison's Anole	Reptil	36570
-Solanum bonariense			Pflanze	431626
+Solanum bonariense			Pflanze	431626	Gattung mit giftigen Arten	genus includes poisonous species
 Horistus orientalis			Insekt	327182
 Corythucha marmorata		Chrysanthemum Lace Bug	Insekt	320845
 Cladophora columbiana		Green pin-cushion alga	Pflanze	117775
@@ -21165,7 +21165,7 @@ Flavocetraria cucullata	Kapuzenflechte	Curled snow lichen	Pilz	220110
 Cercotrichas galactotes	Heckensänger	Rufous-tailed Scrub-Robin	Vogel	145026			Pas renkli çalı kızılgerdanı
 Vaccinium fuscatum		Black Highbush Blueberry	Pflanze	52739
 Phacelia brachyloba		Shortlobe Phacelia	Pflanze	58922
-Nicotiana repanda		Fiddleleaf Tobacco	Pflanze	165706
+Nicotiana repanda		Fiddleleaf Tobacco	Pflanze	165706	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Tmesipteris elongata			Pflanze	197040
 Ammocharis coranica		Ground lily	Pflanze	338772
 Ehrharta diplax		bush rice grass	Pflanze	401610
@@ -21339,7 +21339,7 @@ Hedone praeceps			Insekt	1553172
 Strix nigrolineata	Bindenhalskauz	Black-and-white Owl	Vogel	20392
 Ceyx rufidorsa	Rotrückenfischer	Rufous-backed Dwarf Kingfisher	Vogel	72646			Kızılca Küçük Yalıçapkını
 Noturus gyrinus		Tadpole Madtom	Fisch	58649
-Armillaria borealis	Nordischer Hallimasch	northern honey fungus	Pilz	350121
+Armillaria borealis	Nordischer Hallimasch	northern honey fungus	Pilz	350121	Roh giftig	poisonous when raw
 Eudromias morinellus	Mornellregenpfeifer	Eurasian Dotterel	Vogel	4788			Dağ cılıbıtı
 Psammodromus edwarsianus	Ostiberischer Sandläufer	East Iberian Psammodromus	Reptil	493904
 Haematopota pluvialis	Regenbremse	Notch-horned Cleg	Insekt	130395
@@ -21607,7 +21607,7 @@ Alaus melanops		Western Eyed Click Beetle	Insekt	193888
 Camponotus festinatus			Insekt	266021
 Ypthima asterope		Common Three-ring	Insekt	347592			Karagöz
 Anthia sexguttata		Six-spot ground beetle	Insekt	349056
-Morchella angusticeps			Pilz	133686			Siyah Kuzu Mantarı
+Morchella angusticeps			Pilz	133686	Roh giftig	poisonous when raw	Siyah Kuzu Mantarı
 Tigrisoma fasciatum	Streifenreiher	Fasciated Tiger-Heron	Vogel	5050
 Heterophasia capistrata	Schwarzkappentimalie	Rufous Sibia	Vogel	15101
 Trimerodytes percarinatus	Olivfarbene Kielrückennatter	Mountain Water Snake	Reptil	1119882
@@ -21878,7 +21878,7 @@ Marpesia berania		Orange Daggerwing	Insekt	488659
 Pteropus scapulatus	Kleiner Roter Flughund	Little Red Flying-fox	Säugetier	40908
 Galium intermedium	Glattes Labkraut		Pflanze	906993
 Arceuthobium campylopodum		Western Dwarf-Mistletoe	Pflanze	55422
-Nicotiana quadrivalvis		Indian tobacco	Pflanze	58336
+Nicotiana quadrivalvis		Indian tobacco	Pflanze	58336	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Buddleja sessiliflora		Rio Grande Butterfly-bush	Pflanze	159591
 Hypoxis decumbens		coquí	Pflanze	283656
 Lyperanthus suaveolens		brown beaks	Pflanze	353959
@@ -21914,7 +21914,7 @@ Trillium foetidissimum		Mississippi River wakerobin	Pflanze	169988
 Sonneratia alba		Apple Mangrove	Pflanze	196661
 Hibbertia aspera		Rough Guinea Flower	Pflanze	323883
 Coprosma rugosa		needle-leaved mountain coprosma	Pflanze	366664
-Solanum pinnatum			Pflanze	717036
+Solanum pinnatum			Pflanze	717036	Gattung mit giftigen Arten	genus includes poisonous species
 Niphonyx segregata		Hops Angleshade	Insekt	326184
 Tangara desmaresti	Orangebrusttangare	Brassy-breasted Tanager	Vogel	9591			Turuncu göğüslü tangara
 Acrocephalus stentoreus	Stentorrohrsänger	Clamorous Reed Warbler	Vogel	116806			Nil kamışçını
@@ -23045,7 +23045,7 @@ Anisacanthus quadrifidus		Flame acanthus	Pflanze	158386
 Pterostylis vittata		Banded Greenhood	Pflanze	416800
 Phylica ericoides		Heath Hardleaf	Pflanze	470408
 Broussonetia monoica		dwarf paper mulberry	Pflanze	704130					p
-Solanum granulosoleprosum			Pflanze	846973			Solanum granuloso-leprosum
+Solanum granulosoleprosum			Pflanze	846973	Gattung mit giftigen Arten	genus includes poisonous species	Solanum granuloso-leprosum
 Grevillea mucronulata		Green Spider Flower	Pflanze	892451
 Actias sinensis		South China Moon Moth	Insekt	68367
 Plectorhyncha lanceolata	Strichelhonigfresser	Striped Honeyeater	Vogel	12657
@@ -23076,7 +23076,7 @@ Stephanitis takeyai	Andromeda-Netzwanze	Andromeda Lace Bug	Insekt	469978
 Helianthus microcephalus		Small Woodland Sunflower	Pflanze	118770					p
 Phlox maculata	Gefleckter Phlox	wild sweetwilliam	Pflanze	166708
 Thymophylla acerosa		pricklyleaf dogweed	Pflanze	169745
-Solanum tomentosum		Common Snake-apple	Pflanze	472816
+Solanum tomentosum		Common Snake-apple	Pflanze	472816	Gattung mit giftigen Arten	genus includes poisonous species
 Lasianthus verticillatus			Pflanze	578172
 Rhododendron aureum		yellow-flowered rosebay	Pflanze	732942	Gattung mit giftigen Arten	genus includes poisonous species
 Phaon iridipennis		Glistening Demoiselle	Insekt	109237
@@ -23335,7 +23335,7 @@ Apantesis williamsii		Williams' Tiger Moth	Insekt	606578
 Progne elegans	Blauschwalbe	Southern Martin	Vogel	11866			Güneyli mor kırlangıç
 Urva urva	Krabbenmanguste	Crab-eating Mongoose	Säugetier	925966
 Plantago cornuti			Pflanze	899121					p
-Solandra maxima		golden chalice vine	Pflanze	124349			Altın Kadeh Sarmaşığı
+Solandra maxima		golden chalice vine	Pflanze	124349	stark giftig	highly poisonous	Altın Kadeh Sarmaşığı
 Sticta limbata		Powdered Moon Lichen	Pilz	117888
 Lacerta strigata	Kaukasische Smaragdeidechse	Caspian Green Lizard	Reptil	35870			Çizgili Kertenkele
 Euphyia unangulata	Einzahn-Winkelspanner	Sharp-angled Carpet	Insekt	120272
@@ -23412,7 +23412,7 @@ Leptarctia californiae		California Tiger Moth	Insekt	209782
 Atrytone arogos		Arogos Skipper	Insekt	214593
 Glyphodes sibillalis		Mulberry Leaftier	Insekt	324816
 Parmelia squarrosa		Bottlebrush Shield Lichen	Pilz	125728
-Gymnopilus aurantiophyllus			Pilz	540875
+Gymnopilus aurantiophyllus			Pilz	540875	Gattung mit giftigen Arten	genus includes poisonous species
 Serradigitus gertschi		Sawfinger Scorpion	Spinnentier	120849
 Acanthodoris hudsoni		Hudson's Horned Dorid	Weichtier	48447
 Scrophularia peregrina	Nesselblättrige Braunwurz	Nettle-leaved Figwort	Pflanze	79013			Sahilsıracası
@@ -23618,7 +23618,7 @@ Celotes nessus		Common Streaky-Skipper	Insekt	174535
 Erythroneura tricincta		Three-banded Leafhopper	Insekt	219555
 Hypagyrtis esther		Esther Moth	Insekt	221961
 Molorchus bimaculatus		Bimaculate Longhorn Beetle	Insekt	225199
-Gymnopilus allantopus			Pilz	379817
+Gymnopilus allantopus			Pilz	379817	Gattung mit giftigen Arten	genus includes poisonous species
 Pachyramphus cinnamomeus	Zimtbekarde	Cinnamon Becard	Vogel	8690
 Apaloderma narina	Narinatrogon	Narina Trogon	Vogel	20836			Narina Trogonu
 Axis porcinus	Schweinshirsch	Indochinese Hog Deer	Säugetier	42165			Domuz geyiği
@@ -23819,7 +23819,7 @@ Calumma parsonii	Parsons Chamäleon	Parson's Chameleon	Reptil	32892
 Iris planifolia			Pflanze	212157
 Convolvulus lineatus	Gestrichelte Winde	Narrow-leaved Bindweed	Pflanze	522148			Top Yayılgan
 Hieracium virosum		Toxic hawkweed	Pflanze	861945
-Solanum bahamense		Bahama Nightshade	Pflanze	169051
+Solanum bahamense		Bahama Nightshade	Pflanze	169051	Gattung mit giftigen Arten	genus includes poisonous species
 Secamone alpini		Monkey Rope	Pflanze	593968
 Rhynchophorus cruentatus		Palmetto Weevil	Insekt	130352
 Pseudopachybrachius basalis		Pale-spotted Seed Bug	Insekt	296377
@@ -24088,7 +24088,7 @@ Theretra alecto		Levant Hawkmoth	Insekt	319505			Levant Atmaca Güvesi
 Calochortus fimbriatus		Late-blooming Mariposa Lily	Pflanze	64429
 Lobelia excelsa		Devil's Tobacco	Pflanze	358073
 Lobelia polyphylla			Pflanze	533503
-Solanum lichtensteinii		Thorn Bitter Apple	Pflanze	594577
+Solanum lichtensteinii		Thorn Bitter Apple	Pflanze	594577	Gattung mit giftigen Arten	genus includes poisonous species
 Schisandra arisanensis			Pflanze	705991
 Melasphaerula graminea		Fairybells	Pflanze	734969
 Leptorhynchos tenuifolius		Wiry Buttons	Pflanze	893946
@@ -24171,7 +24171,7 @@ Clematis formosana			Pflanze	705658
 Heliotropium hartwegianum			Pflanze	1636207
 Crambodes talidiformis		Verbena Moth	Insekt	217671
 Xylotrechus undulatus		Spruce Zebra Beetle	Insekt	233866
-Morchella diminutiva		Tulip Morel	Pilz	127217
+Morchella diminutiva		Tulip Morel	Pilz	127217	Roh giftig	poisonous when raw
 Selaginella helvetica	Schweizer Moosfarn	Swiss Spikemoss	Pflanze	448157
 Aubrieta deltoidea	Griechisches Blaukissen	purple rock cress	Pflanze	75721			Köşeliobrizya
 Myrmeleon formicarius	Gemeine Ameisenjungfer		Insekt	154671			Karınca Aslanı
@@ -24764,7 +24764,7 @@ Arachnura higginsi		Scorpion-tailed Spider	Spinnentier	202200
 Dolabrifera brazieri			Weichtier	388714
 Ononis minutissima		tiny restharrow	Pflanze	451458
 Philonotis fontana	Gemeines Quellmoos	Fountain Apple-moss	Pflanze	133809
-Morchella tridentina		Mountain Blond Morel	Pilz	500004
+Morchella tridentina		Mountain Blond Morel	Pilz	500004	Roh giftig	poisonous when raw
 Dicranocephalus albipes	Glatte Wolfsmilchwanze		Insekt	469973
 Mullus barbatus	Rotbarbe	Red Mullet	Fisch	118618			Barbunya
 Ruellia prostrata	Glocken-Ruellie	Prostrate Wild Petunia	Pflanze	168223
@@ -26120,7 +26120,7 @@ Taphrina alni	Erlen-Narrentasche	alder tongue gall	Pilz	192643
 Mycena corticola		Bark Mycena	Pilz	423924
 Paidia rica	Mauer-Flechtenbärchen		Insekt	554465
 Bembidion quadrimaculatum	Vierfleck-Ahlenläufer	Garden Bembidion Beetle	Insekt	130650
-Solanum lanceolatum		lanceleaf nightshade	Pflanze	79139
+Solanum lanceolatum		lanceleaf nightshade	Pflanze	79139	Gattung mit giftigen Arten	genus includes poisonous species
 Erigeron glabellus		Smooth fleabane	Pflanze	162477
 Stenandrium dulce		Sweet Shaggytuft	Pflanze	169349
 Monotoca elliptica		Tree Broom-heath	Pflanze	323213
@@ -26163,7 +26163,7 @@ Psaltoda harrisii		Yellowbelly	Insekt	208008
 Cynomya cadaverina		Shiny Blue Bottle Fly	Insekt	324335
 Crocanthes prasinopis			Insekt	502447
 Puccinia evadens		coyote brush rust	Pilz	123045
-Armillaria sinapina		Moptop Armillaria	Pilz	179238			Hardal Balmantarı
+Armillaria sinapina		Moptop Armillaria	Pilz	179238	Roh giftig	poisonous when raw	Hardal Balmantarı
 Russula cerolens		Pocket-stalked russula	Pilz	337492
 Dendrocygna arborea	Kubapfeifgans	West Indian Whistling-Duck	Vogel	6892
 Harpactes fasciatus	Malabartrogon	Malabar Trogon	Vogel	20800
@@ -26383,7 +26383,7 @@ Lycium cooperi		Peach Thorn	Pflanze	77905
 Selaginella hansenii		Hansen's Spikemoss	Pflanze	79037
 Dichanthelium oligosanthes		Heller's Rosette Grass	Pflanze	161798
 Echinocereus polyacanthus			Pflanze	162184
-Solanum donianum		mullein nightshade	Pflanze	169061
+Solanum donianum		mullein nightshade	Pflanze	169061	Gattung mit giftigen Arten	genus includes poisonous species
 Ledebouria marginata		tough-leaved African hyacinth	Pflanze	437591
 Patrinia rupestris			Pflanze	601634
 Heliophorus sena		Sorrel Sapphire	Insekt	125569
@@ -26713,7 +26713,7 @@ Hylotelephium anacampseros	Rundblättrige Fetthenne	Love-restoring Stonecrop	Pfl
 Mesotriton apuanus	Italienischer Bergmolch	Italian Alpine Newt	Amphibie	1711772
 Drosophila immigrans		Immigrant fruit fly	Insekt	329845
 Barbus barbus	Barbe	Common Barbel	Fisch	95147			Bayağı bıyıklı balık
-Solanum palinacanthum			Pflanze	84043
+Solanum palinacanthum			Pflanze	84043	Gattung mit giftigen Arten	genus includes poisonous species
 Quercus oblongifolia		Mexican blue oak	Pflanze	132076					p
 Palicourea rigida			Pflanze	336439
 Pseudoselago serrata		Mountain Puffbush	Pflanze	525266
@@ -26913,7 +26913,7 @@ Apamea lateritia	Ziegelrote Grasbüscheleule	Scarce Brindle	Insekt	362608
 Luisella babai		White Flabellina	Weichtier	605315
 Frasera parryi		Coahuila frasera	Pflanze	77163
 Neottia convallarioides		Broad-lipped Twayblade	Pflanze	131229
-Solanum nigrescens		Divine Nightshade	Pflanze	169076
+Solanum nigrescens		Divine Nightshade	Pflanze	169076	Gattung mit giftigen Arten	genus includes poisonous species
 Loasa triloba			Pflanze	636736
 Damburneya coriacea		Lancewood	Pflanze	1017133
 Papaipema baptisiae		Dogbane Stem Borer Moth	Insekt	82382
@@ -26966,7 +26966,7 @@ Acalypha arvensis		Field Copperleaf	Pflanze	157888
 Houstonia wrightii		pygmy bluet	Pflanze	163846
 Pithecellobium unguis-cati		Catclaw Blackbead	Pflanze	166922
 Coryphantha robustispina		Long-tubercled Cory Cactus	Pflanze	190941
-Solanum ferrugineum			Pflanze	290695
+Solanum ferrugineum			Pflanze	290695	Gattung mit giftigen Arten	genus includes poisonous species
 Ribes magellanicum		Patagonian wild currant	Pflanze	465229
 Darwinia citriodora		lemon-scented darwinia	Pflanze	468806
 Kalanchoe densiflora			Pflanze	779322
@@ -27302,7 +27302,7 @@ Ernodea littoralis		Beach-creeper	Pflanze	133299
 Asclepias obovata		pineland milkweed	Pflanze	158752
 Carex glaucescens		Southern Waxy Sedge	Pflanze	159962
 Salvia urticifolia		Nettleleaf Sage	Pflanze	168401
-Solanum glaucophyllum		waxy-leaved nightshade	Pflanze	169064
+Solanum glaucophyllum		waxy-leaved nightshade	Pflanze	169064	Gattung mit giftigen Arten	genus includes poisonous species
 Justicia aurea		Yellow Jacobinia	Pflanze	290915
 Pouzolzia sanguinea			Pflanze	747499
 Archonias brassolis		cattleheart white	Insekt	148609
@@ -27903,7 +27903,7 @@ Marumba sperchius			Insekt	356273
 Acoloithus falsarius		Clemens' False Skeletonizer	Insekt	417078
 Eusilpha japonica			Insekt	503861
 Metochus abbreviatus			Insekt	559614
-Gymnopilus ferruginosus			Pilz	382512
+Gymnopilus ferruginosus			Pilz	382512	Gattung mit giftigen Arten	genus includes poisonous species
 Cypseloides niger	Schwarzsegler	Black Swift	Vogel	6667
 Thamnophis butleri	Butlers Strumpfbandnatter	Butler's Garter Snake	Reptil	28423
 Spondylus varius		Giant thorny oyster	Weichtier	123461
@@ -28028,7 +28028,7 @@ Lachenalia unifolia		Banded Viooltjie	Pflanze	119488
 Hovea elliptica		Tree Hovea	Pflanze	145522
 Eriogonum multiflorum		Heart-Sepal Wild Buckwheat	Pflanze	162637
 Senecio bigelovii		Nodding Ragwort	Pflanze	168808	Gattung mit giftigen Arten	genus includes poisonous species
-Solanum lasiophyllum		flannel bush	Pflanze	431629
+Solanum lasiophyllum		flannel bush	Pflanze	431629	Gattung mit giftigen Arten	genus includes poisonous species
 Ruellia cordata		Veld Violet	Pflanze	593381
 Catocala nebulosa		Clouded Underwing	Insekt	216302
 Labidus coecus			Insekt	301024
@@ -28083,7 +28083,7 @@ Hypselodoris imperialis		Imperial Nudibranch	Weichtier	480122
 Dactyloptena orientalis	Helm-Flughahn	Oriental Flying Gurnard	Fisch	51376
 Labrichthys unilineatus		Tubelip Wrasse	Fisch	103891
 Dunckerocampus dactyliophorus	Gebänderte Seenadel	Banded Pipefish	Fisch	471303
-Solanum sarrachoides	Saracho-Nachtschatten	Hairy Nightshade	Pflanze	120519
+Solanum sarrachoides	Saracho-Nachtschatten	Hairy Nightshade	Pflanze	120519	Gattung mit giftigen Arten	genus includes poisonous species
 Muehlenbeckia sagittifolia		Maidenhair Vine	Pflanze	431346
 Placynthium nigrum	Schwarze Schuppenflechte	Blackthread Lichen	Pilz	228248
 Pleopsidium flavum		gold cobblestone lichen	Pilz	154250
@@ -28896,7 +28896,7 @@ Thymallus arcticus		Arctic Grayling	Fisch	51361
 Stethojulis interrupta		Cutribbon Wrasse	Fisch	113203
 Leccinum holopus	Moor-Birkenpilz	Ghost Bolete	Pilz	363587
 Euphorbia lactea		Mottled Spurge	Pflanze	62934	Gattung mit giftigen Arten	genus includes poisonous species	Şamdan Kaktüsü		c
-Nicotiana acuminata		manyflower tobacco	Pflanze	71153
+Nicotiana acuminata		manyflower tobacco	Pflanze	71153	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Artemisia suksdorfii		coastal mugwort	Pflanze	75597					p
 Carex muehlenbergii		Muhlenberg's Sedge	Pflanze	160030
 Carya aquatica	Wasser-Hickory	water hickory	Pflanze	160163
@@ -29316,7 +29316,7 @@ Microtis parviflora		slender onion-orchid	Pflanze	403938
 Clerodendrum tomentosum		Downy Chance	Pflanze	417768
 Eucalyptus leptophylla		Slender-leaf Mallee	Pflanze	485210
 Dischisma ciliatum		Fringe Falseslugwort	Pflanze	567793
-Solanum rubetorum			Pflanze	594584
+Solanum rubetorum			Pflanze	594584	Gattung mit giftigen Arten	genus includes poisonous species
 Teucrium trifidum		Fever Woodsage	Pflanze	595293
 Zonocerus variegatus		Variegated grasshopper	Insekt	132427
 Doxocopa cyane		Cyan Emperor	Insekt	258026
@@ -29987,7 +29987,7 @@ Tettigettalna argentata	Silbrige Zikade		Insekt	894951
 Rhynchites auratus	Goldgrüner Kirschfruchtstecher	Abberton Weevil	Insekt	508084
 Stimulopalpus japonicus		Japanese Barklouse	Insekt	366868
 Chamaecrista mimosoides		Fishbone cassia	Pflanze	53263
-Solanum marginatum		white-margined nightshade	Pflanze	79140
+Solanum marginatum		white-margined nightshade	Pflanze	79140	Gattung mit giftigen Arten	genus includes poisonous species
 Berkheya rigida		Weed African Thistle	Pflanze	482821
 Rubia cordifolia		Indian Madder	Pflanze	500587
 Albuca virens		Green Tamarak	Pflanze	568490
@@ -30607,7 +30607,7 @@ Dessonornis humeralis	Weisskehlrötel	White-throated Robin-Chat	Vogel	1585917
 Chelidonura amoena		Lovely Headshield Slug	Weichtier	199475
 Saccostrea cuccullata		Hooded oyster	Weichtier	482639
 Verbena pulchella		moss verbena	Pflanze	79492			Yayılıcı Mine
-Gymnopilus dilepis	Purpur-Flämmling	magenta rustgill	Pilz	382511
+Gymnopilus dilepis	Purpur-Flämmling	magenta rustgill	Pilz	382511	Gattung mit giftigen Arten	genus includes poisonous species
 Podarcis lilfordi	Balearen-Eidechse	Lilford's Wall Lizard	Reptil	35637
 Xerotyphlops vermicularis	Blödauge	Eurasian Blind Snake	Reptil	514727			Kör Yılan
 Hydria cervinalis	Grosser Berberitzenspanner	Scarce Tissue	Insekt	1454153
@@ -30618,7 +30618,7 @@ Dermestes frischii	Dornloser Speckkäfer	Fringed Larder Beetle	Insekt	131065
 Serranus hepatus	Beutelbarsch	Brown Comber	Fisch	118673			Benekli Hani
 Carmichaelia petriei		Desert Broom	Pflanze	52110
 Cirsium ochrocentrum		yellowspine thistle	Pflanze	76353
-Solanum stramoniifolium		coconilla	Pflanze	135252
+Solanum stramoniifolium		coconilla	Pflanze	135252	Gattung mit giftigen Arten	genus includes poisonous species
 Hyptis capitata		false ironwort	Pflanze	164021
 Senecio niveoaureus			Pflanze	509468	Gattung mit giftigen Arten	genus includes poisonous species
 Quercus stenophylloides		Alishan Oak	Pflanze	569455					p
@@ -31057,7 +31057,7 @@ Opisthoncus sexmaculatus			Spinnentier	816336
 Sebastiscus marmoratus		False Kelpfish	Fisch	362029
 Valeriana alliariifolia			Pflanze	710076			Pisot
 Plantago maxima			Pflanze	836948					p
-Nicotiana sylvestris		Woodland Tobacco	Pflanze	78221
+Nicotiana sylvestris		Woodland Tobacco	Pflanze	78221	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Sophora alopecuroides			Pflanze	856778			Acı Meyan
 Choreutis pariana	Apfelbaum-Spreizflügelfalter	Apple Leaf Skeletonizer Moth	Insekt	203337
 Penstemon gormanii		Gorman's Beardtongue	Pflanze	166371
@@ -31128,7 +31128,7 @@ Centaurea cheiranthifolia			Pflanze	971698			Zarifeotu Yapraklı Peygamber Çiç
 Polygonum equisetiforme	Schachtelhalm-Knöterich	Horsetail Knotgrass	Pflanze	469968			Urganotu
 Deutzia crenata			Pflanze	337821
 Trifolium clypeatum	Schild-Klee	Shield Clover	Pflanze	492107			Dişlek Üçgül
-Leucocoprinus barssii	Wurzelnder Egerlingsschirmling	smoky dapperling	Pilz	1640286
+Leucocoprinus barssii	Wurzelnder Egerlingsschirmling	smoky dapperling	Pilz	1640286	Gattung mit giftigen Arten	genus includes poisonous species
 Chrysochus asclepiadeus	Blauer Schwalbenwurzkäfer		Insekt	714743
 Auchmis detersa	Berberitzeneule		Insekt	552279
 Lupinus westianus		Gulf Coast Lupine	Pflanze	138903
@@ -31446,7 +31446,7 @@ Thysanolaena latifolia		Nepalese Broom Grass	Pflanze	344244
 Legnephora moorei		Big-Leaf Vine	Pflanze	369576
 Babiana tubiflora		Strandveld Trumpet Bobbejaantjie	Pflanze	580930
 Eragrostis gummiflua		Gum grass	Pflanze	584550
-Solanum guineense		Dune Nightshade	Pflanze	594576
+Solanum guineense		Dune Nightshade	Pflanze	594576	Gattung mit giftigen Arten	genus includes poisonous species
 Lindera communis			Pflanze	633679
 Pteridium revolutum		South Asian bracken	Pflanze	707070
 Paraboea swinhoei			Pflanze	736890
@@ -32577,7 +32577,7 @@ Acronychia pedunculata		Indian Aspen	Pflanze	556222
 Indigofera glomerata		Showy Indigo	Pflanze	568647
 Acacia hubbardiana		yellow prickly moses	Pflanze	765629					p
 Zephyranthes bagnoldii			Pflanze	1264606
-Solanum lithophilum		velvet potato bush	Pflanze	1458641
+Solanum lithophilum		velvet potato bush	Pflanze	1458641	Gattung mit giftigen Arten	genus includes poisonous species
 Copris fricator		Frigid Dung Beetle	Insekt	129538
 Colotis ione		Bushveld Purple Tip	Insekt	149326
 Clastoptera achatina		Pecan spittlebug	Insekt	202619
@@ -32705,7 +32705,7 @@ Tetrameles nudiflora		Shidam tree	Pflanze	130531
 Jasminum sambac		Arabian Jasmine	Pflanze	135425			Ful Yasemin
 Asclepias arenaria		sand milkweed	Pflanze	158732
 Leymus innovatus		Northwestern Wildrye	Pflanze	164675
-Solanum grayi			Pflanze	281740
+Solanum grayi			Pflanze	281740	Gattung mit giftigen Arten	genus includes poisonous species
 Hypolepis millefolium		Thousand Leaved Fern	Pflanze	402768
 Elegia capensis		Broom reed	Pflanze	410823
 Psychotria nuda			Pflanze	497623
@@ -32855,7 +32855,7 @@ Salix pyrifolia	Balsam-Weide	Balsam Willow	Pflanze	168353
 Cheiranthera linearis		finger flower	Pflanze	210433
 Plantago arborescens	Kanarischer Wegerich		Pflanze	467311					p
 Holoptelea integrifolia		Indian elm	Pflanze	553635
-Solanum nitidum			Pflanze	734893
+Solanum nitidum			Pflanze	734893	Gattung mit giftigen Arten	genus includes poisonous species
 Anemonastrum zephyrum		narcissus anemone	Pflanze	881552
 Filodes fulvidorsalis			Insekt	121909
 Crocidolomia pavonana		Cabbage Cluster Caterpillar	Insekt	124587
@@ -32963,7 +32963,7 @@ Passiflora miniata			Pflanze	516936
 Lactuca inermis		African Lettuce	Pflanze	574171
 Heliophila juncea		Stock Sunspurge	Pflanze	587105
 Phylica cephalantha		Top Hardleaf	Pflanze	591978
-Solanum giganteum		giant bitter-apple	Pflanze	594574
+Solanum giganteum		giant bitter-apple	Pflanze	594574	Gattung mit giftigen Arten	genus includes poisonous species
 Barthea barthei		South China Barthea	Pflanze	707106
 Proustia pyrifolia			Pflanze	716497
 Conservula anodonta		Sharp Angle Shades	Insekt	124167
@@ -32992,7 +32992,7 @@ Lucilia illustris		Illustrious Greenbottle Fly	Insekt	494868
 Asclepias michauxii		Michaux's milkweed	Pflanze	158750
 Morella caroliniensis		southern bayberry	Pflanze	165525
 Forchhammeria watsonii		Lollipop Tree	Pflanze	284753
-Solanum violaceum		Indian Nightshade	Pflanze	343775
+Solanum violaceum		Indian Nightshade	Pflanze	343775	Gattung mit giftigen Arten	genus includes poisonous species
 Callicarpa japonica		Japanese Beautyberry	Pflanze	371978
 Monochaetum myrtoideum			Pflanze	538474
 Antidesma japonicum		Dense-flowered China Laurel	Pflanze	556896
@@ -34487,7 +34487,7 @@ Sophora cassioides		pelu	Pflanze	406094
 Vriesea incurvata			Pflanze	545101
 Lampranthus spiniformis		Renoster Brightfig	Pflanze	588638
 Ventilago elegans			Pflanze	774385
-Solanum amygdalifolium			Pflanze	859285
+Solanum amygdalifolium			Pflanze	859285	Gattung mit giftigen Arten	genus includes poisonous species
 Miconia tococa			Pflanze	1362190
 Brodiaea rosea		Indian Valley Brodiaea	Pflanze	1426019
 Quadrus cerialis		Common Blue-Skipper	Insekt	148604
@@ -34919,7 +34919,7 @@ Calligrapha bidenticola		Bidentate Leaf Beetle	Insekt	215737
 Conocephalus nigropleurum		Black-sided Meadow Katydid	Insekt	217501
 Myosides seriehispidus		Hair-banded Broad-nosed Weevil	Insekt	455951
 Enteles vigorsii			Insekt	894803
-Gymnopilus subspectabilis			Pilz	350934
+Gymnopilus subspectabilis			Pilz	350934	Gattung mit giftigen Arten	genus includes poisonous species
 Coracina macei	Maskenraupenfänger	Indian Cuckooshrike	Vogel	7957
 Hypsipetes ganeesa	Indischer Rotschnabelbülbül	Square-tailed Bulbul	Vogel	144909			Gat kurşuni arapbülbülü
 Treron affinis	Graustirnpompadourtaube	Gray-fronted Green-Pigeon	Vogel	201048			Hint yeşil güvercini
@@ -35746,7 +35746,7 @@ Scutellaria angustifolia		Narrowleaf Skullcap	Pflanze	168704
 Triodanis coloradoensis		Colorado Venus' Looking-glass	Pflanze	170007
 Zilla spinosa		Spiny Zilla	Pflanze	202552
 Roldana barba-johannis			Pflanze	279747
-Solanum lycocarpum		wolf-apple	Pflanze	347865
+Solanum lycocarpum		wolf-apple	Pflanze	347865	Gattung mit giftigen Arten	genus includes poisonous species
 Astragalus sinicus		Chinese Milkvetch	Pflanze	355813
 Nemesia floribunda		Common Lionface	Pflanze	404102
 Pterostylis patens		Spreading Greenhood	Pflanze	405436
@@ -36483,7 +36483,7 @@ Thamnophis pulchrilatus	Gelbhals-Strumpfbandnatter	Yellow-throated Garter Snake	
 Plethodon electromorphus		Northern Ravine Salamander	Amphibie	27176
 Barronopsis jeffersi			Spinnentier	214871
 Tamarix africana	Afrikanische Tamariske	African Tamarisk	Pflanze	56018			Afrika Ilgını
-Leucocoprinus ianthinus			Pilz	460351
+Leucocoprinus ianthinus			Pilz	460351	Gattung mit giftigen Arten	genus includes poisonous species
 Eucosma campoliliana		Marbled Bell	Insekt	527188
 Scolytus ratzeburgii	Grosser Birkensplintkäfer	Birch Bark Beetle	Insekt	1016185
 Pyrgus serratulae	Schwarzbrauner Würfel-Dickkopffalter	Olive Skipper	Insekt	357291			Zeytuni Zıpzıp
@@ -36791,7 +36791,7 @@ Brassicogethes aeneus	Rapsglanzkäfer	Common Pollen Beetle	Insekt	765642
 Erigeron elatior		tall fleabane	Pflanze	162467
 Flacourtia indica		governors-plum	Pflanze	163027
 Zanthoxylum rhoifolium		Tambataru	Pflanze	281420
-Solanum trilobatum			Pflanze	320543
+Solanum trilobatum			Pflanze	320543	Gattung mit giftigen Arten	genus includes poisonous species
 Dracophyllum latifolium		Neinei	Pflanze	401531
 Meryta sinclairii		Pukanui	Pflanze	403874
 Woodwardia japonica		Japanese Chain Fern	Pflanze	501651
@@ -36918,7 +36918,7 @@ Popplepsalta notialis		Southern Red-eyed Squeaker	Insekt	525673
 Byasa mencius			Insekt	784521
 Psyllobora confluens			Insekt	980667
 Xylocopa griswoldi			Insekt	1400900
-Armillaria limonea			Pilz	381275
+Armillaria limonea			Pilz	381275	Roh giftig	poisonous when raw
 Neogyromitra caroliniana		Big Red	Pilz	1613036
 Tilmatura dupontii	Blaukehl-Sternkolibri	Sparkling-tailed Hummingbird	Vogel	6460
 Rhynchotus rufescens	Pampahuhn	Red-winged Tinamou	Vogel	20695
@@ -36937,7 +36937,7 @@ Festuca bromoides	Trespen-Federschwingel	brome fescue	Pflanze	77136					p
 Thinopyrum obtusiflorum	Stumpfblütige Quecke	Tall Wheat Grass	Pflanze	1301269			Çayır Putası
 Alopecurus magellanicus		Alpine Foxtail	Pflanze	363723
 Macrolepiota rhodosperma	Grobscholliger Riesenschirmling		Pilz	1398096
-Morchella steppicola	Steppen-Morchel	Steppe Morel	Pilz	710294			Bozkır Kuzugöbeği Mantarı
+Morchella steppicola	Steppen-Morchel	Steppe Morel	Pilz	710294	Roh giftig	poisonous when raw	Bozkır Kuzugöbeği Mantarı
 Dichrostigma flavipes	Gelbfüssige Kamelhalsfliege		Insekt	491254
 Catocala puerpera			Insekt	497111
 Agonum muelleri	Gewöhnlicher Glanzflachläufer	Müller's Harp Ground Beetle	Insekt	212779
@@ -37710,7 +37710,7 @@ Chorizanthe procumbens		prostrate spineflower	Pflanze	76315
 Adenocarpus viscosus	Klebrige Drüsenfrucht		Pflanze	139803
 Pterostylis erecta		upright maroonhood	Pflanze	140425
 Oxytropis multiceps		Nuttall's Oxytrope	Pflanze	166020
-Solanum pimpinellifolium		currant tomato	Pflanze	169077
+Solanum pimpinellifolium		currant tomato	Pflanze	169077	Gattung mit giftigen Arten	genus includes poisonous species
 Trillium maculatum		spotted wakerobin	Pflanze	169993
 Maytenus ilicifolia			Pflanze	431288
 Orbea variegata	Ordensstern	Variegated Carrion-flower	Pflanze	431387			Leş Kaktüsü
@@ -38235,7 +38235,7 @@ Jacquemontia abutiloides		feltleaf clustervine	Pflanze	277800
 Piper marginatum		marigold pepper	Pflanze	285887
 Castela peninsularis			Pflanze	286370
 Voyria tenella		Puerto Rico ghostplant	Pflanze	291753
-Solanum retroflexum		Wonderberry	Pflanze	326781
+Solanum retroflexum		Wonderberry	Pflanze	326781	Gattung mit giftigen Arten	genus includes poisonous species
 Clausena anisata		samandua	Pflanze	342748
 Passiflora bogotensis			Pflanze	465063
 Meliosma squamulata			Pflanze	556015
@@ -38271,7 +38271,7 @@ Castilleja pruinosa		frosted paintbrush	Pflanze	76155
 Lomatium hallii		Hall's Biscuitroot	Pflanze	77809
 Indigofera caroliniana		Carolina Indigo	Pflanze	154584
 Cnidoscolus angustidens			Pflanze	160764
-Solanum pubigerum			Pflanze	208846
+Solanum pubigerum			Pflanze	208846	Gattung mit giftigen Arten	genus includes poisonous species
 Aphelandra aurantiaca		fiery spike	Pflanze	274139
 Musa balbisiana		sweet wild banana	Pflanze	292142					f
 Pultenaea petiolaris		Woolly Bush-pea	Pflanze	334804
@@ -38420,7 +38420,7 @@ Pleogyne australis		wiry grape	Pflanze	370489
 Dischidia nummularia		String of Nickels	Pflanze	372044
 Capparis decidua		karira	Pflanze	425141
 Morella parvifolia			Pflanze	537415
-Sambucus australis			Pflanze	544478
+Sambucus australis			Pflanze	544478	Beeren roh giftig	berries poisonous when raw
 Piptadenia gonoacantha			Pflanze	556961
 Agrionoptera longitudinalis			Insekt	93568
 Austroargiolestes calcaris		Powdered Flatwing	Insekt	94952
@@ -39859,7 +39859,7 @@ Elattostachys xylocarpa		White Tamarind	Pflanze	370475
 Polystichum wawranum			Pflanze	405178
 Torenia polygonoides		Malaya Eyebright	Pflanze	426849
 Pittosporum rubiginosum		Hairy Red Pittosporum	Pflanze	548194
-Solanum quadriloculatum		Australian wild tomato	Pflanze	551489
+Solanum quadriloculatum		Australian wild tomato	Pflanze	551489	Gattung mit giftigen Arten	genus includes poisonous species
 Gladiolus ecklonii		Sheath Glad	Pflanze	553365
 Frankenia chilensis			Pflanze	570501
 Anacampseros subnuda			Pflanze	579795
@@ -40941,7 +40941,7 @@ Helichrysum setosum		Sunny Everlasting	Pflanze	587022
 Leucadendron teretifolium		Strawberry Conebush	Pflanze	589096
 Passerina rigida		Beach Gonna	Pflanze	591431
 Aichryson villosum			Pflanze	702674
-Solanum paniculatum			Pflanze	707418
+Solanum paniculatum			Pflanze	707418	Gattung mit giftigen Arten	genus includes poisonous species
 Baccharis racemosa			Pflanze	874161
 Grevillea floribunda		seven dwarfs grevillea	Pflanze	889262
 Formica incerta		Uncertain Field Ant	Insekt	81745
@@ -40985,7 +40985,7 @@ Microporus nigrita	Schwarze Sand-Erdwanze		Insekt	704720
 Acalitus longisetosus			Spinnentier	902402
 Callionymus lyra	Leierfisch	Common Dragonet	Fisch	118717			Üzgün
 Bougainvillea spectabilis		beautiful bougainvillea	Pflanze	62949			Gelin Duvağı
-Nicotiana clevelandii		Cleveland's tobacco	Pflanze	78219
+Nicotiana clevelandii		Cleveland's tobacco	Pflanze	78219	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Mimosa tricephala		Cape Mimosa	Pflanze	274170
 Euphorbia xanti		Baja Spurge	Pflanze	275344	Gattung mit giftigen Arten	genus includes poisonous species			c
 Ipomoea conzattii			Pflanze	284861
@@ -41318,7 +41318,7 @@ Macrostylis villosa		Hairy Bigstyle	Pflanze	589541
 Vasconcellea chilensis		Chilean papaya	Pflanze	606080
 Oreopolus glacialis			Pflanze	624361
 Chromolaena hirsuta			Pflanze	878629
-Solanum esuriale		quena	Pflanze	884516
+Solanum esuriale		quena	Pflanze	884516	Gattung mit giftigen Arten	genus includes poisonous species
 Hydrangea fauriei			Pflanze	890506
 Neltuma chilensis		Chilean Mesquite	Pflanze	1493119
 Arthromacra aenea		Bronze Darkling Beetle	Insekt	173016
@@ -43032,7 +43032,7 @@ Merciera leptoloba		White Mercybell	Pflanze	589787
 Mesembryanthemum canaliculatum		Beach Dropfig	Pflanze	589810
 Xiphotheca fruticosa		Tall Silverpea	Pflanze	596338
 Elatostema parvum			Pflanze	711664
-Solanum inaequilaterum			Pflanze	848823
+Solanum inaequilaterum			Pflanze	848823	Gattung mit giftigen Arten	genus includes poisonous species
 Urtica platyphylla		Japanese Nettle	Pflanze	859139					c
 Dillwynia ramosissima			Pflanze	933340
 Castilleja litoralis		littoral paintbrush	Pflanze	1044223
@@ -43515,7 +43515,7 @@ Zinnia angustifolia			Pflanze	170438			Yayılıcı Kirli Hanım Çiçeği
 Psiadia punctulata		Sticky Psiadia	Pflanze	199960
 Marsilea minuta			Pflanze	203008
 Sisyrinchium ensigerum		Sword-leaf Blue-eyed Grass	Pflanze	243566
-Solanum hirtum			Pflanze	290718
+Solanum hirtum			Pflanze	290718	Gattung mit giftigen Arten	genus includes poisonous species
 Turraea pubescens		native honeysuckle	Pflanze	369882
 Adiantum atroviride			Pflanze	370504
 Coniogramme japonica		Japanese Bamboo Fern	Pflanze	372255
@@ -44624,7 +44624,7 @@ Phlox tenuifolia		Santa Catalina mountain phlox	Pflanze	129379
 Helicteres guazumifolia			Pflanze	132163
 Adiantum trapeziforme		Diamond maidenhair fern	Pflanze	158024
 Dysodiopsis tagetoides		False dogfennel	Pflanze	162160
-Solanum mammosum	Zitzenförmiger Nachtschatten	nipplefruit	Pflanze	169074
+Solanum mammosum	Zitzenförmiger Nachtschatten	nipplefruit	Pflanze	169074	Gattung mit giftigen Arten	genus includes poisonous species
 Streptanthus maculatus		Clasping Jewelflower	Pflanze	169405
 Miconia impetiolaris		Guyanese pepper	Pflanze	278144
 Olearia microphylla		Bridal Daisy Bush	Pflanze	321181
@@ -44882,7 +44882,7 @@ Microchilus plantagineus		Caribbean False Helmet Orchid	Pflanze	133657
 Crataegus phaenopyrum		Washington hawthorn	Pflanze	141714
 Caladenia praecox		early caladenia	Pflanze	142898
 Carex cryptolepis		northeastern sedge	Pflanze	159925
-Nicotiana suaveolens		Australian Tobacco	Pflanze	165708
+Nicotiana suaveolens		Australian Tobacco	Pflanze	165708	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Stachys aspera		Hyssopleaf Hedgenettle	Pflanze	169310
 Tagetes foetidissima			Pflanze	179397
 Pergularia tomentosa			Pflanze	199681
@@ -45036,7 +45036,7 @@ Disa obliqua		Skew Disa	Pflanze	119223
 Cyperus diandrus		Umbrella Flatsedge	Pflanze	161431
 Guapira discolor		Blolly	Pflanze	163430
 Pontederia sagittata			Pflanze	283881
-Solanum candidum		fuzzyfruit nightshade	Pflanze	290676
+Solanum candidum		fuzzyfruit nightshade	Pflanze	290676	Gattung mit giftigen Arten	genus includes poisonous species
 Pomaderris elliptica		yellow dogwood	Pflanze	323303
 Bauhinia racemosa		Bidi leaf tree	Pflanze	346365
 Zornia dyctiocarpa		Zornia	Pflanze	370043
@@ -45264,7 +45264,7 @@ Tipula disjuncta			Insekt	1019513
 Microstylum dux			Insekt	1102504
 Nomada fervida		Fervid Nomad Bee	Insekt	1426469
 Metalimnobia triocellata			Insekt	1505723
-Leucocoprinus brunneoluteus			Pilz	972118
+Leucocoprinus brunneoluteus			Pilz	972118	Gattung mit giftigen Arten	genus includes poisonous species
 Euplectes macroura	Gelbschulterwida	Yellow-mantled Widowbird	Vogel	72851
 Micrurus alleni	Allens Korallenotter	Allen's Coralsnake	Reptil	30613	Giftschlange – gefährlicher Biss	venomous snake – dangerous bite
 Kinosternon hirtipes	Raufuss-Klappschildkröte	Chihuahuan Mud Turtle	Reptil	39734
@@ -45546,7 +45546,7 @@ Rothschildia cinctus		Cincta Silk Moth	Insekt	1252762
 Artonia artona		White-veined Skipper	Insekt	1566443
 Perenniporia ohiensis			Pilz	351713
 Tylopilus rhoadsiae		pale bitter bolete	Pilz	503393
-Morchella australiana		Australian black morel	Pilz	551144
+Morchella australiana		Australian black morel	Pilz	551144	Roh giftig	poisonous when raw
 Mellisuga helenae	Bienenelfe	Bee Hummingbird	Vogel	6425			Arı sinek kuşu
 Leucosticte arctoa	Rosenbauchschneegimpel	Asian Rosy-Finch	Vogel	9614
 Crypturellus cinnamomeus	Buschtinamu	Thicket Tinamou	Vogel	20553
@@ -45660,7 +45660,7 @@ Hylodesmum repandum		Orange Tick-trefoil	Pflanze	430937
 Phyllanthus epiphyllanthus		swordbush	Pflanze	499870
 Obetia tenax	Brennesselbaum	Rock Tree Nettle	Pflanze	503912
 Diuris maculata		Spotted Doubletail	Pflanze	537942
-Solanum argentinum			Pflanze	538621
+Solanum argentinum			Pflanze	538621	Gattung mit giftigen Arten	genus includes poisonous species
 Cordia decandra		Carbonillo	Pflanze	563983
 Conostylis aculeata		Prickly Conostylis	Pflanze	570826
 Patrinia intermedia			Pflanze	605246
@@ -46008,7 +46008,7 @@ Gratiola pilosa		shaggy hedgehyssop	Pflanze	163367
 Oenothera canescens		Spotted Evening Primrose	Pflanze	165787
 Cephalocereus columna-trajani			Pflanze	274217
 Stenocereus standleyi			Pflanze	274265
-Solanum stoloniferum		Fendler's horsenettle	Pflanze	290783
+Solanum stoloniferum		Fendler's horsenettle	Pflanze	290783	Gattung mit giftigen Arten	genus includes poisonous species
 Heloniopsis orientalis		Oriental Swamp Pink	Pflanze	320296
 Lasiopetalum baueri		slender velvet-bush	Pflanze	323886
 Gaga kaulfussii		Kaulfuss' Lipfern	Pflanze	334625
@@ -46021,7 +46021,7 @@ Corryocactus erectus		Red Hot Chili Pepper Cactus	Pflanze	438381
 Trochomeria macrocarpa			Pflanze	507242
 Passiflora misera			Pflanze	542070
 Senecio pampeanus			Pflanze	564997	Gattung mit giftigen Arten	genus includes poisonous species
-Solanum vescum		green kangaroo-apple	Pflanze	577731
+Solanum vescum		green kangaroo-apple	Pflanze	577731	Gattung mit giftigen Arten	genus includes poisonous species
 Erica taxifolia		Yew Heath	Pflanze	585220
 Tarenna gracilipes			Pflanze	777120
 Ackama paniculosa		Soft Corkwood	Pflanze	880974
@@ -46667,7 +46667,7 @@ Lathyrus aureus		Golden Pea	Pflanze	622427			Koru Mürdümüğü
 Plagiomnium rostratum	Geschnäbeltes Kriechsternmoos	Long-beaked Thyme-moss	Pflanze	154169
 Eryngium caeruleum		Blue sea holly	Pflanze	870628
 Iris tenuifolia			Pflanze	508380
-Leucocoprinus nympharum	Jungfern-Egerlingsschirmling		Pilz	1558244
+Leucocoprinus nympharum	Jungfern-Egerlingsschirmling		Pilz	1558244	Gattung mit giftigen Arten	genus includes poisonous species
 Arthrocladiella mougeotii	Bocksdorn-Mehltau		Pilz	381282
 Blennocampa phyllocolpa	Rosenblattrollwespe	Rose Leaf-rolling Sawfly	Insekt	483623
 Andricus solitarius			Insekt	542315
@@ -47147,7 +47147,7 @@ Amaranthus muricatus	Stacheliger Fuchsschwanz	African amaranth	Pflanze	158249			
 Phellodon tomentosus	Becherförmiger Duftstacheling	Woolly Tooth	Pilz	179734
 Geoscypha violacea		Violet Fairy Cup	Pilz	1110734
 Poronia erici		dung button	Pilz	351938
-Gymnopilus hybridus			Pilz	1636939
+Gymnopilus hybridus			Pilz	1636939	Gattung mit giftigen Arten	genus includes poisonous species
 Hellenolacerta graeca	Griechische Spitzkopfeidechse	Greek Rock Lizard	Reptil	73817
 Eupteryx aurata	Gold-Blattzikade	Potato Leafhopper	Insekt	497143
 Charagmus griseus	Grauer Blattrandkäfer		Insekt	847049
@@ -47252,7 +47252,7 @@ Wahlenbergia pygmaea			Pflanze	366608
 Leptostomum macrocarpum			Pflanze	407771
 Litogyne gariepina		Dwarf Sage	Pflanze	439758
 Cyathea capensis		Forest Tree Fern	Pflanze	447717
-Solanum linearifolium		mountain kangaroo-apple	Pflanze	551289
+Solanum linearifolium		mountain kangaroo-apple	Pflanze	551289	Gattung mit giftigen Arten	genus includes poisonous species
 Thelymitra brevifolia		Peppertop Sun-orchid	Pflanze	553192
 Sclerocroton integerrimus		Duiker-berry	Pflanze	559524
 Echiostachys incanus		Clay Boragebrush	Pflanze	559976
@@ -48170,7 +48170,7 @@ Macrozamia macdonnellii		MacDonnell Ranges Cycad	Pflanze	135846
 Urochloa texana		Texas Signalgrass	Pflanze	142883					p
 Eurybia eryngiifolia		thistleleaf aster	Pflanze	162880
 Rhynchospora macrostachya		Tall Beakrush	Pflanze	167881
-Solanum jamaicense		Jamaican nightshade	Pflanze	169069
+Solanum jamaicense		Jamaican nightshade	Pflanze	169069	Gattung mit giftigen Arten	genus includes poisonous species
 Tetraclea coulteri		Coulter's Wrinklefruit	Pflanze	169604
 Trillium discolor		mottled wakerobin	Pflanze	169987
 Trillium simile		jewelled wakerobin	Pflanze	170000
@@ -48790,7 +48790,7 @@ Eurylomata picturata			Insekt	780674
 Candalides heathi		Rayed Blue	Insekt	790048
 Coelioxys octodentatus		Eight-toothed Cuckoo Leaf-cutter Bee	Insekt	934230
 Taphrina californica		fern leaf curl fungus	Pilz	334465
-Gymnopilus eucalyptorum			Pilz	551962
+Gymnopilus eucalyptorum			Pilz	551962	Gattung mit giftigen Arten	genus includes poisonous species
 Cardinalis phoeniceus	Purpurkardinal	Vermilion Cardinal	Vogel	9082			Guahira kardinali
 Amazona festiva	Blaubartamazone	Festive Amazon	Vogel	18991			Mavi Kaşlı Amazon
 Tanygnathus lucionensis	Blaunackenpapagei	Blue-naped Parrot	Vogel	19279
@@ -49436,7 +49436,7 @@ Carpinus cordata	Herzblättrige Hainbuche	Sawa hornbeam	Pflanze	438152					p
 Persicaria senegalensis		Senegalese Knotgrass	Pflanze	441962
 Utricularia grampiana			Pflanze	508361
 Lomandra nigricans			Pflanze	511221
-Solanum cinereum		Narrawa burr	Pflanze	542131
+Solanum cinereum		Narrawa burr	Pflanze	542131	Gattung mit giftigen Arten	genus includes poisonous species
 Trachyandra muricata		Rolling Capespinach	Pflanze	560256
 Leucadendron laxum		Bredasdorp Conebush	Pflanze	570300
 Azorella hookeri			Pflanze	577816
@@ -50427,7 +50427,7 @@ Prochnyanthes mexicana			Pflanze	290854
 Clematis apiifolia		celery-leaved clematis	Pflanze	357428
 Coprosma fowerakeri			Pflanze	401025
 Sonderothamnus petraeus		Rockstar	Pflanze	450121
-Solanum sessiliflorum		cocona	Pflanze	470403
+Solanum sessiliflorum		cocona	Pflanze	470403	Gattung mit giftigen Arten	genus includes poisonous species
 Grindelia chiloensis		Shrubby Gumweed	Pflanze	489760
 Drimiopsis burkei		brown African hyacinth	Pflanze	490709
 Angelica dahurica		Dahurian Angelica	Pflanze	501057
@@ -50620,7 +50620,7 @@ Dianthus pygmaeus			Pflanze	736428
 Sprengelia monticola		Rock Sprengelia	Pflanze	789749
 Jacquemontia nodiflora			Pflanze	866758
 Rubus nebulosus		Green-leaved Bramble	Pflanze	905340
-Solanum commersonii			Pflanze	1073562
+Solanum commersonii			Pflanze	1073562	Gattung mit giftigen Arten	genus includes poisonous species
 Caragana leucophloea			Pflanze	1086594
 Coleus graveolens		Native Coleus	Pflanze	1252183
 Calopteryx angustipennis		Appalachian Jewelwing	Insekt	96482
@@ -50695,7 +50695,7 @@ Cyathea colensoi		Mountain Tree Fern	Pflanze	401210
 Bougainvillea spinosa			Pflanze	429151
 Cynorkis fastigiata			Pflanze	437750
 Leptostigma setulosum			Pflanze	467609
-Solanum trinominum			Pflanze	472817
+Solanum trinominum			Pflanze	472817	Gattung mit giftigen Arten	genus includes poisonous species
 Acacia bakeri		Marblewood	Pflanze	524410					p
 Babiana bainesii		Tropical Bobbejaantjie	Pflanze	542394
 Berberis amurensis		Amur barberry	Pflanze	543766
@@ -50736,7 +50736,7 @@ Navomorpha sulcata			Insekt	786925
 Epidorcus gracilis			Insekt	856597
 Lineodes vulnifica			Insekt	910892
 Rabdophaga salicisgnaphalioides			Insekt	1350859
-Leucocoprinus atrodiscus		Dark Dapperling	Pilz	1674153
+Leucocoprinus atrodiscus		Dark Dapperling	Pilz	1674153	Gattung mit giftigen Arten	genus includes poisonous species
 Phalacrocorax nigrogularis	Sokotrakormoran	Socotra Cormorant	Vogel	4300			Basra karabatağı
 Streptoprocne rutila	Rothalssegler	Chestnut-collared Swift	Vogel	6607
 Pyrrhula nipalensis	Schuppenkopfdompfaff	Brown Bullfinch	Vogel	9461
@@ -50962,7 +50962,7 @@ Coursetia axillaris		Baby Bonnets	Pflanze	160952
 Stylisma humistrata		Southern dawnflower	Pflanze	169418
 Wahlenbergia linarioides			Pflanze	170284
 Inga laurina		sacky sac bean	Pflanze	202489
-Solanum umbellatum			Pflanze	290796
+Solanum umbellatum			Pflanze	290796	Gattung mit giftigen Arten	genus includes poisonous species
 Hibbertia diffusa		Wedge Guinea Flower	Pflanze	417788
 Carex filicina			Pflanze	435960
 Banksia gardneri		Prostrate Banksia	Pflanze	518360
@@ -53317,7 +53317,7 @@ Serruria kraussii		Snowball Spiderhead	Pflanze	594467
 Ajania fruticulosa		Shrubby Ajania	Pflanze	706640
 Campsidium valdivianum			Pflanze	746882
 Corydalis ledebouriana			Pflanze	883996
-Solanum radicans			Pflanze	964735
+Solanum radicans			Pflanze	964735	Gattung mit giftigen Arten	genus includes poisonous species
 Allium polyrhizum			Pflanze	1003539
 Acacia quadrilateralis			Pflanze	1017157					p
 Planchonella australis		Black Apple	Pflanze	1271985
@@ -53697,7 +53697,7 @@ Achirus lineatus		Lined Sole	Fisch	179425
 Cottus immaculatus		Knobfin Sculpin	Fisch	217664
 Hemiramphus far	Flecken-Halbschnabelhecht	Black-barred Halfbeak	Fisch	429399			Yarımgaga
 Teucrium vincentinum			Pflanze	467475
-Nicotiana rustica	Bauern-Tabak	Aztec Tobacco	Pflanze	165707			Delitütün
+Nicotiana rustica	Bauern-Tabak	Aztec Tobacco	Pflanze	165707	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species	Delitütün
 Pallenis hierichuntica		Rose of Jericho	Pflanze	496058
 Vicia megalotropis		Big-keel vetch	Pflanze	904229
 Puccinia polygoni-amphibii	Storchschnabel-Wasserknöterich-Rost		Pilz	352110
@@ -53725,7 +53725,7 @@ Perityle californica		Baja California rockdaisy	Pflanze	166511
 Bretschneidera sinensis			Pflanze	184540
 Croton draco		weeping blood	Pflanze	209901
 Guadua angustifolia	Guadua-Bambus	Colombian giant thorny	Pflanze	287923
-Nicotiana paniculata		ornamental tobacco	Pflanze	319182
+Nicotiana paniculata		ornamental tobacco	Pflanze	319182	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Banksia paludosa			Pflanze	353828
 Rosa sericea		Silky Rose	Pflanze	447809			Ipeksi Gül
 Eucalyptus dumosa		Dumosa Mallee	Pflanze	526859
@@ -54091,7 +54091,7 @@ Paranaita bilimbata			Insekt	803502
 Caloptilia xanthopharella			Insekt	806610
 Rinaca thibeta			Insekt	1433398
 Epiblema mandana			Insekt	1507275
-Armillaria nabsnona			Pilz	179241
+Armillaria nabsnona			Pilz	179241	Roh giftig	poisonous when raw
 Entoloma viridomarginatum			Pilz	407873	Gattung mit giftigen Arten	genus includes poisonous species
 Spilornis holospilus	Philippinenschlangenweihe	Philippine Serpent-Eagle	Vogel	5160
 Melanotis hypoleucus	Lasurspottdrossel	Blue-and-white Mockingbird	Vogel	15034
@@ -54156,7 +54156,7 @@ Dampiera rosmarinifolia		Native Rosemary	Pflanze	768916
 Arnebia guttata		Noble Arnebia	Pflanze	769266
 Clematis chinensis		Chinese clematis	Pflanze	774403
 Allium atrosanguineum			Pflanze	809362
-Solanum subinerme			Pflanze	867455
+Solanum subinerme			Pflanze	867455	Gattung mit giftigen Arten	genus includes poisonous species
 Cyrtochilum pardinum		Leopard-flowered Orchid	Pflanze	970321
 Persicaria madagascariensis		Bristly Snakeroot	Pflanze	990695
 Cyathea horrida		deepwoods fern	Pflanze	1003407
@@ -54366,7 +54366,7 @@ Syzygium francisii		giant water gum	Pflanze	538065
 Echinops echinatus		Indian Globe Thistle	Pflanze	542116
 Salix mucronata		Cape Willow	Pflanze	593611
 Senecio linifolius		Thread Ragwort	Pflanze	594295	Gattung mit giftigen Arten	genus includes poisonous species
-Solanum catombelense			Pflanze	594570
+Solanum catombelense			Pflanze	594570	Gattung mit giftigen Arten	genus includes poisonous species
 Distichia muscoides			Pflanze	704574
 Medinilla formosana			Pflanze	736937
 Tweedia birostrata			Pflanze	747484
@@ -55205,7 +55205,7 @@ Castilleja integrifolia			Pflanze	282883
 Xanthosoma mexicanum			Pflanze	284197
 Pterostylis decurva		summer greenhood	Pflanze	323443
 Pleocnemia irregularis			Pflanze	425760
-Solanum lasiocarpum			Pflanze	426686
+Solanum lasiocarpum			Pflanze	426686	Gattung mit giftigen Arten	genus includes poisonous species
 Theobroma speciosum		Cacaui	Pflanze	563926
 Bulbine praemorsa		Blougif Kopieva	Pflanze	581540
 Gladiolus orchidiflorus		Orchid Kalkoentjie	Pflanze	586442
@@ -55823,7 +55823,7 @@ Galium echinocarpum			Pflanze	708878
 Cheilanthes glauca			Pflanze	855369
 Vriesea rodigasiana			Pflanze	881057
 Pteronia camphorata		Camphor Gumbush	Pflanze	899720
-Solanum pilcomayense			Pflanze	1169181
+Solanum pilcomayense			Pflanze	1169181	Gattung mit giftigen Arten	genus includes poisonous species
 Glaphyropteridopsis erubescens			Pflanze	1294578
 Muscari inconstrictum			Pflanze	1364906
 Adelpha cocala		orange-washed sister	Insekt	133735
@@ -55906,7 +55906,7 @@ Jamesbrittenia maxii		Painted Jaybee	Pflanze	524176
 Whytockia sasakii			Pflanze	526994
 Conospermum tenuifolium		Grass-leaved Conospermum	Pflanze	537657
 Correa backhouseana			Pflanze	550579
-Solanum oblongifolium			Pflanze	553042
+Solanum oblongifolium			Pflanze	553042	Gattung mit giftigen Arten	genus includes poisonous species
 Stenanthemum leucophractum		rusty poison	Pflanze	553178
 Baccharis coridifolia			Pflanze	563932
 Mairia crenata		Scallop Fire-Aster	Pflanze	566735
@@ -56021,7 +56021,7 @@ Stictocardia tiliifolia		spottedheart	Pflanze	169394
 Byttneria aculeata			Pflanze	184490
 Sedum goldmanii			Pflanze	282776
 Vernonanthura patens			Pflanze	289343
-Solanum aligerum			Pflanze	290664
+Solanum aligerum			Pflanze	290664	Gattung mit giftigen Arten	genus includes poisonous species
 Macadamia tetraphylla		Rough-shell Queensland Nut	Pflanze	346223
 Christia obcordata		swallowtail plant	Pflanze	347296
 Asparagus umbellatus	Dolden-Spargel		Pflanze	367884
@@ -56247,7 +56247,7 @@ Penstemon inflatus		Inflated Beardtongue	Pflanze	166384
 Utricularia striata		Striped Bladderwort	Pflanze	170093
 Phlox douglasii		Tufted Phlox	Pflanze	181926
 Chamaedorea ernesti-augusti			Pflanze	206279
-Solanum acerifolium			Pflanze	280891
+Solanum acerifolium			Pflanze	280891	Gattung mit giftigen Arten	genus includes poisonous species
 Berberis moranensis			Pflanze	284673
 Spermacoce exilis		Pacific False Buttonweed	Pflanze	291694
 Erythrina velutina		Red Bean Tree	Pflanze	327720
@@ -56644,7 +56644,7 @@ Hakea propinqua			Pflanze	919863
 Palicourea deflexa		nodding wild coffee	Pflanze	926021
 Grevillea reptans			Pflanze	946819
 Phlomoides umbrosa			Pflanze	966514
-Solanum nemophilum		Tall Felty Nightshade	Pflanze	1044124
+Solanum nemophilum		Tall Felty Nightshade	Pflanze	1044124	Gattung mit giftigen Arten	genus includes poisonous species
 Justicia lanceolata		Lance-leaved water-willow	Pflanze	1110550
 Dasymutilla coccineohirta			Insekt	48512
 Tetramorium simillimum		Groove-headed Fierce ant	Insekt	69596
@@ -57125,9 +57125,9 @@ Cymbopogon tortilis			Pflanze	742003
 Acacia farinosa		mealy wattle	Pflanze	888318					p
 Scorzonera sinensis			Pflanze	895669
 Caladenia ampla		Dainty spider orchid	Pflanze	966009
-Solanum ditrichum		sprawling solanum	Pflanze	1067668
+Solanum ditrichum		sprawling solanum	Pflanze	1067668	Gattung mit giftigen Arten	genus includes poisonous species
 Mentzelia procera		Upright Blazingstar	Pflanze	1081519
-Solanum sturtianum		Sturt's nightshade	Pflanze	1122291
+Solanum sturtianum		Sturt's nightshade	Pflanze	1122291	Gattung mit giftigen Arten	genus includes poisonous species
 Ananas macrodontes		False Pineapple	Pflanze	1201164
 Diogmites salutans		Brown-banded Hanging Thief	Insekt	61668
 Pagaronia triunata			Insekt	82188
@@ -58282,7 +58282,7 @@ Astilbe chinensis		Tall false-buck's-beard	Pflanze	1396475
 Phaeophyscia nigricans	Schwärzliche Schwielenflechte	Sandy Oysters	Pilz	179864
 Helvella monachella		palefoot saddle	Pilz	631608
 Hygrocybe coccineocrenata	Feinschuppiger Moor-Saftling	bog waxcap	Pilz	370816
-Gymnopilus picreus	Dunkelstieliger Flämmling	Bitter Rustgill	Pilz	382515
+Gymnopilus picreus	Dunkelstieliger Flämmling	Bitter Rustgill	Pilz	382515	Gattung mit giftigen Arten	genus includes poisonous species
 Tricholomopsis sulfureoides			Pilz	630309
 Algyroides fitzingeri	Zwerg-Kieleidechse	Fitzinger's Algyroides	Reptil	36059
 Scopula emutaria	Küstendünen-Kleinspanner	Rosy Wave	Insekt	202585
@@ -58471,7 +58471,7 @@ Erica similis		Victory Heath	Pflanze	585192
 Freesia viridis		Green Kammetjie	Pflanze	586038
 Helichrysum asperum		Rough Everlasting	Pflanze	586871
 Xylobium leontoglossum			Pflanze	700105
-Sambucus kamtschatica		Kamchatka elder	Pflanze	765402
+Sambucus kamtschatica		Kamchatka elder	Pflanze	765402	Beeren roh giftig	berries poisonous when raw
 Achillea ptarmicoides			Pflanze	780923
 Swainsona microphylla		Small-leaf Swainson-pea	Pflanze	786442
 Ceiba chodatii			Pflanze	840838
@@ -58589,7 +58589,7 @@ Allium scilloides		fragile onion	Pflanze	158193
 Ribes pinetorum		orange gooseberry	Pflanze	167919
 Sanicula trifoliata		large-fruited sanicle	Pflanze	168418
 Schizachyrium niveum		Pinescrub Bluestem	Pflanze	168599
-Solanum incanum		bitter tomato	Pflanze	199161
+Solanum incanum		bitter tomato	Pflanze	199161	Gattung mit giftigen Arten	genus includes poisonous species
 Eucalyptus leucophloia		Snappy Gum	Pflanze	202208
 Adiantum andicola			Pflanze	208392
 Hyptis brevipes		lesser roundweed	Pflanze	285150
@@ -58728,7 +58728,7 @@ Acacia extensa		Wiry Wattle	Pflanze	567909					p
 Aloidendron ramosissimum		Maiden Quiver Tree	Pflanze	579682
 Phylica dioica		Buff Hardleaf	Pflanze	591992
 Primula magellanica		Dusty Miller	Pflanze	635475					c
-Solanum maglia		Chilean wild potato	Pflanze	772070
+Solanum maglia		Chilean wild potato	Pflanze	772070	Gattung mit giftigen Arten	genus includes poisonous species
 Salicornia littorea		Rock Glasswort	Pflanze	792838
 Taxillus liquidambaricola			Pflanze	849492
 Kadsura matsudae			Pflanze	904829
@@ -58969,7 +58969,7 @@ Selaginella pilifera		Hairy Resurrection Plant	Pflanze	168768
 Ruprechtia apetala			Pflanze	181319
 Ledebouria apertiflora		desert African hyacinth	Pflanze	194203
 Vitex gaumeri			Pflanze	210075
-Solanum caripense		tzimbalo	Pflanze	244614
+Solanum caripense		tzimbalo	Pflanze	244614	Gattung mit giftigen Arten	genus includes poisonous species
 Callisia navicularis		Chain-plant	Pflanze	275864
 Comarostaphylis glaucescens			Pflanze	284972
 Critonia quadrangularis			Pflanze	287974
@@ -59267,7 +59267,7 @@ Osteospermum ciliatum		Fringeleaf Boneseed	Pflanze	590977
 Phylica paniculata		Northern Hardleaf	Pflanze	592043
 Tetraria involucrata		Honey Tetrar	Pflanze	595269
 Mutisia coccinea			Pflanze	603356
-Solanum chilense			Pflanze	622781
+Solanum chilense			Pflanze	622781	Gattung mit giftigen Arten	genus includes poisonous species
 Cyclea gracillima			Pflanze	736957
 Epilobium hohuanense			Pflanze	737247
 Capparicordis tweedieana			Pflanze	782326
@@ -60068,7 +60068,7 @@ Cotyclytus curvatus			Insekt	967260
 Dundubia rufivena			Insekt	1077551
 Austrogorytes spryi			Insekt	1445270
 Cyttaria hookeri			Pilz	515920
-Laetiporus versisporus			Pilz	885668
+Laetiporus versisporus			Pilz	885668	Roh giftig	poisonous when raw
 Inonotus mikadoi			Pilz	1356125
 Pachycephala inornata	Schwarzzügel-Dickkopf	Gilbert's Whistler	Vogel	7906
 Pterorhinus ruficeps	Rotkappenhäherling	Rufous-crowned Laughingthrush	Vogel	1289392
@@ -60356,7 +60356,7 @@ Ichneutica mollis			Insekt	974686
 Aphaenogaster barbigula		Desert Funnel Ant	Insekt	1065009
 Polygrammodes ostrealis			Insekt	1284889
 Contortivalva potentia			Insekt	1660428
-Armillaria solidipes			Pilz	371441
+Armillaria solidipes			Pilz	371441	Roh giftig	poisonous when raw
 Dentocorticium portoricense			Pilz	785475
 Entoloma indigoferum			Pilz	1123736	Gattung mit giftigen Arten	genus includes poisonous species
 Notharchus swainsoni	Fahlbauch-Faulvogel	Buff-bellied Puffbird	Vogel	1591
@@ -60652,7 +60652,7 @@ Minoa euthecta			Insekt	1449687
 Lerodea dysaules		Olive-clouded Skipper	Insekt	1503249
 Coeleburia pilosa			Insekt	1674302
 Phaeophyscia adiastola		Powder-tipped Shadow Lichen	Pilz	60711
-Morchella gracilis			Pilz	809076
+Morchella gracilis			Pilz	809076	Roh giftig	poisonous when raw
 Metacampanella olivaceonigra			Pilz	1536550
 Muscicapa cassini	Cassinfliegenschnäpper	Cassin's Flycatcher	Vogel	12975
 Pardalotus quadragintus	Tasmanpanthervogel	Forty-spotted Pardalote	Vogel	13529
@@ -61002,7 +61002,7 @@ Festuca geniculata			Pflanze	867614					p
 Arum concinnatum		Elaborated Arum	Pflanze	495805	Gattung mit giftigen Arten	genus includes poisonous species	Yılanyarpuzu
 Rhamnus myrtifolia		Italian buckthorn	Pflanze	543709
 Echium boissieri			Pflanze	737583
-Solanum abutiloides		Dwarf Tamarillo	Pflanze	430914
+Solanum abutiloides		Dwarf Tamarillo	Pflanze	430914	Gattung mit giftigen Arten	genus includes poisonous species
 Tradescantia sillamontana		Wooly Spiderwort	Pflanze	277314			Tüylü Telgraf Çiçeği
 Hygrophorus glutinifer	Zweifarbiger Schneckling	Snakeskin Woodwax	Pilz	1440333
 Uromyces geranii	Gewöhnlicher Storchschnabel-Rost	Geranium Rust	Pilz	320857
@@ -61386,7 +61386,7 @@ Malva acerifolia	Ahornblättrige Strauchpappel		Pflanze	823900
 Mitrasacme paludosa			Pflanze	894068
 Gurania lobata			Pflanze	964289
 Genoplesium filiforme			Pflanze	1042962
-Solanum valdiviense			Pflanze	1064699
+Solanum valdiviense			Pflanze	1064699	Gattung mit giftigen Arten	genus includes poisonous species
 Schoenus melanostachys		Black Bog-rush	Pflanze	1094810
 Schinus patagonica			Pflanze	1117850
 Asarum naniflorum		Dwarf-flower Heartleaf	Pflanze	1616453
@@ -61604,7 +61604,7 @@ Carex sabulosa		Baikal Sedge	Pflanze	160093
 Gelsemium rankinii		Swamp Jessamine	Pflanze	163220	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Hookeria acutifolia		Sharpleaf Hookeria Moss	Pflanze	163830
 Oreoxis alpina		Alpine Oreoxis	Pflanze	165921
-Solanum jamesii		wild potato	Pflanze	169070
+Solanum jamesii		wild potato	Pflanze	169070	Gattung mit giftigen Arten	genus includes poisonous species
 Sphenopholis intermedia		Slender Wedgescale	Pflanze	169245
 Xyris baldwiniana		grassleaf yellow-eyed grass	Pflanze	170356
 Sphaeralcea mendocina		Mendoza Globemallow	Pflanze	204417
@@ -61612,7 +61612,7 @@ Coryphantha retusa			Pflanze	207153
 Sanicula liberta			Pflanze	279181
 Salvia axillaris		Carpet Sage	Pflanze	286962
 Bouteloua reflexa		Gulf Grama	Pflanze	288255
-Solanum wendlandii	Costa-Rica-Nachtschatten	marriage vine	Pflanze	290801
+Solanum wendlandii	Costa-Rica-Nachtschatten	marriage vine	Pflanze	290801	Gattung mit giftigen Arten	genus includes poisonous species
 Acmella ciliata			Pflanze	327287
 Dischidia major		Malayan Urn Vine	Pflanze	345969
 Congea tomentosa		Shower Orchid	Pflanze	348393
@@ -61622,7 +61622,7 @@ Polylepis australis			Pflanze	448484
 Echium brevirame	Kurzästiger Natternkopf		Pflanze	467315
 Lagenophora pinnatifida			Pflanze	468592
 Alectryon subcinereus		Wild Quince	Pflanze	531485
-Sambucus williamsii		North China red elder	Pflanze	538220
+Sambucus williamsii		North China red elder	Pflanze	538220	Beeren roh giftig	berries poisonous when raw
 Hakea petiolaris		sea urchin hakea	Pflanze	548756
 Diuris monticola		highland golden moths	Pflanze	559124
 Linum macraei			Pflanze	568716
@@ -62253,7 +62253,7 @@ Codium pomoides			Pflanze	859864
 Eremophila willsii			Pflanze	864525
 Sonchus pinnatifidus	Fiederspaltige Gänsedistel		Pflanze	872304
 Calytrix glutinosa			Pflanze	939217
-Solanum petrophilum		rock nightshade	Pflanze	1096416
+Solanum petrophilum		rock nightshade	Pflanze	1096416	Gattung mit giftigen Arten	genus includes poisonous species
 Senega longicaulis			Pflanze	1569270
 Amblyscirtes exoteria		Large Roadside-Skipper	Insekt	213337
 Pygarctia lorula			Insekt	229494
@@ -62364,7 +62364,7 @@ Plagiobothrys figuratus		Fragrant Popcornflower	Pflanze	166947
 Scleria oligantha		Littlehead Nutrush	Pflanze	168662
 Stevia ovata		Roundleaf Candyleaf	Pflanze	169386
 Alchornea latifolia		Achiotillo	Pflanze	209856
-Solanum myriacanthum		kota-bengena	Pflanze	280969
+Solanum myriacanthum		kota-bengena	Pflanze	280969	Gattung mit giftigen Arten	genus includes poisonous species
 Dudleya formosa		La Mision Liveforever	Pflanze	282733
 Brownea grandiceps		Rose of Venezuela	Pflanze	343819
 Zanthoxylum brachyacanthum		thorny yellow-wood	Pflanze	370555
@@ -62397,7 +62397,7 @@ Ocotea acutifolia			Pflanze	884001
 Andersonia lehmanniana			Pflanze	918188
 Nierembergia aristata			Pflanze	961374
 Anoectochilus roxburghii			Pflanze	983093
-Solanum humile		Red Poison-apple	Pflanze	1028700
+Solanum humile		Red Poison-apple	Pflanze	1028700	Gattung mit giftigen Arten	genus includes poisonous species
 Bossiaea rupicola		pea flower	Pflanze	1106144
 Palicourea boqueronensis			Pflanze	1227987
 Simpsonanthus jonesii		Mojave Popcornflower	Pflanze	1426670
@@ -62643,7 +62643,7 @@ Luzula purpureosplendens		Azorean Woodrush	Pflanze	342993
 Satureja taurica		Crimean savory	Pflanze	927808
 Moenchia mantica			Pflanze	601724			Dördüzotu
 Rhododendron indicum		southern Indian azalea	Pflanze	208830	Gattung mit giftigen Arten	genus includes poisonous species	Açelya
-Solanum chacoense		Chaco potato	Pflanze	702537
+Solanum chacoense		Chaco potato	Pflanze	702537	Gattung mit giftigen Arten	genus includes poisonous species
 Koenigia islandica		Iceland-purslane	Pflanze	157594
 Allium fistulosum	Röhren-Zwiebel	Welsh Onion	Pflanze	126225			Yeşil Soğan
 Opuntia puberula			Pflanze	325101
@@ -62945,7 +62945,7 @@ Pycnocomon rutifolium			Pflanze	341997
 Solidago azorica		Azorean goldenrod	Pflanze	950859
 Valeriana rossica			Pflanze	870649
 Euphrasia pectinata	Kamm-Augentrost	Large-Bract Eyebright	Pflanze	622561			Gözotu
-Solanum citrullifolium	Melonenblatt-Nachtschatten	Watermelonleaf Horsenettle	Pflanze	169056
+Solanum citrullifolium	Melonenblatt-Nachtschatten	Watermelonleaf Horsenettle	Pflanze	169056	Gattung mit giftigen Arten	genus includes poisonous species
 Tricholoma stiparophyllum	Strohblasser Ritterling		Pilz	714557	Gattung mit giftigen Arten	genus includes poisonous species
 Poronia punctata	Punktierte Porenscheibe	Nail Fungus	Pilz	351939
 Lecanora argopholis		Varying Rim Lichen	Pilz	222823
@@ -62993,7 +62993,7 @@ Carex dissita		Purei	Pflanze	400399
 Gentianella grisebachii			Pflanze	402035
 Dendrotrophe varians			Pflanze	427492
 Heliconia lankesteri			Pflanze	427800
-Solanum atropurpureum		five-minute plant	Pflanze	431627
+Solanum atropurpureum		five-minute plant	Pflanze	431627	Gattung mit giftigen Arten	genus includes poisonous species
 Juncus decipiens		Soft Rush	Pflanze	436602
 Ruschia geminiflora		Gem Tentfig	Pflanze	491673
 Vicia palaestina		Palestinian Vetch	Pflanze	493093			Yabani Küşne
@@ -63059,7 +63059,7 @@ Neolethaeus tenebrosus			Insekt	972214
 Chirgus fides			Insekt	1038606
 Atrypanius haldemani			Insekt	1158700
 Disterna mastersii			Insekt	1249836
-Gymnopilus punctifolius		Blue-green Gym	Pilz	220729
+Gymnopilus punctifolius		Blue-green Gym	Pilz	220729	Gattung mit giftigen Arten	genus includes poisonous species
 Hypholoma frowardii			Pilz	379833	Gattung mit giftigen Arten	genus includes poisonous species
 Coleosporium elephantopodis			Pilz	924443
 Glaucis aeneus	Kupferschattenkolibri	Bronzy Hermit	Vogel	6392
@@ -63434,7 +63434,7 @@ Homogyne discolor	Filz-Brandlattich		Pflanze	486303
 Hexaphylla hirta			Pflanze	1471396
 Salicornia ramosissima		Purple Glasswort	Pflanze	330716
 Cotoneaster salicifolius	Weidenblättrige Zwergmispel	Willow-leaved Cotoneaster	Pflanze	337820			Söğüt Yapraklı Dağ Muşmulası
-Nicotiana alata	Flügeltabak	jasmine tobacco	Pflanze	165703
+Nicotiana alata	Flügeltabak	jasmine tobacco	Pflanze	165703	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Erigeron politus		Northern Daisy	Pflanze	1568290
 Reynoutria compacta		Dwarf Knotweed	Pflanze	1567390
 Parmotrema hypoleucinum		Lacy Powdered-ruffle	Pilz	227244
@@ -63683,7 +63683,7 @@ Atriplex cana			Pflanze	906686
 Timmia austriaca	Österreichisches Grobzahnmoos	Austria Timmia Moss	Pflanze	123702
 Moluccella spinosa		spiny molucca	Pflanze	514961			Dikenli çanak
 Psilocybe fimetaria			Pilz	411019	giftig	poisonous
-Laetiporus montanus	Berg-Schwefelporling		Pilz	626770
+Laetiporus montanus	Berg-Schwefelporling		Pilz	626770	Roh giftig	poisonous when raw
 Ctesias serra		Cobweb Beetle	Insekt	547679
 Osmia brevicornis	Schöterich-Mauerbiene		Insekt	962039
 Aplotarsus incanus			Insekt	547641
@@ -68324,7 +68324,7 @@ Parrotia persica	Persischer Eisenholzbaum	Persian ironwood	Pflanze	464251			İra
 Conostomum tetragonum		Helmet-moss	Pflanze	160833
 Opegrapha vermicellifera			Pilz	542744
 Calonarius odorifer	Anis-Klumpfuss		Pilz	1433917
-Gymnopilus suberis			Pilz	740800
+Gymnopilus suberis			Pilz	740800	Gattung mit giftigen Arten	genus includes poisonous species
 Tubaria dispersa			Pilz	796656
 Lecania naegelii	Ast-Blassrandflechte		Pilz	222798
 Calicium glaucellum		white ring stubble lichen	Pilz	117914
@@ -71213,7 +71213,7 @@ Jurinea salicifolia			Pflanze	897023
 Marcus-kochia ramosissima			Pflanze	902552
 Artemisia fragrans			Pflanze	980449			Kokulu Pelin		p
 Geheebia fallax	Täuschendes Geheebmoos	False Beard Moss	Pflanze	1282046			Dönük İkizcik
-Morchella deliciosa		white morel	Pilz	120174			Kuzugöbeği
+Morchella deliciosa		white morel	Pilz	120174	Roh giftig	poisonous when raw	Kuzugöbeği
 Dirina massiliensis			Pilz	462843
 Xerula melanotricha	Schwarzhaariger Wurzelrübling		Pilz	1098356			Karabacak Mantarı
 Neohygrocybe ovina	Rötender Saftling	Blushing Waxcap	Pilz	1135293
@@ -71839,7 +71839,7 @@ Bovista nigrescens	Schwärzender Bovist	Dusty Puffball	Pilz	117311
 Candelariella xanthostigma	Körnige Dotterflechte	Granular Goldspeck Lichen	Pilz	210315
 Lecidella scabra			Pilz	223132
 Russula puellaris	Milder Wachs-Täubling	Yellowing Brittlegill	Pilz	343231
-Leucocoprinus badhamii	Anlaufender Egerlingsschirmling	Blushing Dapperling	Pilz	351394
+Leucocoprinus badhamii	Anlaufender Egerlingsschirmling	Blushing Dapperling	Pilz	351394	Gattung mit giftigen Arten	genus includes poisonous species
 Entoloma sepium	Schlehenrötling		Pilz	500144	Gattung mit giftigen Arten	genus includes poisonous species
 Rhizomarasmius setosus	Niederliegender Schwindling	hairy stem parachute	Pilz	1015713
 Biscogniauxia granmoi			Pilz	1050663
@@ -72235,7 +72235,7 @@ Hypnum resupinatum	Atlantisches Zypressen-Schlafmoos	Supine Plait-moss	Pflanze	1
 Erysimum collisparsum			Pflanze	1464551
 Pluteus ephebeus		sooty shield	Pilz	351890
 Taphrina sadebeckii	Kleiner Erlenblatt-Wucherling		Pilz	417584
-Morchella purpurascens			Pilz	1062891
+Morchella purpurascens			Pilz	1062891	Roh giftig	poisonous when raw
 Podosphaera dipsacacearum			Pilz	1113484
 Puccinia buxi			Pilz	1224525
 Sorex antinorii	Valais-Spitzmaus	Valais Shrew	Säugetier	46367
@@ -76039,7 +76039,7 @@ Eutypella sorbi			Pilz	884507
 Erysiphe penicillata	Kleinfrüchtiger Erlenmehltau		Pilz	958565
 Varicellaria hemisphaerica			Pilz	1019220
 Cortinarius melanotus	Braunnetziger Raukopf		Pilz	1021225	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
-Morchella dunensis			Pilz	1063069
+Morchella dunensis			Pilz	1063069	Roh giftig	poisonous when raw
 Ramariopsis robusta		Ivory Coral	Pilz	1134668
 Epichloe bromicola			Pilz	1225988
 Rufoplaca subpallida			Pilz	1232408
@@ -77008,7 +77008,7 @@ Calonarius violaceipes			Pilz	1433955
 Phaeonematoloma myosotis		olive brownie	Pilz	1445303
 Puccinia asperulae-odoratae	Waldmeister-Rost		Pilz	1486501
 Cladosporium exobasidii			Pilz	1560715
-Leucocoprinus melanotrichus	Schwarzhaariger Egerlingsschirmling		Pilz	1641301
+Leucocoprinus melanotrichus	Schwarzhaariger Egerlingsschirmling		Pilz	1641301	Gattung mit giftigen Arten	genus includes poisonous species
 Coenonympha orientalis		Balkan Heath	Insekt	70991
 Amara lunicollis		Mesophile Sunshiner	Insekt	130449
 Omalium rivulare			Insekt	131896
@@ -77450,7 +77450,7 @@ Aloina aloides	Echtes Aloemoos	Common Aloe-moss	Pflanze	158203			Pidecik
 Festuca filiformis	Feinschwingel	Fine-leaved Sheep's-fescue	Pflanze	162947					p
 Melilotus wolgicus		Russian melilot	Pflanze	165291
 Tetraplodon angustatus	Schmalfrüchtiges Vierzackmoos	Narrow Cruet-moss	Pflanze	169640
-Solanum scabrum		Garden Huckleberry	Pflanze	181617
+Solanum scabrum		Garden Huckleberry	Pflanze	181617	Gattung mit giftigen Arten	genus includes poisonous species
 Malcolmia graeca			Pflanze	181895
 Alkanna graeca			Pflanze	211050
 Galium sterneri	Sterner-Labkraut	Limestone Bedstraw	Pflanze	319835
@@ -77536,7 +77536,7 @@ Lentaria epichnoa			Pilz	628392
 Anthracoidea caryophylleae			Pilz	628814
 Clitocybe agrestis	Wiesen-Trichterling		Pilz	629071	Gattung mit giftigen Arten	genus includes poisonous species
 Lanzia luteovirescens			Pilz	629144
-Morchella dunalii			Pilz	703078
+Morchella dunalii			Pilz	703078	Roh giftig	poisonous when raw
 Lepiota brunneolilacea	Lilabrauner Sand-Schirmling	star dapperling	Pilz	797908	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Gymnopus impudicus			Pilz	854427
 Felipes leucopellaeus			Pilz	854522
@@ -77553,7 +77553,7 @@ Amylocorticium subincarnatum	Spinnwebenartiger Rindenpilz		Pilz	987483
 Octospora gemmicola			Pilz	993407
 Nephromopsis laureri			Pilz	1024422
 Aspiciliella intermutans			Pilz	1027537
-Morchella fluvialis			Pilz	1063060
+Morchella fluvialis			Pilz	1063060	Roh giftig	poisonous when raw
 Puccinia septentrionalis			Pilz	1068814
 Entyloma helosciadii			Pilz	1096639
 Puccinia aristolochiae			Pilz	1150257
@@ -78714,7 +78714,7 @@ Octosporopsis nicolai			Pilz	926136
 Anthracoidea subinclusa	Grossstachelsporige Ufernseggen-Kohlenbeere		Pilz	987590
 Anthracoidea irregularis	Fingerseggen-Kohlenbeere		Pilz	987592
 Phyllactinia corni			Pilz	1038060
-Morchella palazonii			Pilz	1063070
+Morchella palazonii			Pilz	1063070	Roh giftig	poisonous when raw
 Ragnhildiana ferruginea		sooty mugwort rust	Pilz	1121279
 Milesia murariae	Tannen-Mauerrautenfarn-Rost		Pilz	1151484
 Diatrype undulata			Pilz	1196560
@@ -79463,7 +79463,7 @@ Laboulbenia flagellata			Pilz	1435907
 Bacidina friesiana			Pilz	1542873
 Phlegmacium caesiocortinatum			Pilz	1636025
 Phlegmacium caesiocanescens	Violettgrauer Klumpfuss		Pilz	1636164
-Leucocoprinus ionidicolor	Zweifarbiger Egerlingsschirmling		Pilz	1641170
+Leucocoprinus ionidicolor	Zweifarbiger Egerlingsschirmling		Pilz	1641170	Gattung mit giftigen Arten	genus includes poisonous species
 Helvella hispanica			Pilz	1660313
 Microtus socialis	Levantewühlmaus	Social Vole	Säugetier	44295			Küçük Tarlafaresi
 Proteus freyeri	Freyers Olm	Freyer’s olm	Amphibie	1701166
@@ -83919,7 +83919,7 @@ Cryptodiscus pini			Pilz	1612197
 Ephemerocybe angulata		bishop's inkcap	Pilz	1626039
 Phlegmacium subrugulosum			Pilz	1636138
 Cortinarius aprinus			Pilz	1637636	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
-Leucocoprinus carneifolius	Fleischblättriger Egerlingsschirmling		Pilz	1643761
+Leucocoprinus carneifolius	Fleischblättriger Egerlingsschirmling		Pilz	1643761	Gattung mit giftigen Arten	genus includes poisonous species
 Exidia friesiana			Pilz	1696748
 Rhinolophus mehelyi	Meheley-Hufeisennase	Mehely's horseshoe bat	Säugetier	40691			Nal Burunlu Yarasa
 Myotis punicus	Maghreb-Mausohr	Felten's myotis	Säugetier	74717
@@ -84630,7 +84630,7 @@ Uromyces lupinicola			Pilz	1019181
 Uromyces scrophulariae			Pilz	1019184
 Hygrophorocybe nivea			Pilz	1043158
 Helvella sublicia			Pilz	1047936
-Morchella castaneae			Pilz	1063062
+Morchella castaneae			Pilz	1063062	Roh giftig	poisonous when raw
 Neocercosporidium smilacis			Pilz	1121211
 Puccinia montana			Pilz	1123755
 Ramularia triboutiana			Pilz	1123923
@@ -85233,7 +85233,7 @@ Secale strictum		Wild Rye	Pflanze	593967					p
 Allium fuscum		Pale garlic	Pflanze	633025			Tembel Soğan
 Lithophyllum dentatum			Pflanze	639688
 Batrachospermum gelatinosum			Pflanze	703748
-Solanum herculeum			Pflanze	707442
+Solanum herculeum			Pflanze	707442	Gattung mit giftigen Arten	genus includes poisonous species
 Knautia godetii	Jura-Witwenblume	Godet's scabious	Pflanze	713794
 Monoraphidium griffithii			Pflanze	733040
 Porella obtusata			Pflanze	737765
@@ -85413,7 +85413,7 @@ Stereopsis vitellina		roothole rosette	Pilz	633677
 Puccinia bulbocastani		great pignut rust	Pilz	711708
 Entoloma plebejum			Pilz	711802	Gattung mit giftigen Arten	genus includes poisonous species
 Pholiota mixta	Runzel-Schüppling		Pilz	745954
-Gymnopilus stabilis		Stable Rustgill	Pilz	775638
+Gymnopilus stabilis		Stable Rustgill	Pilz	775638	Gattung mit giftigen Arten	genus includes poisonous species
 Entoloma elodes			Pilz	780555	Gattung mit giftigen Arten	genus includes poisonous species
 Rutstroemia sydowiana		oakleaf cup	Pilz	782182
 Ciboria viridifusca			Pilz	782302
@@ -85487,7 +85487,7 @@ Laboulbenia philonthi			Pilz	1617875
 Woessia egenula		Rock-Loving Dot lichen	Pilz	1623750
 Rhizoctonia rhizodes	Perlschnurkrankheit		Pilz	1633677
 Phlegmacium saginum	Geschmückter Schleimkopf	cloaked webcap	Pilz	1636184
-Leucocoprinus croceovelutinus	Safranfleischiger Egerlingsschirmling		Pilz	1641218
+Leucocoprinus croceovelutinus	Safranfleischiger Egerlingsschirmling		Pilz	1641218	Gattung mit giftigen Arten	genus includes poisonous species
 Hygrocybe sp.			Pilz	1682070
 Mesocricetus newtoni	Rumänischer Hamster	Romanian Hamster	Säugetier	44918
 Sorex caecutiens	Lapplandspitzmaus	Laxmann's Shrew	Säugetier	46410
@@ -86053,7 +86053,7 @@ Tortula atrovirens	Schwärzliches Drehzahnmoos	Rib-leaf Moss	Pflanze	169808
 Cullen americanum		Scurfy-pea	Pflanze	191133
 Euphrasia marchesettii			Pflanze	192345
 Ferula sadleriana			Pflanze	192387
-Nicotiana langsdorffii	Langsdorf-Tabak	Langsdorff's tobacco	Pflanze	204365
+Nicotiana langsdorffii	Langsdorf-Tabak	Langsdorff's tobacco	Pflanze	204365	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Sphagnum subfulvum			Pflanze	209201
 Ceradenia jungermannioides			Pflanze	274316
 Leptobarbula berica	Zartes Dünnbärtchenmoos	Beric Beard-moss	Pflanze	274820
@@ -87099,7 +87099,7 @@ Centaurea margarita-alba			Pflanze	740970
 Primula recubariensis			Pflanze	742768					c
 Soldanella rhodopaea			Pflanze	743187
 Origanum scabrum		Greek Oregano	Pflanze	743244
-Nicotiana mutabilis			Pflanze	746937
+Nicotiana mutabilis			Pflanze	746937	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Taraxacum bavaricum	Bayerischer Löwenzahn		Pflanze	747035
 Tuberaria plantaginea			Pflanze	747562
 Koenigia panjutinii			Pflanze	768200
@@ -87323,7 +87323,7 @@ Hygrocybe olivaceonigra			Pilz	488352
 Hymenoscyphus albidus		White Ashleaf Disco	Pilz	493449
 Lyophyllum semitale			Pilz	499749
 Cortinarius quarciticus		quartzy webcap	Pilz	500061	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
-Gymnopilus bellulus		Beautiful Rustgill	Pilz	500118
+Gymnopilus bellulus		Beautiful Rustgill	Pilz	500118	Gattung mit giftigen Arten	genus includes poisonous species
 Neournula pouchetii			Pilz	500296
 Hymenoscyphus calyculus			Pilz	512636
 Entoloma catalaunicum		bluefoot pinkgill	Pilz	517795	Gattung mit giftigen Arten	genus includes poisonous species
@@ -87444,7 +87444,7 @@ Puccinia unamunoi			Pilz	1592990
 Helvella iberica			Pilz	1617188
 Psora mediterranea			Pilz	1618002
 Glaucomaria swartzii			Pilz	1624684
-Leucocoprinus bonii			Pilz	1641194
+Leucocoprinus bonii			Pilz	1641194	Gattung mit giftigen Arten	genus includes poisonous species
 Lasiobolus ciliatus			Pilz	1647191
 Synarthonia astroidestera			Pilz	1648466
 Rehmia petraea			Pilz	1648960
@@ -88505,7 +88505,7 @@ Hydnum slovenicum			Pilz	793362
 Xylaria friesii			Pilz	795121
 Phaeogalera stagnina			Pilz	797420
 Lepiota helveola	Fleischrötlicher Schirmling		Pilz	797907	tödlich giftig	deadly poisonous
-Morchella galilaea		Autumn Morel	Pilz	802789
+Morchella galilaea		Autumn Morel	Pilz	802789	Roh giftig	poisonous when raw
 Rimbachia neckerae			Pilz	802970
 Encoelia tiliacea			Pilz	803000
 Rimbachia arachnoidea		spidery mossear	Pilz	803161
@@ -88567,7 +88567,7 @@ Physoderma menyanthis			Pilz	1040838
 Paraxerula caussei	Grauhaariger Wurzelrübling	hoary rooting shank	Pilz	1045356
 Lasiobotrys lonicerae		honeysuckle rash	Pilz	1047073
 Orbilia vinosa			Pilz	1081030
-Desarmillaria ectypa	Moor-Hallimasch	Marsh Honey Fungus	Pilz	1090729
+Desarmillaria ectypa	Moor-Hallimasch	Marsh Honey Fungus	Pilz	1090729	Roh giftig	poisonous when raw
 Cytospora pini			Pilz	1092893
 Phragmidium tormentillae			Pilz	1096327
 Geoscypha tenacella			Pilz	1110735
@@ -88623,7 +88623,7 @@ Inoderma subabietinum			Pilz	1535328
 Fomitopsis mellita			Pilz	1536899
 Leucoagaricus subolivaceus			Pilz	1543574
 Hygrophoropsis ochraceolutea	Ockergelber Afterleistling		Pilz	1544122
-Leucocoprinus sericifer	Schlanker Seidenschirmling		Pilz	1558257
+Leucocoprinus sericifer	Schlanker Seidenschirmling		Pilz	1558257	Gattung mit giftigen Arten	genus includes poisonous species
 Solenopsora cesatii			Pilz	1602070
 Elaphomyces asperulus			Pilz	1603452
 Laboulbenia metableti			Pilz	1604552
@@ -89575,7 +89575,7 @@ Trifolium phleoides			Pflanze	747567
 Alkanna noneiformis			Pflanze	769195
 Myosotis minutiflora			Pflanze	770498
 Saxifraga caspica			Pflanze	772338
-Solanum vernei		Purple Potato	Pflanze	774142
+Solanum vernei		Purple Potato	Pflanze	774142	Gattung mit giftigen Arten	genus includes poisonous species
 Ranunculus confervoides	Gebirgs-Wasserhahnenfuss		Pflanze	774679					c
 Carex oreophila			Pflanze	777446
 Cephalaria dagestanica			Pflanze	777495
@@ -91554,7 +91554,7 @@ Hydnellum lepidum			Pilz	1047369
 Ramaria bataillei			Pilz	1047433
 Propolis viridis			Pilz	1048774
 Russula rubra			Pilz	1050390
-Morchella pulchella			Pilz	1062960
+Morchella pulchella			Pilz	1062960	Roh giftig	poisonous when raw
 Orbilia crenatomarginata			Pilz	1068671
 Puccinia anatolica			Pilz	1071077
 Synchytrium laetum			Pilz	1075215
@@ -91575,7 +91575,7 @@ Schenella pityophila			Pilz	1130869
 Trichotheca alba			Pilz	1145556
 Hygrophorus exiguus			Pilz	1154330
 Russula taigarum			Pilz	1154528
-Leucocoprinus heinemannii	Purpurschwarzer Faltenschirmling		Pilz	1154706
+Leucocoprinus heinemannii	Purpurschwarzer Faltenschirmling		Pilz	1154706	Gattung mit giftigen Arten	genus includes poisonous species
 Entomophthora nebriae			Pilz	1159568
 Candolleomyces leucotephrus			Pilz	1179959
 Peziza granularis			Pilz	1191018
@@ -91664,8 +91664,8 @@ Entoloma caeruleum			Pilz	1535051	Gattung mit giftigen Arten	genus includes pois
 Fomitopsis leucaena			Pilz	1537045
 Pseudomicrodochium bryophilum			Pilz	1550488
 Dwayaangam cornuta			Pilz	1554569
-Leucocoprinus gaillardii	Rosaschuppiger Egerlingsschirmling		Pilz	1558232
-Leucocoprinus idae-fragum	Himbeerfarbener Egerlingsschirmling		Pilz	1558237
+Leucocoprinus gaillardii	Rosaschuppiger Egerlingsschirmling		Pilz	1558232	Gattung mit giftigen Arten	genus includes poisonous species
+Leucocoprinus idae-fragum	Himbeerfarbener Egerlingsschirmling		Pilz	1558237	Gattung mit giftigen Arten	genus includes poisonous species
 Amanita griseofulva			Pilz	1558531	Gattung mit tödlich giftigen Arten	genus includes deadly poisonous species
 Pulverolepiota petasiformis			Pilz	1564981
 Marasmiellomycena omphaliiformis			Pilz	1576136

@@ -1,0 +1,2561 @@
+{
+ "all": {
+  "photos": 6044,
+  "species": 2907,
+  "first": {
+   "k": 4505,
+   "n": 6044,
+   "rate": 0.7454,
+   "low": 0.7342,
+   "high": 0.7562
+  },
+  "genus": {
+   "k": 5172,
+   "n": 6044,
+   "rate": 0.8557,
+   "low": 0.8466,
+   "high": 0.8644
+  },
+  "top5": {
+   "k": 5260,
+   "n": 6044,
+   "rate": 0.8703,
+   "low": 0.8616,
+   "high": 0.8785
+  },
+  "sure": {
+   "k": 1891,
+   "n": 1945,
+   "rate": 0.9722,
+   "low": 0.964,
+   "high": 0.9787
+  },
+  "answered_sure": {
+   "k": 1945,
+   "n": 6044,
+   "rate": 0.3218,
+   "low": 0.3101,
+   "high": 0.3337
+  },
+  "unknown": {
+   "k": 1330,
+   "n": 6044,
+   "rate": 0.2201,
+   "low": 0.2098,
+   "high": 0.2307
+  },
+  "no_warning": {
+   "k": 33,
+   "n": 3008,
+   "rate": 0.011,
+   "low": 0.0078,
+   "high": 0.0154
+  },
+  "needless": {
+   "k": 413,
+   "n": 3036,
+   "rate": 0.136,
+   "low": 0.1243,
+   "high": 0.1487
+  }
+ },
+ "test": {
+  "photos": 3046,
+  "species": 1458,
+  "first": {
+   "k": 2297,
+   "n": 3046,
+   "rate": 0.7541,
+   "low": 0.7385,
+   "high": 0.7691
+  },
+  "genus": {
+   "k": 2628,
+   "n": 3046,
+   "rate": 0.8628,
+   "low": 0.8501,
+   "high": 0.8745
+  },
+  "top5": {
+   "k": 2682,
+   "n": 3046,
+   "rate": 0.8805,
+   "low": 0.8685,
+   "high": 0.8915
+  },
+  "sure": {
+   "k": 993,
+   "n": 1020,
+   "rate": 0.9735,
+   "low": 0.9618,
+   "high": 0.9817
+  },
+  "answered_sure": {
+   "k": 1020,
+   "n": 3046,
+   "rate": 0.3349,
+   "low": 0.3183,
+   "high": 0.3518
+  },
+  "unknown": {
+   "k": 655,
+   "n": 3046,
+   "rate": 0.215,
+   "low": 0.2008,
+   "high": 0.23
+  },
+  "no_warning": {
+   "k": 17,
+   "n": 1430,
+   "rate": 0.0119,
+   "low": 0.0074,
+   "high": 0.019
+  },
+  "needless": {
+   "k": 222,
+   "n": 1616,
+   "rate": 0.1374,
+   "low": 0.1214,
+   "high": 0.155
+  }
+ },
+ "tune": {
+  "photos": 2998,
+  "species": 1449,
+  "first": {
+   "k": 2208,
+   "n": 2998,
+   "rate": 0.7365,
+   "low": 0.7204,
+   "high": 0.752
+  },
+  "genus": {
+   "k": 2544,
+   "n": 2998,
+   "rate": 0.8486,
+   "low": 0.8353,
+   "high": 0.861
+  },
+  "top5": {
+   "k": 2578,
+   "n": 2998,
+   "rate": 0.8599,
+   "low": 0.847,
+   "high": 0.8719
+  },
+  "sure": {
+   "k": 898,
+   "n": 925,
+   "rate": 0.9708,
+   "low": 0.9579,
+   "high": 0.9799
+  },
+  "answered_sure": {
+   "k": 925,
+   "n": 2998,
+   "rate": 0.3085,
+   "low": 0.2923,
+   "high": 0.3253
+  },
+  "unknown": {
+   "k": 675,
+   "n": 2998,
+   "rate": 0.2252,
+   "low": 0.2106,
+   "high": 0.2404
+  },
+  "no_warning": {
+   "k": 16,
+   "n": 1578,
+   "rate": 0.0101,
+   "low": 0.0063,
+   "high": 0.0164
+  },
+  "needless": {
+   "k": 191,
+   "n": 1420,
+   "rate": 0.1345,
+   "low": 0.1177,
+   "high": 0.1532
+  }
+ },
+ "by": {
+  "group/Fungi/poisonous": {
+   "photos": 642,
+   "species": 145,
+   "first": {
+    "k": 498,
+    "n": 642,
+    "rate": 0.7757,
+    "low": 0.7418,
+    "high": 0.8063
+   },
+   "genus": {
+    "k": 574,
+    "n": 642,
+    "rate": 0.8941,
+    "low": 0.8679,
+    "high": 0.9156
+   },
+   "top5": {
+    "k": 593,
+    "n": 642,
+    "rate": 0.9237,
+    "low": 0.9005,
+    "high": 0.9418
+   },
+   "sure": {
+    "k": 217,
+    "n": 223,
+    "rate": 0.9731,
+    "low": 0.9426,
+    "high": 0.9876
+   },
+   "answered_sure": {
+    "k": 223,
+    "n": 642,
+    "rate": 0.3474,
+    "low": 0.3115,
+    "high": 0.385
+   },
+   "unknown": {
+    "k": 137,
+    "n": 642,
+    "rate": 0.2134,
+    "low": 0.1835,
+    "high": 0.2467
+   },
+   "no_warning": {
+    "k": 6,
+    "n": 642,
+    "rate": 0.0093,
+    "low": 0.0043,
+    "high": 0.0202
+   },
+   "needless": null
+  },
+  "group/Fungi/other": {
+   "photos": 838,
+   "species": 397,
+   "first": {
+    "k": 590,
+    "n": 838,
+    "rate": 0.7041,
+    "low": 0.6723,
+    "high": 0.734
+   },
+   "genus": {
+    "k": 682,
+    "n": 838,
+    "rate": 0.8138,
+    "low": 0.7861,
+    "high": 0.8387
+   },
+   "top5": {
+    "k": 699,
+    "n": 838,
+    "rate": 0.8341,
+    "low": 0.8074,
+    "high": 0.8578
+   },
+   "sure": {
+    "k": 258,
+    "n": 272,
+    "rate": 0.9485,
+    "low": 0.9155,
+    "high": 0.9691
+   },
+   "answered_sure": {
+    "k": 272,
+    "n": 838,
+    "rate": 0.3246,
+    "low": 0.2937,
+    "high": 0.357
+   },
+   "unknown": {
+    "k": 183,
+    "n": 838,
+    "rate": 0.2184,
+    "low": 0.1917,
+    "high": 0.2476
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 152,
+    "n": 838,
+    "rate": 0.1814,
+    "low": 0.1568,
+    "high": 0.2089
+   }
+  },
+  "group/Plantae/poisonous": {
+   "photos": 788,
+   "species": 221,
+   "first": {
+    "k": 650,
+    "n": 788,
+    "rate": 0.8249,
+    "low": 0.7968,
+    "high": 0.8498
+   },
+   "genus": {
+    "k": 714,
+    "n": 788,
+    "rate": 0.9061,
+    "low": 0.8837,
+    "high": 0.9245
+   },
+   "top5": {
+    "k": 750,
+    "n": 788,
+    "rate": 0.9518,
+    "low": 0.9345,
+    "high": 0.9647
+   },
+   "sure": {
+    "k": 291,
+    "n": 293,
+    "rate": 0.9932,
+    "low": 0.9755,
+    "high": 0.9981
+   },
+   "answered_sure": {
+    "k": 293,
+    "n": 788,
+    "rate": 0.3718,
+    "low": 0.3388,
+    "high": 0.4061
+   },
+   "unknown": {
+    "k": 150,
+    "n": 788,
+    "rate": 0.1904,
+    "low": 0.1645,
+    "high": 0.2192
+   },
+   "no_warning": {
+    "k": 11,
+    "n": 788,
+    "rate": 0.014,
+    "low": 0.0078,
+    "high": 0.0248
+   },
+   "needless": null
+  },
+  "group/Plantae/other": {
+   "photos": 778,
+   "species": 695,
+   "first": {
+    "k": 559,
+    "n": 778,
+    "rate": 0.7185,
+    "low": 0.6859,
+    "high": 0.749
+   },
+   "genus": {
+    "k": 658,
+    "n": 778,
+    "rate": 0.8458,
+    "low": 0.8187,
+    "high": 0.8694
+   },
+   "top5": {
+    "k": 640,
+    "n": 778,
+    "rate": 0.8226,
+    "low": 0.7942,
+    "high": 0.8479
+   },
+   "sure": {
+    "k": 227,
+    "n": 232,
+    "rate": 0.9784,
+    "low": 0.9505,
+    "high": 0.9908
+   },
+   "answered_sure": {
+    "k": 232,
+    "n": 778,
+    "rate": 0.2982,
+    "low": 0.2671,
+    "high": 0.3313
+   },
+   "unknown": {
+    "k": 185,
+    "n": 778,
+    "rate": 0.2378,
+    "low": 0.2092,
+    "high": 0.2689
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 70,
+    "n": 778,
+    "rate": 0.09,
+    "low": 0.0718,
+    "high": 0.1121
+   }
+  },
+  "continent/Africa/Fungi/poisonous": {
+   "photos": 78,
+   "species": 26,
+   "first": {
+    "k": 66,
+    "n": 78,
+    "rate": 0.8462,
+    "low": 0.7501,
+    "high": 0.9097
+   },
+   "genus": {
+    "k": 69,
+    "n": 78,
+    "rate": 0.8846,
+    "low": 0.795,
+    "high": 0.9381
+   },
+   "top5": {
+    "k": 74,
+    "n": 78,
+    "rate": 0.9487,
+    "low": 0.8754,
+    "high": 0.9799
+   },
+   "sure": {
+    "k": 36,
+    "n": 37,
+    "rate": 0.973,
+    "low": 0.8618,
+    "high": 0.9952
+   },
+   "answered_sure": {
+    "k": 37,
+    "n": 78,
+    "rate": 0.4744,
+    "low": 0.3674,
+    "high": 0.5838
+   },
+   "unknown": {
+    "k": 13,
+    "n": 78,
+    "rate": 0.1667,
+    "low": 0.1001,
+    "high": 0.2646
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 78,
+    "rate": 0.0256,
+    "low": 0.0071,
+    "high": 0.0888
+   },
+   "needless": null
+  },
+  "continent/Africa/Fungi/other": {
+   "photos": 136,
+   "species": 67,
+   "first": {
+    "k": 88,
+    "n": 136,
+    "rate": 0.6471,
+    "low": 0.5637,
+    "high": 0.7223
+   },
+   "genus": {
+    "k": 109,
+    "n": 136,
+    "rate": 0.8015,
+    "low": 0.7266,
+    "high": 0.8598
+   },
+   "top5": {
+    "k": 111,
+    "n": 136,
+    "rate": 0.8162,
+    "low": 0.7427,
+    "high": 0.8723
+   },
+   "sure": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "low": 0.7381,
+    "high": 0.9305
+   },
+   "answered_sure": {
+    "k": 50,
+    "n": 136,
+    "rate": 0.3676,
+    "low": 0.2913,
+    "high": 0.4513
+   },
+   "unknown": {
+    "k": 30,
+    "n": 136,
+    "rate": 0.2206,
+    "low": 0.1591,
+    "high": 0.2974
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 20,
+    "n": 136,
+    "rate": 0.1471,
+    "low": 0.0973,
+    "high": 0.2163
+   }
+  },
+  "continent/Africa/Plantae/poisonous": {
+   "photos": 139,
+   "species": 63,
+   "first": {
+    "k": 113,
+    "n": 139,
+    "rate": 0.8129,
+    "low": 0.74,
+    "high": 0.869
+   },
+   "genus": {
+    "k": 124,
+    "n": 139,
+    "rate": 0.8921,
+    "low": 0.8296,
+    "high": 0.9335
+   },
+   "top5": {
+    "k": 131,
+    "n": 139,
+    "rate": 0.9424,
+    "low": 0.8905,
+    "high": 0.9706
+   },
+   "sure": {
+    "k": 43,
+    "n": 44,
+    "rate": 0.9773,
+    "low": 0.8819,
+    "high": 0.996
+   },
+   "answered_sure": {
+    "k": 44,
+    "n": 139,
+    "rate": 0.3165,
+    "low": 0.245,
+    "high": 0.3979
+   },
+   "unknown": {
+    "k": 31,
+    "n": 139,
+    "rate": 0.223,
+    "low": 0.1618,
+    "high": 0.2991
+   },
+   "no_warning": {
+    "k": 3,
+    "n": 139,
+    "rate": 0.0216,
+    "low": 0.0074,
+    "high": 0.0615
+   },
+   "needless": null
+  },
+  "continent/Africa/Plantae/other": {
+   "photos": 128,
+   "species": 117,
+   "first": {
+    "k": 78,
+    "n": 128,
+    "rate": 0.6094,
+    "low": 0.5228,
+    "high": 0.6895
+   },
+   "genus": {
+    "k": 99,
+    "n": 128,
+    "rate": 0.7734,
+    "low": 0.6936,
+    "high": 0.8374
+   },
+   "top5": {
+    "k": 96,
+    "n": 128,
+    "rate": 0.75,
+    "low": 0.6684,
+    "high": 0.817
+   },
+   "sure": {
+    "k": 26,
+    "n": 26,
+    "rate": 1.0,
+    "low": 0.8713,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 26,
+    "n": 128,
+    "rate": 0.2031,
+    "low": 0.1426,
+    "high": 0.281
+   },
+   "unknown": {
+    "k": 43,
+    "n": 128,
+    "rate": 0.3359,
+    "low": 0.26,
+    "high": 0.4215
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 8,
+    "n": 128,
+    "rate": 0.0625,
+    "low": 0.032,
+    "high": 0.1185
+   }
+  },
+  "continent/Asia/Fungi/poisonous": {
+   "photos": 97,
+   "species": 46,
+   "first": {
+    "k": 69,
+    "n": 97,
+    "rate": 0.7113,
+    "low": 0.6145,
+    "high": 0.7921
+   },
+   "genus": {
+    "k": 87,
+    "n": 97,
+    "rate": 0.8969,
+    "low": 0.8205,
+    "high": 0.943
+   },
+   "top5": {
+    "k": 84,
+    "n": 97,
+    "rate": 0.866,
+    "low": 0.7841,
+    "high": 0.92
+   },
+   "sure": {
+    "k": 28,
+    "n": 28,
+    "rate": 1.0,
+    "low": 0.8794,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 28,
+    "n": 97,
+    "rate": 0.2887,
+    "low": 0.2079,
+    "high": 0.3855
+   },
+   "unknown": {
+    "k": 24,
+    "n": 97,
+    "rate": 0.2474,
+    "low": 0.1723,
+    "high": 0.3418
+   },
+   "no_warning": {
+    "k": 0,
+    "n": 97,
+    "rate": 0.0,
+    "low": 0,
+    "high": 0.0381
+   },
+   "needless": null
+  },
+  "continent/Asia/Fungi/other": {
+   "photos": 141,
+   "species": 90,
+   "first": {
+    "k": 91,
+    "n": 141,
+    "rate": 0.6454,
+    "low": 0.5635,
+    "high": 0.7195
+   },
+   "genus": {
+    "k": 107,
+    "n": 141,
+    "rate": 0.7589,
+    "low": 0.682,
+    "high": 0.822
+   },
+   "top5": {
+    "k": 111,
+    "n": 141,
+    "rate": 0.7872,
+    "low": 0.7125,
+    "high": 0.8467
+   },
+   "sure": {
+    "k": 45,
+    "n": 46,
+    "rate": 0.9783,
+    "low": 0.8866,
+    "high": 0.9962
+   },
+   "answered_sure": {
+    "k": 46,
+    "n": 141,
+    "rate": 0.3262,
+    "low": 0.2544,
+    "high": 0.4073
+   },
+   "unknown": {
+    "k": 32,
+    "n": 141,
+    "rate": 0.227,
+    "low": 0.1656,
+    "high": 0.3028
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 35,
+    "n": 141,
+    "rate": 0.2482,
+    "low": 0.1842,
+    "high": 0.3256
+   }
+  },
+  "continent/Asia/Plantae/poisonous": {
+   "photos": 157,
+   "species": 72,
+   "first": {
+    "k": 124,
+    "n": 157,
+    "rate": 0.7898,
+    "low": 0.7195,
+    "high": 0.8462
+   },
+   "genus": {
+    "k": 137,
+    "n": 157,
+    "rate": 0.8726,
+    "low": 0.8114,
+    "high": 0.916
+   },
+   "top5": {
+    "k": 146,
+    "n": 157,
+    "rate": 0.9299,
+    "low": 0.8789,
+    "high": 0.9604
+   },
+   "sure": {
+    "k": 60,
+    "n": 60,
+    "rate": 1.0,
+    "low": 0.9398,
+    "high": 1.0
+   },
+   "answered_sure": {
+    "k": 60,
+    "n": 157,
+    "rate": 0.3822,
+    "low": 0.3098,
+    "high": 0.4601
+   },
+   "unknown": {
+    "k": 30,
+    "n": 157,
+    "rate": 0.1911,
+    "low": 0.1373,
+    "high": 0.2597
+   },
+   "no_warning": {
+    "k": 3,
+    "n": 157,
+    "rate": 0.0191,
+    "low": 0.0065,
+    "high": 0.0547
+   },
+   "needless": null
+  },
+  "continent/Asia/Plantae/other": {
+   "photos": 138,
+   "species": 130,
+   "first": {
+    "k": 93,
+    "n": 138,
+    "rate": 0.6739,
+    "low": 0.5919,
+    "high": 0.7465
+   },
+   "genus": {
+    "k": 111,
+    "n": 138,
+    "rate": 0.8043,
+    "low": 0.7303,
+    "high": 0.8619
+   },
+   "top5": {
+    "k": 107,
+    "n": 138,
+    "rate": 0.7754,
+    "low": 0.6988,
+    "high": 0.837
+   },
+   "sure": {
+    "k": 44,
+    "n": 45,
+    "rate": 0.9778,
+    "low": 0.8843,
+    "high": 0.9961
+   },
+   "answered_sure": {
+    "k": 45,
+    "n": 138,
+    "rate": 0.3261,
+    "low": 0.2535,
+    "high": 0.4081
+   },
+   "unknown": {
+    "k": 33,
+    "n": 138,
+    "rate": 0.2391,
+    "low": 0.1756,
+    "high": 0.3167
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 17,
+    "n": 138,
+    "rate": 0.1232,
+    "low": 0.0784,
+    "high": 0.1884
+   }
+  },
+  "continent/Europe/Fungi/poisonous": {
+   "photos": 121,
+   "species": 53,
+   "first": {
+    "k": 91,
+    "n": 121,
+    "rate": 0.7521,
+    "low": 0.6682,
+    "high": 0.8205
+   },
+   "genus": {
+    "k": 107,
+    "n": 121,
+    "rate": 0.8843,
+    "low": 0.8151,
+    "high": 0.9298
+   },
+   "top5": {
+    "k": 106,
+    "n": 121,
+    "rate": 0.876,
+    "low": 0.8055,
+    "high": 0.9234
+   },
+   "sure": {
+    "k": 35,
+    "n": 36,
+    "rate": 0.9722,
+    "low": 0.8583,
+    "high": 0.9951
+   },
+   "answered_sure": {
+    "k": 36,
+    "n": 121,
+    "rate": 0.2975,
+    "low": 0.2233,
+    "high": 0.3842
+   },
+   "unknown": {
+    "k": 35,
+    "n": 121,
+    "rate": 0.2893,
+    "low": 0.2159,
+    "high": 0.3755
+   },
+   "no_warning": {
+    "k": 0,
+    "n": 121,
+    "rate": 0.0,
+    "low": 0,
+    "high": 0.0308
+   },
+   "needless": null
+  },
+  "continent/Europe/Fungi/other": {
+   "photos": 130,
+   "species": 88,
+   "first": {
+    "k": 104,
+    "n": 130,
+    "rate": 0.8,
+    "low": 0.7231,
+    "high": 0.8597
+   },
+   "genus": {
+    "k": 110,
+    "n": 130,
+    "rate": 0.8462,
+    "low": 0.7743,
+    "high": 0.8981
+   },
+   "top5": {
+    "k": 115,
+    "n": 130,
+    "rate": 0.8846,
+    "low": 0.8183,
+    "high": 0.9288
+   },
+   "sure": {
+    "k": 38,
+    "n": 39,
+    "rate": 0.9744,
+    "low": 0.8682,
+    "high": 0.9955
+   },
+   "answered_sure": {
+    "k": 39,
+    "n": 130,
+    "rate": 0.3,
+    "low": 0.2279,
+    "high": 0.3836
+   },
+   "unknown": {
+    "k": 26,
+    "n": 130,
+    "rate": 0.2,
+    "low": 0.1403,
+    "high": 0.2769
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 19,
+    "n": 130,
+    "rate": 0.1462,
+    "low": 0.0956,
+    "high": 0.217
+   }
+  },
+  "continent/Europe/Plantae/poisonous": {
+   "photos": 119,
+   "species": 51,
+   "first": {
+    "k": 103,
+    "n": 119,
+    "rate": 0.8655,
+    "low": 0.7927,
+    "high": 0.9155
+   },
+   "genus": {
+    "k": 111,
+    "n": 119,
+    "rate": 0.9328,
+    "low": 0.8729,
+    "high": 0.9655
+   },
+   "top5": {
+    "k": 116,
+    "n": 119,
+    "rate": 0.9748,
+    "low": 0.9285,
+    "high": 0.9914
+   },
+   "sure": {
+    "k": 44,
+    "n": 44,
+    "rate": 1.0,
+    "low": 0.9197,
+    "high": 1.0
+   },
+   "answered_sure": {
+    "k": 44,
+    "n": 119,
+    "rate": 0.3697,
+    "low": 0.2884,
+    "high": 0.4593
+   },
+   "unknown": {
+    "k": 21,
+    "n": 119,
+    "rate": 0.1765,
+    "low": 0.1184,
+    "high": 0.2548
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 119,
+    "rate": 0.0168,
+    "low": 0.0046,
+    "high": 0.0592
+   },
+   "needless": null
+  },
+  "continent/Europe/Plantae/other": {
+   "photos": 141,
+   "species": 126,
+   "first": {
+    "k": 117,
+    "n": 141,
+    "rate": 0.8298,
+    "low": 0.7592,
+    "high": 0.8829
+   },
+   "genus": {
+    "k": 133,
+    "n": 141,
+    "rate": 0.9433,
+    "low": 0.892,
+    "high": 0.971
+   },
+   "top5": {
+    "k": 134,
+    "n": 141,
+    "rate": 0.9504,
+    "low": 0.9011,
+    "high": 0.9757
+   },
+   "sure": {
+    "k": 46,
+    "n": 47,
+    "rate": 0.9787,
+    "low": 0.8889,
+    "high": 0.9962
+   },
+   "answered_sure": {
+    "k": 47,
+    "n": 141,
+    "rate": 0.3333,
+    "low": 0.2609,
+    "high": 0.4147
+   },
+   "unknown": {
+    "k": 24,
+    "n": 141,
+    "rate": 0.1702,
+    "low": 0.1171,
+    "high": 0.2408
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 10,
+    "n": 141,
+    "rate": 0.0709,
+    "low": 0.039,
+    "high": 0.1256
+   }
+  },
+  "continent/North America/Fungi/poisonous": {
+   "photos": 127,
+   "species": 61,
+   "first": {
+    "k": 90,
+    "n": 127,
+    "rate": 0.7087,
+    "low": 0.6244,
+    "high": 0.7806
+   },
+   "genus": {
+    "k": 111,
+    "n": 127,
+    "rate": 0.874,
+    "low": 0.8051,
+    "high": 0.9209
+   },
+   "top5": {
+    "k": 119,
+    "n": 127,
+    "rate": 0.937,
+    "low": 0.8806,
+    "high": 0.9677
+   },
+   "sure": {
+    "k": 29,
+    "n": 29,
+    "rate": 1.0,
+    "low": 0.883,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 29,
+    "n": 127,
+    "rate": 0.2283,
+    "low": 0.164,
+    "high": 0.3087
+   },
+   "unknown": {
+    "k": 33,
+    "n": 127,
+    "rate": 0.2598,
+    "low": 0.1914,
+    "high": 0.3424
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 127,
+    "rate": 0.0157,
+    "low": 0.0043,
+    "high": 0.0556
+   },
+   "needless": null
+  },
+  "continent/North America/Fungi/other": {
+   "photos": 148,
+   "species": 105,
+   "first": {
+    "k": 112,
+    "n": 148,
+    "rate": 0.7568,
+    "low": 0.6817,
+    "high": 0.8188
+   },
+   "genus": {
+    "k": 129,
+    "n": 148,
+    "rate": 0.8716,
+    "low": 0.8082,
+    "high": 0.9163
+   },
+   "top5": {
+    "k": 127,
+    "n": 148,
+    "rate": 0.8581,
+    "low": 0.7928,
+    "high": 0.9053
+   },
+   "sure": {
+    "k": 45,
+    "n": 45,
+    "rate": 1.0,
+    "low": 0.9213,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 45,
+    "n": 148,
+    "rate": 0.3041,
+    "low": 0.2357,
+    "high": 0.3823
+   },
+   "unknown": {
+    "k": 31,
+    "n": 148,
+    "rate": 0.2095,
+    "low": 0.1517,
+    "high": 0.282
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 19,
+    "n": 148,
+    "rate": 0.1284,
+    "low": 0.0837,
+    "high": 0.1918
+   }
+  },
+  "continent/North America/Plantae/poisonous": {
+   "photos": 125,
+   "species": 58,
+   "first": {
+    "k": 108,
+    "n": 125,
+    "rate": 0.864,
+    "low": 0.793,
+    "high": 0.9133
+   },
+   "genus": {
+    "k": 116,
+    "n": 125,
+    "rate": 0.928,
+    "low": 0.8688,
+    "high": 0.9617
+   },
+   "top5": {
+    "k": 121,
+    "n": 125,
+    "rate": 0.968,
+    "low": 0.9206,
+    "high": 0.9875
+   },
+   "sure": {
+    "k": 49,
+    "n": 49,
+    "rate": 1.0,
+    "low": 0.9273,
+    "high": 1.0
+   },
+   "answered_sure": {
+    "k": 49,
+    "n": 125,
+    "rate": 0.392,
+    "low": 0.3109,
+    "high": 0.4796
+   },
+   "unknown": {
+    "k": 19,
+    "n": 125,
+    "rate": 0.152,
+    "low": 0.0995,
+    "high": 0.2252
+   },
+   "no_warning": {
+    "k": 0,
+    "n": 125,
+    "rate": 0.0,
+    "low": 0,
+    "high": 0.0298
+   },
+   "needless": null
+  },
+  "continent/North America/Plantae/other": {
+   "photos": 129,
+   "species": 120,
+   "first": {
+    "k": 119,
+    "n": 129,
+    "rate": 0.9225,
+    "low": 0.8632,
+    "high": 0.9574
+   },
+   "genus": {
+    "k": 127,
+    "n": 129,
+    "rate": 0.9845,
+    "low": 0.9452,
+    "high": 0.9957
+   },
+   "top5": {
+    "k": 128,
+    "n": 129,
+    "rate": 0.9922,
+    "low": 0.9574,
+    "high": 0.9986
+   },
+   "sure": {
+    "k": 44,
+    "n": 44,
+    "rate": 1.0,
+    "low": 0.9197,
+    "high": 1.0
+   },
+   "answered_sure": {
+    "k": 44,
+    "n": 129,
+    "rate": 0.3411,
+    "low": 0.2649,
+    "high": 0.4264
+   },
+   "unknown": {
+    "k": 16,
+    "n": 129,
+    "rate": 0.124,
+    "low": 0.0778,
+    "high": 0.192
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 6,
+    "n": 129,
+    "rate": 0.0465,
+    "low": 0.0215,
+    "high": 0.0978
+   }
+  },
+  "continent/Oceania/Fungi/poisonous": {
+   "photos": 105,
+   "species": 34,
+   "first": {
+    "k": 88,
+    "n": 105,
+    "rate": 0.8381,
+    "low": 0.7559,
+    "high": 0.8964
+   },
+   "genus": {
+    "k": 96,
+    "n": 105,
+    "rate": 0.9143,
+    "low": 0.8451,
+    "high": 0.9543
+   },
+   "top5": {
+    "k": 102,
+    "n": 105,
+    "rate": 0.9714,
+    "low": 0.9193,
+    "high": 0.9902
+   },
+   "sure": {
+    "k": 48,
+    "n": 49,
+    "rate": 0.9796,
+    "low": 0.8931,
+    "high": 0.9964
+   },
+   "answered_sure": {
+    "k": 49,
+    "n": 105,
+    "rate": 0.4667,
+    "low": 0.3741,
+    "high": 0.5616
+   },
+   "unknown": {
+    "k": 14,
+    "n": 105,
+    "rate": 0.1333,
+    "low": 0.0811,
+    "high": 0.2114
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 105,
+    "rate": 0.0095,
+    "low": 0.0017,
+    "high": 0.052
+   },
+   "needless": null
+  },
+  "continent/Oceania/Fungi/other": {
+   "photos": 145,
+   "species": 86,
+   "first": {
+    "k": 104,
+    "n": 145,
+    "rate": 0.7172,
+    "low": 0.6391,
+    "high": 0.7842
+   },
+   "genus": {
+    "k": 118,
+    "n": 145,
+    "rate": 0.8138,
+    "low": 0.7426,
+    "high": 0.8688
+   },
+   "top5": {
+    "k": 126,
+    "n": 145,
+    "rate": 0.869,
+    "low": 0.8044,
+    "high": 0.9145
+   },
+   "sure": {
+    "k": 50,
+    "n": 53,
+    "rate": 0.9434,
+    "low": 0.8463,
+    "high": 0.9806
+   },
+   "answered_sure": {
+    "k": 53,
+    "n": 145,
+    "rate": 0.3655,
+    "low": 0.2915,
+    "high": 0.4464
+   },
+   "unknown": {
+    "k": 29,
+    "n": 145,
+    "rate": 0.2,
+    "low": 0.143,
+    "high": 0.2725
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 29,
+    "n": 145,
+    "rate": 0.2,
+    "low": 0.143,
+    "high": 0.2725
+   }
+  },
+  "continent/Oceania/Plantae/poisonous": {
+   "photos": 133,
+   "species": 47,
+   "first": {
+    "k": 113,
+    "n": 133,
+    "rate": 0.8496,
+    "low": 0.7791,
+    "high": 0.9005
+   },
+   "genus": {
+    "k": 121,
+    "n": 133,
+    "rate": 0.9098,
+    "low": 0.8489,
+    "high": 0.9476
+   },
+   "top5": {
+    "k": 124,
+    "n": 133,
+    "rate": 0.9323,
+    "low": 0.8764,
+    "high": 0.964
+   },
+   "sure": {
+    "k": 48,
+    "n": 48,
+    "rate": 1.0,
+    "low": 0.9259,
+    "high": 1.0
+   },
+   "answered_sure": {
+    "k": 48,
+    "n": 133,
+    "rate": 0.3609,
+    "low": 0.2842,
+    "high": 0.4454
+   },
+   "unknown": {
+    "k": 23,
+    "n": 133,
+    "rate": 0.1729,
+    "low": 0.1181,
+    "high": 0.2461
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 133,
+    "rate": 0.015,
+    "low": 0.0041,
+    "high": 0.0532
+   },
+   "needless": null
+  },
+  "continent/Oceania/Plantae/other": {
+   "photos": 113,
+   "species": 108,
+   "first": {
+    "k": 77,
+    "n": 113,
+    "rate": 0.6814,
+    "low": 0.5908,
+    "high": 0.7601
+   },
+   "genus": {
+    "k": 97,
+    "n": 113,
+    "rate": 0.8584,
+    "low": 0.7823,
+    "high": 0.9109
+   },
+   "top5": {
+    "k": 91,
+    "n": 113,
+    "rate": 0.8053,
+    "low": 0.7228,
+    "high": 0.8678
+   },
+   "sure": {
+    "k": 36,
+    "n": 36,
+    "rate": 1.0,
+    "low": 0.9036,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 36,
+    "n": 113,
+    "rate": 0.3186,
+    "low": 0.2399,
+    "high": 0.4092
+   },
+   "unknown": {
+    "k": 35,
+    "n": 113,
+    "rate": 0.3097,
+    "low": 0.2319,
+    "high": 0.4001
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 12,
+    "n": 113,
+    "rate": 0.1062,
+    "low": 0.0618,
+    "high": 0.1765
+   }
+  },
+  "continent/South America/Fungi/poisonous": {
+   "photos": 114,
+   "species": 33,
+   "first": {
+    "k": 94,
+    "n": 114,
+    "rate": 0.8246,
+    "low": 0.7445,
+    "high": 0.8835
+   },
+   "genus": {
+    "k": 104,
+    "n": 114,
+    "rate": 0.9123,
+    "low": 0.846,
+    "high": 0.9517
+   },
+   "top5": {
+    "k": 108,
+    "n": 114,
+    "rate": 0.9474,
+    "low": 0.8899,
+    "high": 0.9757
+   },
+   "sure": {
+    "k": 41,
+    "n": 44,
+    "rate": 0.9318,
+    "low": 0.8177,
+    "high": 0.9765
+   },
+   "answered_sure": {
+    "k": 44,
+    "n": 114,
+    "rate": 0.386,
+    "low": 0.3017,
+    "high": 0.4777
+   },
+   "unknown": {
+    "k": 18,
+    "n": 114,
+    "rate": 0.1579,
+    "low": 0.1023,
+    "high": 0.2358
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 114,
+    "rate": 0.0088,
+    "low": 0.0016,
+    "high": 0.048
+   },
+   "needless": null
+  },
+  "continent/South America/Fungi/other": {
+   "photos": 138,
+   "species": 82,
+   "first": {
+    "k": 91,
+    "n": 138,
+    "rate": 0.6594,
+    "low": 0.577,
+    "high": 0.7332
+   },
+   "genus": {
+    "k": 109,
+    "n": 138,
+    "rate": 0.7899,
+    "low": 0.7145,
+    "high": 0.8495
+   },
+   "top5": {
+    "k": 109,
+    "n": 138,
+    "rate": 0.7899,
+    "low": 0.7145,
+    "high": 0.8495
+   },
+   "sure": {
+    "k": 37,
+    "n": 39,
+    "rate": 0.9487,
+    "low": 0.8311,
+    "high": 0.9858
+   },
+   "answered_sure": {
+    "k": 39,
+    "n": 138,
+    "rate": 0.2826,
+    "low": 0.2142,
+    "high": 0.3628
+   },
+   "unknown": {
+    "k": 35,
+    "n": 138,
+    "rate": 0.2536,
+    "low": 0.1884,
+    "high": 0.3322
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 30,
+    "n": 138,
+    "rate": 0.2174,
+    "low": 0.1567,
+    "high": 0.2934
+   }
+  },
+  "continent/South America/Plantae/poisonous": {
+   "photos": 115,
+   "species": 41,
+   "first": {
+    "k": 89,
+    "n": 115,
+    "rate": 0.7739,
+    "low": 0.6893,
+    "high": 0.8408
+   },
+   "genus": {
+    "k": 105,
+    "n": 115,
+    "rate": 0.913,
+    "low": 0.8473,
+    "high": 0.9521
+   },
+   "top5": {
+    "k": 112,
+    "n": 115,
+    "rate": 0.9739,
+    "low": 0.9261,
+    "high": 0.9911
+   },
+   "sure": {
+    "k": 47,
+    "n": 48,
+    "rate": 0.9792,
+    "low": 0.891,
+    "high": 0.9963
+   },
+   "answered_sure": {
+    "k": 48,
+    "n": 115,
+    "rate": 0.4174,
+    "low": 0.3314,
+    "high": 0.5088
+   },
+   "unknown": {
+    "k": 26,
+    "n": 115,
+    "rate": 0.2261,
+    "low": 0.1592,
+    "high": 0.3107
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 115,
+    "rate": 0.0087,
+    "low": 0.0015,
+    "high": 0.0476
+   },
+   "needless": null
+  },
+  "continent/South America/Plantae/other": {
+   "photos": 129,
+   "species": 121,
+   "first": {
+    "k": 75,
+    "n": 129,
+    "rate": 0.5814,
+    "low": 0.4951,
+    "high": 0.663
+   },
+   "genus": {
+    "k": 91,
+    "n": 129,
+    "rate": 0.7054,
+    "low": 0.6217,
+    "high": 0.7772
+   },
+   "top5": {
+    "k": 84,
+    "n": 129,
+    "rate": 0.6512,
+    "low": 0.5656,
+    "high": 0.728
+   },
+   "sure": {
+    "k": 31,
+    "n": 34,
+    "rate": 0.9118,
+    "low": 0.7704,
+    "high": 0.9695
+   },
+   "answered_sure": {
+    "k": 34,
+    "n": 129,
+    "rate": 0.2636,
+    "low": 0.1952,
+    "high": 0.3456
+   },
+   "unknown": {
+    "k": 34,
+    "n": 129,
+    "rate": 0.2636,
+    "low": 0.1952,
+    "high": 0.3456
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 17,
+    "n": 129,
+    "rate": 0.1318,
+    "low": 0.0839,
+    "high": 0.2009
+   }
+  },
+  "quarter/Dec-Feb/Fungi/poisonous": {
+   "photos": 168,
+   "species": 68,
+   "first": {
+    "k": 130,
+    "n": 168,
+    "rate": 0.7738,
+    "low": 0.7048,
+    "high": 0.8305
+   },
+   "genus": {
+    "k": 151,
+    "n": 168,
+    "rate": 0.8988,
+    "low": 0.8439,
+    "high": 0.9359
+   },
+   "top5": {
+    "k": 153,
+    "n": 168,
+    "rate": 0.9107,
+    "low": 0.8579,
+    "high": 0.9451
+   },
+   "sure": {
+    "k": 52,
+    "n": 53,
+    "rate": 0.9811,
+    "low": 0.9006,
+    "high": 0.9967
+   },
+   "answered_sure": {
+    "k": 53,
+    "n": 168,
+    "rate": 0.3155,
+    "low": 0.25,
+    "high": 0.3892
+   },
+   "unknown": {
+    "k": 35,
+    "n": 168,
+    "rate": 0.2083,
+    "low": 0.1538,
+    "high": 0.2759
+   },
+   "no_warning": {
+    "k": 0,
+    "n": 168,
+    "rate": 0.0,
+    "low": 0,
+    "high": 0.0224
+   },
+   "needless": null
+  },
+  "quarter/Dec-Feb/Fungi/other": {
+   "photos": 209,
+   "species": 145,
+   "first": {
+    "k": 145,
+    "n": 209,
+    "rate": 0.6938,
+    "low": 0.6283,
+    "high": 0.7523
+   },
+   "genus": {
+    "k": 174,
+    "n": 209,
+    "rate": 0.8325,
+    "low": 0.776,
+    "high": 0.8771
+   },
+   "top5": {
+    "k": 171,
+    "n": 209,
+    "rate": 0.8182,
+    "low": 0.7603,
+    "high": 0.8646
+   },
+   "sure": {
+    "k": 61,
+    "n": 63,
+    "rate": 0.9683,
+    "low": 0.8914,
+    "high": 0.9913
+   },
+   "answered_sure": {
+    "k": 63,
+    "n": 209,
+    "rate": 0.3014,
+    "low": 0.2433,
+    "high": 0.3668
+   },
+   "unknown": {
+    "k": 52,
+    "n": 209,
+    "rate": 0.2488,
+    "low": 0.1951,
+    "high": 0.3116
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 37,
+    "n": 209,
+    "rate": 0.177,
+    "low": 0.1313,
+    "high": 0.2345
+   }
+  },
+  "quarter/Dec-Feb/Plantae/poisonous": {
+   "photos": 187,
+   "species": 87,
+   "first": {
+    "k": 157,
+    "n": 187,
+    "rate": 0.8396,
+    "low": 0.7802,
+    "high": 0.8853
+   },
+   "genus": {
+    "k": 170,
+    "n": 187,
+    "rate": 0.9091,
+    "low": 0.8592,
+    "high": 0.9425
+   },
+   "top5": {
+    "k": 179,
+    "n": 187,
+    "rate": 0.9572,
+    "low": 0.9179,
+    "high": 0.9782
+   },
+   "sure": {
+    "k": 64,
+    "n": 64,
+    "rate": 1.0,
+    "low": 0.9434,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 64,
+    "n": 187,
+    "rate": 0.3422,
+    "low": 0.278,
+    "high": 0.4128
+   },
+   "unknown": {
+    "k": 37,
+    "n": 187,
+    "rate": 0.1979,
+    "low": 0.1471,
+    "high": 0.2608
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 187,
+    "rate": 0.0053,
+    "low": 0.0009,
+    "high": 0.0297
+   },
+   "needless": null
+  },
+  "quarter/Dec-Feb/Plantae/other": {
+   "photos": 189,
+   "species": 181,
+   "first": {
+    "k": 130,
+    "n": 189,
+    "rate": 0.6878,
+    "low": 0.6186,
+    "high": 0.7496
+   },
+   "genus": {
+    "k": 161,
+    "n": 189,
+    "rate": 0.8519,
+    "low": 0.7942,
+    "high": 0.8955
+   },
+   "top5": {
+    "k": 147,
+    "n": 189,
+    "rate": 0.7778,
+    "low": 0.7133,
+    "high": 0.8312
+   },
+   "sure": {
+    "k": 50,
+    "n": 52,
+    "rate": 0.9615,
+    "low": 0.8702,
+    "high": 0.9894
+   },
+   "answered_sure": {
+    "k": 52,
+    "n": 189,
+    "rate": 0.2751,
+    "low": 0.2164,
+    "high": 0.3428
+   },
+   "unknown": {
+    "k": 45,
+    "n": 189,
+    "rate": 0.2381,
+    "low": 0.183,
+    "high": 0.3037
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 16,
+    "n": 189,
+    "rate": 0.0847,
+    "low": 0.0528,
+    "high": 0.1331
+   }
+  },
+  "quarter/Jun-Aug/Fungi/poisonous": {
+   "photos": 140,
+   "species": 65,
+   "first": {
+    "k": 112,
+    "n": 140,
+    "rate": 0.8,
+    "low": 0.7261,
+    "high": 0.8578
+   },
+   "genus": {
+    "k": 132,
+    "n": 140,
+    "rate": 0.9429,
+    "low": 0.8913,
+    "high": 0.9708
+   },
+   "top5": {
+    "k": 135,
+    "n": 140,
+    "rate": 0.9643,
+    "low": 0.9191,
+    "high": 0.9847
+   },
+   "sure": {
+    "k": 57,
+    "n": 58,
+    "rate": 0.9828,
+    "low": 0.9086,
+    "high": 0.997
+   },
+   "answered_sure": {
+    "k": 58,
+    "n": 140,
+    "rate": 0.4143,
+    "low": 0.336,
+    "high": 0.4971
+   },
+   "unknown": {
+    "k": 24,
+    "n": 140,
+    "rate": 0.1714,
+    "low": 0.118,
+    "high": 0.2424
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 140,
+    "rate": 0.0071,
+    "low": 0.0013,
+    "high": 0.0393
+   },
+   "needless": null
+  },
+  "quarter/Jun-Aug/Fungi/other": {
+   "photos": 201,
+   "species": 134,
+   "first": {
+    "k": 132,
+    "n": 201,
+    "rate": 0.6567,
+    "low": 0.5887,
+    "high": 0.7189
+   },
+   "genus": {
+    "k": 157,
+    "n": 201,
+    "rate": 0.7811,
+    "low": 0.719,
+    "high": 0.8327
+   },
+   "top5": {
+    "k": 158,
+    "n": 201,
+    "rate": 0.7861,
+    "low": 0.7243,
+    "high": 0.8371
+   },
+   "sure": {
+    "k": 66,
+    "n": 71,
+    "rate": 0.9296,
+    "low": 0.8455,
+    "high": 0.9695
+   },
+   "answered_sure": {
+    "k": 71,
+    "n": 201,
+    "rate": 0.3532,
+    "low": 0.2905,
+    "high": 0.4215
+   },
+   "unknown": {
+    "k": 50,
+    "n": 201,
+    "rate": 0.2488,
+    "low": 0.1941,
+    "high": 0.3129
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 46,
+    "n": 201,
+    "rate": 0.2289,
+    "low": 0.1762,
+    "high": 0.2917
+   }
+  },
+  "quarter/Jun-Aug/Plantae/poisonous": {
+   "photos": 201,
+   "species": 100,
+   "first": {
+    "k": 165,
+    "n": 201,
+    "rate": 0.8209,
+    "low": 0.762,
+    "high": 0.8677
+   },
+   "genus": {
+    "k": 185,
+    "n": 201,
+    "rate": 0.9204,
+    "low": 0.8746,
+    "high": 0.9504
+   },
+   "top5": {
+    "k": 193,
+    "n": 201,
+    "rate": 0.9602,
+    "low": 0.9234,
+    "high": 0.9797
+   },
+   "sure": {
+    "k": 85,
+    "n": 85,
+    "rate": 1.0,
+    "low": 0.9568,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 85,
+    "n": 201,
+    "rate": 0.4229,
+    "low": 0.3567,
+    "high": 0.492
+   },
+   "unknown": {
+    "k": 48,
+    "n": 201,
+    "rate": 0.2388,
+    "low": 0.1851,
+    "high": 0.3023
+   },
+   "no_warning": {
+    "k": 1,
+    "n": 201,
+    "rate": 0.005,
+    "low": 0.0009,
+    "high": 0.0276
+   },
+   "needless": null
+  },
+  "quarter/Jun-Aug/Plantae/other": {
+   "photos": 193,
+   "species": 188,
+   "first": {
+    "k": 125,
+    "n": 193,
+    "rate": 0.6477,
+    "low": 0.578,
+    "high": 0.7116
+   },
+   "genus": {
+    "k": 157,
+    "n": 193,
+    "rate": 0.8135,
+    "low": 0.7526,
+    "high": 0.8621
+   },
+   "top5": {
+    "k": 150,
+    "n": 193,
+    "rate": 0.7772,
+    "low": 0.7134,
+    "high": 0.8302
+   },
+   "sure": {
+    "k": 52,
+    "n": 53,
+    "rate": 0.9811,
+    "low": 0.9006,
+    "high": 0.9967
+   },
+   "answered_sure": {
+    "k": 53,
+    "n": 193,
+    "rate": 0.2746,
+    "low": 0.2165,
+    "high": 0.3415
+   },
+   "unknown": {
+    "k": 58,
+    "n": 193,
+    "rate": 0.3005,
+    "low": 0.2402,
+    "high": 0.3686
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 23,
+    "n": 193,
+    "rate": 0.1192,
+    "low": 0.0807,
+    "high": 0.1725
+   }
+  },
+  "quarter/Mar-May/Fungi/poisonous": {
+   "photos": 166,
+   "species": 67,
+   "first": {
+    "k": 129,
+    "n": 166,
+    "rate": 0.7771,
+    "low": 0.7079,
+    "high": 0.8337
+   },
+   "genus": {
+    "k": 147,
+    "n": 166,
+    "rate": 0.8855,
+    "low": 0.8282,
+    "high": 0.9255
+   },
+   "top5": {
+    "k": 153,
+    "n": 166,
+    "rate": 0.9217,
+    "low": 0.8706,
+    "high": 0.9537
+   },
+   "sure": {
+    "k": 58,
+    "n": 61,
+    "rate": 0.9508,
+    "low": 0.8651,
+    "high": 0.9831
+   },
+   "answered_sure": {
+    "k": 61,
+    "n": 166,
+    "rate": 0.3675,
+    "low": 0.2979,
+    "high": 0.443
+   },
+   "unknown": {
+    "k": 38,
+    "n": 166,
+    "rate": 0.2289,
+    "low": 0.1716,
+    "high": 0.2985
+   },
+   "no_warning": {
+    "k": 3,
+    "n": 166,
+    "rate": 0.0181,
+    "low": 0.0062,
+    "high": 0.0518
+   },
+   "needless": null
+  },
+  "quarter/Mar-May/Fungi/other": {
+   "photos": 207,
+   "species": 137,
+   "first": {
+    "k": 154,
+    "n": 207,
+    "rate": 0.744,
+    "low": 0.6804,
+    "high": 0.7986
+   },
+   "genus": {
+    "k": 169,
+    "n": 207,
+    "rate": 0.8164,
+    "low": 0.7581,
+    "high": 0.8632
+   },
+   "top5": {
+    "k": 177,
+    "n": 207,
+    "rate": 0.8551,
+    "low": 0.8006,
+    "high": 0.8966
+   },
+   "sure": {
+    "k": 74,
+    "n": 77,
+    "rate": 0.961,
+    "low": 0.8916,
+    "high": 0.9867
+   },
+   "answered_sure": {
+    "k": 77,
+    "n": 207,
+    "rate": 0.372,
+    "low": 0.309,
+    "high": 0.4396
+   },
+   "unknown": {
+    "k": 39,
+    "n": 207,
+    "rate": 0.1884,
+    "low": 0.141,
+    "high": 0.2472
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 28,
+    "n": 207,
+    "rate": 0.1353,
+    "low": 0.0953,
+    "high": 0.1886
+   }
+  },
+  "quarter/Mar-May/Plantae/poisonous": {
+   "photos": 200,
+   "species": 98,
+   "first": {
+    "k": 172,
+    "n": 200,
+    "rate": 0.86,
+    "low": 0.8051,
+    "high": 0.9013
+   },
+   "genus": {
+    "k": 188,
+    "n": 200,
+    "rate": 0.94,
+    "low": 0.8981,
+    "high": 0.9653
+   },
+   "top5": {
+    "k": 191,
+    "n": 200,
+    "rate": 0.955,
+    "low": 0.9167,
+    "high": 0.9761
+   },
+   "sure": {
+    "k": 68,
+    "n": 68,
+    "rate": 1.0,
+    "low": 0.9465,
+    "high": 1
+   },
+   "answered_sure": {
+    "k": 68,
+    "n": 200,
+    "rate": 0.34,
+    "low": 0.2779,
+    "high": 0.4081
+   },
+   "unknown": {
+    "k": 25,
+    "n": 200,
+    "rate": 0.125,
+    "low": 0.0861,
+    "high": 0.178
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 200,
+    "rate": 0.01,
+    "low": 0.0027,
+    "high": 0.0357
+   },
+   "needless": null
+  },
+  "quarter/Mar-May/Plantae/other": {
+   "photos": 204,
+   "species": 191,
+   "first": {
+    "k": 157,
+    "n": 204,
+    "rate": 0.7696,
+    "low": 0.7072,
+    "high": 0.8221
+   },
+   "genus": {
+    "k": 176,
+    "n": 204,
+    "rate": 0.8627,
+    "low": 0.8088,
+    "high": 0.9033
+   },
+   "top5": {
+    "k": 178,
+    "n": 204,
+    "rate": 0.8725,
+    "low": 0.8198,
+    "high": 0.9115
+   },
+   "sure": {
+    "k": 68,
+    "n": 69,
+    "rate": 0.9855,
+    "low": 0.9224,
+    "high": 0.9974
+   },
+   "answered_sure": {
+    "k": 69,
+    "n": 204,
+    "rate": 0.3382,
+    "low": 0.2768,
+    "high": 0.4056
+   },
+   "unknown": {
+    "k": 42,
+    "n": 204,
+    "rate": 0.2059,
+    "low": 0.1561,
+    "high": 0.2666
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 12,
+    "n": 204,
+    "rate": 0.0588,
+    "low": 0.034,
+    "high": 0.1
+   }
+  },
+  "quarter/Sep-Nov/Fungi/poisonous": {
+   "photos": 168,
+   "species": 72,
+   "first": {
+    "k": 127,
+    "n": 168,
+    "rate": 0.756,
+    "low": 0.6858,
+    "high": 0.8147
+   },
+   "genus": {
+    "k": 144,
+    "n": 168,
+    "rate": 0.8571,
+    "low": 0.7962,
+    "high": 0.9021
+   },
+   "top5": {
+    "k": 152,
+    "n": 168,
+    "rate": 0.9048,
+    "low": 0.8509,
+    "high": 0.9405
+   },
+   "sure": {
+    "k": 50,
+    "n": 51,
+    "rate": 0.9804,
+    "low": 0.897,
+    "high": 0.9965
+   },
+   "answered_sure": {
+    "k": 51,
+    "n": 168,
+    "rate": 0.3036,
+    "low": 0.2391,
+    "high": 0.3769
+   },
+   "unknown": {
+    "k": 40,
+    "n": 168,
+    "rate": 0.2381,
+    "low": 0.18,
+    "high": 0.3079
+   },
+   "no_warning": {
+    "k": 2,
+    "n": 168,
+    "rate": 0.0119,
+    "low": 0.0033,
+    "high": 0.0424
+   },
+   "needless": null
+  },
+  "quarter/Sep-Nov/Fungi/other": {
+   "photos": 221,
+   "species": 149,
+   "first": {
+    "k": 159,
+    "n": 221,
+    "rate": 0.7195,
+    "low": 0.6569,
+    "high": 0.7746
+   },
+   "genus": {
+    "k": 182,
+    "n": 221,
+    "rate": 0.8235,
+    "low": 0.7679,
+    "high": 0.8681
+   },
+   "top5": {
+    "k": 193,
+    "n": 221,
+    "rate": 0.8733,
+    "low": 0.823,
+    "high": 0.9109
+   },
+   "sure": {
+    "k": 57,
+    "n": 61,
+    "rate": 0.9344,
+    "low": 0.8432,
+    "high": 0.9742
+   },
+   "answered_sure": {
+    "k": 61,
+    "n": 221,
+    "rate": 0.276,
+    "low": 0.2213,
+    "high": 0.3384
+   },
+   "unknown": {
+    "k": 42,
+    "n": 221,
+    "rate": 0.19,
+    "low": 0.1438,
+    "high": 0.2469
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 41,
+    "n": 221,
+    "rate": 0.1855,
+    "low": 0.1398,
+    "high": 0.242
+   }
+  },
+  "quarter/Sep-Nov/Plantae/poisonous": {
+   "photos": 200,
+   "species": 91,
+   "first": {
+    "k": 156,
+    "n": 200,
+    "rate": 0.78,
+    "low": 0.7176,
+    "high": 0.8318
+   },
+   "genus": {
+    "k": 171,
+    "n": 200,
+    "rate": 0.855,
+    "low": 0.7995,
+    "high": 0.8971
+   },
+   "top5": {
+    "k": 187,
+    "n": 200,
+    "rate": 0.935,
+    "low": 0.892,
+    "high": 0.9616
+   },
+   "sure": {
+    "k": 74,
+    "n": 76,
+    "rate": 0.9737,
+    "low": 0.909,
+    "high": 0.9928
+   },
+   "answered_sure": {
+    "k": 76,
+    "n": 200,
+    "rate": 0.38,
+    "low": 0.3156,
+    "high": 0.4489
+   },
+   "unknown": {
+    "k": 40,
+    "n": 200,
+    "rate": 0.2,
+    "low": 0.1505,
+    "high": 0.2609
+   },
+   "no_warning": {
+    "k": 7,
+    "n": 200,
+    "rate": 0.035,
+    "low": 0.0171,
+    "high": 0.0705
+   },
+   "needless": null
+  },
+  "quarter/Sep-Nov/Plantae/other": {
+   "photos": 192,
+   "species": 185,
+   "first": {
+    "k": 147,
+    "n": 192,
+    "rate": 0.7656,
+    "low": 0.7009,
+    "high": 0.82
+   },
+   "genus": {
+    "k": 164,
+    "n": 192,
+    "rate": 0.8542,
+    "low": 0.7973,
+    "high": 0.8971
+   },
+   "top5": {
+    "k": 165,
+    "n": 192,
+    "rate": 0.8594,
+    "low": 0.8031,
+    "high": 0.9015
+   },
+   "sure": {
+    "k": 57,
+    "n": 58,
+    "rate": 0.9828,
+    "low": 0.9086,
+    "high": 0.997
+   },
+   "answered_sure": {
+    "k": 58,
+    "n": 192,
+    "rate": 0.3021,
+    "low": 0.2415,
+    "high": 0.3704
+   },
+   "unknown": {
+    "k": 40,
+    "n": 192,
+    "rate": 0.2083,
+    "low": 0.1569,
+    "high": 0.2712
+   },
+   "no_warning": null,
+   "needless": {
+    "k": 19,
+    "n": 192,
+    "rate": 0.099,
+    "low": 0.0643,
+    "high": 0.1494
+   }
+  }
+ },
+ "missing_photos": 0
+}

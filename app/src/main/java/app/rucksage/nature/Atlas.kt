@@ -159,7 +159,8 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
     }
 
     companion object {
-        const val COUNTRY_BONUS = 3.0f
-        const val CONTINENT_BONUS = 1.5f
+        /** Beide Zuschläge, LOGIT_SCALE und PRIOR_WEIGHT: benchmark/v3/calibrate.py */
+        const val COUNTRY_BONUS = 3.5f
+        const val CONTINENT_BONUS = 0.5f
     }
 }

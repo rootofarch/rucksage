@@ -3,7 +3,11 @@
 # Keep the folder ~/rucksage-key safe and back it up: without this key no update can be installed over the old app.
 set -euo pipefail
 DIR="$HOME/rucksage-key"; KS="$DIR/rucksage.jks"
-command -v keytool >/dev/null || { echo "keytool is missing. Install Java first, e.g.: brew install openjdk"; exit 1; }
+# Homebrew does not put its Java on the PATH, and macOS has a placeholder "keytool" that only prints an error
+for d in /opt/homebrew/opt/openjdk/bin /usr/local/opt/openjdk/bin "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin"; do
+  [ -x "$d/keytool" ] && PATH="$d:$PATH"
+done
+keytool -help >/dev/null 2>&1 || { echo "Java is missing. Install it first, e.g.: brew install openjdk"; exit 1; }
 [ -e "$KS" ] && { echo "A key already exists: $KS – nothing changed."; exit 1; }
 mkdir -p "$DIR"; chmod 700 "$DIR"
 read -r -s -p "New password for the key (at least 8 characters): " PW; echo

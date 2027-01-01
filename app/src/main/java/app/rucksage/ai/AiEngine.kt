@@ -19,10 +19,14 @@ import app.rucksage.wiki.TextTools
 import app.rucksage.wiki.WikiLibrary
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -64,6 +68,13 @@ class AiEngine(
 
     private val _loadedModel = MutableStateFlow<File?>(null)
     val loadedModel = _loadedModel.asStateFlow()
+
+    /** Freiwillige Online-KI, standardmässig aus */
+    val online = OnlineAi(ctx)
+
+    /** Kann gerade gefragt werden: Modell auf dem Handy gestartet oder Online-KI eingeschaltet */
+    val ready = combine(_loadedModel, online.enabled) { m, on -> m != null || on }
+        .stateIn(scope, SharingStarted.Eagerly, online.enabled.value)
 
     private val _status = MutableStateFlow<String?>(null)
     val status = _status.asStateFlow()
@@ -215,6 +226,7 @@ class AiEngine(
     }
 
     fun stop() {
+        online.abort()
         try {
             if (_loadedModel.value != null) LlamaNative.abort()
         } catch (_: Throwable) {
@@ -222,18 +234,41 @@ class AiEngine(
         job?.cancel()
     }
 
+    /** Frage an Gemini, mit denselben Anweisungen, Auszügen und Sicherheitsregeln wie beim Modell auf dem Handy. */
+    private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, english: Boolean, answerId: Long) {
+        _status.value = tr("Fragt Gemini (online) …", "Asking Gemini (online) …")
+        val window = PromptBuilder.cleanHistory(history).takeLast(ONLINE_HISTORY)
+        val msgs = PromptBuilder.build(window, userMsg, sources, SOURCE_CHARS * 2, imageInChat, true, english)
+        val jpeg = (window + userMsg).lastOrNull { it.image != null }?.image?.let { File(it) }?.takeIf { it.exists() }?.readBytes()
+        val raw = StringBuilder()
+        withContext(Dispatchers.IO) {
+            try {
+                online.stream(msgs, jpeg) { piece ->
+                    raw.append(piece)
+                    val shown = raw.toString()
+                    updateMsg(answerId) { it.copy(text = shown) }
+                }
+            } catch (e: java.io.IOException) {
+                // abgebrochen oder Verbindung verloren: bisherigen Text behalten
+                if (isActive) updateMsg(answerId) { it.copy(note = tr("Fehler: ${e.message}", "Error: ${e.message}")) }
+            }
+        }
+        updateMsg(answerId) { it.copy(text = raw.toString().trim()) }
+    }
+
     private fun updateMsg(id: Long, f: (ChatMessage) -> ChatMessage) {
         _messages.update { list -> list.map { if (it.id == id) f(it) else it } }
     }
 
     /** Fotos gehen an die KI, wenn sie Bilder sehen kann oder die Arterkennung installiert ist. */
-    fun canTakePhotos(): Boolean = _vision.value || nature.installed.value
+    fun canTakePhotos(): Boolean = _vision.value || online.enabled.value || nature.installed.value
 
     fun send(question: String, image: File? = null, knownRanking: Ranking? = null, aboutSpecies: Species? = null) {
         val english = Lang.english
         var q = question.trim()
         if (image != null && q.isEmpty()) q = tr("Was ist auf diesem Foto zu sehen?", "What can be seen in this photo?")
-        if (q.isEmpty() || _busy.value || _loadedModel.value == null) return
+        if (q.isEmpty() || _busy.value || !ready.value) return
+        val useOnline = online.usable()
         var userMsg = ChatMessage(ids.getAndIncrement(), Role.USER, q, image = image?.absolutePath)
         val history0 = _messages.value
         val imageInChat = image != null || history0.any { it.image != null }
@@ -295,6 +330,14 @@ class AiEngine(
                     if (sources.isNotEmpty()) updateMsg(answer.id) { it.copy(sources = sources) }
                 }
 
+                if (useOnline) {
+                    answerOnline(history, userMsg, sources, imageInChat, english, answer.id)
+                    return@launch
+                }
+                if (_loadedModel.value == null) {
+                    updateMsg(answer.id) { it.copy(note = tr("Kein Internet für die Online-KI, und auf dem Handy ist kein Modell gestartet.", "No internet for online AI, and no model is running on the phone.")) }
+                    return@launch
+                }
                 _status.value = tr("Liest die Frage …", "Reading the question …")
                 var keepHistory = MAX_HISTORY
                 var chars = SOURCE_CHARS
@@ -448,6 +491,7 @@ class AiEngine(
         private const val MAX_HISTORY = 6
         private const val MAX_SOURCES = 3
         val ATLAS_BOOK get() = tr("Verbreitungsdaten", "Distribution data")
+        private const val ONLINE_HISTORY = 12
         private const val SOURCE_CHARS = 1000
     }
 }

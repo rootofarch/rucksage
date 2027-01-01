@@ -78,12 +78,37 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
             }
         }
 
-        InfoCard {
-            Text(tr("Speicher", "Storage"), fontWeight = FontWeight.SemiBold)
-            if (total > 0) {
-                ProgressBar({ (1f - free.toFloat() / total).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
+        // Der Kern der App: fotografieren und wissen, was es ist
+        val recognition by app.nature.installed.collectAsState()
+        androidx.compose.material3.Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        ) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(tr("Was ist das?", "What is this?"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(
+                    tr("Pflanze, Pilz oder Tier fotografieren. Funktioniert ohne Internet.", "Photograph a plant, mushroom or animal. Works without internet."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                androidx.compose.material3.Button(
+                    onClick = {
+                        app.takePhoto.value = recognition
+                        onOpen(Tab.NATURE)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(if (recognition) tr("Foto aufnehmen", "Take photo") else tr("Arterkennung einrichten", "Set up species recognition")) }
             }
-            Text(tr("${formatBytes(free)} frei von ${formatBytes(total)}", "${formatBytes(free)} free of ${formatBytes(total)}"), style = MaterialTheme.typography.bodySmall)
+        }
+
+        InfoCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    tr("Im Notfall 112 wählen. Anleitungen ohne Internet stehen im Handbuch.", "Emergency: call 112. Instructions without internet are in the handbook."),
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { onOpen(Tab.WIKI) }) { Text(tr("Notfall-Handbuch", "Emergency handbook")) }
+            }
         }
 
         val wikiDone = books.isNotEmpty()
@@ -134,8 +159,16 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
         if (downloads.isNotEmpty()) {
             SectionTitle("Downloads")
             InfoCard {
-                downloads.forEach { d -> DownloadRow(d, onRetry = { app.downloads.retry(d.id) }) { app.downloads.cancel(d.id) } }
+                downloads.forEach { d -> DownloadRow(d) { app.downloads.cancel(d.id) } }
             }
+        }
+
+        InfoCard {
+            Text(tr("Speicher", "Storage"), fontWeight = FontWeight.SemiBold)
+            if (total > 0) {
+                ProgressBar({ (1f - free.toFloat() / total).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
+            }
+            Text(tr("${formatBytes(free)} frei von ${formatBytes(total)}", "${formatBytes(free)} free of ${formatBytes(total)}"), style = MaterialTheme.typography.bodySmall)
         }
 
         Spacer(Modifier.height(4.dp))

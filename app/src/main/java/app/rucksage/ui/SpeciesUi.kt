@@ -49,6 +49,7 @@ import app.rucksage.MapFocus
 import app.rucksage.RucksageApp
 import app.rucksage.core.tr
 import app.rucksage.core.Lang
+import app.rucksage.core.Language
 import app.rucksage.maps.RegionDef
 import app.rucksage.nature.Species
 import app.rucksage.nature.speciesNames
@@ -117,7 +118,7 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
     val shown = remember(all, filter, quick, query) {
         val q = query.trim()
         all.orEmpty().filter { filter.test(it) && (quick?.test?.invoke(it) ?: true) }.filter {
-            q.isEmpty() || it.displayName.contains(q, ignoreCase = true) || it.scientific.contains(q, ignoreCase = true)
+            q.isEmpty() || it.displayName.contains(q, ignoreCase = true) || it.turkish.contains(q, ignoreCase = true) && Lang.current == Language.TR || it.scientific.contains(q, ignoreCase = true)
         }
     }
 
@@ -205,7 +206,12 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
 
 @Composable
 private fun SpeciesRow(s: Species, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp)) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        SpeciesThumb(s, 52.dp)
+        Column(Modifier.weight(1f)) {
         Text(s.displayName, fontWeight = FontWeight.SemiBold)
         Text(
             (if (s.hasCommonName) s.scientific + " · " else "") + s.groupLabel,
@@ -215,6 +221,7 @@ private fun SpeciesRow(s: Species, onClick: () -> Unit) {
         )
         if (s.danger.isNotBlank()) {
             Text("⚠ " + s.dangerText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
+        }
         }
     }
 }
@@ -228,7 +235,7 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
     val app = RucksageApp.instance
     val scope = rememberCoroutineScope()
     val books by app.wiki.books.collectAsState()
-    val loaded by app.ai.loadedModel.collectAsState()
+    val ready by app.ai.ready.collectAsState()
     var summary by remember(s) { mutableStateOf<String?>(null) }
     var regions by remember(s) { mutableStateOf<List<RegionDef>>(emptyList()) }
     var noArticle by remember(s) { mutableStateOf(false) }
@@ -253,7 +260,11 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                     style = MaterialTheme.typography.bodyMedium,
                     fontStyle = if (s.hasCommonName) FontStyle.Italic else FontStyle.Normal,
                 )
+                SpeciesPhoto(s)
                 if (s.danger.isNotBlank()) Text("⚠ " + s.dangerText, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
+                EdibilityNote(s)
+                AllergyNotes(s)
+                Lookalikes(s)
                 Text(tr("Verbreitung", "Distribution"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(summary ?: "…", style = MaterialTheme.typography.bodySmall)
                 if (noArticle) Text(tr("Kein Artikel in deiner Bibliothek gefunden.", "No article found in your library."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -277,7 +288,7 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                     }) { Text(tr("In der Bibliothek lesen", "Read in the library")) }
                 }
                 TextButton(onClick = {
-                    if (loaded != null) {
+                    if (ready) {
                         val q = tr(
                             "Erzähl mir über ${s.displayName} (${s.scientific}): Woran erkenne ich die Art, wo kommt sie vor, und ist sie gefährlich oder giftig?",
                             "Tell me about ${s.displayName} (${s.scientific}): how do I recognise it, where does it occur, and is it dangerous or poisonous?",
@@ -285,7 +296,7 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                         app.ai.send(q, aboutSpecies = s)
                     }
                     leave("AI")
-                }) { Text(if (loaded != null) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant")) }
+                }) { Text(if (ready) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant")) }
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(tr("Schliessen", "Close")) } },

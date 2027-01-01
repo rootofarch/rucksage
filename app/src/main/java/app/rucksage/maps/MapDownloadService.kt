@@ -48,8 +48,18 @@ class MapDownloadService : Service() {
 
     private fun drain() {
         val lib = RucksageApp.instance.mapLibrary
+        var waited = 0L
         while (true) {
-            val job = lib.nextWaiting() ?: break
+            val job = lib.nextWaiting()
+            if (job == null) {
+                // Auf WLAN eine Weile warten und dann weitermachen
+                if (!lib.waitsForWifi() || waited >= 30 * 60_000L) break
+                if (waited == 0L) update(tr("Wartet auf WLAN", "Waiting for Wi-Fi"), null)
+                Thread.sleep(5000)
+                waited += 5000
+                continue
+            }
+            waited = 0
             update(tr("${job.name} wird vorbereitet …", "Preparing ${job.name} …"), null)
             lib.run(job) { j ->
                 val part = if (j.parts > 1) tr(" (Teil ${j.part}/${j.parts})", " (part ${j.part}/${j.parts})") else ""

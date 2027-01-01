@@ -1,5 +1,6 @@
 package app.rucksage.maps
 
+import app.rucksage.core.NetState
 import app.rucksage.core.tr
 
 import android.content.Context
@@ -33,7 +34,7 @@ data class MapFile(
     val files: List<File>,
 )
 
-enum class JobState { WAITING, PLANNING, DOWNLOADING, PAUSED, FAILED }
+enum class JobState { WAITING, PLANNING, DOWNLOADING, WAIT_WIFI, PAUSED, FAILED }
 
 /** Ein Auftrag in der Download-Warteschlange. */
 data class MapJob(
@@ -50,12 +51,14 @@ data class MapJob(
     val build: String? = null,
     val part: Int = 0,
     val parts: Int = 1,
+    /** Ausdrücklich erlaubt: auch über mobile Daten laden */
+    val allowMetered: Boolean = false,
 ) {
     val progress: Float get() = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
 
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("name", name).put("detail", detailLabel).put("maxZoom", maxZoom)
-        .put("estimate", estimateMb).put("build", build ?: "")
+        .put("estimate", estimateMb).put("build", build ?: "").put("metered", allowMetered)
         .put("polygons", JSONArray().apply { polygons.forEach { p -> put(JSONArray().apply { p.forEach { put(it) } }) } })
 
     companion object {
@@ -67,6 +70,7 @@ data class MapJob(
                 polygons = List(polys.length()) { i -> polys.getJSONArray(i).let { a -> DoubleArray(a.length()) { a.getDouble(it) } } },
                 state = JobState.PAUSED,
                 build = o.optString("build").ifBlank { null },
+                allowMetered = o.optBoolean("metered"),
             )
         }
     }
@@ -181,30 +185,35 @@ class MapLibrary(private val ctx: Context) {
 
     fun jobId(regionId: String, maxZoom: Int) = "$regionId-$maxZoom"
 
-    fun enqueue(name: String, regionId: String, area: Area, detail: Detail, estimateMb: Int) {
+    fun enqueue(name: String, regionId: String, area: Area, detail: Detail, estimateMb: Int, allowMetered: Boolean = false) {
         val id = jobId(regionId, detail.maxZoom)
         if (_jobs.value.any { it.id == id }) return
-        _jobs.update { it + MapJob(id, name, detail.label, detail.maxZoom, area.polygons, estimateMb) }
+        _jobs.update { it + MapJob(id, name, detail.label, detail.maxZoom, area.polygons, estimateMb, allowMetered = allowMetered) }
         saveJobs()
         startService()
     }
 
-    fun enqueueWorld(maxZoom: Int, estimateMb: Int) {
+    fun enqueueWorld(maxZoom: Int, estimateMb: Int, allowMetered: Boolean = false) {
         val id = "WORLD-$maxZoom"
         if (_jobs.value.any { it.id == id }) return
-        _jobs.update { it + MapJob(id, tr("Weltkarte", "World map"), tr("Übersicht", "Overview"), maxZoom, Area.WORLD.polygons, estimateMb) }
+        _jobs.update { it + MapJob(id, tr("Weltkarte", "World map"), tr("Übersicht", "Overview"), maxZoom, Area.WORLD.polygons, estimateMb, allowMetered = allowMetered) }
         saveJobs()
         startService()
     }
 
-    fun resumeAll() {
-        _jobs.update { l -> l.map { if (it.state == JobState.PAUSED || it.state == JobState.FAILED) it.copy(state = JobState.WAITING, error = null) else it } }
+    fun resumeAll(allowMetered: Boolean = false) {
+        _jobs.update { l ->
+            l.map {
+                if (it.state == JobState.PAUSED || it.state == JobState.FAILED || it.state == JobState.WAIT_WIFI) it.copy(state = JobState.WAITING, error = null, allowMetered = allowMetered) else it
+            }
+        }
+        saveJobs()
         startService()
     }
 
     fun pauseAll() {
         cancel?.set(true)
-        _jobs.update { l -> l.map { if (it.state == JobState.WAITING) it.copy(state = JobState.PAUSED) else it } }
+        _jobs.update { l -> l.map { if (it.state == JobState.WAITING || it.state == JobState.WAIT_WIFI) it.copy(state = JobState.PAUSED) else it } }
     }
 
     fun remove(job: MapJob) {
@@ -224,10 +233,45 @@ class MapLibrary(private val ctx: Context) {
     }
 
     private fun startService() {
-        ContextCompat.startForegroundService(ctx, Intent(ctx, MapDownloadService::class.java))
+        try {
+            ContextCompat.startForegroundService(ctx, Intent(ctx, MapDownloadService::class.java))
+        } catch (e: Exception) {
+            // z.B. App im Hintergrund: «Fortsetzen» oder nächster Netzwechsel bei offener App
+            Log.w(TAG, "Karten-Dienst konnte nicht starten", e)
+        }
     }
 
-    fun nextWaiting(): MapJob? = _jobs.value.firstOrNull { it.state == JobState.WAITING }
+    /** Nächster Auftrag, der mit der jetzigen Verbindung laufen darf. Die übrigen warten auf WLAN. */
+    fun nextWaiting(): MapJob? {
+        val net = NetState.now(ctx)
+        _jobs.update { l ->
+            l.map {
+                when {
+                    it.state == JobState.WAITING && !net.allows(it.allowMetered) -> it.copy(state = JobState.WAIT_WIFI)
+                    it.state == JobState.WAIT_WIFI && net.online && net.allows(it.allowMetered) -> it.copy(state = JobState.WAITING)
+                    else -> it
+                }
+            }
+        }
+        return _jobs.value.firstOrNull { it.state == JobState.WAITING }
+    }
+
+    fun waitsForWifi(): Boolean = _jobs.value.any { it.state == JobState.WAIT_WIFI }
+
+    /** Verbindung hat gewechselt: auf mobilen Daten sofort anhalten, im WLAN weitermachen. */
+    fun onNetworkChanged(net: NetState) {
+        val running = _jobs.value.firstOrNull { it.state == JobState.PLANNING || it.state == JobState.DOWNLOADING }
+        if (running != null && !net.allows(running.allowMetered)) {
+            stoppedForWifi = running.id
+            cancel?.set(true)
+        } else if (net.online && !net.metered && waitsForWifi()) {
+            startService()
+        }
+    }
+
+    /** Auftrag, der wegen mobiler Daten angehalten wurde (nicht von Hand pausiert) */
+    @Volatile
+    private var stoppedForWifi: String? = null
 
     private fun updateJob(id: String, f: (MapJob) -> MapJob) {
         _jobs.update { l -> l.map { if (it.id == id) f(it) else it } }
@@ -258,6 +302,7 @@ class MapLibrary(private val ctx: Context) {
     fun run(job: MapJob, onProgress: (MapJob) -> Unit): Boolean {
         val c = AtomicBoolean(false)
         cancel = c
+        stoppedForWifi = null
         var build = job.build
         try {
             updateJob(job.id) { it.copy(state = JobState.PLANNING, error = null) }
@@ -333,7 +378,7 @@ class MapLibrary(private val ctx: Context) {
             reloadFiles()
             return true
         } catch (e: InterruptedException) {
-            updateJob(job.id) { it.copy(state = JobState.PAUSED) }
+            updateJob(job.id) { it.copy(state = if (stoppedForWifi == job.id) JobState.WAIT_WIFI else JobState.PAUSED) }
             saveJobs()
             return false
         } catch (e: Throwable) {
@@ -343,7 +388,7 @@ class MapLibrary(private val ctx: Context) {
                 is OutOfMemoryError -> tr("Gebiet zu gross für den Arbeitsspeicher – bitte kleinere Länder wählen", "Area too large for the phone's memory – please choose smaller countries")
                 else -> e.message ?: e.javaClass.simpleName
             }
-            updateJob(job.id) { it.copy(state = JobState.FAILED, error = msg) }
+            updateJob(job.id) { if (stoppedForWifi == job.id) it.copy(state = JobState.WAIT_WIFI) else it.copy(state = JobState.FAILED, error = msg) }
             saveJobs()
             return false
         } finally {

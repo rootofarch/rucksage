@@ -610,4 +610,83 @@
 609|Sonuç net değil, ama öneriler arasında tehlikeli türler var:
 610|cinsinde ölümcül zehirli türler var
 611|cinsinde zehirli türler var
-612|Tür adları yalnızca Almanca ve İngilizce olduğu için burada İngilizce gösterilir. Bu çeviri AI ile yapıldı ve hata içerebilir.
+612|Türkçe adı olmayan türler İngilizce veya bilimsel adıyla gösterilir. Bu çeviri AI ile yapıldı ve hata içerebilir.
+613|Gemini'ye soruluyor (çevrimiçi) …
+614|Çevrimiçi AI için internet yok, telefonda da çalışan bir model yok.
+615|Kayıtlı anahtar yok
+616|Google anahtarı kabul etmedi. Ayarlardan kontrol et.
+617|Anahtarının sınırına ulaşıldı. Daha sonra tekrar dene veya telefondaki modeli kullan.
+618|Kanlıca türleri kesilince havuç turuncusundan şarap kırmızısına kadar süt salar. Yünlü kanlıcanın sütü beyazımsıdır, şapkasının kenarı yünlü ve tüylüdür.
+619|Kantarelin sapa doğru inen küt kıvrımları vardır ve çoğunlukla topraktan tek tek çıkar. Ağulu mantarın (Omphalotus) lamelleri ince ve keskindir, odun veya toprak altındaki kökler üzerinde kümeler hâlinde büyür.
+620|Çayır mantarının lamelleri önce pembe, sonra kahverengidir ve sapın dibinde torba yoktur. Köygöçüren ve ölüm meleğinin lamelleri beyaz kalır, sapın dibinde çoğu zaman toprağın içinde gizli, torba gibi bir kılıf vardır: sapı tamamen kazıp çıkar. Çok genç mantarlar bu şekilde güvenle ayırt edilemez.
+621|Sararan çayır mantarının şapkası ovulan yerde hızla parlak sarıya döner.
+622|Kuzugöbeğinin şapkasında petek gibi çukurlar ve çıkıntılar vardır, içi baştan sona boştur. Sahte kuzugöbeği beyin gibi kıvrımlıdır, içi bölmeli veya doludur.
+623|Ayı sarımsağının yaprağı ovulunca sarımsak kokar; müge ve acı çiğdem kokmaz. Koku parmağında kalır: her yaprağı ayrı kontrol et, şüphede kalırsan toplama.
+624|Alerji: poleni saman nezlesini veya astımı tetikleyebilir.
+625|Alerji: sokması ağır alerjik tepkiye yol açabilir. Yüz şişmesi, nefes darlığı veya baş dönmesi olursa hemen 112'yi ara.
+626|Cilt: dokunmak döküntü, tahriş veya alerji yapabilir.
+627|Cilt: özsuyu güneş ışığıyla birlikte yanık gibi kabarcıklar yapabilir. Yıka ve o bölgeyi güneşten koru.
+628|Alerji: tırtılların ince tüyleri cildi, gözleri ve solunum yollarını tahriş edebilir.
+629|Alerji: besin alerjisine yol açtığı biliniyor.
+630|Bilmiyorum
+631|Çevrimiçi AI (isteğe bağlı)
+632|Açık: internet olduğunda sohbet Google'a (Gemini) gider.
+633|Model indirmek yerine Google'ın Gemini modelini kullan. O zaman sohbet çevrimdışı olmaz.
+634|Kapat
+635|● Çevrimiçi: Gemini – sorular Google'a gider
+636|İnternet yok, çalışan model yok
+637|Mobil veriyle indir
+638|Mobil veri veya kotalı bir bağlantı kullanıyorsun. İndirme yaklaşık {0}.
+639|Mobil veri veya kotalı bir bağlantı kullanıyorsun. Boyut önceden bilinmiyor.
+640|Bekleyen indirmeler Wi-Fi'da devam eder. Etmezse uygulamayı kısaca aç.
+641|Wi-Fi'ı bekle
+642|Bu ne?
+643|Bitki, mantar veya hayvanın fotoğrafını çek. İnternetsiz çalışır.
+644|Acil durumda 112'yi ara. İnternetsiz yönergeler el kitabında.
+645|Çevrimiçi haritayı kullan
+646|Çevrimiçi · kapat
+647|Cins: {0} (%{1})
+648|Fotoğraflar türü söylemeye yetmiyor. Bunlar yalnızca olasılıklar:
+649|Aynı örneğin farklı açılardan fotoğrafları sonucu daha güvenilir yapar.
+650|Bir fotoğraf daha ekle ({0}/{1})
+651|Sıradaki: şapkanın altı
+652|Sıradaki: sapın tamamı, yandan
+653|Sıradaki: sapın dibi, kazılıp çıkarılmış
+654|Sıradaki: yaprak, çiçek veya meyve, yakından
+655|Sıradaki: aynı hayvan, başka bir yandan
+656|Tür hakkında
+657|Çevrimiçi AI açılsın mı?
+658|AI sohbeti artık çevrimdışı olmayacak.
+659|Google'a (Gemini) gönderilenler: soruların, sohbetin önceki kısmı, eklediğin fotoğraflar ve uygulamadan alınan ilgili metinler.
+660|Ücretsiz katmanda Google bu içeriği ürünlerini geliştirmek için kullanabilir ve insanlar okuyabilir. Özel bir şey gönderme.
+661|İnternet gerekir ve mobil veri harcar. Bağlantı yoksa, çalışıyorsa telefondaki model cevap verir.
+662|Tür tanıma, el kitabı ve diğer her şey çevrimdışı kalır. Çevrimiçi AI'ı istediğin zaman kapatabilirsin.
+663|Google AI Studio'dan kendi ücretsiz anahtarını alman gerekir. Anahtar şifreli olarak yalnızca bu telefonda saklanır.
+664|Anahtar al
+665|Kayıtlı anahtar kullanılıyor
+666|Anahtarı yapıştır
+667|Çevrimiçi AI'ı aç
+668|Çevrimdışı kal
+669|Çevrimiçi harita açılsın mı?
+670|Harita artık çevrimdışı olmayacak.
+671|Baktığın harita bölgeleri OpenFreeMap'ten yüklenir. Hizmet IP adresini ve hangi bölgeye baktığını görür.
+672|GPS konumun gönderilmez. Ama haritayı konumuna ortalarsan bulunduğun bölge anlaşılabilir.
+673|Haritayı gezdirdikçe mobil veri harcar.
+674|İnternet yoksa uygulama yine indirdiğin haritaları gösterir. Yolculuktan önce haritaları yine de indir.
+675|Çevrimiçi haritayı aç
+676|İsteğe bağlı çevrimiçi özellikler
+677|Çevrimiçi AI (Gemini)
+678|Kapalı: AI yalnızca telefonda çalışır. Açık: sohbet Google'a gider.
+679|Kayıtlı anahtarı sil
+680|Çevrimiçi harita
+681|Kapalı: yalnızca indirilen haritalar. Açık: internet varken OpenFreeMap haritası.
+682|Örnek fotoğraflar – CC0, CC BY, CC BY-SA; çekenin adı her fotoğrafın altında
+683|Alerji ve cilt notları
+684|Çevrimiçi harita (isteğe bağlı)
+685|İstisna: çevrimiçi AI ve çevrimiçi harita. Sen açana kadar ikisi de kapalıdır.
+686|Örnek fotoğraf
+687|Yenmez veya riskli olarak biliniyor. Yeme.
+688|Kaynaklarda yenen bir tür olarak geçer. Bu bilgi tür içindir, önündeki örnek için değil: bir fotoğrafa güvenip asla yeme.
+689|Yenip yenmediğine dair bilgi yok. Bu, güvenli olduğu anlamına gelmez.
+690|Zehirli veya tehlikeli benzerleri
+691|Bu türler sık karıştırılır. Liste eksiksiz değildir.

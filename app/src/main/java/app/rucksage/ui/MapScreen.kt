@@ -118,6 +118,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     var placesMenu by remember { mutableStateOf(false) }
     var lastLoc by remember { mutableStateOf<android.location.Location?>(null) }
     var speciesRegion by remember { mutableStateOf<RegionDef?>(null) }
+    var askOnline by remember { mutableStateOf(false) }
     var searchOpen by remember { mutableStateOf(false) }
     var pin by remember { mutableStateOf<app.rucksage.search.SearchHit?>(null) }
     val currentSets by androidx.compose.runtime.rememberUpdatedState(placeSets)
@@ -149,9 +150,12 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
 
     // Stil (neu) laden, wenn Karten dazukommen oder wegfallen
     val labels = Lang.current.mapLabels
-    LaunchedEffect(map, version, dark, labels) {
+    val net by app.net.collectAsState()
+    val online = AppSettings.onlineMap && net.online
+    LaunchedEffect(map, version, dark, labels, online) {
         val m = map ?: return@LaunchedEffect
-        val url = "${lib.server.baseUrl}/${if (labels != "de") "$labels/" else ""}style-${if (dark) "dark" else "light"}.json?v=$version"
+        val url = if (online) "https://tiles.openfreemap.org/styles/${if (dark) "dark" else "liberty"}"
+        else "${lib.server.baseUrl}/${if (labels != "de") "$labels/" else ""}style-${if (dark) "dark" else "light"}.json?v=$version"
         m.setStyle(Style.Builder().fromUri(url)) { s -> style = s }
     }
 
@@ -358,7 +362,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             )
         }
 
-        if (files.isEmpty() && !searchOpen) {
+        if (files.isEmpty() && !searchOpen && !online) {
             InfoCard(Modifier.align(Alignment.Center).padding(24.dp)) {
                 Text(tr("Noch keine Offline-Karten", "No offline maps yet"), fontWeight = FontWeight.SemiBold)
                 Text(
@@ -366,6 +370,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Button(onClick = onOpenManager) { Text(tr("Karten herunterladen", "Download maps")) }
+                if (!AppSettings.onlineMap) TextButton(onClick = { askOnline = true }) { Text(tr("Online-Karte nutzen", "Use the online map")) }
             }
         }
 
@@ -407,6 +412,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                 }
             }
         }
+        if (askOnline) OnlineMapDialog { askOnline = false }
         if (askEnable) {
             AlertDialog(
                 onDismissRequest = { askEnable = false },
@@ -436,6 +442,9 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                 if (hasLocationPermission(ctx)) startLocation()
                 else locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
             }) { Icon(Icons.Filled.LocationOn, contentDescription = tr("Mein Standort", "My location")) }
+            if (online) androidx.compose.material3.Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(50), color = MaterialTheme.colorScheme.errorContainer) {
+                TextButton(onClick = { AppSettings.selectOnlineMap(false) }) { Text(tr("Online · ausschalten", "Online · turn off"), color = MaterialTheme.colorScheme.onErrorContainer) }
+            }
             ExtendedFloatingActionButton(onClick = onOpenManager) { Text(tr("Karten verwalten", "Manage maps")) }
         }
     }

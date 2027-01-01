@@ -610,4 +610,83 @@
 609|The result is unclear, but there are dangerous species among the suggestions:
 610|genus includes deadly poisonous species
 611|genus includes poisonous species
-612|The species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.
+612|Species without a Turkish name are shown in English or with their scientific name. This translation was made with AI and may contain errors.
+613|Asking Gemini (online) …
+614|No internet for online AI, and no model is running on the phone.
+615|No key saved
+616|Google rejected the key. Check it in the settings.
+617|Your key has reached its limit. Try again later or use the model on your phone.
+618|Saffron milkcaps bleed carrot-orange to wine-red milk when cut. The woolly milkcap has whitish milk and a woolly, hairy cap edge.
+619|Chanterelles have blunt ridges that run down the stem and mostly grow singly from the soil. Jack-o'-lantern mushrooms have thin, sharp gills and grow in clusters on wood or buried roots.
+620|Field mushrooms have pink, later brown gills and no cup at the base of the stem. Death caps and destroying angels keep white gills and have a sack-like cup at the base, often hidden in the soil: dig out the whole stem. Very young mushrooms cannot be told apart safely this way.
+621|The yellow stainer quickly turns bright yellow where the cap is rubbed.
+622|True morels have a cap with pits and ridges like a honeycomb and are hollow all the way through. False morels are folded like a brain and are chambered or stuffed inside.
+623|Wild garlic leaves smell of garlic when rubbed, lily of the valley and autumn crocus do not. The smell stays on your fingers: check every leaf separately and leave it if in doubt.
+624|Allergy: its pollen can trigger hay fever or asthma.
+625|Allergy: stings can cause a severe allergic reaction. With a swollen face, trouble breathing or dizziness, call the emergency number at once.
+626|Skin: touching it can cause a rash, irritation or an allergy.
+627|Skin: its sap together with sunlight can cause burn-like blisters. Wash it off and keep the skin out of the sun.
+628|Allergy: the fine hairs of the caterpillars can irritate skin, eyes and airways.
+629|Allergy: known to cause food allergies.
+630|I do not know
+631|Online AI (optional)
+632|On: the chat goes to Google (Gemini) whenever there is internet.
+633|Use Google's Gemini instead of downloading a model. The chat is then no longer offline.
+634|Turn off
+635|● Online: Gemini – questions go to Google
+636|No internet, no model running
+637|Use mobile data
+638|You are on mobile data or a metered connection. The download is about {0}.
+639|You are on mobile data or a metered connection. The size is not known in advance.
+640|Waiting downloads continue on Wi-Fi. If they do not, open the app briefly.
+641|Wait for Wi-Fi
+642|What is this?
+643|Photograph a plant, mushroom or animal. Works without internet.
+644|Emergency: call 112. Instructions without internet are in the handbook.
+645|Use the online map
+646|Online · turn off
+647|Genus: {0} ({1} %)
+648|The photos are not enough for a species. These are only possibilities:
+649|Several views of the same specimen make the result more reliable.
+650|Add another photo ({0} of {1})
+651|Next: the underside of the cap
+652|Next: the whole stem, seen from the side
+653|Next: the base of the stem, dug out
+654|Next: a leaf, flower or fruit from close up
+655|Next: the same animal from another side
+656|More about it
+657|Turn on online AI?
+658|This means the AI chat is no longer offline.
+659|Sent to Google (Gemini): your questions, the chat so far, attached photos and matching excerpts from the app.
+660|On the free tier, Google may use this content to improve its products, and people may read it. Do not send anything private.
+661|It needs internet and uses mobile data. Without a connection, the model on your phone answers, if one is running.
+662|Species recognition, the handbook and everything else stay offline. You can turn online AI off at any time.
+663|You need your own free key from Google AI Studio. It is stored encrypted and only on this phone.
+664|Get a key
+665|Using the saved key
+666|Paste the key
+667|Turn on online AI
+668|Stay offline
+669|Turn on the online map?
+670|This means the map is no longer offline.
+671|The map areas you look at are loaded from OpenFreeMap. The service sees your IP address and which area you view.
+672|Your GPS position is not sent. If you centre the map on it, the area can still be recognised.
+673|It uses mobile data while you move the map.
+674|Without internet, the app shows your downloaded maps again. Still download them before a trip.
+675|Turn on the online map
+676|Optional online features
+677|Online AI (Gemini)
+678|Off: the AI runs only on the phone. On: the chat goes to Google.
+679|Delete the saved key
+680|Online map
+681|Off: only downloaded maps. On: map from OpenFreeMap whenever there is internet.
+682|Example photos – CC0, CC BY, CC BY-SA, credit shown with each photo
+683|Allergy and skin notes
+684|Online map (optional)
+685|Exception: online AI and the online map. Both are off until you turn them on yourself.
+686|Example photo
+687|Listed as inedible or risky. Do not eat it.
+688|Listed as edible in reference works. This is about the species, not about what is in front of you: never eat it because of a photo.
+689|No information on whether it is edible. That does not mean it is safe.
+690|Poisonous or dangerous look-alikes
+691|These species are often confused. The list is not complete.

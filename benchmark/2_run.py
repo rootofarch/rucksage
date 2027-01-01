@@ -7,7 +7,7 @@ scale=np.frombuffer(b,"<f4",n,o); o+=4*n; prior=np.frombuffer(b,"<f4",n,o); o+=4
 E=np.frombuffer(b,"i1",n*d,o).reshape(n,d).astype(np.float32)*scale[:,None]
 rows=[l.rstrip("\n").split("\t") for l in open(A+"nature/species.tsv",encoding="utf8") if l.strip()]
 names=[r[0] for r in rows]; idx={x:i for i,x in enumerate(names)}
-danger=np.array([len(r)>5 and bool(r[5]) for r in rows]); edible=np.array([len(r)>7 and r[7]=="e" for r in rows])
+danger=np.array([len(r)>5 and bool(r[5]) for r in rows]); edible=np.array([len(r)>8 and r[8]=="e" for r in rows])
 rb=open(A+"nature/range.bin","rb").read(); v,m=struct.unpack("<hH",rb[4:8]); p=8; rng={}
 for _ in range(m):
     L=rb[p];p+=1; i=rb[p:p+L].decode();p+=L; c=struct.unpack("<i",rb[p:p+4])[0];p+=4

@@ -10,7 +10,6 @@ import app.rucksage.core.tr
 import app.rucksage.maps.continentLabel
 
 import android.Manifest
-import android.net.ConnectivityManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -84,7 +83,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
     var continent by rememberSaveable { mutableStateOf("Europa") }
     var query by rememberSaveable { mutableStateOf("") }
     val selected = remember { mutableStateListOf<String>() }
-    var confirm by remember { mutableStateOf<String?>(null) }
+    val gate = rememberDownloadGate()
     var toDelete by remember { mutableStateOf<MapFile?>(null) }
     // Mehrfachauswahl zum Löschen
     var selecting by remember { mutableStateOf(false) }
@@ -106,27 +105,23 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
 
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
-    fun startSelected() {
+    fun startSelected(allowMetered: Boolean) {
         if (needsNotificationPermission(ctx)) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         for (r in selectedRegions) {
-            lib.enqueue(r.displayName, r.id, r.area, detail, estimate(r))
+            lib.enqueue(r.displayName, r.id, r.area, detail, estimate(r), allowMetered)
             // Notfall-Orte gleich mitladen (klein)
-            if (!RucksageApp.instance.places.has(r)) RucksageApp.instance.places.download(r)
+            if (!RucksageApp.instance.places.has(r)) RucksageApp.instance.places.download(r, allowMetered)
         }
         selected.clear()
     }
 
-    fun requestStart(totalMbRequested: Long, action: () -> Unit, pendingKey: String) {
+    fun requestStart(totalMbRequested: Long, action: (allowMetered: Boolean) -> Unit) {
         val free = Storage.freeBytes(ctx)
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
         val needed = totalMbRequested * 1_000_000L
-        when {
-            free in 0 until needed + 300_000_000L ->
-                confirm = "space:$pendingKey"
-            cm.isActiveNetworkMetered && needed > 200_000_000L ->
-                confirm = "metered:$pendingKey"
-            else -> action()
-        }
+        val problems = if (free in 0 until needed + 300_000_000L) listOf(
+            tr("Auf dem Handy ist dafür wahrscheinlich nicht genug Speicher frei (${formatBytes(free)}).", "There is probably not enough free storage on the phone (${formatBytes(free)})."),
+        ) else emptyList()
+        gate.request(needed, problems, action)
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -145,8 +140,11 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                 items(jobs, key = { "job-" + it.id }) { j -> JobRow(j) }
                 item {
                     Row {
-                        if (jobs.any { it.state == JobState.PAUSED || it.state == JobState.FAILED }) {
-                            FilledTonalButton(onClick = { lib.resumeAll() }) { Text(tr("Fortsetzen", "Resume")) }
+                        if (jobs.any { it.state == JobState.PAUSED || it.state == JobState.FAILED || it.state == JobState.WAIT_WIFI }) {
+                            FilledTonalButton(onClick = {
+                                val open = jobs.filter { it.state == JobState.PAUSED || it.state == JobState.FAILED || it.state == JobState.WAIT_WIFI }
+                                gate.request(open.sumOf { j -> if (j.total > 0) (j.total - j.done).coerceAtLeast(0) else j.estimateMb * 1_000_000L }) { lib.resumeAll(it) }
+                            }) { Text(tr("Fortsetzen", "Resume")) }
                             Spacer(Modifier.width(8.dp))
                         }
                         if (jobs.any { it.state == JobState.DOWNLOADING || it.state == JobState.PLANNING || it.state == JobState.WAITING }) {
@@ -233,10 +231,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     val have = files.any { it.id == "WORLD-$WORLD_ZOOM" } || jobs.any { it.id == "WORLD-$WORLD_ZOOM" }
                     if (have) Text(tr("✓ Vorhanden", "✓ Installed"), color = MaterialTheme.colorScheme.primary)
                     else FilledTonalButton(onClick = {
-                        requestStart(worldMb.toLong(), {
+                        requestStart(worldMb.toLong()) { allow ->
                             if (needsNotificationPermission(ctx)) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            lib.enqueueWorld(WORLD_ZOOM, worldMb)
-                        }, "world")
+                            lib.enqueueWorld(WORLD_ZOOM, worldMb, allow)
+                        }
                     }) { Text(if (worldMb > 0) tr("Herunterladen (ca. ${mb(worldMb.toLong())})", "Download (approx. ${mb(worldMb.toLong())})") else tr("Herunterladen", "Download")) }
                 }
             }
@@ -255,11 +253,11 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                             style = MaterialTheme.typography.bodySmall,
                         )
                         FilledTonalButton(onClick = {
-                            requestStart(estMb, {
+                            requestStart(estMb) { allow ->
                                 if (needsNotificationPermission(ctx)) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 val id = "AREA" + (System.currentTimeMillis() / 1000)
-                                lib.enqueue(tr("Eigener Ausschnitt", "Custom area"), id, area, detail, estMb.toInt())
-                            }, "view")
+                                lib.enqueue(tr("Eigener Ausschnitt", "Custom area"), id, area, detail, estMb.toInt(), allow)
+                            }
                         }) { Text(tr("Ausschnitt herunterladen", "Download area")) }
                     }
                 }
@@ -345,37 +343,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                         Text(tr("${selected.size} ausgewählt · ${detail.label}", "${selected.size} selected · ${detail.label}"), fontWeight = FontWeight.SemiBold)
                         Text(tr("ca. ${mb(totalMb)} · frei: ${formatBytes(Storage.freeBytes(ctx))}", "approx. ${mb(totalMb)} · free: ${formatBytes(Storage.freeBytes(ctx))}"), style = MaterialTheme.typography.bodySmall)
                     }
-                    Button(onClick = { requestStart(totalMb, { startSelected() }, "selected") }) { Text(tr("Herunterladen", "Download")) }
+                    Button(onClick = { requestStart(totalMb) { startSelected(it) } }) { Text(tr("Herunterladen", "Download")) }
                 }
             }
         }
-    }
-
-    confirm?.let { c ->
-        val (kind, key) = c.split(":", limit = 2).let { it[0] to it[1] }
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(tr("Trotzdem herunterladen?", "Download anyway?")) },
-            text = {
-                Text(
-                    if (kind == "space") tr("Auf dem Handy ist dafür wahrscheinlich nicht genug Speicher frei (${formatBytes(Storage.freeBytes(ctx))}).", "There is probably not enough free storage on the phone (${formatBytes(Storage.freeBytes(ctx))}).")
-                    else tr("Du bist nicht im WLAN. Die Karten können dein Datenvolumen aufbrauchen.", "You are not on Wi-Fi. The maps may use up your mobile data.")
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirm = null
-                    when (key) {
-                        "selected" -> startSelected()
-                        "world" -> lib.enqueueWorld(WORLD_ZOOM, worldMb)
-                        "view" -> currentView?.let { v ->
-                            lib.enqueue(tr("Eigener Ausschnitt", "Custom area"), "AREA" + (System.currentTimeMillis() / 1000), Area.bbox(v.west, v.south, v.east, v.north), detail, 0)
-                        }
-                    }
-                }) { Text(tr("Ja", "Yes")) }
-            },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(tr("Abbrechen", "Cancel")) } },
-        )
     }
 
     if (deleteMarked) {
@@ -433,6 +404,7 @@ private fun JobRow(j: MapJob) {
                     JobState.PLANNING -> tr("Wird vorbereitet …", "Preparing …")
                     JobState.DOWNLOADING -> tr("${formatBytes(j.done)} von ${formatBytes(j.total)}", "${formatBytes(j.done)} of ${formatBytes(j.total)}")
                     JobState.PAUSED -> tr("Pausiert", "Paused") + if (j.total > 0) " bei ${(j.progress * 100).toInt()} %" else ""
+                    JobState.WAIT_WIFI -> tr("Wartet auf WLAN", "Waiting for Wi-Fi")
                     JobState.FAILED -> tr("Fehler: ${j.error}", "Error: ${j.error}")
                 }
                 Text(

@@ -83,7 +83,7 @@ object Consent {
                 "für Downloads gebraucht, die du selbst startest.",
                 "The app never contacts anyone and sends no data. Everything runs on your device; the internet is only " +
                 "used for downloads you start yourself.",
-            ),
+            ) + " " + onlineException(),
         )
 }
 

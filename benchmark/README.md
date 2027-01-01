@@ -26,7 +26,14 @@ The last row uses the same 72 photos for both versions: species that had no warn
 genera that carry a warning now. Without those it is 13.0% of 69 photos, which is what `6_danger_card.py` prints.
 
 **Several photos help.** Combining 2 to 4 photos of the same find raised the first guess on poisonous mushrooms from 57.5%
-to 67.1% (252 finds). The app does not do this yet.
+to 67.1% (252 finds). The app does this since v0.2: up to 4 photos, mean of the image vectors.
+
+**Edible species.** The list marks 77 well-known species as edible, and the result screen repeats that only for a sure result
+without any dangerous suggestion. On 580 photos of poisonous plants and mushrooms this happened 0 times; 7 times the first
+guess was one of these species.
+
+**Saying "I do not know".** Below 50% probability the species was right for 27% of the photos, the genus for 54%. So the app
+then names the genus at most, not a species. From 85% on, the species was right for 95%.
 
 ## Limits
 
@@ -47,6 +54,7 @@ python 3_report.py        # accuracy and missed warnings
 python 4_warning_rules.py # compare warning rules
 python 5_multi_photo.py   # several photos of one find
 python 6_danger_card.py   # danger card: missing or shown without need
+python 7_gate.py          # same photos as meta.json; fails if the safety numbers get worse
 ```
 
 Run the scripts from this folder. They read the app's data one folder up; set `RUCKSAGE_SRC=/path` to measure another version.

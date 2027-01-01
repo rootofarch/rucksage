@@ -69,7 +69,7 @@ class FileDownloadService : Service() {
             }
             // Ohne Internet eine Weile warten und dann weitermachen
             if (dl.hasJobsWaitingForNetwork() && waitedForNetwork < 30 * 60_000L) {
-                update("Downloads", tr("Wartet auf Internet …", "Waiting for internet …"), null)
+                update("Downloads", if (dl.waitsForWifi()) tr("Wartet auf WLAN", "Waiting for Wi-Fi") else tr("Wartet auf Internet …", "Waiting for internet …"), null)
                 Thread.sleep(5000)
                 waitedForNetwork += 5000
                 continue

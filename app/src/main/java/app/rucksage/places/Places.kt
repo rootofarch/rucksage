@@ -3,6 +3,7 @@ package app.rucksage.places
 import android.content.Context
 import android.util.JsonReader
 import android.util.Log
+import app.rucksage.core.NetState
 import app.rucksage.core.tr
 import app.rucksage.maps.RegionDef
 import kotlinx.coroutines.CoroutineScope
@@ -395,9 +396,11 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     val totalPlaces: Int get() = _sets.value.sumOf { it.places.size }
 
     /** Land in die Warteschlange stellen */
-    fun download(r: RegionDef) = downloadAll(listOf(r))
+    fun download(r: RegionDef, allowMetered: Boolean = false) = downloadAll(listOf(r), allowMetered)
 
-    fun downloadAll(regions: List<RegionDef>) {
+    /** Ohne [allowMetered] warten die Länder auf WLAN */
+    fun downloadAll(regions: List<RegionDef>, allowMetered: Boolean = false) {
+        allowMobile = allowMetered
         // nächstgelegene Länder zuerst (Kartenmitte bzw. Standort)
         val c = app.rucksage.RucksageApp.instanceOrNull?.viewCenter
         val ordered = if (c == null) regions else regions.sortedBy { it.distanceTo(c.first, c.second) }
@@ -419,8 +422,15 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
         }
     }
 
+    @Volatile
+    private var allowMobile = false
+
     private suspend fun work() {
         while (true) {
+            while (!NetState.now(ctx).allows(allowMobile)) {
+                if (synchronized(queue) { queue.isEmpty() }) return
+                kotlinx.coroutines.delay(3000)
+            }
             val r = synchronized(queue) { queue.removeFirstOrNull() } ?: return
             fetch(r)
         }
@@ -468,9 +478,11 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
      * Fertig vorbereitete Datei für das ganze Land holen (eine kleine Datei pro Land, monatlich aus
      * OpenStreetMap erstellt). Schont die Overpass-Server und ist viel schneller. false = nicht vorhanden.
      */
-    private fun fetchPrepared(r: RegionDef): Boolean {
-        val base = placesUrl
-        if (base.isBlank() || r.iso.length != 2) return false
+    private fun fetchPrepared(r: RegionDef): Boolean =
+        placesUrl.split(',').map { it.trim().trimEnd('/') }.filter { it.isNotEmpty() }.any { fetchPrepared(r, it) }
+
+    private fun fetchPrepared(r: RegionDef, base: String): Boolean {
+        if (r.iso.length != 2) return false
         _status.update { it + (r.id to Status.Running(0, 1, 1)) }
         try {
             val c = URL("$base/${r.iso.uppercase()}.json.gz").openConnection() as HttpURLConnection

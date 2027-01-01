@@ -33,6 +33,10 @@ object AppSettings {
     var keepScreenOn by mutableStateOf(false)
         private set
 
+    /** Karte aus dem Internet statt der heruntergeladenen – nur nach Zustimmung */
+    var onlineMap by mutableStateOf(false)
+        private set
+
     val FONT_STEPS = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f)
 
     fun init(ctx: Context) {
@@ -42,6 +46,7 @@ object AppSettings {
         fontScale = p.getFloat("fontScale", 1f).coerceIn(FONT_STEPS.first(), FONT_STEPS.last())
         darkArticles = p.getBoolean("darkArticles", true)
         keepScreenOn = p.getBoolean("keepScreenOn", false)
+        onlineMap = p.getBoolean("onlineMap", false)
     }
 
     fun select(t: Theme) {
@@ -62,6 +67,11 @@ object AppSettings {
     fun selectKeepScreenOn(on: Boolean) {
         keepScreenOn = on
         prefs?.edit()?.putBoolean("keepScreenOn", on)?.apply()
+    }
+
+    fun selectOnlineMap(on: Boolean) {
+        onlineMap = on
+        prefs?.edit()?.putBoolean("onlineMap", on)?.apply()
     }
 
     @Composable

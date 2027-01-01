@@ -1,5 +1,7 @@
 package app.rucksage.nature
 
+import app.rucksage.core.Lang
+import app.rucksage.core.Language
 import app.rucksage.core.tr
 
 import java.io.BufferedReader
@@ -19,13 +21,41 @@ data class Species(
     val dangerEn: String = "",
     /** Position in der Artenliste (für die Verbreitung) */
     val index: Int = -1,
+    val turkish: String = "",
+    /** In Nachschlagewerken als essbar geführt (nie zusammen mit einem Warnhinweis). Nur mit Einschränkung anzeigen. */
+    val edible: Boolean = false,
+    /** Als ungeniessbar oder heikel geführt */
+    val inedible: Boolean = false,
+    /** Allergie und Haut: p Pollen, s Stich, c Kontakt, u Saft und Sonne, h Haare, f Nahrungsmittel */
+    val allergy: String = "",
 ) {
     /** Name in der gewählten Sprache, sonst der wissenschaftliche */
     val displayName: String
-        get() = if (app.rucksage.core.Lang.english) english.ifBlank { scientific }.replaceFirstChar { it.uppercase() }
-        else german.ifBlank { scientific }
+        get() = commonName.ifBlank { scientific }
 
-    val hasCommonName: Boolean get() = (if (app.rucksage.core.Lang.english) english else german).isNotBlank()
+    val hasCommonName: Boolean get() = commonName.isNotBlank()
+
+    private val commonName: String
+        get() = when (Lang.current) {
+            Language.DE -> german
+            Language.TR -> turkish.ifBlank { english.replaceFirstChar { it.uppercase() } }
+            else -> english.replaceFirstChar { it.uppercase() }
+        }
+
+    val allergyTexts: List<String>
+        get() = allergy.mapNotNull {
+            when (it) {
+                'p' -> tr("Allergie: Die Pollen können Heuschnupfen oder Asthma auslösen.", "Allergy: its pollen can trigger hay fever or asthma.")
+                's' -> tr("Allergie: Stiche können eine schwere allergische Reaktion auslösen. Bei geschwollenem Gesicht, Atemnot oder Schwindel sofort den Notruf wählen.",
+                    "Allergy: stings can cause a severe allergic reaction. With a swollen face, trouble breathing or dizziness, call the emergency number at once.")
+                'c' -> tr("Haut: Berühren kann Ausschlag, Reizung oder eine Allergie auslösen.", "Skin: touching it can cause a rash, irritation or an allergy.")
+                'u' -> tr("Haut: Der Saft kann zusammen mit Sonnenlicht Blasen wie bei einer Verbrennung verursachen. Abwaschen und die Stelle vor Sonne schützen.",
+                    "Skin: its sap together with sunlight can cause burn-like blisters. Wash it off and keep the skin out of the sun.")
+                'h' -> tr("Allergie: Die feinen Haare der Raupen können Haut, Augen und Atemwege reizen.", "Allergy: the fine hairs of the caterpillars can irritate skin, eyes and airways.")
+                'f' -> tr("Allergie: als Auslöser von Nahrungsmittelallergien bekannt.", "Allergy: known to cause food allergies.")
+                else -> null
+            }
+        }
 
     val groupLabel: String get() = tr(group, GROUP_EN[group] ?: group)
 
@@ -52,25 +82,41 @@ data class Ranking(
     val bestSimilarity: Float,
     /** Land, dessen Arten bevorzugt wurden (Anzeige) */
     val region: String? = null,
+    /** Wahrscheinlichste Gattung und ihre Wahrscheinlichkeit, über alle Arten zusammengezählt */
+    val genus: String = "",
+    val genusProbability: Float = 0f,
 ) {
+    enum class Level { SURE, POSSIBLE, UNKNOWN }
+
+    /**
+     * Drei ehrliche Ergebnisse. Messung (762 Fotos, benchmark/): unter 50 % stimmte die Art nur bei 27 %,
+     * die Gattung bei 54 % der Fotos; ab 85 % stimmte die Art bei 95 %.
+     */
+    val level: Level
+        get() {
+            val p = top?.probability ?: 0f
+            return if (p >= SURE_FROM) Level.SURE else if (p >= POSSIBLE_FROM) Level.POSSIBLE else Level.UNKNOWN
+        }
+
     val top: SpeciesHit? get() = hits.firstOrNull()
 
     /** Kein eindeutiges Ergebnis: unscharf, kein Lebewesen oder eine Art, die das Modell nicht kennt. */
     val unclear: Boolean get() = (top?.probability ?: 0f) < UNCLEAR_BELOW
 
     val verdict: String
-        get() {
-            val p = top?.probability ?: 0f
-            return when {
-                p >= 0.85f -> tr("Ziemlich sicher", "Quite sure")
-                p >= 0.5f -> tr("Wahrscheinlich", "Likely")
-                p >= UNCLEAR_BELOW -> tr("Unsicher – vergleiche die Vorschläge", "Unsure – compare the suggestions")
-                else -> tr("Kein eindeutiges Ergebnis", "No clear result")
-            }
+        get() = when (level) {
+            Level.SURE -> tr("Ziemlich sicher", "Quite sure")
+            Level.POSSIBLE -> tr("Wahrscheinlich", "Likely")
+            Level.UNKNOWN -> tr("Ich weiss es nicht", "I do not know")
         }
 
     companion object {
         const val UNCLEAR_BELOW = 0.25f
+        const val SURE_FROM = 0.85f
+        const val POSSIBLE_FROM = 0.5f
+
+        /** Gattung nur nennen, wenn sie selbst wahrscheinlich ist */
+        const val GENUS_FROM = 0.6f
     }
 }
 
@@ -133,7 +179,13 @@ class SpeciesTable private constructor(
         val hits = idx.filter { it >= 0 }.map { i ->
             SpeciesHit(species[i], (exp((logits[i] - best).toDouble()) / sum).toFloat(), sims[i])
         }
-        return Ranking(hits, bestSim)
+        // Gattung: Wahrscheinlichkeiten aller Arten zusammenzählen (vernachlässigbare auslassen)
+        val genera = HashMap<String, Double>()
+        for (i in 0 until size) if (logits[i] > best - 14f) {
+            genera.merge(species[i].scientific.substringBefore(' '), exp((logits[i] - best).toDouble()) / sum, Double::plus)
+        }
+        val g = genera.maxByOrNull { it.value }
+        return Ranking(hits, bestSim, genus = g?.key.orEmpty(), genusProbability = g?.value?.toFloat() ?: 0f)
     }
 
     fun byName(scientific: String): Species? = species.firstOrNull { it.scientific == scientific }
@@ -184,6 +236,10 @@ class SpeciesTable private constructor(
                     danger = c.getOrElse(5) { "" },
                     dangerEn = c.getOrElse(6) { "" },
                     index = list.size,
+                    turkish = c.getOrElse(7) { "" },
+                    edible = c.getOrElse(8) { "" } == "e",
+                    inedible = c.getOrElse(8) { "" } == "x",
+                    allergy = c.getOrElse(9) { "" },
                 )
             }
             return list
@@ -193,4 +249,6 @@ class SpeciesTable private constructor(
 
 /** Namen, unter denen ein Wikipedia-Artikel zur Art stehen kann – zuerst der wissenschaftliche. */
 fun speciesNames(s: Species, english: Boolean): List<String> =
-    if (english) listOf(s.scientific, s.english.replaceFirstChar { it.uppercase() }) else listOf(s.scientific, s.german)
+    if (english) listOfNotNull(
+        s.scientific, s.turkish.takeIf { it.isNotBlank() && Lang.current == Language.TR }, s.english.replaceFirstChar { it.uppercase() },
+    ) else listOf(s.scientific, s.german)

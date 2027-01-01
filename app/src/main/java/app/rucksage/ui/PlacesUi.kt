@@ -64,6 +64,7 @@ fun PlaceIcon(kind: PlaceKind, size: Int = 22) {
 fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
     val app = RucksageApp.instance
     val places = app.places
+    val gate = rememberDownloadGate()
     val sets by places.sets.collectAsState()
     val visible by places.visible.collectAsState()
     val status by places.status.collectAsState()
@@ -94,7 +95,7 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
         if (missing.isNotEmpty()) {
             DropdownMenuItem(
                 text = { Text(tr("Für meine Karten laden (${missing.size})", "Load for my maps (${missing.size})"), fontWeight = FontWeight.SemiBold) },
-                onClick = { places.downloadAll(missing) },
+                onClick = { gate.request(0) { places.downloadAll(missing, it) } },
             )
         }
         if (sets.isEmpty() && status.isEmpty()) {
@@ -165,6 +166,7 @@ fun formatDistance(m: Float): String = when {
 fun PlacesSection(mapRegions: List<RegionDef>) {
     val app = RucksageApp.instance
     val places = app.places
+    val gate = rememberDownloadGate()
     val sets by places.sets.collectAsState()
     val status by places.status.collectAsState()
     var picker by remember { mutableStateOf(false) }
@@ -219,7 +221,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                         )
                     }
                 }
-                TextButton(onClick = { regions.firstOrNull { it.id == s.id }?.let { places.download(it) } }) { Text(tr("Aktualisieren", "Update")) }
+                TextButton(onClick = { regions.firstOrNull { it.id == s.id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Aktualisieren", "Update")) }
                 TextButton(onClick = { places.delete(s.id) }) { Text(tr("Löschen", "Delete")) }
             }
         }
@@ -247,7 +249,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                 is PlacesLibrary.Status.Failed -> Column {
                     Text("$name: ${st.message}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     Row {
-                        TextButton(onClick = { regions.firstOrNull { it.id == id }?.let { places.download(it) } }) { Text(tr("Nochmals versuchen", "Try again")) }
+                        TextButton(onClick = { regions.firstOrNull { it.id == id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Nochmals versuchen", "Try again")) }
                         TextButton(onClick = { places.clearError(id) }) { Text("OK") }
                     }
                 }
@@ -255,7 +257,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (missing.isNotEmpty()) {
-                FilledTonalButton(onClick = { places.downloadAll(missing) }) {
+                FilledTonalButton(onClick = { gate.request(0) { places.downloadAll(missing, it) } }) {
                     Text(tr("Für meine Karten laden (${missing.size})", "Load for my maps (${missing.size})"))
                 }
             }
@@ -298,7 +300,8 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                             continentLabel(c) + tr(" (${list.size} Länder)", " (${list.size} countries)"),
                             modifier = Modifier.fillMaxWidth().clickable {
                                 continentPicker = false
-                                places.downloadAll(list.filter { r -> sets.none { it.id == r.id } }.sortedByDescending { it.population })
+                                val wanted = list.filter { r -> sets.none { it.id == r.id } }.sortedByDescending { it.population }
+                                gate.request(0) { places.downloadAll(wanted, it) }
                             }.padding(vertical = 12.dp),
                         )
                     }
@@ -313,7 +316,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
             title = tr("Notfall-Orte laden", "Load emergency places"),
             onPick = { r ->
                 picker = false
-                places.download(r)
+                gate.request(0) { places.download(r, it) }
             },
             onDismiss = { picker = false },
         )

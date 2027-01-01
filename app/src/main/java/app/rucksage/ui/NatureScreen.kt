@@ -2,7 +2,6 @@ package app.rucksage.ui
 
 import app.rucksage.core.tr
 
-import android.net.ConnectivityManager
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -23,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -62,6 +62,7 @@ import app.rucksage.core.Storage
 import app.rucksage.core.formatBytes
 import app.rucksage.nature.Identification
 import app.rucksage.nature.NatureEngine
+import app.rucksage.nature.Ranking
 import app.rucksage.nature.SpeciesHit
 import app.rucksage.wiki.RagSource
 import java.io.File
@@ -78,7 +79,7 @@ fun NatureScreen() {
     val download = downloads.firstOrNull { it.kind == DownloadKind.MODEL && it.fileName == NatureEngine.MODEL_FILE }
     val active = LocalTabActive.current
     var cameraUri by remember { mutableStateOf<Uri?>(null) }
-    var confirm by remember { mutableStateOf<String?>(null) }
+    val gate = rememberDownloadGate()
     var confirmDelete by remember { mutableStateOf(false) }
 
     BackHandler(enabled = active && current != null) { app.nature.clear() }
@@ -103,18 +104,34 @@ fun NatureScreen() {
         }
     }
 
+    // Weiteres Foto desselben Exemplars
+    var moreUri by remember { mutableStateOf<Uri?>(null) }
+    val moreCamera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val u = moreUri
+        if (ok && u != null) app.nature.addPhoto(u)
+    }
+    fun takeAnother() {
+        val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", ImagePrep.cameraFile(ctx))
+        moreUri = u
+        runCatching { moreCamera.launch(u) }
+    }
+
+    // Auslöser auf der Startseite
+    val wantPhoto by app.takePhoto.collectAsState()
+    LaunchedEffect(wantPhoto) {
+        if (wantPhoto) {
+            app.takePhoto.value = false
+            if (installed) takePhoto()
+        }
+    }
+
     fun requestDownload() {
         val free = Storage.freeBytes(ctx)
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
-        when {
-            free in 0 until NatureEngine.MODEL_BYTES + 200_000_000 ->
-                confirm = tr("Nur noch ${formatBytes(free)} frei, das Erkennungsmodell braucht ${formatBytes(NatureEngine.MODEL_BYTES)}. Trotzdem versuchen?",
-                    "Only ${formatBytes(free)} free, the recognition model needs ${formatBytes(NatureEngine.MODEL_BYTES)}. Try anyway?")
-            cm.isActiveNetworkMetered ->
-                confirm = tr("Du bist nicht im WLAN. Der Download ist ${formatBytes(NatureEngine.MODEL_BYTES)} gross. Trotzdem starten?",
-                    "You are not on Wi-Fi. The download is ${formatBytes(NatureEngine.MODEL_BYTES)}. Start anyway?")
-            else -> app.nature.download()
-        }
+        val problems = if (free in 0 until NatureEngine.MODEL_BYTES + 200_000_000) listOf(
+            tr("Nur noch ${formatBytes(free)} frei, das Erkennungsmodell braucht ${formatBytes(NatureEngine.MODEL_BYTES)}. Trotzdem versuchen?",
+                "Only ${formatBytes(free)} free, the recognition model needs ${formatBytes(NatureEngine.MODEL_BYTES)}. Try anyway?"),
+        ) else emptyList()
+        gate.request(NatureEngine.MODEL_BYTES, problems) { app.nature.download(it) }
     }
 
     LazyColumn(
@@ -155,9 +172,11 @@ fun NatureScreen() {
                             Text(tr("Download wird geprüft …", "Checking download …"), style = MaterialTheme.typography.bodySmall)
                         }
                         download != null -> {
-                            DownloadRow(download) { app.downloads.cancel(download.id) }
+                            DownloadRow(download, canRetry = false) { app.downloads.cancel(download.id) }
                             if (download.failed) {
-                                FilledTonalButton(onClick = { app.nature.retryOtherSource(download.id) }) { Text(tr("Andere Quelle versuchen", "Try another source")) }
+                                FilledTonalButton(onClick = {
+                                    gate.request(NatureEngine.MODEL_BYTES) { app.nature.retryOtherSource(download.id, it) }
+                                }) { Text(tr("Andere Quelle versuchen", "Try another source")) }
                             }
                         }
                         else -> FilledTonalButton(onClick = { requestDownload() }) {
@@ -203,7 +222,7 @@ fun NatureScreen() {
                     }
                 }
             } else {
-                resultItems(id)
+                resultItems(id, onAnother = { takeAnother() })
             }
         }
 
@@ -228,20 +247,6 @@ fun NatureScreen() {
         }
     }
 
-    confirm?.let { text ->
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(tr("Herunterladen?", "Download?")) },
-            text = { Text(text) },
-            confirmButton = {
-                TextButton(onClick = {
-                    app.nature.download()
-                    confirm = null
-                }) { Text(tr("Ja", "Yes")) }
-            },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(tr("Abbrechen", "Cancel")) } },
-        )
-    }
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
@@ -258,7 +263,7 @@ fun NatureScreen() {
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Identification) {
+private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Identification, onAnother: () -> Unit) {
     item {
         val thumb = remember(id.photo) { ImagePrep.thumbnail(id.photo.absolutePath, 900)?.asImageBitmap() }
         if (thumb != null) {
@@ -269,6 +274,14 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
                 modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)),
                 contentScale = ContentScale.Crop,
             )
+        }
+    }
+    if (id.more.isNotEmpty()) item {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            id.more.forEach { f ->
+                val t = remember(f) { ImagePrep.thumbnail(f.absolutePath, 300)?.asImageBitmap() }
+                if (t != null) Image(t, contentDescription = tr("Foto", "Photo"), contentScale = ContentScale.Crop, modifier = Modifier.size(84.dp).clip(RoundedCornerShape(10.dp)))
+            }
         }
     }
     if (id.busy) {
@@ -289,6 +302,17 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item {
         Column {
             Text(r.verdict, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (r.level == Ranking.Level.UNKNOWN) {
+                if (r.genusProbability >= Ranking.GENUS_FROM) Text(
+                    tr("Gattung: ${r.genus} (${(r.genusProbability * 100).toInt()} %)", "Genus: ${r.genus} (${(r.genusProbability * 100).toInt()} %)"),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontStyle = FontStyle.Italic,
+                )
+                Text(
+                    tr("Die Fotos reichen nicht für eine Art. Das sind nur Möglichkeiten:", "The photos are not enough for a species. These are only possibilities:"),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             r.region?.let { reg ->
                 Text(
                     tr("Arten aus $reg werden bevorzugt (Ort des Fotos oder Standort).", "Species from $reg are preferred (photo location or your location)."),
@@ -307,6 +331,21 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+    }
+
+    // Bei Pilzen immer nach Lamellen, Stiel und Stielgrund fragen, sonst nur wenn das Ergebnis nicht sicher ist
+    val askMore = r.level != Ranking.Level.SURE || r.top?.species?.group == "Pilz"
+    if (!id.busy && askMore && id.more.size + 1 < NatureEngine.MAX_PHOTOS) item {
+        InfoCard {
+            Text(nextPhotoHint(r.top?.species, id.more.size), fontWeight = FontWeight.SemiBold)
+            Text(
+                tr("Mehrere Ansichten desselben Exemplars machen das Ergebnis zuverlässiger.", "Several views of the same specimen make the result more reliable."),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            FilledTonalButton(onClick = onAnother) {
+                Text(tr("Weiteres Foto (${id.more.size + 2} von ${NatureEngine.MAX_PHOTOS})", "Add another photo (${id.more.size + 2} of ${NatureEngine.MAX_PHOTOS})"))
             }
         }
     }
@@ -335,7 +374,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
         }
     }
 
-    items(shown, key = { it.species.scientific }) { h -> HitCard(h, id.articles[h.species.scientific]) }
+    val sure = r.level == Ranking.Level.SURE && dangerous.isEmpty()
+    itemsIndexed(shown, key = { _, h -> h.species.scientific }) { i, h -> HitCard(h, id.articles[h.species.scientific], showEdibility = sure && i == 0) }
+    if (!r.unclear) r.top?.species?.takeIf { it.edibleRisk }?.let { s -> item { Lookalikes(s) } }
 
     if (shown.any { it.species.edibleRisk }) {
         item {
@@ -355,6 +396,17 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item { AskAiButton(id) }
 }
 
+/** Was als nächstes am meisten hilft */
+private fun nextPhotoHint(s: app.rucksage.nature.Species?, taken: Int): String = when {
+    s?.group == "Pilz" -> when (taken) {
+        0 -> tr("Als nächstes: die Unterseite des Huts", "Next: the underside of the cap")
+        1 -> tr("Als nächstes: den ganzen Stiel von der Seite", "Next: the whole stem, seen from the side")
+        else -> tr("Als nächstes: den Stielgrund, ausgegraben", "Next: the base of the stem, dug out")
+    }
+    s == null || s.group == "Pflanze" -> tr("Als nächstes: Blatt, Blüte oder Frucht von nahem", "Next: a leaf, flower or fruit from close up")
+    else -> tr("Als nächstes: dasselbe Tier von einer anderen Seite", "Next: the same animal from another side")
+}
+
 private fun nameOf(h: SpeciesHit, article: RagSource?): String {
     val s = h.species
     if (s.hasCommonName) return s.displayName
@@ -365,11 +417,12 @@ private fun nameOf(h: SpeciesHit, article: RagSource?): String {
 private fun percent(p: Float): String = if (p < 0.01f) "< 1 %" else "${(p * 100).toInt()} %"
 
 @Composable
-private fun HitCard(h: SpeciesHit, article: RagSource?) {
+private fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean) {
     val app = RucksageApp.instance
     val s = h.species
     InfoCard {
-        Row(verticalAlignment = Alignment.Top) {
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SpeciesThumb(s)
             Column(Modifier.weight(1f)) {
                 Text(nameOf(h, article), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
@@ -388,10 +441,13 @@ private fun HitCard(h: SpeciesHit, article: RagSource?) {
         if (s.danger.isNotBlank()) {
             Text("⚠ ${s.dangerText}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.error)
         }
+        // Essbarkeit nur, wenn das Ergebnis sicher ist und kein Vorschlag gefährlich ist
+        if (showEdibility) EdibilityNote(s)
+        AllergyNotes(s)
         var detail by remember { mutableStateOf(false) }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = { detail = true }, contentPadding = PaddingValues(horizontal = 0.dp)) {
-                Text(tr("Wo kommt sie vor?", "Where does it occur?"))
+                Text(tr("Mehr zur Art", "More about it"))
             }
             if (article != null && article.url.isNotBlank()) {
                 TextButton(onClick = { app.pendingArticle.value = article.url }, contentPadding = PaddingValues(horizontal = 8.dp)) {
@@ -437,12 +493,12 @@ private fun AtlasCard() {
 private fun AskAiButton(id: Identification) {
     val app = RucksageApp.instance
     val ctx = LocalContext.current
-    val loaded by app.ai.loadedModel.collectAsState()
+    val ready by app.ai.ready.collectAsState()
     val busy by app.ai.busy.collectAsState()
     OutlinedButton(
         enabled = !busy,
         onClick = {
-            if (loaded != null) {
+            if (ready) {
                 // Foto in den Chat übernehmen (der Natur-Ordner wird beim nächsten Foto geleert)
                 val copy = File(ImagePrep.chatDir(ctx), "natur_${System.currentTimeMillis()}.jpg")
                 runCatching { id.photo.copyTo(copy, overwrite = true) }
@@ -454,6 +510,6 @@ private fun AskAiButton(id: Identification) {
         },
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Text(if (loaded != null) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant"))
+        Text(if (ready) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant"))
     }
 }

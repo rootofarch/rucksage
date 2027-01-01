@@ -30,11 +30,15 @@ import java.util.concurrent.Executors
 /** Ein bestimmtes Foto mit Ergebnis (für die Anzeige im Tab «Natur»). */
 data class Identification(
     val photo: File,
+    /** Weitere Fotos desselben Exemplars (ohne das erste) */
+    val more: List<File> = emptyList(),
     val ranking: Ranking? = null,
     val busy: Boolean = true,
     val error: String? = null,
     /** Artikel in der Offline-Bibliothek, nach wissenschaftlichem Namen */
     val articles: Map<String, RagSource> = emptyMap(),
+    /** Aufnahmeort des ersten Fotos */
+    val latLon: DoubleArray? = null,
 )
 
 /**
@@ -79,17 +83,17 @@ class NatureEngine(
         }
     }
 
-    fun download() {
+    fun download(allowMetered: Boolean = false) {
         _error.value = null
         val m = MIRRORS[prefs.getInt(KEY_MIRROR, 0).mod(MIRRORS.size)]
-        downloads.start(m.url, DownloadKind.MODEL, MODEL_FILE, tr("Arterkennung (BioCLIP 2)", "Species recognition (BioCLIP 2)"))
+        downloads.start(m.url, DownloadKind.MODEL, MODEL_FILE, tr("Arterkennung (BioCLIP 2)", "Species recognition (BioCLIP 2)"), allowMetered)
     }
 
     /** Download fehlgeschlagen: andere Quelle versuchen. */
-    fun retryOtherSource(failedDownloadId: Long?) {
+    fun retryOtherSource(failedDownloadId: Long?, allowMetered: Boolean = false) {
         failedDownloadId?.let { downloads.cancel(it) }
         prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
-        download()
+        download(allowMetered)
     }
 
     fun onDownloaded() {
@@ -162,21 +166,18 @@ class NatureEngine(
     }
 
     /** Bestimmt die Art auf einem (bereits verkleinerten) Foto. [latLon]: Aufnahmeort, falls bekannt. */
-    suspend fun identify(photo: File, topK: Int = 5, latLon: DoubleArray? = null): Ranking {
+    suspend fun identify(photo: File, topK: Int = 5, latLon: DoubleArray? = null): Ranking = identify(listOf(photo), topK, latLon)
+
+    /** Mehrere Fotos desselben Exemplars: Mittelwert der normierten Bildvektoren (wie in benchmark/5_multi_photo.py). */
+    suspend fun identify(photos: List<File>, topK: Int = 5, latLon: DoubleArray? = null): Ranking {
         check(_installed.value) { tr("Arterkennung ist nicht installiert", "Species recognition is not installed") }
         releaseJob?.cancel()
         try {
             return withContext(worker) {
                 val t = loadTable()
                 val enc = encoder ?: Encoder(modelFile.absolutePath, threads()).also { encoder = it }
-                val bmp = BitmapFactory.decodeFile(photo.absolutePath) ?: error(tr("Das Foto kann nicht gelesen werden", "The photo cannot be read"))
-                val px = IntArray(bmp.width * bmp.height)
-                bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
-                val w = bmp.width
-                val h = bmp.height
-                bmp.recycle()
                 val start = System.currentTimeMillis()
-                val emb = enc.embed(Preprocess.toTensor(px, w, h))
+                val emb = meanEmbedding(photos.map { photo -> embeddings.getOrPut(photo.name) { embed(enc, photo) } })
                 val region = try { regionFor(latLon) } catch (e: Exception) { null }
                 val bonus = region?.let { runCatching { app.rucksage.RucksageApp.instance.atlas.locationBonus(it) }.getOrNull() }
                 val r = t.rank(emb, topK, bonus = bonus).copy(region = region?.displayName)
@@ -185,6 +186,55 @@ class NatureEngine(
             }
         } finally {
             scheduleRelease()
+        }
+    }
+
+    /** Bildvektoren der aktuellen Fotos, damit ein weiteres Foto nicht alle neu berechnet. Nur im worker benutzen. */
+    private val embeddings = object : LinkedHashMap<String, FloatArray>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, FloatArray>?) = size > 8
+    }
+
+    private fun embed(enc: Encoder, photo: File): FloatArray {
+        val bmp = BitmapFactory.decodeFile(photo.absolutePath) ?: error(tr("Das Foto kann nicht gelesen werden", "The photo cannot be read"))
+        val px = IntArray(bmp.width * bmp.height)
+        bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
+        val w = bmp.width
+        val h = bmp.height
+        bmp.recycle()
+        return enc.embed(Preprocess.toTensor(px, w, h))
+    }
+
+    /** Weiteres Foto desselben Exemplars zum aktuellen Ergebnis nehmen (höchstens [MAX_PHOTOS]). */
+    fun addPhoto(uri: Uri) {
+        val before = _current.value ?: return
+        if (before.busy || before.more.size + 1 >= MAX_PHOTOS) return
+        identifyJob = scope.launch {
+            val photo = withContext(Dispatchers.IO) { runCatching { ImagePrep.prepare(ctx, uri, File(ctx.filesDir, "nature-images")) }.getOrNull() }
+            if (photo == null) {
+                _error.value = tr("Das Foto konnte nicht geöffnet werden.", "The photo could not be opened.")
+                return@launch
+            }
+            val more = before.more + photo
+            _current.value = before.copy(more = more, busy = true, error = null)
+            finish(listOf(before.photo) + more, before.latLon)
+        }
+    }
+
+    private suspend fun finish(photos: List<File>, latLon: DoubleArray?) {
+        try {
+            val r = identify(photos, latLon = latLon)
+            _current.update { it?.copy(ranking = r, busy = false) }
+            val articles = HashMap<String, RagSource>()
+            for (h in r.hits) {
+                val s = h.species
+                wiki.findArticle(speciesNames(s, Lang.english))?.let { articles[s.scientific] = it }
+            }
+            _current.update { it?.copy(articles = articles) }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            Log.e(TAG, "identify", e)
+            _current.update { it?.copy(busy = false, error = tr("Die Bestimmung ist fehlgeschlagen: ${e.message}", "Identification failed: ${e.message}")) }
         }
     }
 
@@ -240,20 +290,8 @@ class NatureEngine(
                 _error.value = tr("Das Foto konnte nicht geöffnet werden.", "The photo could not be opened.")
                 return@launch
             }
-            _current.value = Identification(photo)
-            try {
-                val r = identify(photo, latLon = latLon)
-                _current.update { it?.copy(ranking = r, busy = false) }
-                val articles = HashMap<String, RagSource>()
-                for (h in r.hits) {
-                    val s = h.species
-                    wiki.findArticle(speciesNames(s, Lang.english))?.let { articles[s.scientific] = it }
-                }
-                _current.update { it?.copy(articles = articles) }
-            } catch (e: Throwable) {
-                Log.e(TAG, "identify", e)
-                _current.update { it?.copy(busy = false, error = tr("Die Bestimmung ist fehlgeschlagen: ${e.message}", "Identification failed: ${e.message}")) }
-            }
+            _current.value = Identification(photo, latLon = latLon)
+            finish(listOf(photo), latLon)
         }
     }
 
@@ -267,6 +305,20 @@ class NatureEngine(
     }
 
     companion object {
+        const val MAX_PHOTOS = 4
+
+        fun meanEmbedding(list: List<FloatArray>): FloatArray {
+            if (list.size == 1) return list[0]
+            val out = FloatArray(list[0].size)
+            for (e in list) {
+                var n = 0f
+                for (v in e) n += v * v
+                n = kotlin.math.sqrt(n).coerceAtLeast(1e-6f)
+                for (i in out.indices) out[i] += e[i] / n
+            }
+            return out
+        }
+
         private const val TAG = "Nature"
         const val MODEL_FILE = "bioclip2-vision-int8.onnx"
         const val MODEL_BYTES = 307_500_000L

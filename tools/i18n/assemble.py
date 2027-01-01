@@ -4,6 +4,7 @@ s = json.load(open("strings.json"))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/assets/i18n")
 os.makedirs(OUT, exist_ok=True)
 ok_all = True
+PENDING = 612
 for lang in sys.argv[1:]:
     lines = [l.rstrip("\n") for l in open(f"tr/{lang}.txt", encoding="utf-8") if l.strip()]
     got = {}
@@ -12,7 +13,10 @@ for lang in sys.argv[1:]:
         got[int(i)] = t.replace("\\n", "\n")
     problems = []
     missing = [i for i in range(len(s)) if i not in got]
-    if missing: problems.append(f"fehlt: {missing[:20]}")
+    # neue Texte (ab PENDING) dürfen fehlen: die App zeigt sie dann englisch
+    hard = [i for i in missing if i < PENDING]
+    if hard: problems.append(f"fehlt: {hard[:20]}")
+    if len(missing) > len(hard): print(f"  {lang}: {len(missing) - len(hard)} neue Texte noch nicht übersetzt (Englisch)")
     extra = [i for i in got if i >= len(s)]
     if extra: problems.append(f"zu viel: {extra}")
     table = {}

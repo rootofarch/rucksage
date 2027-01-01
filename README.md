@@ -9,9 +9,12 @@ Rucksage is an Android app that identifies plants, fungi and animals from a phot
 handbook and reference works work offline too. The recognition model and the AI assistant are optional downloads: the app
 is useful without them.
 
-- **It warns, it never approves.** Rucksage shows what a species might be and what is dangerous about it. It never says
-  that something can be eaten.
-- **It stays on your phone.** No account, no tracking, no uploads. The internet is only used for downloads you start yourself.
+- **It warns, it never approves.** Rucksage shows what a species might be, what is dangerous about it and which poisonous
+  species look like it, with example photos to compare. For 77 well-known species it mentions that reference works list
+  them as edible, always with the note that a photo is no reason to eat anything.
+- **It stays on your phone.** No account, no tracking. The internet is only used for downloads you start yourself, and
+  downloads wait for Wi-Fi unless you allow mobile data. Online AI (Gemini, with your own key) and an online map exist as
+  options. Both are off until you turn them on, and the app first says what leaves the phone.
 - **It is measured in the open.** On photos of poisonous mushrooms the first guess is right 60% of the time, and the danger
   card is missing in 3.2%. [All numbers and scripts](benchmark/README.md)
 
@@ -26,11 +29,12 @@ is useful without them.
 <img src="docs/img/design-unknown.webp" width="24%" alt="Design of the result I don't know this one">
 </p>
 
-These are designs for the upcoming version, not screenshots. Several photos per find, a clear "I don't know" and saving
-finds to the map are planned. The current build identifies from one photo.
+These are designs, not screenshots. Up to four photos per find, a clear "I do not know", example photos and look-alikes
+are already in the code. The full look of these screens and saving finds to the map are planned.
 
 The interface is available in 11 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
-Bengali, Portuguese, Russian and Turkish. The handbook exists in English, German and Turkish, the species names in English and German.
+Bengali, Portuguese, Russian and Turkish. The handbook exists in English, German and Turkish. Species names:
+English, German, and Turkish for about 10,000 species. Newer texts are still English in the other languages.
 
 ## Requirements
 

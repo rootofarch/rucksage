@@ -4,7 +4,6 @@ package app.rucksage.ui
 
 import app.rucksage.core.tr
 
-import android.net.ConnectivityManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -96,9 +95,10 @@ fun AiScreen() {
     val error by app.ai.error.collectAsState()
     var showModels by rememberSaveable { mutableStateOf(false) }
 
-    if (loaded == null || showModels) {
+    val ready by app.ai.ready.collectAsState()
+    if (!ready || showModels) {
         ModelManager(
-            onClose = if (loaded != null) ({ showModels = false }) else null,
+            onClose = if (ready) ({ showModels = false }) else null,
             onLoaded = { showModels = false },
         )
     } else {
@@ -134,33 +134,29 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
     var version by remember { mutableStateOf(0) }
     val local = remember(downloads.size, loaded, version) { app.ai.localModels() }
     val ram = remember { app.ai.totalRamGb() }
-    var confirm by remember { mutableStateOf<Pair<ModelInfo, String>?>(null) }
+    val gate = rememberDownloadGate()
     var toDelete by remember { mutableStateOf<File?>(null) }
 
     // Nur zum Chat wechseln, wenn hier ein (anderes) Modell gestartet wurde
     val initiallyLoaded = remember { loaded }
     LaunchedEffect(loaded) { if (loaded != null && loaded != initiallyLoaded) onLoaded() }
 
-    fun startDownload(m: ModelInfo) {
-        app.downloads.start(m.url, DownloadKind.MODEL, m.fileName, tr("KI-Modell: ${m.name}", "AI model: ${m.name}"))
-    }
-
     fun requestDownload(m: ModelInfo) {
         val free = Storage.freeBytes(ctx)
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
-        when {
-            free in 0 until m.sizeBytes + 300_000_000 ->
-                confirm = m to tr("Nur noch ${formatBytes(free)} frei, das Modell braucht ${formatBytes(m.sizeBytes)}. Trotzdem versuchen?",
-                    "Only ${formatBytes(free)} free, the model needs ${formatBytes(m.sizeBytes)}. Try anyway?")
-            ram + 0.5 < m.minRamGb ->
-                confirm = m to tr(
+        val problems = buildList {
+            if (free in 0 until m.sizeBytes + 300_000_000) add(
+                tr("Nur noch ${formatBytes(free)} frei, das Modell braucht ${formatBytes(m.sizeBytes)}. Trotzdem versuchen?",
+                    "Only ${formatBytes(free)} free, the model needs ${formatBytes(m.sizeBytes)}. Try anyway?"),
+            )
+            if (ram + 0.5 < m.minRamGb) add(
+                tr(
                     "Dein Handy hat etwa ${"%.0f".format(Locale.GERMAN, ram)} GB Arbeitsspeicher. Für dieses Modell werden ${m.minRamGb} GB empfohlen – es kann abstürzen oder sehr langsam sein. Trotzdem herunterladen?",
                     "Your phone has about ${"%.0f".format(Locale.ENGLISH, ram)} GB of memory. This model needs ${m.minRamGb} GB – it may crash or be very slow. Download anyway?",
-                )
-            cm.isActiveNetworkMetered ->
-                confirm = m to tr("Du bist nicht im WLAN. Der Download ist ${formatBytes(m.sizeBytes)} gross. Trotzdem starten?",
-                    "You are not on Wi-Fi. The download is ${formatBytes(m.sizeBytes)}. Start anyway?")
-            else -> startDownload(m)
+                ),
+            )
+        }
+        gate.request(m.sizeBytes, problems) { allow ->
+            app.downloads.start(m.url, DownloadKind.MODEL, m.fileName, tr("KI-Modell: ${m.name}", "AI model: ${m.name}"), allow)
         }
     }
 
@@ -186,12 +182,28 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
             )
         }
 
+        item {
+            val onlineOn by app.ai.online.enabled.collectAsState()
+            var ask by remember { mutableStateOf(false) }
+            InfoCard {
+                Text(tr("Online-KI (freiwillig)", "Online AI (optional)"), fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (onlineOn) tr("Eingeschaltet: Der Chat geht an Google (Gemini), sobald Internet da ist.", "On: the chat goes to Google (Gemini) whenever there is internet.")
+                    else tr("Kein Modell laden, stattdessen Gemini von Google nutzen. Dann ist der Chat nicht mehr offline.", "Use Google's Gemini instead of downloading a model. The chat is then no longer offline."),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (onlineOn) OutlinedButton(onClick = { app.ai.online.disable() }) { Text(tr("Ausschalten", "Turn off")) }
+                else OutlinedButton(onClick = { ask = true }) { Text(tr("Einrichten", "Set up")) }
+            }
+            if (ask) OnlineAiDialog { ask = false; if (app.ai.online.enabled.value) onLoaded() }
+        }
+
         val modelDownloads = downloads.filter { it.kind == DownloadKind.MODEL }
         if (modelDownloads.isNotEmpty()) {
             item {
                 InfoCard {
                     Text(tr("Wird heruntergeladen", "Downloading"), fontWeight = FontWeight.SemiBold)
-                    modelDownloads.forEach { d -> DownloadRow(d, onRetry = { app.downloads.retry(d.id) }) { app.downloads.cancel(d.id) } }
+                    modelDownloads.forEach { d -> DownloadRow(d) { app.downloads.cancel(d.id) } }
                 }
             }
         }
@@ -220,7 +232,9 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
                             )
                             if (!vf.exists() && !vRunning) {
                                 TextButton(onClick = {
-                                    app.downloads.start(info.visionUrl, DownloadKind.MODEL, info.visionFile, tr("Bilderkennung: ${info.name}", "Image recognition: ${info.name}"))
+                                    gate.request(info.visionBytes) { allow ->
+                                        app.downloads.start(info.visionUrl, DownloadKind.MODEL, info.visionFile, tr("Bilderkennung: ${info.name}", "Image recognition: ${info.name}"), allow)
+                                    }
                                 }) { Text(tr("Laden", "Get")) }
                             }
                         }
@@ -278,20 +292,6 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
         }
     }
 
-    confirm?.let { (m, text) ->
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(tr("Herunterladen?", "Download?")) },
-            text = { Text(text) },
-            confirmButton = {
-                TextButton(onClick = {
-                    startDownload(m)
-                    confirm = null
-                }) { Text(tr("Ja", "Yes")) }
-            },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(tr("Abbrechen", "Cancel")) } },
-        )
-    }
     toDelete?.let { f ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
@@ -317,11 +317,15 @@ private fun ChatView(onManageModels: () -> Unit) {
     val status by app.ai.status.collectAsState()
     val loaded by app.ai.loadedModel.collectAsState()
     val useWiki by app.ai.useWiki.collectAsState()
+    val onlineOn by app.ai.online.enabled.collectAsState()
+    val net by app.net.collectAsState()
+    val onlineNow = onlineOn && net.online
     val books by app.wiki.books.collectAsState()
     val wikiAvailable = books.any { it.hasFulltext }
     var input by rememberSaveable { mutableStateOf("") }
     val listState = rememberLazyListState()
-    val vision by app.ai.vision.collectAsState()
+    val localVision by app.ai.vision.collectAsState()
+    val vision = localVision || onlineNow
     val natureReady by app.nature.installed.collectAsState()
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -375,9 +379,10 @@ private fun ChatView(onManageModels: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(tr("KI-Assistent", "AI assistant"), fontWeight = FontWeight.SemiBold)
                 Text(
-                    Models.byFile(loaded?.name ?: "")?.name ?: loaded?.name ?: "",
+                    if (onlineNow) tr("● Online: Gemini – Fragen gehen an Google", "● Online: Gemini – questions go to Google")
+                    else Models.byFile(loaded?.name ?: "")?.name ?: loaded?.name ?: tr("Kein Internet, kein Modell gestartet", "No internet, no model running"),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (onlineNow) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             TextButton(onClick = { app.ai.newChat() }, enabled = messages.isNotEmpty()) { Text(tr("Neu", "New")) }

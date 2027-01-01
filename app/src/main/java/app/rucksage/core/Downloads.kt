@@ -3,8 +3,6 @@ package app.rucksage.core
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.StatFs
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -41,6 +39,7 @@ data class DownloadInfo(
 ) {
     val progress: Float get() = if (total > 0) (downloaded.toFloat() / total).coerceIn(0f, 1f) else 0f
     val failed: Boolean get() = status == DownloadManager.STATUS_FAILED
+    val waitsForWifi: Boolean get() = status == DownloadManager.STATUS_PAUSED && reason == DownloadManager.PAUSED_QUEUED_FOR_WIFI
     val paused: Boolean get() = status == DownloadManager.STATUS_PAUSED || status == DownloadManager.STATUS_PENDING
 
     fun statusText(): String = when (status) {
@@ -88,7 +87,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
     private val prefs = ctx.getSharedPreferences("downloads", Context.MODE_PRIVATE)
     private val fastPrefs = ctx.getSharedPreferences("fast-downloads", Context.MODE_PRIVATE)
 
-    enum class FastState { WAITING, RUNNING, NO_NETWORK, PAUSED, FAILED }
+    enum class FastState { WAITING, RUNNING, NO_NETWORK, WAIT_WIFI, PAUSED, FAILED }
 
     data class FastJob(
         val id: Long,
@@ -103,6 +102,8 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         val speed: Long = 0,
         val note: String? = null,
         val error: String? = null,
+        /** Ausdrücklich erlaubt: auch über mobile Daten laden */
+        val allowMetered: Boolean = false,
     )
 
     private val legacy = MutableStateFlow<List<DownloadInfo>>(emptyList())
@@ -131,12 +132,12 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
 
     // ---------- Öffentliche Schnittstelle ----------
 
-    fun start(url: String, kind: DownloadKind, fileName: String, title: String): Long {
+    fun start(url: String, kind: DownloadKind, fileName: String, title: String, allowMetered: Boolean = false): Long {
         fast.value.firstOrNull { it.fileName == fileName }?.let { return it.id }
         val id = -System.currentTimeMillis()
         File(dirFor(kind), "$fileName.dl").delete()
         File(dirFor(kind), "$fileName.dl.state").delete()
-        fast.update { it + FastJob(id, url, kind, fileName, title) }
+        fast.update { it + FastJob(id, url, kind, fileName, title, allowMetered = allowMetered) }
         saveFastJobs()
         startService()
         return id
@@ -160,8 +161,8 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         refresh()
     }
 
-    fun retry(id: Long) {
-        fast.update { l -> l.map { if (it.id == id) it.copy(state = FastState.WAITING, error = null, note = null) else it } }
+    fun retry(id: Long, allowMetered: Boolean = false) {
+        fast.update { l -> l.map { if (it.id == id) it.copy(state = FastState.WAITING, error = null, note = null, allowMetered = allowMetered) else it } }
         saveFastJobs()
         startService()
     }
@@ -172,7 +173,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         var any = false
         fast.update { l ->
             l.map {
-                if (it.state == FastState.PAUSED || it.state == FastState.NO_NETWORK) it.copy(state = FastState.WAITING) else it
+                if (it.state == FastState.PAUSED || it.state == FastState.NO_NETWORK || it.state == FastState.WAIT_WIFI) it.copy(state = FastState.WAITING) else it
             }.also { list -> any = list.any { it.state == FastState.WAITING } }
         }
         saveFastJobs()
@@ -193,11 +194,32 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
 
     /** Nächster Download, der jetzt laufen kann (oder null). */
     fun nextJob(): FastJob? {
-        val online = isOnline()
-        return fast.value.firstOrNull { it.state == FastState.WAITING || (online && it.state == FastState.NO_NETWORK) }
+        val net = NetState.now(ctx)
+        // Nicht ungefragt das Datenvolumen verbrauchen
+        if (fast.value.any { it.state == FastState.WAITING && !net.allows(it.allowMetered) }) {
+            fast.update { l -> l.map { if (it.state == FastState.WAITING && !net.allows(it.allowMetered)) it.copy(state = FastState.WAIT_WIFI) else it } }
+            saveFastJobs()
+        }
+        return fast.value.firstOrNull {
+            it.state == FastState.WAITING ||
+                (net.online && net.allows(it.allowMetered) && (it.state == FastState.NO_NETWORK || it.state == FastState.WAIT_WIFI))
+        }
     }
 
-    fun hasJobsWaitingForNetwork(): Boolean = fast.value.any { it.state == FastState.NO_NETWORK }
+    fun hasJobsWaitingForNetwork(): Boolean = fast.value.any { it.state == FastState.NO_NETWORK || it.state == FastState.WAIT_WIFI }
+
+    fun waitsForWifi(): Boolean = fast.value.any { it.state == FastState.WAIT_WIFI }
+
+    /** Verbindung hat gewechselt: auf mobilen Daten sofort anhalten, im WLAN weitermachen. */
+    fun onNetworkChanged(net: NetState) {
+        val running = fast.value.firstOrNull { it.id == runningId }
+        if (running != null && !net.allows(running.allowMetered)) {
+            updateFast(running.id) { it.copy(state = FastState.WAIT_WIFI, speed = 0, note = null) }
+            cancelFlag.set(true)
+        } else if (net.online && !net.metered && waitsForWifi()) {
+            startService()
+        }
+    }
 
     /** Android 15+ begrenzt die Laufzeit des Dienstes: laufenden Download anhalten. */
     fun pauseAll() {
@@ -237,7 +259,9 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
             val d = SegmentedDownload(sources, size, target, stateFile, pieceLength, hashes)
             var lastUi = 0L
             val ok = d.run(flag, job.adoptUpTo) { p ->
-                updateFast(job.id) { it.copy(done = p.done, total = p.total, speed = p.bytesPerSecond, note = p.note) }
+                updateFast(job.id) {
+                    if (it.state == FastState.RUNNING) it.copy(done = p.done, total = p.total, speed = p.bytesPerSecond, note = p.note) else it
+                }
                 val now = System.currentTimeMillis()
                 if (now - lastUi > 1000) {
                     lastUi = now
@@ -268,7 +292,8 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
             } else {
                 val online = isOnline()
                 updateFast(job.id) {
-                    it.copy(
+                    if (it.state == FastState.WAIT_WIFI) it.copy(speed = 0, note = null, adoptUpTo = if (stateFile.exists()) 0 else it.adoptUpTo)
+                    else it.copy(
                         state = if (online) FastState.FAILED else FastState.NO_NETWORK,
                         error = e.message ?: e.javaClass.simpleName,
                         speed = 0,
@@ -293,12 +318,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         }.start()
     }
 
-    private fun isOnline(): Boolean = try {
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
-        cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
-    } catch (e: Exception) {
-        true
-    }
+    private fun isOnline(): Boolean = NetState.now(ctx).online
 
     private fun updateFast(id: Long, f: (FastJob) -> FastJob) {
         fast.update { l -> l.map { if (it.id == id) f(it) else it } }
@@ -311,7 +331,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
             arr.put(JSONObject().apply {
                 put("id", j.id); put("url", j.url); put("kind", j.kind.name); put("file", j.fileName)
                 put("title", j.title); put("state", j.state.name); put("adopt", j.adoptUpTo)
-                put("done", j.done); put("total", j.total)
+                put("done", j.done); put("total", j.total); put("metered", j.allowMetered)
                 j.error?.let { put("error", it) }
             })
         }
@@ -329,6 +349,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                 state = runCatching { FastState.valueOf(o.getString("state")) }.getOrDefault(FastState.WAITING),
                 adoptUpTo = o.optLong("adopt"), done = o.optLong("done"), total = o.optLong("total"),
                 error = if (o.has("error")) o.getString("error") else null,
+                allowMetered = o.optBoolean("metered"),
             )
         }
     } catch (e: Exception) {
@@ -340,6 +361,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
             FastState.WAITING -> DownloadManager.STATUS_PENDING to 0
             FastState.RUNNING -> DownloadManager.STATUS_RUNNING to 0
             FastState.NO_NETWORK -> DownloadManager.STATUS_PAUSED to DownloadManager.PAUSED_WAITING_FOR_NETWORK
+            FastState.WAIT_WIFI -> DownloadManager.STATUS_PAUSED to DownloadManager.PAUSED_QUEUED_FOR_WIFI
             FastState.PAUSED -> DownloadManager.STATUS_PAUSED to DownloadManager.PAUSED_UNKNOWN
             FastState.FAILED -> DownloadManager.STATUS_FAILED to 0
         }

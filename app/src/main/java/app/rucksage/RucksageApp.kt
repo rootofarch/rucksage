@@ -38,12 +38,21 @@ class RucksageApp : Application() {
     /** Artenliste und Verbreitung (bei Bedarf geladen) */
     val atlas by lazy { app.rucksage.nature.Atlas(this) { mapLibrary.regions } }
 
+    /** Jetzige Verbindung */
+    val net = kotlinx.coroutines.flow.MutableStateFlow(app.rucksage.core.NetState(online = false, metered = false))
+
+    /** Beispielfotos und Doppelgänger */
+    val speciesExtras by lazy { app.rucksage.nature.SpeciesExtras(this) { atlas.species } }
+
     /** Mitte der Karte bzw. Standort (Breite, Länge): Reihenfolge beim Laden von Notfall-Orten und Suchindex */
     @Volatile
     var viewCenter: Pair<Double, Double>? = null
 
     /** Auf der Karte hervorheben, z.B. die Verbreitung einer Art */
     val mapFocus = kotlinx.coroutines.flow.MutableStateFlow<MapFocus?>(null)
+
+    /** Auf der Startseite «Foto aufnehmen» getippt: der Tab «Natur» öffnet die Kamera */
+    val takePhoto = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     /** Wechsel zu einem Tab anfordern (z.B. "WIKI"). */
     val openTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
@@ -67,6 +76,12 @@ class RucksageApp : Application() {
         mapLibrary = MapLibrary(this)
         places = app.rucksage.places.PlacesLibrary(this, scope)
         places.init()
+        // Wechsel von WLAN auf mobile Daten: laufende Downloads anhalten, nicht ungefragt weiterladen
+        app.rucksage.core.NetState.watch(this) { net ->
+            this.net.value = net
+            downloads.onNetworkChanged(net)
+            mapLibrary.onNetworkChanged(net)
+        }
         mapLibrary.server.placesFile = places.geoJsonFile
         search = app.rucksage.search.SearchIndex(this)
 

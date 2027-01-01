@@ -57,7 +57,10 @@ fun InfoCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 }
 
 @Composable
-fun DownloadRow(d: DownloadInfo, onRetry: (() -> Unit)? = null, onCancel: () -> Unit) {
+fun DownloadRow(d: DownloadInfo, canRetry: Boolean = true, onCancel: () -> Unit) {
+    val downloads = app.rucksage.RucksageApp.instance.downloads
+    val gate = rememberDownloadGate()
+    val left = (d.total - d.downloaded).coerceAtLeast(0)
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -69,7 +72,8 @@ fun DownloadRow(d: DownloadInfo, onRetry: (() -> Unit)? = null, onCancel: () -> 
                 )
             }
             Spacer(Modifier.width(8.dp))
-            if (d.failed && onRetry != null && d.id < 0) TextButton(onClick = onRetry) { Text(tr("Erneut", "Retry")) }
+            if (d.waitsForWifi) TextButton(onClick = { downloads.retry(d.id, allowMetered = true) }) { Text(tr("Mobile Daten nutzen", "Use mobile data")) }
+            if (d.failed && canRetry && d.id < 0) TextButton(onClick = { gate.request(left) { allow -> downloads.retry(d.id, allow) } }) { Text(tr("Erneut", "Retry")) }
             TextButton(onClick = onCancel) { Text(if (d.failed) tr("Entfernen", "Remove") else tr("Abbrechen", "Cancel")) }
         }
         if (!d.failed) {

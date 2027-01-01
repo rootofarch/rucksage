@@ -6,7 +6,6 @@ import app.rucksage.core.tr
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.net.ConnectivityManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebResourceResponse
@@ -410,7 +409,7 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
             item {
                 InfoCard {
                     Text(tr("Wird heruntergeladen", "Downloading"), fontWeight = FontWeight.SemiBold)
-                    zimDownloads.forEach { d -> DownloadRow(d, onRetry = { app.downloads.retry(d.id) }) { app.downloads.cancel(d.id) } }
+                    zimDownloads.forEach { d -> DownloadRow(d) { app.downloads.cancel(d.id) } }
                 }
             }
         }
@@ -538,7 +537,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
     var total by remember { mutableStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    var confirm by remember { mutableStateOf<Pair<CatalogEntry, String>?>(null) }
+    val gate = rememberDownloadGate()
     var reloadKey by remember { mutableStateOf(0) }
     var showAll by rememberSaveable { mutableStateOf(false) }
     val resolved = remember { mutableStateMapOf<String, CatalogEntry>() }
@@ -595,22 +594,18 @@ private fun CatalogView(onBack: (() -> Unit)?) {
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
     ) { }
 
-    fun startDownload(e: CatalogEntry) {
+    fun startDownload(e: CatalogEntry, allowMetered: Boolean) {
         // Damit Fortschritt und Tempo in der Mitteilung sichtbar sind
         if (needsNotificationPermission(ctx)) notifLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-        app.downloads.start(e.downloadUrl, DownloadKind.ZIM, e.fileName, listOf(e.title, e.flavourText).filter { it.isNotBlank() }.joinToString(" – "))
+        app.downloads.start(e.downloadUrl, DownloadKind.ZIM, e.fileName, listOf(e.title, e.flavourText).filter { it.isNotBlank() }.joinToString(" – "), allowMetered)
     }
 
     fun requestDownload(e: CatalogEntry) {
         val free = Storage.freeBytes(ctx)
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
-        when {
-            free in 0 until e.sizeBytes + 200_000_000 ->
-                confirm = e to tr("Auf dem Handy sind nur noch ${formatBytes(free)} frei, die Datei braucht ${formatBytes(e.sizeBytes)}. Trotzdem versuchen?", "Only ${formatBytes(free)} free on the phone, the file needs ${formatBytes(e.sizeBytes)}. Try anyway?")
-            cm.isActiveNetworkMetered && e.sizeBytes > 200_000_000 ->
-                confirm = e to tr("Du bist nicht im WLAN. Der Download ist ${formatBytes(e.sizeBytes)} gross und kann dein Datenvolumen aufbrauchen. Trotzdem starten?", "You are not on Wi-Fi. The download is ${formatBytes(e.sizeBytes)} and may use up your mobile data. Start anyway?")
-            else -> startDownload(e)
-        }
+        val problems = if (free in 0 until e.sizeBytes + 200_000_000) listOf(
+            tr("Auf dem Handy sind nur noch ${formatBytes(free)} frei, die Datei braucht ${formatBytes(e.sizeBytes)}. Trotzdem versuchen?", "Only ${formatBytes(free)} free on the phone, the file needs ${formatBytes(e.sizeBytes)}. Try anyway?"),
+        ) else emptyList()
+        gate.request(e.sizeBytes, problems) { startDownload(e, it) }
     }
 
     LazyColumn(
@@ -749,21 +744,6 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                 }
             }
         }
-    }
-
-    confirm?.let { (e, text) ->
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(tr("Herunterladen?", "Download?")) },
-            text = { Text(text) },
-            confirmButton = {
-                TextButton(onClick = {
-                    startDownload(e)
-                    confirm = null
-                }) { Text(tr("Ja, starten", "Yes, start")) }
-            },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(tr("Abbrechen", "Cancel")) } },
-        )
     }
 }
 

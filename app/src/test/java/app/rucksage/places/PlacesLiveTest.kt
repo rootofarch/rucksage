@@ -24,7 +24,7 @@ class PlacesLiveTest {
         val lib = PlacesLibrary(ApplicationProvider.getApplicationContext(), CoroutineScope(SupervisorJob() + Dispatchers.IO))
         val li = RegionDef("LIE", "LI", "Liechtenstein", "Europa", 0, Area.bbox(9.47, 47.05, 9.64, 47.27))
         val t0 = System.currentTimeMillis()
-        lib.download(li)
+        lib.download(li, allowMetered = true)
         while (System.currentTimeMillis() - t0 < 140_000) {
             Thread.sleep(1000)
             val st = lib.status.value["LIE"]

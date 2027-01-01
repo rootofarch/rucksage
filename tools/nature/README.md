@@ -13,12 +13,21 @@ und BioCLIP 2 (`huggingface.co/imageomics/bioclip-2`) im Ordner `bioclip2/`.
 `prep_ref.py` ist die Referenz für die Bildvorverarbeitung der App, `export_onnx.py` zeigt den
 Export des Bild-Teils nach ONNX (int8), `test_onnx.py` prüft Modell und Artenliste mit Testfotos.
 
-## Essbare Arten (`world/edible_world.py`)
+## Zusätze: Namen, Essbarkeit, Allergie, Doppelgänger, Fotos (`world/extras.py`, `world/photos.py`)
 
-Läuft nach `write_assets.py` und ergänzt `species.tsv` um Spalte 8 (`e` = essbar) und Spalte 9 (Produktnamen je
-Sprache, z.B. `de=Haselnuss|en=hazelnut|…`). Quelle: Wikidata (CC0) – Pilze über den Speisewert (P789), Pflanzen
-über Naturprodukte (P1582) mit eindeutiger Lebensmittel-Klasse oder die Verwendung (P366) Gemüse/Obst/Nuss/Gewürz.
-Die allgemeine Verwendung «Lebensmittel» ist zu ungenau (führt z.B. Rizinus und Gelben Oleander) und zählt nicht.
-Dazu eine Sperrliste, Gattungen mit tödlichen Doppelgängern (Wulstlinge, Schleierlinge, Rötlinge …) und eine kleine
-Ergänzungsliste häufiger Wildpflanzen. Arten mit schwerem Warnhinweis sind nie essbar. Pilze mit Wikidata-Wert
-«giftig»/«tödlich» bekommen einen Warnhinweis, falls noch keiner da ist. Abfragen werden in `world/edible_cache/` gespeichert.
+`extras.py <ordner>` ergänzt `species.tsv` um Spalte 8 (türkischer Name), 9 (`e` in Nachschlagewerken essbar, `x` ungeniessbar
+oder heikel) und 10 (Allergie/Haut: `p` Pollen, `s` Stich, `c` Kontakt, `u` Saft und Sonne, `h` Haare, `f` Nahrungsmittel) und
+schreibt `similar.tsv`. `photos.py <ordner> 48` schreibt `photos.pack` und `photos.tsv`.
+
+| Daten | Quelle |
+|---|---|
+| Türkische Namen | iNaturalist (Taxonomie-Archiv), Wikidata und türkische Wikipedia |
+| Ungeniessbar | Wikidata P789 (CC0) |
+| Essbar | kurze, von Hand geprüfte Liste in `extras.py`. Wikidata allein ist zu unsicher: Es führt z.B. *Lactarius pubescens* als essbar |
+| Allergie | WHO/IUIS Allergen Nomenclature (allergen.org), DermNet, Connecticut Agricultural Experiment Station |
+| Doppelgänger | iNaturalist «similar species» (Arten, die Menschen dort wirklich verwechseln), nur solche mit Warnhinweis |
+| Fotos | iNaturalist, nur CC0, gemeinfrei, CC BY und CC BY-SA |
+
+Unterscheidungsmerkmale (`Distinguish` in `SpeciesExtras.kt`): Milchlinge (wildfooduk.com), Pfifferling/Ölbaumpilz (Missouri
+Department of Conservation, University of Florida IFAS), Champignon/Knollenblätterpilz (MDC, Beaty Museum UBC),
+Morchel/Lorchel (Bay Area Mycological Society), Bärlauch (BfR, AGES). Noch nicht von einer Fachperson geprüft.

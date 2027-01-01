@@ -114,7 +114,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 )
                 if (Lang.current != Language.DE && Lang.current != Language.EN) {
                     Text(
-                        if (Lang.current == Language.TR) tx("The species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.")
+                        if (Lang.current == Language.TR) tx("Species without a Turkish name are shown in English or with their scientific name. This translation was made with AI and may contain errors.")
                         else tx("The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -124,6 +124,30 @@ fun SettingsScreen(onBack: () -> Unit) {
 
             SectionTitle(tr("Speicher", "Storage"))
             StorageCard()
+
+            SectionTitle(tr("Freiwillig online", "Optional online features"))
+            InfoCard {
+                val onlineAi = RucksageApp.instance.ai.online
+                val aiOn by onlineAi.enabled.collectAsState()
+                var askAi by remember { mutableStateOf(false) }
+                var askMap by remember { mutableStateOf(false) }
+                SwitchRow(
+                    title = tr("Online-KI (Gemini)", "Online AI (Gemini)"),
+                    text = tr("Aus: Die KI läuft nur auf dem Handy. Ein: Der Chat geht an Google.", "Off: the AI runs only on the phone. On: the chat goes to Google."),
+                    checked = aiOn,
+                    onChange = { if (it) askAi = true else onlineAi.disable() },
+                )
+                if (!aiOn && onlineAi.hasKey) TextButton(onClick = { onlineAi.disable(forgetKey = true) }) { Text(tr("Gespeicherten Schlüssel löschen", "Delete the saved key")) }
+                HorizontalDivider()
+                SwitchRow(
+                    title = tr("Online-Karte", "Online map"),
+                    text = tr("Aus: nur heruntergeladene Karten. Ein: Karte von OpenFreeMap, sobald Internet da ist.", "Off: only downloaded maps. On: map from OpenFreeMap whenever there is internet."),
+                    checked = AppSettings.onlineMap,
+                    onChange = { if (it) askMap = true else AppSettings.selectOnlineMap(false) },
+                )
+                if (askAi) OnlineAiDialog { askAi = false }
+                if (askMap) OnlineMapDialog { askMap = false }
+            }
 
             SectionTitle(tr("Datenschutz", "Privacy"))
             InfoCard {
@@ -136,6 +160,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                Text(onlineException(), style = MaterialTheme.typography.bodyMedium)
             }
 
             SectionTitle(tr("Über die App", "About"))
@@ -188,9 +213,18 @@ private val LICENSES: List<Pair<String, String>>
         "BioCLIP 2 (Imageomics)" to tr("Arterkennung – MIT", "Species recognition – MIT"),
         "iNaturalist, GBIF" to tr("Artenliste und Namen", "Species list and names"),
         "Wikidata" to tr("Giftpilz-Hinweise – CC0", "Poisonous mushroom notes – CC0"),
+        "iNaturalist" to tr("Beispielfotos – CC0, CC BY, CC BY-SA, Urheber beim Foto", "Example photos – CC0, CC BY, CC BY-SA, credit shown with each photo"),
+        "WHO/IUIS, DermNet, CAES" to tr("Hinweise zu Allergien und Haut", "Allergy and skin notes"),
+        "OpenFreeMap, OpenMapTiles" to tr("Online-Karte (freiwillig)", "Online map (optional)"),
         "ONNX Runtime" to "MIT",
         "AndroidX, Jetpack Compose, Kotlin" to "Apache-2.0",
     )
+
+/** Die zwei Ausnahmen vom Offline-Versprechen */
+fun onlineException(): String = tr(
+    "Ausnahme: Online-KI und Online-Karte. Beide sind aus, bis du sie selbst einschaltest.",
+    "Exception: online AI and the online map. Both are off until you turn them on yourself.",
+)
 
 private val FONT_LABELS: List<String>
     get() = listOf(tr("Klein", "Small"), tr("Normal", "Normal"), tr("Gross", "Large"), tr("Sehr gross", "Very large"), tr("Riesig", "Huge"))

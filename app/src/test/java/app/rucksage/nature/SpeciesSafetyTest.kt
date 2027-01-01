@@ -9,15 +9,53 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Safety rules of the species list: no edibility data, and no silent gaps in dangerous genera. */
+/** Safety rules of the species list: edibility only for a short reviewed list, and no silent gaps in dangerous genera. */
 class SpeciesSafetyTest {
     private val file = File("src/main/assets/nature/species.tsv")
     private val all: List<Species> by lazy { file.bufferedReader().use { SpeciesTable.readList(it) } }
     private fun sp(name: String) = all.first { it.scientific == name }
 
     @Test
-    fun listContainsNoEdibilityData() {
-        file.useLines { lines -> assertTrue(lines.all { it.count { c -> c == '\t' } <= 6 }) }
+    fun edibilityIsRareAndNeverNextToAWarning() {
+        val edible = all.filter { it.edible }
+        assertTrue(edible.size in 1..100)
+        assertTrue(edible.filter { it.danger.isNotBlank() || it.inedible }.joinToString { it.scientific }, edible.none { it.danger.isNotBlank() || it.inedible })
+        // listed as food in Wikidata, but they cause poisoning
+        for (n in listOf("Lactarius pubescens", "Lactarius torminosus", "Russula luteotacta", "Agaricus moelleri")) {
+            assertFalse(n, sp(n).edible)
+            assertTrue(n, sp(n).danger.isNotBlank())
+        }
+    }
+
+    @Test
+    fun lookalikesAreDangerousAndHaveFeatures() {
+        val similar = File("src/main/assets/nature/similar.tsv").bufferedReader().use { SpeciesExtras.parseSimilar(it) }
+        assertTrue(similar.size > 100)
+        assertTrue(similar.values.flatten().all { all[it].danger.isNotBlank() })
+        for (n in listOf("Lactarius deliciosus", "Cantharellus cibarius", "Agaricus campestris", "Morchella esculenta", "Allium ursinum")) {
+            val partners = Distinguish.partners(n)
+            assertTrue(n, partners.isNotEmpty() && partners.all { sp(it).danger.isNotBlank() })
+            assertTrue(n, partners.all { Distinguish.text(n, it) != null && Distinguish.text(it, n) != null })
+        }
+        assertEquals(null, Distinguish.text("Lactarius deliciosus", "Amanita phalloides"))
+    }
+
+    @Test
+    fun photosFitThePackAndNameTheirAuthor() {
+        val photos = File("src/main/assets/nature/photos.tsv").bufferedReader().use { SpeciesExtras.parsePhotos(it) }
+        val size = File("src/main/assets/nature/photos.pack").length()
+        assertTrue(photos.size > 4000)
+        assertEquals(size, photos.values.sumOf { it.length.toLong() })
+        assertTrue(photos.values.all { it.offset + it.length <= size && Regex("\\((CC BY(-SA)? 4\\.0|CC0|public domain)\\)$").containsMatchIn(it.credit) })
+    }
+
+    @Test
+    fun turkishNames() {
+        Lang.select(Lang.Choice.TR)
+        assertEquals("Kanlıca", sp("Lactarius deliciosus").displayName)
+        assertTrue(sp("Amanita phalloides").displayName.startsWith("Köygöçüren"))
+        assertEquals("Eastern American jack-o'-lantern", sp("Omphalotus illudens").displayName)
+        Lang.select(Lang.Choice.DE)
     }
 
     @Test
@@ -51,5 +89,20 @@ class SpeciesSafetyTest {
         assertEquals(listOf(SpeciesQuick.POISONOUS), SpeciesQuick.entries.filter { it.availableFor(SpeciesFilter.FUNGI) })
         assertEquals(listOf(SpeciesQuick.DANGEROUS), SpeciesQuick.entries.filter { it.availableFor(SpeciesFilter.BIRDS) })
         assertEquals(2, SpeciesQuick.entries.size)
+    }
+
+    @Test
+    fun doubtfulResultsNameTheGenusAtMost() {
+        fun r(p: Float) = Ranking(listOf(SpeciesHit(sp("Lactarius deliciosus"), p, 0.7f)), 0.7f)
+        assertEquals(Ranking.Level.SURE, r(0.9f).level)
+        assertEquals(Ranking.Level.POSSIBLE, r(0.6f).level)
+        assertEquals(Ranking.Level.UNKNOWN, r(0.49f).level)
+        assertEquals(Ranking.Level.UNKNOWN, Ranking(emptyList(), 0f).level)
+    }
+
+    @Test
+    fun severalPhotosCountEqually() {
+        val m = NatureEngine.meanEmbedding(listOf(floatArrayOf(10f, 0f), floatArrayOf(0f, 1f)))
+        assertEquals(m[0], m[1], 1e-5f)
     }
 }

@@ -4348,8 +4348,561 @@
   ]
  },
  {
-  "en": "The species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.",
+  "en": "Species without a Turkish name are shown in English or with their scientific name. This translation was made with AI and may contain errors.",
   "de": null,
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Asking Gemini (online) …",
+  "de": "Fragt Gemini (online) …",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "No internet for online AI, and no model is running on the phone.",
+  "de": "Kein Internet für die Online-KI, und auf dem Handy ist kein Modell gestartet.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "No key saved",
+  "de": "Kein Schlüssel gespeichert",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Google rejected the key. Check it in the settings.",
+  "de": "Google lehnt den Schlüssel ab. Prüfe ihn in den Einstellungen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Your key has reached its limit. Try again later or use the model on your phone.",
+  "de": "Das Limit deines Schlüssels ist erreicht. Später nochmals versuchen oder das Modell auf dem Handy nutzen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Saffron milkcaps bleed carrot-orange to wine-red milk when cut. The woolly milkcap has whitish milk and a woolly, hairy cap edge.",
+  "de": "Blutreizker und Edelreizker geben beim Anschneiden karottenroten bis weinroten Milchsaft ab. Der Zottige oder Birkenmilchling hat weisslichen Saft und einen wollig behaarten Hutrand.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Chanterelles have blunt ridges that run down the stem and mostly grow singly from the soil. Jack-o'-lantern mushrooms have thin, sharp gills and grow in clusters on wood or buried roots.",
+  "de": "Pfifferlinge haben stumpfe Leisten, die am Stiel herablaufen, und wachsen meist einzeln aus dem Boden. Ölbaumpilze haben dünne, scharfe Lamellen und wachsen in Büscheln an Holz oder vergrabenen Wurzeln.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Field mushrooms have pink, later brown gills and no cup at the base of the stem. Death caps and destroying angels keep white gills and have a sack-like cup at the base, often hidden in the soil: dig out the whole stem. Very young mushrooms cannot be told apart safely this way.",
+  "de": "Champignons haben rosa, später braune Lamellen und keine Hülle am Stielgrund. Knollenblätterpilze behalten weisse Lamellen und stecken in einer sackartigen Hülle, oft im Boden verborgen: Stiel ganz ausgraben. Ganz junge Pilze lassen sich so nicht sicher unterscheiden.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The yellow stainer quickly turns bright yellow where the cap is rubbed.",
+  "de": "Der Karbol-Champignon wird dort, wo man den Hut reibt, schnell leuchtend gelb.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "True morels have a cap with pits and ridges like a honeycomb and are hollow all the way through. False morels are folded like a brain and are chambered or stuffed inside.",
+  "de": "Morcheln haben einen Hut mit Gruben und Rippen wie Bienenwaben und sind innen durchgehend hohl. Lorcheln sind gewunden wie ein Gehirn und innen gekammert oder gefüllt.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Wild garlic leaves smell of garlic when rubbed, lily of the valley and autumn crocus do not. The smell stays on your fingers: check every leaf separately and leave it if in doubt.",
+  "de": "Bärlauchblätter riechen beim Zerreiben nach Knoblauch, Maiglöckchen und Herbstzeitlose nicht. Der Geruch bleibt an den Fingern haften: jedes Blatt einzeln prüfen und im Zweifel stehen lassen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Allergy: its pollen can trigger hay fever or asthma.",
+  "de": "Allergie: Die Pollen können Heuschnupfen oder Asthma auslösen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Allergy: stings can cause a severe allergic reaction. With a swollen face, trouble breathing or dizziness, call the emergency number at once.",
+  "de": "Allergie: Stiche können eine schwere allergische Reaktion auslösen. Bei geschwollenem Gesicht, Atemnot oder Schwindel sofort den Notruf wählen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Skin: touching it can cause a rash, irritation or an allergy.",
+  "de": "Haut: Berühren kann Ausschlag, Reizung oder eine Allergie auslösen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Skin: its sap together with sunlight can cause burn-like blisters. Wash it off and keep the skin out of the sun.",
+  "de": "Haut: Der Saft kann zusammen mit Sonnenlicht Blasen wie bei einer Verbrennung verursachen. Abwaschen und die Stelle vor Sonne schützen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Allergy: the fine hairs of the caterpillars can irritate skin, eyes and airways.",
+  "de": "Allergie: Die feinen Haare der Raupen können Haut, Augen und Atemwege reizen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Allergy: known to cause food allergies.",
+  "de": "Allergie: als Auslöser von Nahrungsmittelallergien bekannt.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "I do not know",
+  "de": "Ich weiss es nicht",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online AI (optional)",
+  "de": "Online-KI (freiwillig)",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "On: the chat goes to Google (Gemini) whenever there is internet.",
+  "de": "Eingeschaltet: Der Chat geht an Google (Gemini), sobald Internet da ist.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Use Google's Gemini instead of downloading a model. The chat is then no longer offline.",
+  "de": "Kein Modell laden, stattdessen Gemini von Google nutzen. Dann ist der Chat nicht mehr offline.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Turn off",
+  "de": "Ausschalten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "● Online: Gemini – questions go to Google",
+  "de": "● Online: Gemini – Fragen gehen an Google",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "No internet, no model running",
+  "de": "Kein Internet, kein Modell gestartet",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Use mobile data",
+  "de": "Mobile Daten nutzen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "You are on mobile data or a metered connection. The download is about {0}.",
+  "de": "Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Der Download ist etwa {0} gross.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "You are on mobile data or a metered connection. The size is not known in advance.",
+  "de": "Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Die Grösse ist vorher nicht bekannt.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Waiting downloads continue on Wi-Fi. If they do not, open the app briefly.",
+  "de": "Wartende Downloads laufen im WLAN weiter. Falls nicht, öffne kurz die App.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Wait for Wi-Fi",
+  "de": "Auf WLAN warten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "What is this?",
+  "de": "Was ist das?",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Photograph a plant, mushroom or animal. Works without internet.",
+  "de": "Pflanze, Pilz oder Tier fotografieren. Funktioniert ohne Internet.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Emergency: call 112. Instructions without internet are in the handbook.",
+  "de": "Im Notfall 112 wählen. Anleitungen ohne Internet stehen im Handbuch.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Use the online map",
+  "de": "Online-Karte nutzen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online · turn off",
+  "de": "Online · ausschalten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Genus: {0} ({1} %)",
+  "de": "Gattung: {0} ({1} %)",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photos are not enough for a species. These are only possibilities:",
+  "de": "Die Fotos reichen nicht für eine Art. Das sind nur Möglichkeiten:",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Several views of the same specimen make the result more reliable.",
+  "de": "Mehrere Ansichten desselben Exemplars machen das Ergebnis zuverlässiger.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Add another photo ({0} of {1})",
+  "de": "Weiteres Foto ({0} von {1})",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Next: the underside of the cap",
+  "de": "Als nächstes: die Unterseite des Huts",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Next: the whole stem, seen from the side",
+  "de": "Als nächstes: den ganzen Stiel von der Seite",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Next: the base of the stem, dug out",
+  "de": "Als nächstes: den Stielgrund, ausgegraben",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Next: a leaf, flower or fruit from close up",
+  "de": "Als nächstes: Blatt, Blüte oder Frucht von nahem",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Next: the same animal from another side",
+  "de": "Als nächstes: dasselbe Tier von einer anderen Seite",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "More about it",
+  "de": "Mehr zur Art",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Turn on online AI?",
+  "de": "Online-KI einschalten?",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "This means the AI chat is no longer offline.",
+  "de": "Damit ist der KI-Chat nicht mehr offline.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Sent to Google (Gemini): your questions, the chat so far, attached photos and matching excerpts from the app.",
+  "de": "An Google (Gemini) gesendet werden: deine Fragen, der bisherige Chat, angehängte Fotos und passende Auszüge aus der App.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "On the free tier, Google may use this content to improve its products, and people may read it. Do not send anything private.",
+  "de": "Im kostenlosen Tarif kann Google diese Inhalte zur Verbesserung seiner Produkte nutzen, und Menschen können sie lesen. Sende nichts Privates.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "It needs internet and uses mobile data. Without a connection, the model on your phone answers, if one is running.",
+  "de": "Braucht Internet und mobile Daten. Ohne Verbindung antwortet das Modell auf dem Handy, falls eines gestartet ist.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Species recognition, the handbook and everything else stay offline. You can turn online AI off at any time.",
+  "de": "Arterkennung, Handbuch und alles andere bleiben offline. Du kannst die Online-KI jederzeit ausschalten.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "You need your own free key from Google AI Studio. It is stored encrypted and only on this phone.",
+  "de": "Du brauchst einen eigenen, kostenlosen Schlüssel von Google AI Studio. Er wird verschlüsselt und nur auf diesem Handy gespeichert.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Get a key",
+  "de": "Schlüssel holen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Using the saved key",
+  "de": "Gespeicherter Schlüssel wird benutzt",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Paste the key",
+  "de": "Schlüssel einfügen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Turn on online AI",
+  "de": "Online-KI einschalten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Stay offline",
+  "de": "Offline bleiben",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Turn on the online map?",
+  "de": "Online-Karte einschalten?",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "This means the map is no longer offline.",
+  "de": "Damit ist die Karte nicht mehr offline.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The map areas you look at are loaded from OpenFreeMap. The service sees your IP address and which area you view.",
+  "de": "Die Kartenausschnitte, die du ansiehst, kommen von OpenFreeMap. Der Dienst sieht dabei deine IP-Adresse und welche Gegend du ansiehst.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Your GPS position is not sent. If you centre the map on it, the area can still be recognised.",
+  "de": "Dein GPS-Standort wird nicht gesendet. Zentrierst du die Karte darauf, ist die Gegend aber erkennbar.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "It uses mobile data while you move the map.",
+  "de": "Braucht mobile Daten, solange du die Karte bewegst.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Without internet, the app shows your downloaded maps again. Still download them before a trip.",
+  "de": "Ohne Internet zeigt die App wieder deine heruntergeladenen Karten. Lade sie vor einer Reise trotzdem herunter.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Turn on the online map",
+  "de": "Online-Karte einschalten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Optional online features",
+  "de": "Freiwillig online",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online AI (Gemini)",
+  "de": "Online-KI (Gemini)",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Off: the AI runs only on the phone. On: the chat goes to Google.",
+  "de": "Aus: Die KI läuft nur auf dem Handy. Ein: Der Chat geht an Google.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Delete the saved key",
+  "de": "Gespeicherten Schlüssel löschen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online map",
+  "de": "Online-Karte",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Off: only downloaded maps. On: map from OpenFreeMap whenever there is internet.",
+  "de": "Aus: nur heruntergeladene Karten. Ein: Karte von OpenFreeMap, sobald Internet da ist.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Example photos – CC0, CC BY, CC BY-SA, credit shown with each photo",
+  "de": "Beispielfotos – CC0, CC BY, CC BY-SA, Urheber beim Foto",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Allergy and skin notes",
+  "de": "Hinweise zu Allergien und Haut",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online map (optional)",
+  "de": "Online-Karte (freiwillig)",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Exception: online AI and the online map. Both are off until you turn them on yourself.",
+  "de": "Ausnahme: Online-KI und Online-Karte. Beide sind aus, bis du sie selbst einschaltest.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Example photo",
+  "de": "Beispielfoto",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Listed as inedible or risky. Do not eat it.",
+  "de": "Gilt als ungeniessbar oder riskant. Nicht essen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Listed as edible in reference works. This is about the species, not about what is in front of you: never eat it because of a photo.",
+  "de": "Steht in Nachschlagewerken als essbar. Das gilt für die Art, nicht für das, was vor dir steht: nie aufgrund eines Fotos essen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "No information on whether it is edible. That does not mean it is safe.",
+  "de": "Keine Angabe, ob die Art essbar ist. Das heisst nicht, dass sie ungefährlich ist.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Poisonous or dangerous look-alikes",
+  "de": "Giftige oder gefährliche Doppelgänger",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "These species are often confused. The list is not complete.",
+  "de": "Diese Arten werden oft verwechselt. Die Liste ist nicht vollständig.",
   "files": [
    "v0.1"
   ]

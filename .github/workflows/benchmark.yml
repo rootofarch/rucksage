@@ -1,0 +1,49 @@
+# Measures the recognition with the same 762 photos whenever its data changes, and for every version.
+name: Benchmark
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "app/src/main/assets/nature/species.*"
+      - "app/src/main/assets/nature/range.bin"
+      - "benchmark/**"
+      - ".github/workflows/benchmark.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install onnxruntime numpy pillow
+      - name: Model
+        run: |
+          curl -fL --retry 5 -o m.onnx https://huggingface.co/chichama/bioclip-2-onnx-int8/resolve/aedd6fb54160bdca757abb027993744604f55323/bioclip2-image-int8.onnx
+      - name: Same photos as last time
+        run: python 0_same_photos.py
+      - name: Recognise
+        run: python 2_run.py
+      - name: Report
+        run: |
+          python 3_report.py | tee report.txt
+          python 7_gate.py | tee -a report.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark
+          path: |
+            benchmark/res.json
+            benchmark/report.txt

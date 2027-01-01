@@ -52,7 +52,7 @@ class PreparedDownloadTest {
             PlacesLibrary.placesUrl = "http://127.0.0.1:${server.localPort}/places"
             val lib = PlacesLibrary(RuntimeEnvironment.getApplication(), CoroutineScope(SupervisorJob() + Dispatchers.IO))
             val li = RegionDef("LIE", "LI", "Liechtenstein", "Europa", 0, Area.bbox(9.47, 47.04, 9.64, 47.28))
-            lib.download(li)
+            lib.download(li, allowMetered = true)
             val end = System.currentTimeMillis() + 20_000
             while (!lib.has(li) && System.currentTimeMillis() < end) Thread.sleep(100)
             assertTrue(lib.has(li))

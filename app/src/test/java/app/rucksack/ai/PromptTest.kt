@@ -62,7 +62,7 @@ class PromptTest {
         assertFalse(PromptBuilder.withoutSafety(fire).contains("Safety:"))
         val src = listOf(RagSource(1, guideEn.first().title, PromptBuilder.guideBook(true), "notfall:x", fire))
         val msgs = PromptBuilder.build(h, ChatMessage(3, Role.USER, "and with friction?"), src, 1000, false, false, english = true)
-        assertTrue(msgs.first().second.startsWith("You are «Rucksack»"))
+        assertTrue(msgs.first().second.startsWith("You are «Rucksage»"))
         assertTrue(msgs.first().second.contains(PromptBuilder.EN_NO_REPEAT_PROMPT.trim()))
         val user = msgs.last().second
         assertTrue(user.startsWith("Question: and with friction?"))

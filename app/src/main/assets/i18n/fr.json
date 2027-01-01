@@ -263,7 +263,7 @@
 "Resume": "Reprendre",
 "Retry": "Réessayer",
 "Retrying shortly …": "Nouvel essai dans un instant …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack est un outil d’autonomie. Son contenu – manuel d’urgence, Wikipédia et autres ouvrages de référence, réponses de l’IA, reconnaissance des espèces et cartes – peut être incomplet, obsolète ou faux. L’IA et la reconnaissance des espèces peuvent se tromper.",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage est un outil d’autonomie. Son contenu – manuel d’urgence, Wikipédia et autres ouvrages de référence, réponses de l’IA, reconnaissance des espèces et cartes – peut être incomplet, obsolète ou faux. L’IA et la reconnaissance des espèces peuvent se tromper.",
 "Scroll down": "Faire défiler vers le bas",
 "Search": "Rechercher",
 "Search (e.g. Wikipedia, medicine, cooking)": "Rechercher (p. ex. Wikipédia, médecine, cuisine)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "{0} cartes ({1}) seront supprimées du téléphone : ",
 "Edibility and poisonous mushroom notes – CC0": "Comestibilité et avertissements sur les champignons vénéneux – CC0",
 "Language models – Apache-2.0": "Modèles de langage – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© contributeurs d'OpenStreetMap (planet.openstreetmap.org ou l'API Overpass) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© contributeurs d'OpenStreetMap (planet.openstreetmap.org ou l'API Overpass) – ODbL",
+"Poisonous mushroom notes – CC0": "Avertissements sur les champignons vénéneux – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "Le résultat n’est pas clair, mais des espèces dangereuses figurent parmi les suggestions :",
+"genus includes deadly poisonous species": "genre comprenant des espèces mortellement toxiques",
+"genus includes poisonous species": "genre comprenant des espèces toxiques"
 }

@@ -64,7 +64,7 @@ object KiwixCatalog {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = 15000
         conn.readTimeout = 30000
-        conn.setRequestProperty("User-Agent", "Rucksack-Android/0.1")
+        conn.setRequestProperty("User-Agent", "Rucksage-Android/0.1")
         try {
             if (conn.responseCode !in 200..299) throw IllegalStateException("Katalog antwortet mit ${conn.responseCode}")
             val xml = conn.inputStream.bufferedReader(Charsets.UTF_8).readText()

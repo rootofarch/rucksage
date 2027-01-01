@@ -263,7 +263,7 @@
 "Resume": "Reanudar",
 "Retry": "Reintentar",
 "Retrying shortly …": "Se reintentará en breve …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack es una herramienta de autoayuda. Su contenido (manual de emergencia, Wikipedia y otras obras de consulta, respuestas de la IA, reconocimiento de especies y mapas) puede estar incompleto, desactualizado o ser erróneo. La IA y el reconocimiento de especies pueden equivocarse.",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage es una herramienta de autoayuda. Su contenido (manual de emergencia, Wikipedia y otras obras de consulta, respuestas de la IA, reconocimiento de especies y mapas) puede estar incompleto, desactualizado o ser erróneo. La IA y el reconocimiento de especies pueden equivocarse.",
 "Scroll down": "Desplazar hacia abajo",
 "Search": "Buscar",
 "Search (e.g. Wikipedia, medicine, cooking)": "Buscar (p. ej. Wikipedia, medicina, cocina)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "Se borrarán del teléfono {0} mapas ({1}): ",
 "Edibility and poisonous mushroom notes – CC0": "Comestibilidad y avisos de setas venenosas – CC0",
 "Language models – Apache-2.0": "Modelos de lenguaje – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© colaboradores de OpenStreetMap (planet.openstreetmap.org o la API Overpass) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© colaboradores de OpenStreetMap (planet.openstreetmap.org o la API Overpass) – ODbL",
+"Poisonous mushroom notes – CC0": "Avisos de setas venenosas – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "El resultado no es claro, pero hay especies peligrosas entre las sugerencias:",
+"genus includes deadly poisonous species": "género con especies mortalmente venenosas",
+"genus includes poisonous species": "género con especies venenosas"
 }

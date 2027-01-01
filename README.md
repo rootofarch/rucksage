@@ -1,20 +1,24 @@
-# Rucksack – offline knowledge for Android
+# Rucksage
 
-An Android app inspired by [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad): reference works,
-maps, a nature guide and AI on your phone, without internet. The interface is available in 10 languages: English,
-German, Chinese, Hindi, Spanish, Arabic (right to left), French, Bengali, Portuguese and Russian (drop-down list in
-the settings; "Automatic" follows the phone's language). The emergency handbook and species names exist in English
-and German only; the other languages show them in English. The AI answers in the language of the question.
+**Know what you're looking at. Offline.**
 
-**Everything stays on the device.** The app never contacts anyone and sends no data – no emergency calls, no
-messages, no tracking. The internet is only used for downloads that you start yourself.
+Rucksage is an Android app that identifies plants, fungi and animals from a photo, without internet. Maps, an emergency
+handbook and reference works work offline too. The recognition model and the AI assistant are optional downloads: the app
+is useful without them.
 
-## Download
+- **It warns, it never approves.** Rucksage shows what a species might be and what is dangerous about it. It never says
+  that something can be eaten.
+- **It stays on your phone.** No account, no tracking, no uploads. The internet is only used for downloads you start yourself.
+- **It is measured in the open.** See [`benchmark/`](benchmark/README.md) for accuracy and missed-warning rates, including the bad ones.
 
-Get the APK from [Releases](https://github.com/9pat8/rucksack/releases/latest) and install it on your phone
-(Android 10 or newer, 64-bit ARM – practically every phone from the last years; Android asks once whether your browser may install apps). To be notified about updates
-automatically, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium). Always install updates
-over the existing app – uninstalling first deletes your downloaded maps and libraries.
+The interface is available in 10 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
+Bengali, Portuguese and Russian. The handbook and species names exist in English and German.
+
+**Status:** early development, no release yet.
+
+## Requirements
+
+Android 10 or newer, 64-bit ARM. Support for older phones is planned.
 
 ## Features
 
@@ -25,11 +29,11 @@ over the existing app – uninstalling first deletes your downloaded maps and li
 | **Nature** | Identify plants, fungi and animals by photo (about 93,000 species worldwide; species from the country of the photo or your location are preferred), with warnings for poisonous and dangerous species and a link to the Wikipedia article. The result can also be passed to the AI. | [BioCLIP 2](https://imageomics.github.io/bioclip-2/) (image encoder as ONNX, int8) via [ONNX Runtime](https://onnxruntime.ai) |
 | **Search** | Search places, streets, house numbers (detail level "Maximum" only), shops and facilities as well as emergency places – completely offline. The search index is built once in the background after a map download, starting with the map around the current view. House numbers are stored in the maps without street names and are assigned to the nearest street. | Vector tiles of the maps (own MVT reader `search/Mvt.kt`), SQLite FTS4 (`search/SearchIndex.kt`) |
 | **Emergency places** | Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance/fire/police stations, shelters, bunkers and emergency meeting points as symbols on the map – worldwide, per country or whole continent, loaded automatically with the country maps. From zoom 12 all places are shown, even when close together. | OpenStreetMap: first a ready-made file per country (built monthly with GitHub Actions from the OSM planet file, see [`tools/places/README.md`](tools/places/README.md)), otherwise the Overpass API (small boxes, alternating servers, split further when overloaded; nearest countries first); stored offline |
-| **What lives where?** | Plants, fungi and animals per country (most common first, dangerous ones marked), with quick filters: plants/fungi "poisonous" and "edible", animals "dangerous" and "harmless"; per species the distribution on the map, articles from the library and a question to the AI. For questions like "Which poisonous plants are there in Italy?" the AI gets the species list as a source. | GBIF observations since 2000 for 239 countries, bundled as `assets/nature/range.bin` (`tools/nature/build_range.py`). Edibility and extra poisonous-mushroom warnings from Wikidata (CC0), strictly filtered, with a block list (`tools/nature/world/edible_world.py`) |
+| **What lives where?** | Plants, fungi and animals per country (most common first, dangerous ones marked), with quick filters for poisonous plants/fungi and dangerous animals; per species the distribution on the map, articles from the library and a question to the AI. For questions like "Which poisonous plants are there in Italy?" the AI gets the species list as a source. | GBIF observations since 2000 for 239 countries, bundled as `assets/nature/range.bin` (`tools/nature/build_range.py`). Extra poisonous-mushroom warnings from Wikidata (CC0); genus-level warnings fill the gaps (`tools/nature/world/danger_genus.py`) |
 | **Emergency handbook** | 12 short, reviewed chapters (fire without a lighter, water, emergency signals, hypothermia, orientation, bivouac, first aid, ticks, thunderstorms, snakebite, poisoning). Always readable under "Knowledge", and the AI relies on it for these topics. | `assets/notfall/handbook_en.txt`, German `handbuch.txt` |
 | **AI** | Local language model (Qwen 3.5, Gemma 4) running entirely on the phone. Can look up matching Wikipedia articles before answering and cites them as sources. | [llama.cpp](https://github.com/ggml-org/llama.cpp) (version `b12871`) via JNI |
 
-> Rucksack is a tool for self-help. Its content – handbook, reference works, AI answers, species recognition and
+> Rucksage is a tool for self-help. Its content – handbook, reference works, AI answers, species recognition and
 > maps – may be incomplete, outdated or wrong. It does not replace medical advice, first-aid training or an expert
 > identification of plants and mushrooms. Never eat anything based on the app alone.
 
@@ -129,5 +133,7 @@ map data and emergency places © OpenStreetMap contributors (ODbL) via Protomaps
 Overpass API, map style @protomaps/basemaps (BSD-3), Noto Sans fonts (OFL), icons (MIT, tangrams/icons), country
 borders Natural Earth (public domain), AndroidX / Jetpack Compose and Kotlin Coroutines (Apache-2.0), ONNX Runtime
 (MIT), models Qwen 3.5 and Gemma 4 (Apache-2.0) and BioCLIP 2 (MIT, Imageomics Institute),
-species distribution GBIF.org (CC BY / CC0 of the respective datasets), edibility data Wikidata (CC0), species
+species distribution GBIF.org (CC BY / CC0 of the respective datasets), poisonous-mushroom data Wikidata (CC0), species
 names from iNaturalist and GBIF.
+
+Based on [Rucksack](https://github.com/9pat8/rucksack) 0.14.0 by 9pat8 (GPL-3.0), modified since January 2027.

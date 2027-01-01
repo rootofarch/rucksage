@@ -17,7 +17,7 @@ interface RangeSource {
     fun read(offset: Long, length: Int): ByteArray
 }
 
-class HttpRangeSource(private val url: String, private val userAgent: String = "Rucksack-Android/0.2") : RangeSource {
+class HttpRangeSource(private val url: String, private val userAgent: String = "Rucksage-Android/0.1") : RangeSource {
     override fun read(offset: Long, length: Int): ByteArray {
         val buf = ByteArray(length)
         var pos = 0

@@ -238,7 +238,7 @@ class MapLibrary(private val ctx: Context) {
         try {
             val c = URL("https://build-metadata.protomaps.dev/builds.json").openConnection() as HttpURLConnection
             c.connectTimeout = 15000; c.readTimeout = 20000
-            c.setRequestProperty("User-Agent", "Rucksack-Android/0.2")
+            c.setRequestProperty("User-Agent", "Rucksage-Android/0.1")
             val txt = c.inputStream.bufferedReader().readText()
             c.disconnect()
             val arr = JSONArray(txt)

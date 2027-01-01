@@ -262,7 +262,7 @@
 261|Reanudar
 262|Reintentar
 263|Se reintentará en breve …
-264|Rucksack es una herramienta de autoayuda. Su contenido (manual de emergencia, Wikipedia y otras obras de consulta, respuestas de la IA, reconocimiento de especies y mapas) puede estar incompleto, desactualizado o ser erróneo. La IA y el reconocimiento de especies pueden equivocarse.
+264|Rucksage es una herramienta de autoayuda. Su contenido (manual de emergencia, Wikipedia y otras obras de consulta, respuestas de la IA, reconocimiento de especies y mapas) puede estar incompleto, desactualizado o ser erróneo. La IA y el reconocimiento de especies pueden equivocarse.
 265|Desplazar hacia abajo
 266|Buscar
 267|Buscar (p. ej. Wikipedia, medicina, cocina)
@@ -606,3 +606,7 @@
 605|Comestibilidad y avisos de setas venenosas – CC0
 606|Modelos de lenguaje – Apache-2.0
 607|© colaboradores de OpenStreetMap (planet.openstreetmap.org o la API Overpass) – ODbL
+608|Avisos de setas venenosas – CC0
+609|El resultado no es claro, pero hay especies peligrosas entre las sugerencias:
+610|género con especies mortalmente venenosas
+611|género con especies venenosas

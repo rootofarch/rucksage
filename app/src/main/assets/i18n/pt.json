@@ -263,7 +263,7 @@
 "Resume": "Retomar",
 "Retry": "Tentar de novo",
 "Retrying shortly …": "Nova tentativa dentro de momentos …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "O Rucksack é uma ferramenta de autoajuda. O seu conteúdo – manual de emergência, Wikipédia e outras obras de referência, respostas da IA, reconhecimento de espécies e mapas – pode estar incompleto, desatualizado ou errado. A IA e o reconhecimento de espécies podem enganar-se.",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "O Rucksage é uma ferramenta de autoajuda. O seu conteúdo – manual de emergência, Wikipédia e outras obras de referência, respostas da IA, reconhecimento de espécies e mapas – pode estar incompleto, desatualizado ou errado. A IA e o reconhecimento de espécies podem enganar-se.",
 "Scroll down": "Deslizar para baixo",
 "Search": "Pesquisar",
 "Search (e.g. Wikipedia, medicine, cooking)": "Pesquisar (p. ex. Wikipédia, medicina, culinária)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "{0} mapas ({1}) serão apagados do telemóvel: ",
 "Edibility and poisonous mushroom notes – CC0": "Comestibilidade e avisos de cogumelos venenosos – CC0",
 "Language models – Apache-2.0": "Modelos de linguagem – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© colaboradores do OpenStreetMap (planet.openstreetmap.org ou API Overpass) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© colaboradores do OpenStreetMap (planet.openstreetmap.org ou API Overpass) – ODbL",
+"Poisonous mushroom notes – CC0": "Avisos de cogumelos venenosos – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "O resultado não é claro, mas há espécies perigosas entre as sugestões:",
+"genus includes deadly poisonous species": "género com espécies mortalmente venenosas",
+"genus includes poisonous species": "género com espécies venenosas"
 }

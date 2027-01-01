@@ -345,7 +345,7 @@ class SegmentedDownload(
     }
 
     companion object {
-        const val USER_AGENT = "Rucksack-Android/0.4"
+        const val USER_AGENT = "Rucksage-Android/0.1"
         const val DEFAULT_PIECE = 4 * 1024 * 1024
         private const val BATCH = 4                 // Stücke pro Anfrage (16 MB)
         private const val PROBE_BYTES = 512 * 1024L

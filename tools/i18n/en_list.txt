@@ -262,7 +262,7 @@
 261|Resume
 262|Retry
 263|Retrying shortly …
-264|Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.
+264|Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.
 265|Scroll down
 266|Search
 267|Search (e.g. Wikipedia, medicine, cooking)
@@ -606,3 +606,7 @@
 605|Edibility and poisonous mushroom notes – CC0
 606|Language models – Apache-2.0
 607|© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL
+608|Poisonous mushroom notes – CC0
+609|The result is unclear, but there are dangerous species among the suggestions:
+610|genus includes deadly poisonous species
+611|genus includes poisonous species

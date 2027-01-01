@@ -10,11 +10,11 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "app.rucksack"
+        applicationId = "app.rucksage"
         minSdk = 29
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.14.0"
+        versionCode = 1
+        versionName = "0.1.0"
 
         // Fertige Notfall-Orte pro Land (GitHub-Release «places», siehe tools/places/README.md).
         // Leer = nur die öffentlichen Overpass-Server. Setzen mit -PplacesUrl=… oder in gradle.properties.

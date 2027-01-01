@@ -147,7 +147,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                         null
                     }
                 }
-                Text("Rucksack ${version.orEmpty()}", fontWeight = FontWeight.SemiBold)
+                Text("Rucksage ${version.orEmpty()}", fontWeight = FontWeight.SemiBold)
                 TextButton(onClick = { showConsent = true }) { Text(tr("Hinweis und Haftung", "Notice and liability")) }
                 TextButton(onClick = { showLicenses = true }) { Text(tr("Quellen und Lizenzen", "Sources and licenses")) }
             }
@@ -186,7 +186,7 @@ private val LICENSES: List<Pair<String, String>>
         "Qwen, Gemma" to tr("Sprachmodelle – Apache-2.0", "Language models – Apache-2.0"),
         "BioCLIP 2 (Imageomics)" to tr("Arterkennung – MIT", "Species recognition – MIT"),
         "iNaturalist, GBIF" to tr("Artenliste und Namen", "Species list and names"),
-        "Wikidata" to tr("Essbarkeit und Giftpilz-Hinweise – CC0", "Edibility and poisonous mushroom notes – CC0"),
+        "Wikidata" to tr("Giftpilz-Hinweise – CC0", "Poisonous mushroom notes – CC0"),
         "ONNX Runtime" to "MIT",
         "AndroidX, Jetpack Compose, Kotlin" to "Apache-2.0",
     )

@@ -263,7 +263,7 @@
 "Resume": "আবার শুরু করুন",
 "Retry": "আবার চেষ্টা করুন",
 "Retrying shortly …": "শীঘ্রই আবার চেষ্টা করা হবে …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack একটি আত্মসহায়তার টুল। এর কনটেন্ট – জরুরি হ্যান্ডবুক, উইকিপিডিয়া ও অন্যান্য রেফারেন্স গ্রন্থ, AI-এর উত্তর, প্রজাতি শনাক্তকরণ ও মানচিত্র – অসম্পূর্ণ, পুরনো বা ভুল হতে পারে। AI ও প্রজাতি শনাক্তকরণ ভুল করতে পারে।",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage একটি আত্মসহায়তার টুল। এর কনটেন্ট – জরুরি হ্যান্ডবুক, উইকিপিডিয়া ও অন্যান্য রেফারেন্স গ্রন্থ, AI-এর উত্তর, প্রজাতি শনাক্তকরণ ও মানচিত্র – অসম্পূর্ণ, পুরনো বা ভুল হতে পারে। AI ও প্রজাতি শনাক্তকরণ ভুল করতে পারে।",
 "Scroll down": "নিচে স্ক্রল করুন",
 "Search": "অনুসন্ধান",
 "Search (e.g. Wikipedia, medicine, cooking)": "অনুসন্ধান (যেমন উইকিপিডিয়া, চিকিৎসা, রান্না)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "{0}টি ম্যাপ ({1}) ফোন থেকে মুছে ফেলা হবে: ",
 "Edibility and poisonous mushroom notes – CC0": "খাওয়ার যোগ্যতা ও বিষাক্ত মাশরুমের সতর্কতা – CC0",
 "Language models – Apache-2.0": "ভাষা মডেল – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap অবদানকারীরা (planet.openstreetmap.org বা Overpass API) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap অবদানকারীরা (planet.openstreetmap.org বা Overpass API) – ODbL",
+"Poisonous mushroom notes – CC0": "বিষাক্ত মাশরুমের সতর্কতা – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "ফলাফল স্পষ্ট নয়, তবে প্রস্তাবগুলোর মধ্যে বিপজ্জনক প্রজাতি আছে:",
+"genus includes deadly poisonous species": "এই গণে প্রাণঘাতী বিষাক্ত প্রজাতি আছে",
+"genus includes poisonous species": "এই গণে বিষাক্ত প্রজাতি আছে"
 }

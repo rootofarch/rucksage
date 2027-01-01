@@ -59,10 +59,10 @@ object Consent {
     val paragraphs: List<String>
         get() = listOf(
             tr(
-                "Rucksack ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere " +
+                "Rucksage ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere " +
                 "Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch " +
                 "sein. Die KI und die Arterkennung können sich irren.",
-                "Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, " +
+                "Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, " +
                 "AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species " +
                 "recognition can make mistakes.",
             ),
@@ -130,7 +130,7 @@ fun ConsentScreen(onAccept: () -> Unit) {
             Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("Rucksack", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text("Rucksage", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             LanguagePicker(Modifier.fillMaxWidth())
             Text(Consent.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Consent.paragraphs.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }

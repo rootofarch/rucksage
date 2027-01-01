@@ -263,7 +263,7 @@
 "Resume": "Продолжить",
 "Retry": "Повторить",
 "Retrying shortly …": "Скоро новая попытка …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack — инструмент для самопомощи. Его содержимое — справочник на случай ЧС, Википедия и другие справочники, ответы ИИ, распознавание видов и карты — может быть неполным, устаревшим или ошибочным. ИИ и распознавание видов могут ошибаться.",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage — инструмент для самопомощи. Его содержимое — справочник на случай ЧС, Википедия и другие справочники, ответы ИИ, распознавание видов и карты — может быть неполным, устаревшим или ошибочным. ИИ и распознавание видов могут ошибаться.",
 "Scroll down": "Прокрутить вниз",
 "Search": "Поиск",
 "Search (e.g. Wikipedia, medicine, cooking)": "Поиск (например, Википедия, медицина, кулинария)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "Карты ({0}, {1}) будут удалены с телефона: ",
 "Edibility and poisonous mushroom notes – CC0": "Съедобность и предупреждения о ядовитых грибах – CC0",
 "Language models – Apache-2.0": "Языковые модели – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© участники OpenStreetMap (planet.openstreetmap.org или Overpass API) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© участники OpenStreetMap (planet.openstreetmap.org или Overpass API) – ODbL",
+"Poisonous mushroom notes – CC0": "Предупреждения о ядовитых грибах – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "Результат неясен, но среди предложений есть опасные виды:",
+"genus includes deadly poisonous species": "род включает смертельно ядовитые виды",
+"genus includes poisonous species": "род включает ядовитые виды"
 }

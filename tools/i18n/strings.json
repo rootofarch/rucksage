@@ -1898,8 +1898,8 @@
   ]
  },
  {
-  "en": "Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.",
-  "de": "Rucksack ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch sein. Die KI und die Arterkennung können sich irren.",
+  "en": "Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.",
+  "de": "Rucksage ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch sein. Die KI und die Arterkennung können sich irren.",
   "files": [
    "Consent.kt"
   ]
@@ -4317,6 +4317,34 @@
   "de": "© OpenStreetMap-Mitwirkende (planet.openstreetmap.org bzw. Overpass-API) – ODbL",
   "files": [
    "SettingsScreen.kt"
+  ]
+ },
+ {
+  "en": "Poisonous mushroom notes – CC0",
+  "de": "Giftpilz-Hinweise – CC0",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The result is unclear, but there are dangerous species among the suggestions:",
+  "de": "Das Ergebnis ist unklar, aber unter den Vorschlägen sind gefährliche Arten:",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "genus includes deadly poisonous species",
+  "de": null,
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "genus includes poisonous species",
+  "de": null,
+  "files": [
+   "v0.1"
   ]
  }
 ]

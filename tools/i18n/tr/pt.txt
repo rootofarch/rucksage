@@ -262,7 +262,7 @@
 261|Retomar
 262|Tentar de novo
 263|Nova tentativa dentro de momentos …
-264|O Rucksack é uma ferramenta de autoajuda. O seu conteúdo – manual de emergência, Wikipédia e outras obras de referência, respostas da IA, reconhecimento de espécies e mapas – pode estar incompleto, desatualizado ou errado. A IA e o reconhecimento de espécies podem enganar-se.
+264|O Rucksage é uma ferramenta de autoajuda. O seu conteúdo – manual de emergência, Wikipédia e outras obras de referência, respostas da IA, reconhecimento de espécies e mapas – pode estar incompleto, desatualizado ou errado. A IA e o reconhecimento de espécies podem enganar-se.
 265|Deslizar para baixo
 266|Pesquisar
 267|Pesquisar (p. ex. Wikipédia, medicina, culinária)
@@ -606,3 +606,7 @@
 605|Comestibilidade e avisos de cogumelos venenosos – CC0
 606|Modelos de linguagem – Apache-2.0
 607|© colaboradores do OpenStreetMap (planet.openstreetmap.org ou API Overpass) – ODbL
+608|Avisos de cogumelos venenosos – CC0
+609|O resultado não é claro, mas há espécies perigosas entre as sugestões:
+610|género com espécies mortalmente venenosas
+611|género com espécies venenosas

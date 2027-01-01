@@ -263,7 +263,7 @@
 "Resume": "继续",
 "Retry": "重试",
 "Retrying shortly …": "即将重试 …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack 是一个自助工具。它的内容——应急手册、维基百科和其他参考书、AI 回答、物种识别和地图——可能不完整、过时或有错误。AI 和物种识别都可能出错。",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage 是一个自助工具。它的内容——应急手册、维基百科和其他参考书、AI 回答、物种识别和地图——可能不完整、过时或有错误。AI 和物种识别都可能出错。",
 "Scroll down": "向下滚动",
 "Search": "搜索",
 "Search (e.g. Wikipedia, medicine, cooking)": "搜索（例如维基百科、医学、烹饪）",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "将从手机中删除 {0} 张地图（{1}）： ",
 "Edibility and poisonous mushroom notes – CC0": "可食用性及毒蘑菇提示 – CC0",
 "Language models – Apache-2.0": "语言模型 – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap 贡献者（planet.openstreetmap.org 或 Overpass API）– ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© OpenStreetMap 贡献者（planet.openstreetmap.org 或 Overpass API）– ODbL",
+"Poisonous mushroom notes – CC0": "毒蘑菇提示 – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "结果不明确，但候选物种中有危险物种：",
+"genus includes deadly poisonous species": "该属包含致命有毒物种",
+"genus includes poisonous species": "该属包含有毒物种"
 }

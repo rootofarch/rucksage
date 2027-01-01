@@ -263,7 +263,7 @@
 "Resume": "استئناف",
 "Retry": "إعادة المحاولة",
 "Retrying shortly …": "إعادة المحاولة بعد قليل …",
-"Rucksack is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksack أداة للمساعدة الذاتية. قد يكون محتواها – دليل الطوارئ وويكيبيديا والكتب المرجعية الأخرى وإجابات الذكاء الاصطناعي والتعرّف على الأنواع والخرائط – ناقصًا أو قديمًا أو خاطئًا. قد يخطئ الذكاء الاصطناعي والتعرّف على الأنواع.",
+"Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species recognition can make mistakes.": "Rucksage أداة للمساعدة الذاتية. قد يكون محتواها – دليل الطوارئ وويكيبيديا والكتب المرجعية الأخرى وإجابات الذكاء الاصطناعي والتعرّف على الأنواع والخرائط – ناقصًا أو قديمًا أو خاطئًا. قد يخطئ الذكاء الاصطناعي والتعرّف على الأنواع.",
 "Scroll down": "التمرير للأسفل",
 "Search": "بحث",
 "Search (e.g. Wikipedia, medicine, cooking)": "بحث (مثل ويكيبيديا، الطب، الطبخ)",
@@ -606,5 +606,9 @@
 "{0} maps ({1}) will be deleted from the phone: ": "سيتم حذف {0} خرائط ({1}) من الهاتف: ",
 "Edibility and poisonous mushroom notes – CC0": "قابلية الأكل وتحذيرات الفطر السام – CC0",
 "Language models – Apache-2.0": "نماذج اللغة – Apache-2.0",
-"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© مساهمو OpenStreetMap (planet.openstreetmap.org أو واجهة Overpass) – ODbL"
+"© OpenStreetMap contributors (planet.openstreetmap.org or the Overpass API) – ODbL": "© مساهمو OpenStreetMap (planet.openstreetmap.org أو واجهة Overpass) – ODbL",
+"Poisonous mushroom notes – CC0": "تحذيرات الفطر السام – CC0",
+"The result is unclear, but there are dangerous species among the suggestions:": "النتيجة غير واضحة، لكن توجد أنواع خطيرة بين الاقتراحات:",
+"genus includes deadly poisonous species": "جنس يضم أنواعًا سامة قاتلة",
+"genus includes poisonous species": "جنس يضم أنواعًا سامة"
 }

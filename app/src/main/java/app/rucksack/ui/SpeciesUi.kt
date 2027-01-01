@@ -71,17 +71,18 @@ enum class SpeciesFilter(private val de: String, private val en: String, val tes
 
     val label: String get() = tr(de, en)
 
-    /** Gruppe mit Pflanzen bzw. Pilzen (Kurzfilter giftig/essbar) oder mit Tieren (gefährlich/ungefährlich) */
+    /** Gruppe mit Pflanzen bzw. Pilzen (Kurzfilter giftig) oder mit Tieren (gefährlich) */
     val hasPlants: Boolean get() = this == ALL || this == PLANTS || this == FUNGI
     val hasAnimals: Boolean get() = this != PLANTS && this != FUNGI
 }
 
-/** Kurzfilter: bei Pflanzen und Pilzen giftig/essbar, bei Tieren gefährlich/ungefährlich */
+/**
+ * Kurzfilter: bei Pflanzen und Pilzen giftig, bei Tieren gefährlich. Bewusst kein Filter «essbar» oder «ungefährlich»:
+ * Ein fehlender Warnhinweis heisst nur, dass die App nichts weiss.
+ */
 enum class SpeciesQuick(private val de: String, private val en: String, val forPlants: Boolean, val test: (Species) -> Boolean) {
     POISONOUS("Giftig", "Poisonous", true, { !it.isAnimal && it.danger.isNotBlank() }),
-    EDIBLE("Essbar", "Edible", true, { !it.isAnimal && it.edible }),
-    DANGEROUS("Gefährlich", "Dangerous", false, { it.isAnimal && it.danger.isNotBlank() }),
-    HARMLESS("Ungefährlich", "Harmless", false, { it.isAnimal && it.danger.isBlank() });
+    DANGEROUS("Gefährlich", "Dangerous", false, { it.isAnimal && it.danger.isNotBlank() });
 
     val label: String get() = tr(de, en)
 
@@ -93,14 +94,6 @@ enum class SpeciesQuick(private val de: String, private val en: String, val forP
             POISONOUS, DANGEROUS -> tr(
                 "Nur Arten mit bekanntem Warnhinweis. Fehlt eine Art hier, kann sie trotzdem giftig oder gefährlich sein.",
                 "Only species with a known warning. A species missing here can still be poisonous or dangerous.",
-            )
-            EDIBLE -> tr(
-                "Essbar heisst: Teile der Art werden gegessen – oft nur bestimmte Teile, reif oder gekocht. Viele essbare Arten haben giftige Doppelgänger. Nie etwas allein aufgrund der App essen, Pilze immer von einer Fachperson kontrollieren lassen.",
-                "Edible means: parts of the species are eaten – often only certain parts, ripe or cooked. Many edible species have poisonous look-alikes. Never eat anything based on the app alone, and always have mushrooms checked by an expert.",
-            )
-            HARMLESS -> tr(
-                "Kein Warnhinweis bekannt. Wildtiere trotzdem nicht anfassen oder füttern – auch kleine Tiere können beissen oder Krankheiten übertragen.",
-                "No known warning. Still do not touch or feed wild animals – even small animals can bite or transmit diseases.",
             )
         }
 }
@@ -155,11 +148,7 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                                 selected = quick == k,
                                 onClick = { quick = if (quick == k) null else k },
                                 label = { Text(k.label) },
-                                leadingIcon = when (k) {
-                                    SpeciesQuick.POISONOUS, SpeciesQuick.DANGEROUS -> ({ Text("⚠") })
-                                    SpeciesQuick.EDIBLE -> ({ Text("🍴") })
-                                    SpeciesQuick.HARMLESS -> null
-                                },
+                                leadingIcon = { Text("⚠") },
                             )
                         }
                     }
@@ -167,8 +156,7 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                         Text(
                             k.note,
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (k == SpeciesQuick.EDIBLE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = if (k == SpeciesQuick.EDIBLE) FontWeight.Medium else null,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                         )
                     }
@@ -228,17 +216,7 @@ private fun SpeciesRow(s: Species, onClick: () -> Unit) {
         if (s.danger.isNotBlank()) {
             Text("⚠ " + s.dangerText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
         }
-        if (s.edible) {
-            Text(edibleLine(s), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
-        }
     }
-}
-
-/** «Essbar» bzw. «Essbar: Himbeere» (eigener Text, weil «Essbar» als Filter in manchen Sprachen Mehrzahl ist) */
-fun edibleLine(s: Species): String {
-    val food = s.foodName
-    val label = tr("Essbar: ", "Edible: ")
-    return if (food.isEmpty()) label.trimEnd().trimEnd(':', '：').trimEnd() else label + food
 }
 
 /**
@@ -276,10 +254,6 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                     fontStyle = if (s.hasCommonName) FontStyle.Italic else FontStyle.Normal,
                 )
                 if (s.danger.isNotBlank()) Text("⚠ " + s.dangerText, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
-                if (s.edible) {
-                    Text(edibleLine(s), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                    Text(SpeciesQuick.EDIBLE.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                }
                 Text(tr("Verbreitung", "Distribution"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(summary ?: "…", style = MaterialTheme.typography.bodySmall)
                 if (noArticle) Text(tr("Kein Artikel in deiner Bibliothek gefunden.", "No article found in your library."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)

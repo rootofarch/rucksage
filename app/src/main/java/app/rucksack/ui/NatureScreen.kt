@@ -312,11 +312,19 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     }
 
     val dangerous = shown.filter { it.species.danger.isNotBlank() }
-    if (dangerous.isNotEmpty() && !r.unclear) {
+    if (dangerous.isNotEmpty()) {
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(tr("⚠ Achtung", "⚠ Warning"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onErrorContainer)
+                    if (r.unclear) {
+                        Text(
+                            tr("Das Ergebnis ist unklar, aber unter den Vorschlägen sind gefährliche Arten:",
+                                "The result is unclear, but there are dangerous species among the suggestions:"),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                        )
+                    }
                     Text(
                         dangerous.joinToString("\n") { "${nameOf(it, id.articles[it.species.scientific])}: ${it.species.dangerText}" },
                         style = MaterialTheme.typography.bodySmall,

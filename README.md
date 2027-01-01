@@ -1,6 +1,9 @@
-# Rucksage
+<p align="center"><a href="https://rootofarch.github.io/rucksage/"><img src="docs/img/logo.svg" width="128" height="128" alt="Rucksage logo: a backpack with a mushroom, a leaf, a magnifier and a compass cut out of it"></a></p>
 
-**Know what you're looking at. Offline.**
+<h1 align="center">Rucksage</h1>
+
+<p align="center"><b>Know what you're looking at. Offline.</b><br>
+<a href="https://rootofarch.github.io/rucksage/">Website</a> · <a href="benchmark/README.md">Benchmark</a> · <a href="LICENSE">GPL-3.0</a></p>
 
 Rucksage is an Android app that identifies plants, fungi and animals from a photo, without internet. Maps, an emergency
 handbook and reference works work offline too. The recognition model and the AI assistant are optional downloads: the app
@@ -9,12 +12,25 @@ is useful without them.
 - **It warns, it never approves.** Rucksage shows what a species might be and what is dangerous about it. It never says
   that something can be eaten.
 - **It stays on your phone.** No account, no tracking, no uploads. The internet is only used for downloads you start yourself.
-- **It is measured in the open.** See [`benchmark/`](benchmark/README.md) for accuracy and missed-warning rates, including the bad ones.
+- **It is measured in the open.** On photos of poisonous mushrooms the first guess is right 60% of the time, and the danger
+  card is missing in 3.2%. [All numbers and scripts](benchmark/README.md)
+
+**Status:** early development, no release yet. You can build it yourself, see [Building](#building).
+
+## Where it is going
+
+<p align="center">
+<img src="docs/img/design-home.webp" width="24%" alt="Design of the home screen">
+<img src="docs/img/design-capture.webp" width="24%" alt="Design of taking several photos of a mushroom">
+<img src="docs/img/design-sure.webp" width="24%" alt="Design of a confident result with a poison warning">
+<img src="docs/img/design-unknown.webp" width="24%" alt="Design of the result I don't know this one">
+</p>
+
+These are designs for the upcoming version, not screenshots. Several photos per find, a clear "I don't know" and saving
+finds to the map are planned. The current build identifies from one photo.
 
 The interface is available in 10 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
 Bengali, Portuguese and Russian. The handbook and species names exist in English and German.
-
-**Status:** early development, no release yet.
 
 ## Requirements
 

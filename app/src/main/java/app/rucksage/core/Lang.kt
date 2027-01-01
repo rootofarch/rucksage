@@ -27,6 +27,7 @@ enum class Language(
     BN("bn", "বাংলা", "ben", "en"),
     PT("pt", "Português", "por", "pt"),
     RU("ru", "Русский", "rus", "ru"),
+    TR("tr", "Türkçe", "tur", "tr"),
     ;
 
     companion object {
@@ -42,7 +43,7 @@ enum class Language(
 object Lang {
     enum class Choice(val language: Language?) {
         SYSTEM(null), DE(Language.DE), EN(Language.EN), ZH(Language.ZH), HI(Language.HI), ES(Language.ES),
-        AR(Language.AR), FR(Language.FR), BN(Language.BN), PT(Language.PT), RU(Language.RU),
+        AR(Language.AR), FR(Language.FR), BN(Language.BN), PT(Language.PT), RU(Language.RU), TR(Language.TR),
     }
 
     private var prefs: SharedPreferences? = null

@@ -1,0 +1,612 @@
+0| (2000'den bu yana gözlemler, GBIF)
+1| (bölüm {0}/{1})
+2| ({0} ülke)
+3| ve {0} tane daha
+4| /
+5| ·
+6| · Acil durum el kitabı
+7| · yaklaşık {0}
+8| · bölüm {0}/{1}
+9| · {0} indiriliyor
+10| … ve {0} tane daha.
+11|%d sa %d dk kaldı
+12|(sunucu arıyor, 1–3 dakika sürebilir)
+13|< 1 dk kaldı
+14|En önemli maddelerden bir seçki. Küçük boyutlu, boş alan azsa uygun.
+15|AI cevapları yanlış olabilir. Sağlık ve güvenlik konularında mutlaka kaynaklara bak.
+16|AI asistanı
+17|AI modeli: {0}
+18|AI modelleri
+19|Hakkında
+20|Ekle
+21|İçerik ekle
+22|Harita ekle
+23|Kabul et ve devam et
+24|Tümü
+25|Bütün maddelerin tam metni, ama görseller yok.
+26|Bütün ülkeler, büyük şehirler ve ana yollar. Haritanın her yerde bir şey göstermesi için iyi bir temel.
+27|Görünüm
+28|Maddeler ve acil durum el kitabı dahil bütün uygulama için geçerlidir.
+29|Alan telefonun belleği için çok büyük – lütfen daha küçük ülkeler seç
+30|Basit İngilizceyle yazılmış maddeler: okuması kolay ve çok daha küçük.
+31|Bana bir şey sor
+32|AI'a bunu sor
+33|Otomatik
+34|Geri
+35|Temel
+36|Kitaplar
+37|Tümüne göz at
+38|Uygulamayla gelir: doğa ve acil durumlar için {0} kısa rehber
+39|K
+40|İptal
+41|Kataloğa ulaşılamıyor. İnternete bağlı mısın?
+42|Kontrol et
+43|İndirilen dosya kontrol ediliyor …
+44|Dosya kontrol ediliyor … (büyük dosyalarda birkaç dakika)
+45|Önceki indirme kontrol ediliyor … %{0}
+46|Sağlama toplamı tutmuyor (parça {0})
+47|Bir model seç
+48|Ülke seç
+49|Temizle
+50|Kapat
+51|Daralt
+52|Kendi kendine yardım için tıbbi el kitapları.
+53|Yaygın ilaçlar: ne için, nasıl kullanılır, yan etkileri (Birleşik Krallık Ulusal Sağlık Servisi).
+54|Görsellerle birlikte tam sürüm
+55|Bağlanıyor …
+56|Bağlantı erken kapandı
+57|Başvuru kaynaklarının içeriği – çoğunlukla CC BY-SA
+58|Kıta
+59|Ülke
+60|Ülke sınırları – kamu malı
+61|Birçok konuda kurs ve öğrenme içeriği.
+62|Haritanın şu anki görünümü
+63|Şu anda katalogda bulunamadı.
+64|Özel alan
+65|Koyu
+66|Koyu maddeler
+67|Veri: OpenStreetMap
+68|Sil
+69|Harita silinsin mi?
+70|Model silinsin mi?
+71|Tanıma modelini sil
+72|Tanıma modeli silinsin mi?
+73|Silinsin mi?
+74|Ayrıntı düzeyi
+75|Sözlük
+76|Anlam, dil bilgisi ve çeviriler içeren sözlük.
+77|Wikipedia'dan hastalıklar, yaralanmalar, ilaçlar ve anatomi.
+78|İngilizce Wikipedia'dan hastalıklar, yaralanmalar, ilaçlar ve anatomi.
+79|Yayılış
+80|Yayılış verileri
+81|Haritada yayılış
+82|Yayılış:
+83|Kullanılmıyor veya terk edilmiş
+84|Tamam
+85|İndir
+86|İndir (yaklaşık {0})
+87|İndir ({0})
+88|Wikipedia'yı indir
+89|Wikipedia'yı veya başka başvuru kaynaklarını indir.
+90|Doğrudan telefonunda çalışan bir dil modeli indir.
+91|Yeniden indir
+92|Yine de indirilsin mi?
+93|Alanı indir
+94|İndirme başarısız ({0}). İnternete bağlı mısın? Daha sonra yeniden dene.
+95|İndirme tamamlanmadı
+96|Harita indir
+97|Dünya haritasını ve ihtiyacın olan ülkeleri indir.
+98|Dünya haritasını ve ihtiyacın olan ülkeleri indir. Sonrasında harita internetsiz çalışır.
+99|İndirilsin mi?
+100|İndiriliyor
+101|İndiriliyor …
+102|Acil durum ve kendi kendine yetme
+103|Acil durum el kitabı
+104|Acil durum noktaları
+105|İngilizce
+106|Hata ({0})
+107|Yüklenirken hata: {0}
+108|Hata: bağlantı koptu
+109|Hata: yeterli alan yok
+110|Hata: {0}
+111|Her şey
+112|Her şey cihazında kalır: AI'a sorduğun sorular, fotoğraflar, konum ve aramalar hiçbir yere gönderilmez. Uygulama hiç kimseyle iletişim kurmaz. İnternet yalnızca senin başlattığın indirmeler için gerekir.
+113|Tam olarak haritada şu anda görünen alan (yaklaşık {0}).
+114|Dosya açılamıyor: {0}
+115|Dosyanın adı değiştirilemedi
+116|Dosya mevcut değil (HTTP {0})
+117|En hızlı sunucular aranıyor …
+118|Su bulma, arıtma ve içilebilir hale getirme.
+119|Konumun bulunuyor …
+120|Önce bir başvuru kaynağı indir, örneğin Wikipedia. Kısa sürüm (yalnızca girişler) en küçüğüdür ve AI için fazlasıyla yeterlidir.
+121|Örneğin: “Suyu nasıl güvenle içilir hale getiririm?”, “Arı sokmasına ne iyi gelir?” veya “Güneş pili nasıl çalışır, açıkla.”
+122|Telefonda boş
+123|Matematikten yemek pişirmeye ücretsiz ders kitapları.
+124|Serbestçe kullanılabilen yemek tarifleri.
+125|Galeriden
+126|Resmi Kiwix kataloğundan. Hepsi ücretsiz.
+127|Tam metin araması: “{0}”
+128|GBIF.org, 2000'den bu yana gözlemler – ilgili veri setlerine göre CC BY / CC0
+129|Al
+130|Yeni sürümü al ({0})
+131|Sağlık ve ilk yardım
+132|Tarihi yer
+133|Evde konserve yapımı, adım adım (ABD Tarım Bakanlığı).
+134|OpenStreetMap'ten hastaneler, eczaneler, kozmetik marketleri, barınaklar, sığınaklar ve acil durum toplanma noktaları. Ülke başına birkaç MB.
+135|Nasıl çalışır: BioCLIP 2 görüntü modeli (Imageomics Institute, MIT lisansı) fotoğrafı dünyanın her yerinden yaklaşık 90.000 türle (iNaturalist) karşılaştırır; yaygın türlere ve fotoğrafın çekildiği ülkedeki türlere öncelik verir. Çoğu zaman doğru bilir, ama bir uzmanın teşhisinin yerini tutmaz.
+136|Devasa
+137|Önce çevrimdışı kütüphanende uygun maddeleri arar, bunları kaynak olarak gösteririm.
+138|Bu bilgilendirmeyi okudum ve kabul ediyorum.
+139|Tanıma başarısız: {0}
+140|Doğayı tanı
+141|Bitki, mantar ve hayvanları fotoğraftan tanı – dünyadan yaklaşık 90.000 tür, çevrimdışı.
+142|Tür tanınıyor …
+143|Tanınıyor …
+144|Bu birçok sayfada oluyorsa dosya hasarlı olabilir. “Kütüphane” bölümünden kontrol edebilirsin.
+145|Görüntü tanıma yüklenemedi.
+146|Görüntü tanıma: AI'a fotoğraf gönder ({0})
+147|Görüntü tanıma: {0}
+148|Ekranı açık tut
+149|Halat, çadır, tekne ve tırmanış için düğümler.
+150|Bilgi, harita, doğa rehberi ve AI – telefonunda, internetsiz.
+151|Dil
+152|Telefonda dil modelleri – MIT
+153|Dil modelleri – Apache-2.0 veya Gemma lisansı
+154|Büyük
+155|Öğrenme
+156|Kütüphane
+157|Afet sonrası yaşam: barınma, hijyen, erzak.
+158|Açık
+159|Muhtemelen
+160|Bütün bir kıtayı yükle
+161|Acil durum noktalarını yükle
+162|Acil durum noktalarını yükle …
+163|Haritalarım için yükle ({0})
+164|Daha fazla yükle ({0}/{1})
+165|Görüntü tanıma yükleniyor …
+166|{0} yükleniyor
+167|{0} yükleniyor …
+168|Bütün ülkeleri sırayla yükler. Kıtaya göre yarım saatten birkaç saate kadar sürer ve Wi-Fi gerektirir. Avrupa: yaklaşık 300.000 nokta.
+169|Konum gösterilemiyor.
+170|Konum kapalı
+171|Fotoğrafa bakıyorum …
+172|Ana sayfa
+173|Haritaları yönet
+174|Harita
+175|Harita verileri © OpenStreetMap katkıcıları – ODbL
+176|Harita verileri © OpenStreetMap katkıcıları, Protomaps tarafından hazırlandı. Boyutlar tahminidir; kesin boyut indirme başlayınca belli olur. Sınırlar: Natural Earth.
+177|Harita indirmeleri
+178|Harita kaynağına ulaşılamıyor
+179|Haritalar
+180|Fotoğrafta hayvan, bitki veya mantar olmayabilir, fotoğraf bulanık olabilir ya da tür listede yoktur. Daha yakından, daha net bir fotoğraf dene.
+181|ABD ordusunun tıbbi el kitapları, zor koşullarda bakım dahil.
+182|Modeller
+183|Daha fazla
+184|Kütüphanede daha fazlası
+185|Diğer modeller
+186|Daha fazla sonuç
+187|Çoğunlukla askeri, genellikle halka açık değil
+188|Haritayı, ortası bir ülkenin içinde kalacak şekilde kaydır.
+189|Konumum
+190|Doğa
+191|Uygulama tanıdı diye hiçbir şeyi yeme veya ilaç olarak kullanma. Fotoğraflar her özelliği göstermez ve yenebilen birçok türün zehirli benzerleri vardır. Mantarları mutlaka bir mantar uzmanına kontrol ettir.
+192|Yeni
+193|Wi-Fi adresi bulunamadı. Wi-Fi'a bağlı mısın veya hotspot açık mı?
+194|Kütüphanende madde bulunamadı.
+195|Kamera uygulaması bulunamadı
+196|Net bir sonuç yok
+197|İndirme sunucularına bağlantı yok
+198|Hiçbir indirme sunucusuna ulaşılamıyor
+199|Acil servis yok
+200|Henüz acil durum noktası yüklenmedi. İhtiyacın olan ülkeler için yükle – sonrasında çevrimdışı çalışırlar.
+201|İnternet yok
+202|Henüz konum yok. GPS en iyi açık havada çalışır – internet gerektirmez.
+203|Henüz çevrimdışı harita yok
+204|Halka açık değil
+205|Yayılış verilerinde kayıt yok.
+206|Sonuç yok
+207|Normal
+208|Yeterli alan yok: {0} MB gerekiyor
+209|Bulunamadı
+210|Not: özel sığınaklar herkese açık listelerde yer almaz. Sana hangi sığınağın ayrıldığını belediyen bilir.
+211|Hiçbir şey bulunamadı.
+212|Burada henüz bir şey yok
+213|Bilgilendirme ve onay
+214|Bilgilendirme ve sorumluluk
+215|Şebekeden bağımsız elektrik ve enerji: güneş, biyogaz, ocaklar.
+216|Çevrimdışı haritalar
+217|Telefonda
+218|Telefonda ({0})
+219|Telefonda yalnızca {0} boş, dosya için {1} gerekiyor. Yine de denensin mi?
+220|Yalnızca {0} boş, model için {1} gerekiyor. Yine de denensin mi?
+221|Yalnızca {0} boş, tanıma modeli için {1} gerekiyor. Yine de denensin mi?
+222|Aç
+223|Tarayıcıda aç:
+224|Ayarları aç
+225|Açılış saatleri:
+226|İşleten:
+227|Başka ülke
+228|Aynı Wi-Fi'daki veya hotspot'taki diğer cihazlar kütüphaneyi tarayıcıda açabilir.
+229|Genel bakış
+230|Sayfa bulunamadı
+231|Duraklat
+232|Duraklatıldı
+233|Duraklatıldı – devam etmek için uygulamayı aç
+234|Telefon
+235|Fotoğraf
+236|Fotoğraf gönderilecek
+237|Bitki, mantar ve hayvanları fotoğraflayıp tanı – internetsiz.
+238|Yerler
+239|Bir ülkenin bitkileri, mantarları ve hayvanları, en yaygın olanlar önce – zehirli ve tehlikeli türler, haritada yayılış, maddeler ve AI ile.
+240|Haritalar hazırlanıyor …
+241|{0} hazırlanıyor …
+242|Hazırlanıyor …
+243|Gizlilik
+244|Fotoğrafla ilgili soru (isteğe bağlı)
+245|Oldukça emin
+246|Rastgele madde
+247|Oku
+248|Kütüphanede oku
+249|Devamını oku
+250|ZIM dosyalarını okuma ve paylaşma – GPL-3.0
+251|Soruyu okuyorum …
+252|Hazır: {0}
+253|Dünyanın her yerinden yaklaşık 90.000 bitki, mantar, kuş, böcek ve başka hayvanı tanır. Tanıma tamamen telefonda çalışır. Tanıma modeli bir kez indirilir ({0}).
+254|Önerilen
+255|{0} ülkede kaydedildi
+256|{0} ülkede kaydedildi –
+257|Kaldır
+258|Onarım ve yemek
+259|Telefon, cihaz, araba ve ev eşyaları için resimli onarım rehberleri.
+260|Sonuçlar
+261|Devam et
+262|Yeniden dene
+263|Birazdan yeniden denenecek …
+264|Rucksage kendi kendine yardım için bir araçtır. İçeriği – acil durum el kitabı, Wikipedia ve diğer başvuru kaynakları, AI cevapları, tür tanıma ve haritalar – eksik, eski veya yanlış olabilir. AI ve tür tanıma hata yapabilir.
+265|Aşağı kaydır
+266|Ara
+267|Ara (ör. Wikipedia, tıp, yemek)
+268|Ülke ara
+269|{0} içinde ara
+270|Tür ara
+271|Arama: “{0}”
+272|Çevrimdışı kütüphanede aranıyor …
+273|Modellere bak
+274|{0} içindekilerin tümünü seç
+275|Hiçbirini seçme
+276|Gönder
+277|Sunucu istenen parçayı göndermedi (HTTP {0}, {1})
+278|Sunucu parçalı indirmeyi desteklemiyor
+279|Kur
+280|AI asistanını kur
+281|Tür tanımayı kur
+282|Ayarlar
+283|Ayarlar, dil, bilgilendirme ve sorumluluk
+284|Wi-Fi üzerinden paylaş
+285|Kısa sürüm (yalnızca girişler)
+286|Koyu tema açıkken Wikipedia ve diğer kitapları da koyu göster.
+287|Küçük
+288|Kaynaklar
+289|Kaynaklar ve lisanslar
+290|Türlerin yayılışı
+291|{0} türlerine öncelik verildi (fotoğrafın konumu veya senin konumun).
+292|Türler: {0}
+293|Yayılış verilerine göre {0} için türler (2000'den bu yana gözlemler, GBIF), en yaygın olanlar önce:
+294|Tür listesi ve adlar
+295|Tür tanıma
+296|Tür tanıma (BioCLIP 2)
+297|Tür tanıma kurulu değil
+298|Tür tanıma hazır: bitki, mantar ve hayvanları fotoğraflayıp tanı.
+299|Tür tanıma, modeli yeniden indirene kadar çalışmaz.
+300|Tür tanıma – MIT
+301|Tür tanıma:
+302|Tür tanıma: net bir sonuç yok
+303|2000'den bu yana gözlemlenen türler (veri: GBIF.org), yalnızca tanımanın bildiği türler. Bir tür burada olmasa da o ülkede bulunabilir.
+304|Başlat
+305|Durdur
+306|Durduruldu.
+307|Depolama
+308|Yiyecek saklama, koruma ve hazırlama.
+309|Sistem
+310|Fotoğraf çek
+311|Bana {0} ({1}) hakkında bilgi ver: nasıl tanırım, nerede bulunur, tehlikeli veya zehirli mi?
+312|Yazı boyutu
+313|Ders kitapları
+314|AI soruyu işleyemedi (hata {0}).
+315|Wikipedia özelliği başlatılamadı.
+316|Wikipedia sunucusu başlatılamadı.
+317|Uygulama tıbbi tavsiyenin, ilk yardım eğitiminin veya bitki ve mantarların uzman tarafından teşhisinin yerini tutmaz. Yalnızca uygulamaya dayanarak asla bir şey yeme. Acil durumda, arayabiliyorsan 112'yi ara.
+318|Uygulama hiç kimseyle iletişim kurmaz ve veri göndermez. Her şey cihazında çalışır; internet yalnızca senin başlattığın indirmeler için kullanılır.
+319|İndirilen dosya hasarlı veya eksik. Lütfen yeniden indir.
+320|Dosya hasarlı. Lütfen sil ve yeniden indir.
+321|Dünyadaki ülke ve şehirler için ücretsiz gezi rehberi.
+322|İngilizce Wikipedia'daki her maddenin girişi. AI için ideal bir kaynak.
+323|Her maddenin girişi. AI için ideal bir kaynak.
+324|Dil modeli doğrudan telefonunda çalışır. Soruların cihazdan asla çıkmaz. Telefonunda yaklaşık {0} GB bellek var.
+325|Harita hâlâ yükleniyor …
+326|Model yüklenemedi. Yeterli boş bellek olmayabilir – daha küçük bir model dene.
+327|Modeller Hugging Face'ten gelir (Apache 2.0 lisansı). Küçük modeller daha çok hata yapar – Wikipedia kaynak olduğunda cevaplar çok daha güvenilir olur.
+328|Fotoğraf okunamıyor
+329|Fotoğraf açılamadı.
+330|Soru model için çok uzun.
+331|Tema
+332|Ardından {0} tane daha
+333|Telefonda muhtemelen yeterli boş alan yok ({0}).
+334|Bu kitap telefonda yok (veya artık yok).
+335|Bu sayfa “{0}” içinde yok.
+336|İpucu: internetin varken her şeyi Wi-Fi üzerinden indir. Sonrasında uygulama tamamen çevrimdışı çalışır.
+337|İpucu: telefonun {0} modelini de çalıştırabilir. Belirgin şekilde daha iyi cevap verir.
+338|İyi sonuç için ipuçları
+339|Sohbete git
+340|Haritaya git
+341|Seyahat ve dil
+342|Gezi rehberleri
+343|Başka veya daha kısa bir kelime dene.
+344|Yeniden dene
+345|Başka kaynak dene
+346|Telefon ayarlarından konumu aç. GPS internetsiz de çalışır. Uygulama konumunu hiçbir yere göndermez.
+347|Emin değil – önerileri karşılaştır
+348|Güncelle
+349|Çok büyük
+350|Çok fazla nokta yüklü ({0}). Harita yavaşlayabilir.
+351|Bekliyor
+352|Wi-Fi bekleniyor
+353|İnternet bekleniyor
+354|İnternet bekleniyor …
+355|Bekliyor …
+356|Uyarı:
+357|Bu fotoğrafta ne görünüyor?
+358|Burada ne yaşıyor?
+359|Nerede ne yaşıyor?
+360|Bu hangi tür? Nasıl tanırım ve neyle karıştırılabilir?
+361|Nerede bulunur?
+362|Uygulama açıkken ekran kapanmaz – yönergeleri takip ederken kullanışlıdır. Daha çok pil harcar.
+363|Kaynak olarak Wikipedia
+364|Kaynak olarak Wikipedia (önce indir)
+365|Acil servisi var
+366|Wikipedia olmadan AI yalnızca aklındakiyle cevap verir ve küçük modeller sık sık yanılır. Wikipedia'nın kısa sürümüyle cevaplar çok daha güvenilir olur.
+367|Görselsiz
+368|İzin olmadan uygulama konumunu gösteremez.
+369|Dünya haritası
+370|Genel dünya haritası
+371|Yazıyor …
+372|Evet
+373|Evet, başlat
+374|Wi-Fi'da değilsin. İndirme {0} ve mobil verini tüketebilir. Yine de başlatılsın mı?
+375|Wi-Fi'da değilsin. İndirme {0}. Yine de başlatılsın mı?
+376|Wi-Fi'da değilsin. Haritalar mobil verini tüketebilir.
+377|İçerikleri kendi bölümlerinden silebilirsin (Kütüphane, Harita, Doğa, AI).
+378|Uygulamayı kullanmak ve verdiği bilgilere uymak kendi sorumluluğunda ve kendi riskindedir. Yasaların izin verdiği ölçüde, kullanımdan doğan hiçbir zarar için sorumluluk kabul edilmez.
+379|Kütüphanen
+380|Telefonunda yaklaşık {0} GB bellek var. Bu model {1} GB istiyor – çökebilir veya çok yavaş olabilir. Yine de indirilsin mi?
+381|Sorun …
+382|yaklaşık {0} sonuç
+383|yaklaşık {0}
+384|yaklaşık {0} · boş: {1}
+385|tam metin araması
+386|kurulu: {0}
+387|tam metin araması yok
+388|yeterli alan yok ({0} gerekiyor, {1} boş)
+389|sırada
+390|kısa sürüm
+391|toplam yaklaşık {0}
+392|AI kullanabilir
+393|görselsiz
+394|{0} ({1}) telefondan silinecek.
+395|{0} madde
+396|{0} kitap:
+397|{0} ülke bekliyor
+398|{1} içinden {0} boş
+399|{0} harita indiriliyor
+400|{0} harita:
+401|{0} dk kaldı
+402|{0} model indirildi.
+403|{0} / {1}
+404|{0} nokta · güncelleme:
+405|{0} seçildi · {1}
+406|{0} tür · en yaygın olanlar önce
+407|{0} · {1} GB bellek gerekir
+408|{0}: hazırlanıyor …
+409|{0}{1}: {2} / {3}
+410|© OpenStreetMap katkıcıları, Overpass API üzerinden – ODbL
+411|“Otomatik” telefonun dilini kullanır.
+412|• Canlı kadrajı doldursun ve net olsun – ortadaki kare alan incelenir.\n• Bitkiler: çiçek veya yaprakları yakından çek. Mantarlar: yandan, sapı ve şapkanın altı görünecek şekilde.\n• Emin değilsen farklı açılardan birkaç fotoğraf çek.
+413|⚠ Görüntü tanıma sık sık yanılır, özellikle bitki ve mantarlarda. Bu cevaba dayanarak asla yabani bitki, mantar veya meyve yeme.
+414|⚠ Uyarı
+415|✓ Etkin
+416|✓ Zaten telefonda
+417|✓ Dosya sağlam
+418|✓ Görüntü tanıma kurulu
+419|✓ Kurulu
+420|✓ Telefonda
+421|AI
+422|Afrika
+423|Bütün yollar ve patikalar, önemli binalar ve yerler
+424|Ayrıca her bina ve bütün dükkânlar, restoranlar vb.
+425|Amfibi
+426|Antarktika
+427|Örümceğimsi
+428|Örümceğimsiler
+429|Asya
+430|Kuş
+431|Kuşlar
+432|Sığınak
+433|Google'dan, telefonlar için yapıldı. Bu seçkideki açık ara en iyi cevaplar; hızı Qwen 2B'ye yakın.
+434|Tehlikeli
+435|Ayrıntılı
+436|Kozmetik market
+437|Acil durum toplanma noktası
+438|Avrupa
+439|Balık
+440|Belleği az telefonlar için. Wikipedia kaynak olduğunda daha iyi.
+441|Mantarlar
+442|Mantar
+443|Ana sayfa
+444|Hastane
+445|Böcek
+446|Böcekler
+447|Memeli
+448|Memeliler
+449|Deniz hayvanı
+450|En yüksek
+451|Yumuşakça
+452|Kuzey Amerika
+453|Okyanus adaları
+454|Okyanusya
+455|Diğer
+456|Eczane
+457|Yerleşimler, ana ve ara yollar, göller ve ormanlar
+458|Bitki
+459|Bitkiler
+460|Sürüngen
+461|Sürüngenler ve amfibiler
+462|Barınak
+463|Güney Amerika
+464|Bu seçkinin en akıllısı. Yalnızca güçlü telefonlar için, daha yavaş cevap verir.
+465|Çok küçük ve hızlı. Basit sorular için, özellikle Wikipedia kaynak olduğunda.
+466|meyveleri zehirli
+467|meyveleri çiğken zehirli
+468|tehlikeli olabilir
+469|tehlikeli olabilir – mesafeni koru
+470|Chagas hastalığı bulaştırabilir
+471|Kırım-Kongo kanamalı ateşi bulaştırabilir
+472|Lyme hastalığı bulaştırabilir
+473|Lyme hastalığı ve başka hastalıklar bulaştırabilir
+474|Lyme hastalığı ve kene kaynaklı ensefalit bulaştırabilir
+475|dang humması ve başka hastalıklar bulaştırabilir
+476|dang humması, sarıhumma ve Zika bulaştırabilir
+477|hastalık bulaştırabilir
+478|hastalık bulaştırabilir ve et alerjisine yol açabilir
+479|sıtma bulaştırabilir
+480|kuduz bulaştırabilir
+481|uyku hastalığı bulaştırabilir
+482|tırtıl – acı veren yakıcı kıllar
+483|tırtıl – tehlikeli zehirli yakıcı kıllar (kanama)
+484|tırtıl – çok acı veren yakıcı kıllar
+485|yakıcı özsu – gözler için tehlikeli
+486|mercan yılanı – ısırığı hayati tehlike yaratır
+487|tehlikeli
+488|tehlikeli ısırık
+489|tehlikeli ısırık – dokuya zarar verebilir
+490|tehlikeli tekme – mesafeni koru
+491|tehlikeli sokma
+492|tehlikeli sokma (Irukandji)
+493|tehlikeli yakıcı kıllar
+494|tehlikeli sokmalar
+495|tehlikeli – mesafeni koru
+496|tehlikeli – insana saldırabilir
+497|tehlikeli, nehirlerde de bulunur
+498|tehlikeli derecede zehirli – dokunma
+499|ölümcül zehirli
+500|ölümcül zehirli (böbrek hasarı, çoğu kez günler sonra)
+501|ölümcül zehirli (ayı sarımsağıyla karıştırılır)
+502|yenirse ölümcül zehirli
+503|ölümcül zehirli – dokunmaktan kaçın
+504|ölümcül zehirli – yenebilen soğanlarla karıştırılır
+505|aşırı acı veren yakıcı kıllar
+506|aşırı zehirli
+507|çok zehirli
+508|çok zehirli (sarı centiyanla karıştırılır)
+509|çok zehirli (ayı sarımsağıyla karıştırılır)
+510|çok zehirli (tohumları)
+511|derisi çok zehirli – dokunma
+512|çok zehirli – dokunma, asla yeme
+513|çok zehirli – özsuyu deriyi ve gözleri yakar, meyvesi zehirli
+514|ısırığı hayati tehlike yaratır
+515|sokması hayati tehlike yaratır
+516|zehirli ısırığı hayati tehlike yaratır
+517|zehirli dikenleri hayati tehlike yaratır
+518|zehri hayati tehlike yaratır – dokunma
+519|erkeklerinin zehirli mahmuzu vardır
+520|kabuğu deriyi çok tahriş eder (çiğken)
+521|acı veren ısırık
+522|acı veren sokma
+523|acı veren sokmalar, alerji riski
+524|zehirli
+525|zehirli (kırmızı etli kısmı hariç)
+526|zehirli (olgun meyvesi hariç)
+527|zehirli (mürverle karıştırılır)
+528|zehirli (ayı sarımsağıyla karıştırılır)
+529|zehirli meyveler
+530|meyveleri ve yaprakları zehirli
+531|meyvesi zehirli
+532|özsuyu zehirli
+533|özsuyu zehirli, meyvesi patlar
+534|deri salgısı zehirli
+535|deri salgısı zehirli – evcil hayvanlar için tehlikeli
+536|deri salgısı zehirli – dokunduktan sonra ellerini yıka
+537|derisi zehirli – dokunma
+538|yenirse zehirli
+539|çiğken zehirli
+540|zehirli – dokunma
+541|zehirli – böbrek hasarı
+542|zehirli – özsuyu ağzı ve boğazı çok tahriş eder
+543|poleni güçlü alerjiye yol açar
+544|çıngıraklı yılan – tehlikeli ısırık
+545|çıngıraklı yılan – ısırığı hayati tehlike yaratır
+546|çıngıraklı yılan – zehirli ısırık
+547|özsuyu güneşte ağır deri yanıklarına yol açar
+548|özsuyu güneşte deri yanıklarına yol açar
+549|deniz yılanı (Laticauda) – çok zehirli
+550|deniz yılanı – ısırığı hayati tehlike yaratır
+551|tohumları ölümcül zehirli
+552|tohumları zehirli
+553|dokununca ağır deri döküntüsü yapar
+554|tüküren kobra – gözlere zehir püskürtür
+555|tüküren kobra – gözlere zehir püskürtür, tehlikeli ısırık
+556|yakıcı kılları deriyi, gözleri ve solunum yollarını ağır şekilde tahriş eder
+557|zehirli ısırık
+558|zehirli ısırık (karadul)
+559|zehirli ısırık – dokuya zarar verebilir
+560|zehirli yılan
+561|zehirli yılan – tehlikeli ısırık
+562|zehirli yılan – ısırığı hayati tehlike yaratır
+563|zehirli yılan – ısırığı hayati tehlike yaratır, çoğu kez gece
+564|zehirli yılan – zehirli ısırık
+565|zehirli dikenler
+566|çok tehlikeli – uzak dur
+567|çok tehlikeli – su kenarından uzak dur
+568|çok acı veren sokma, sahilde ölü olsa bile
+569|çok acı veren yakıcı kıllar
+570|Acil durum el kitabı ve tür adları yalnızca Almanca ve İngilizce olduğu için burada İngilizce gösterilir. Bu çeviri AI ile yapıldı ve hata içerebilir.
+571|Ambulans istasyonu
+572|Yenebilir
+573|Yenebilir demek, türün bazı kısımlarının yendiği anlamına gelir – çoğu kez yalnızca belirli kısımları, olgun veya pişmiş olarak. Yenebilen birçok türün zehirli benzerleri vardır. Yalnızca uygulamaya dayanarak asla bir şey yeme, mantarları mutlaka bir uzmana kontrol ettir.
+574|Yenebilir:
+575|İtfaiye
+576|OpenStreetMap'ten hastaneler, doktorlar, eczaneler, kozmetik marketleri, defibrilatörler, ambulans, itfaiye ve polis istasyonları, barınaklar, sığınaklar ve acil durum toplanma noktaları. Ülke başına birkaç MB.
+577|Bina içinde
+578|Bütün ülkeleri sırayla yükler. Kıtaya göre yarım saatten birkaç saate kadar sürer ve Wi-Fi gerektirir. Bütün bir kıta çok fazla nokta demektir, bu da haritayı yavaşlatabilir.
+579|Konum:
+580|Bilinen bir uyarı yok. Yine de yabani hayvanlara dokunma ve onları besleme – küçük hayvanlar da ısırabilir veya hastalık bulaştırabilir.
+581|Yalnızca bilinen bir uyarısı olan türler. Burada olmayan bir tür yine de zehirli veya tehlikeli olabilir.
+582|Polis
+583|Doktorları, defibrilatörleri, ambulans, itfaiye ve polis istasyonlarını da görmek için güncelle.
+584|Ambulans, itfaiye, polis
+585|Hayvanlar
+586|Defibrilatör (OED)
+587|Doktor
+588|Zararsız
+589|Zehirli
+590|yaprakları zehirli – yalnızca saplarını ye
+591|Adres
+592|Arama dizini hazırlanıyor: {0} (%{1})
+593|Arama yapmak için önce bir harita indir.
+594|Yer
+595|Yer, sokak veya adres
+596|Sokak
+597|ör. “Kadıköy”, “İstiklal Caddesi 12” veya “eczane”
+598|Kapı numarası bulunamadı. Kapı numaraları yalnızca “En yüksek” ayrıntı düzeyindeki haritalarda vardır.
+599|İndirme başarısız ({0}). Herkese açık sunucular sık sık aşırı yüklenir – daha sonra yeniden dene.
+600|Yalnızca bir kısmı yüklendi – sunucular aşırı yüklüydü. Daha sonra yeniden “Güncelle”ye dokun.
+601|Haritalar silinsin mi?
+602|{0} haritayı sil ({1})
+603|Seç
+604|{0} harita ({1}) telefondan silinecek:
+605|Yenebilirlik ve zehirli mantar notları – CC0
+606|Dil modelleri – Apache-2.0
+607|© OpenStreetMap katkıcıları (planet.openstreetmap.org veya Overpass API) – ODbL
+608|Zehirli mantar notları – CC0
+609|Sonuç net değil, ama öneriler arasında tehlikeli türler var:
+610|cinsinde ölümcül zehirli türler var
+611|cinsinde zehirli türler var

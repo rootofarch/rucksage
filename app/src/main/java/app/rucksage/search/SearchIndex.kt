@@ -453,7 +453,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
 
         /** Kleinbuchstaben, ohne Akzente, ß → ss, nur Buchstaben/Ziffern */
         fun norm(s: String): String {
-            val lower = s.lowercase().replace("ß", "ss")
+            val lower = s.lowercase().replace("ß", "ss").replace("ı", "i") // Turkish dotless i: «Iğdır» = «igdir»
             val plain = MARKS.replace(Normalizer.normalize(lower, Normalizer.Form.NFD), "")
             return NON_WORD.replace(plain, " ").trim()
         }

@@ -69,6 +69,13 @@ class LangTest {
         assertTrue(Lang.english)
         assertFalse(Lang.current.rtl)
 
+        I18n.load("tr", File(assets, "i18n/tr.json").readText())
+        Lang.select(Lang.Choice.TR)
+        assertEquals("Kütüphane", tr("Bibliothek", "Library"))
+        assertEquals("ölümcül zehirli", tr("tödlich giftig", "deadly poisonous"))
+        assertEquals("42 madde", tr("42 Artikel", "42 articles"))
+        assertTrue(Lang.english)
+
         Lang.select(Lang.Choice.RU)
         assertEquals("Статей: 42", tr("42 Artikel", "42 articles"))
         assertEquals("5 МБ из 20 МБ", "5 МБ" + tr(" von ", " of ") + "20 МБ")

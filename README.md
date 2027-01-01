@@ -29,8 +29,8 @@ is useful without them.
 These are designs for the upcoming version, not screenshots. Several photos per find, a clear "I don't know" and saving
 finds to the map are planned. The current build identifies from one photo.
 
-The interface is available in 10 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
-Bengali, Portuguese and Russian. The handbook and species names exist in English and German.
+The interface is available in 11 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
+Bengali, Portuguese, Russian and Turkish. The handbook and species names exist in English and German.
 
 ## Requirements
 

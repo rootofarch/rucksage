@@ -66,7 +66,7 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
-                Text("Rucksage", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                BrandTitle()
                 Text(
                     tr("Wissen, Karten, Naturführer und KI – auf deinem Handy, ohne Internet.", "Knowledge, maps, nature guide and AI – on your phone, without internet."),
                     style = MaterialTheme.typography.bodyMedium,

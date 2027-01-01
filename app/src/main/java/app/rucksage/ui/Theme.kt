@@ -15,41 +15,41 @@ import app.rucksage.core.Lang
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 
-private val Forest = Color(0xFF2F5D50)
-private val ForestDark = Color(0xFF9BCFBE)
-private val Amber = Color(0xFFB5762A)
-private val Sand = Color(0xFFF6F3EC)
+private val Forest = Color(0xFF2F4A36)
+private val ForestDark = Color(0xFFA9CBAE)
+private val Clay = Color(0xFF9C4F2E)
+private val Sand = Color(0xFFF5F1E4)
 
 private val LightColors = lightColorScheme(
     primary = Forest,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFCFE6DD),
-    onPrimaryContainer = Color(0xFF0B2A21),
-    secondary = Amber,
+    primaryContainer = Color(0xFFD3E3D2),
+    onPrimaryContainer = Color(0xFF12271A),
+    secondary = Clay,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFF7DDB8),
-    onSecondaryContainer = Color(0xFF3A2400),
+    secondaryContainer = Color(0xFFF6DCCB),
+    onSecondaryContainer = Color(0xFF3A1606),
     background = Sand,
     onBackground = Color(0xFF1C1B18),
     surface = Sand,
     onSurface = Color(0xFF1C1B18),
-    surfaceVariant = Color(0xFFE7E2D6),
+    surfaceVariant = Color(0xFFE5E0CF),
     onSurfaceVariant = Color(0xFF4A473F),
-    surfaceContainer = Color(0xFFEFEADF),
-    surfaceContainerLow = Color(0xFFF2EEE5),
-    surfaceContainerHigh = Color(0xFFE9E4D8),
+    surfaceContainer = Color(0xFFEDE8D7),
+    surfaceContainerLow = Color(0xFFF1EDDE),
+    surfaceContainerHigh = Color(0xFFE8E2CE),
     outline = Color(0xFF7B776C),
 )
 
 private val DarkColors = darkColorScheme(
     primary = ForestDark,
-    onPrimary = Color(0xFF00382B),
-    primaryContainer = Color(0xFF16473A),
-    onPrimaryContainer = Color(0xFFCFE6DD),
-    secondary = Color(0xFFF0BE7E),
-    onSecondary = Color(0xFF462A00),
-    secondaryContainer = Color(0xFF5E3F12),
-    onSecondaryContainer = Color(0xFFF7DDB8),
+    onPrimary = Color(0xFF14301D),
+    primaryContainer = Color(0xFF2F4A36),
+    onPrimaryContainer = Color(0xFFD3E3D2),
+    secondary = Color(0xFFF0B597),
+    onSecondary = Color(0xFF4C1F0A),
+    secondaryContainer = Color(0xFF6B3319),
+    onSecondaryContainer = Color(0xFFF6DCCB),
     background = Color(0xFF151513),
     surface = Color(0xFF151513),
 )

@@ -130,7 +130,7 @@ fun ConsentScreen(onAccept: () -> Unit) {
             Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("Rucksage", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            BrandTitle()
             LanguagePicker(Modifier.fillMaxWidth())
             Text(Consent.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Consent.paragraphs.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }

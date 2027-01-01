@@ -21,6 +21,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.rucksage.core.DownloadInfo
+import androidx.compose.ui.res.painterResource
+import app.rucksage.R
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+
+/** Logo (backpack) with the app name */
+@Composable
+fun BrandTitle(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(R.drawable.ic_mark), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp))
+        Spacer(Modifier.width(10.dp))
+        Text("Rucksage", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+    }
+}
 
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {

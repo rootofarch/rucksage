@@ -79,7 +79,7 @@ fun RucksageTheme(content: @Composable () -> Unit) {
     AppDensity {
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
-            typography = RucksageTypography,
+            typography = typographyFor(app.rucksage.core.Lang.current),
             content = content,
         )
     }

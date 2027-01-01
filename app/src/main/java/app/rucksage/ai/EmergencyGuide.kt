@@ -10,7 +10,7 @@ data class GuideEntry(
 )
 
 /**
- * Eingebautes Notfall-Handbuch (assets/notfall/handbuch.txt): kurze, geprüfte Texte zu Feuer, Wasser,
+ * Eingebautes Notfall-Handbuch (assets/notfall/, deutsch, englisch und türkisch): kurze, geprüfte Texte zu Feuer, Wasser,
  * Notruf, Erster Hilfe usw. Die KI bekommt das passende Kapitel als Quelle, damit sie bei diesen Themen
  * nicht raten muss – auch ohne Wikipedia. Reines Kotlin.
  */
@@ -33,8 +33,8 @@ object EmergencyGuide {
                     flush()
                     title = line.removePrefix("# ").trim()
                 }
-                line.startsWith("Stichwörter:") || line.startsWith("Keywords:") ->
-                    keywords = line.substringAfter(':').split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
+                line.startsWith("Stichwörter:") || line.startsWith("Keywords:") || line.startsWith("Anahtar kelimeler:") ->
+                    keywords = line.substringAfter(':').split(',').map { fold(it.trim()) }.filter { it.isNotEmpty() }
                 line.startsWith("Wikipedia:") ->
                     wiki = line.removePrefix("Wikipedia:").split(',').map { it.trim() }.filter { it.isNotEmpty() }
                 else -> body.append(line).append('\n')
@@ -44,13 +44,16 @@ object EmergencyGuide {
         return out
     }
 
+    /** Kleinschreibung; türkische i-Formen vereinheitlicht («Isırdı», «İlk»), sonst passen die Stichwörter nicht */
+    private fun fold(s: String): String = s.lowercase().replace("i\u0307", "i").replace('ı', 'i')
+
     private fun words(text: String): List<String> =
-        text.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        fold(text).split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
 
     /** Punkte, wie gut ein Kapitel zur Frage passt (0 = gar nicht). */
     fun score(entry: GuideEntry, question: String): Int {
         val ws = words(question)
-        val q = question.lowercase()
+        val q = fold(question)
         var score = 0
         for (k in entry.keywords) {
             score += when {

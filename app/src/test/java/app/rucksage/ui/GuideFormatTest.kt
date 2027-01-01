@@ -38,12 +38,28 @@ class GuideFormatTest {
 
     @Test
     fun everyChapterHasContent() {
-        for (file in listOf("handbuch.txt", "handbook_en.txt")) {
+        for (file in listOf("handbuch.txt", "handbook_en.txt", "handbook_tr.txt")) {
             for (c in chapters(file)) {
                 val s = GuideFormat.parse(c.text)
                 assertTrue(c.title, s.isNotEmpty() && s.all { it.lines.isNotEmpty() || it.heading != null })
                 assertTrue(c.title, s.flatMap { it.lines }.all { it.text.isNotBlank() || it.label != null })
             }
+        }
+    }
+
+    @Test
+    fun turkishMatchesEnglishStructure() {
+        val en = chapters("handbook_en.txt").map { GuideFormat.parse(it.text) }
+        val tr = chapters("handbook_tr.txt").map { GuideFormat.parse(it.text) }
+        assertEquals(en.size, tr.size)
+        for (i in en.indices) {
+            fun count(s: List<GuideFormat.Section>, t: GuideFormat.LineType) = s.flatMap { it.lines }.count { it.type == t }
+            val name = chapters("handbook_tr.txt")[i].title
+            assertEquals(name, count(en[i], GuideFormat.LineType.STEP), count(tr[i], GuideFormat.LineType.STEP))
+            assertEquals(name, count(en[i], GuideFormat.LineType.BULLET), count(tr[i], GuideFormat.LineType.BULLET))
+            // Warnkästen dürfen in der Übersetzung nicht verloren gehen
+            for (k in listOf(GuideFormat.Kind.SAFETY, GuideFormat.Kind.DONT))
+                assertEquals(name, en[i].count { it.kind == k }, tr[i].count { it.kind == k })
         }
     }
 }

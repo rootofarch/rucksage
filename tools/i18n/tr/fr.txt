@@ -610,3 +610,4 @@
 609|Le résultat n’est pas clair, mais des espèces dangereuses figurent parmi les suggestions :
 610|genre comprenant des espèces mortellement toxiques
 611|genre comprenant des espèces toxiques
+612|Les noms des espèces n'existent qu'en allemand et en anglais ; ils sont donc affichés ici en anglais. Cette traduction a été réalisée avec l'IA et peut contenir des erreurs.

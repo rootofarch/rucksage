@@ -32,6 +32,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,8 +62,9 @@ object GuideFormat {
     data class Line(val type: LineType, val text: String, val label: String? = null, val number: Int? = null)
     data class Section(val heading: String?, val kind: Kind, val lines: List<Line>)
 
-    private val SAFETY = setOf("sicherheit", "safety")
-    private val DONT = setOf("nicht tun", "nicht verwenden", "nicht verlässlich", "do not", "do not use", "not reliable")
+    private val SAFETY = setOf("sicherheit", "safety", "güvenlik")
+    private val DONT = setOf("nicht tun", "nicht verwenden", "nicht verlässlich", "do not", "do not use", "not reliable",
+        "yapma", "kullanma", "güvenilir değil")
 
     private val headingOnly = Regex("^([^.:]{2,60}):\\s*$")
     private val headingWithText = Regex("^([^:]{2,50}?):\\s+(.+)$")
@@ -126,9 +129,9 @@ object GuideFormat {
     }
 
     // Notrufnummern hervorheben
-    private val numbers = Regex("(?<![\\d+])(112|144|1414|140|145|19240|030 19240|\\+43 1 406 43 43)(?![\\d])")
+    private val numbers = Regex("(?<![\\d+])(112|114|144|1414|140|145|19240|030 19240|\\+43 1 406 43 43)(?![\\d])")
     // Kurze Stichwörter am Satzanfang, z.B. «Zunder:», «Anzündholz:»
-    private val inlineLabel = Regex("(?:^|(?<=[.!?] ))([A-ZÄÖÜ][\\p{L}-]{2,20}):")
+    private val inlineLabel = Regex("(?:^|(?<=[.!?] ))([A-ZÄÖÜÇĞİŞ][\\p{L}-]{2,20}):")
 
     fun styled(text: String, highlight: Color): AnnotatedString = buildAnnotatedString {
         append(text)
@@ -148,7 +151,11 @@ fun GuideDialog(title: String, text: String, wikiTitles: List<String> = emptyLis
     val app = RucksageApp.instance
     val scope = rememberCoroutineScope()
     val sections = androidx.compose.runtime.remember(text) { GuideFormat.parse(text) }
-    val hasBooks = app.wiki.books.value.isNotEmpty()
+    // nur Artikel anbieten, die in der Bibliothek auch wirklich vorhanden sind
+    val articles by produceState(emptyList<String>(), wikiTitles) {
+        value = if (app.wiki.books.value.isEmpty()) emptyList()
+        else wikiTitles.mapNotNull { t -> app.wiki.findArticle(listOf(t))?.let { t to it.url } }.distinctBy { it.second }.take(3).map { it.first }
+    }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         AppDensity { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
@@ -161,11 +168,11 @@ fun GuideDialog(title: String, text: String, wikiTitles: List<String> = emptyLis
                 }
                 HorizontalDivider()
                 GuideBody(sections, Modifier.weight(1f)) {
-                        if (hasBooks && wikiTitles.isNotEmpty()) {
+                        if (articles.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(tr("Mehr dazu in der Bibliothek", "More in the library"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                                    wikiTitles.take(3).forEach { t ->
+                                    articles.forEach { t ->
                                         AssistChip(onClick = {
                                             scope.launch {
                                                 val a = app.wiki.findArticle(listOf(t))

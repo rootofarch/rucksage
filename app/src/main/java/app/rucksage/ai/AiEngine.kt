@@ -1,6 +1,7 @@
 package app.rucksage.ai
 
 import app.rucksage.core.Lang
+import app.rucksage.core.Language
 import app.rucksage.core.tr
 import app.rucksage.nature.speciesNames
 
@@ -87,12 +88,12 @@ class AiEngine(
 
     val lastModelName: String? get() = prefs.getString("lastModel", null)
 
-    private val guideCache = HashMap<Boolean, List<GuideEntry>>()
+    private val guideCache = HashMap<String, List<GuideEntry>>()
 
-    /** Kapitel des eingebauten Notfall-Handbuchs in der gewählten Sprache. */
-    fun guide(english: Boolean = Lang.english): List<GuideEntry> = guideCache[english] ?: try {
-        val file = if (english) "notfall/handbook_en.txt" else "notfall/handbuch.txt"
-        EmergencyGuide.parse(ctx.assets.open(file).bufferedReader().readText()).also { guideCache[english] = it }
+    /** Kapitel des eingebauten Notfall-Handbuchs in der gewählten Sprache (sonst Englisch). */
+    fun guide(language: Language = Lang.current): List<GuideEntry> = guideCache[language.guideFile] ?: try {
+        val file = "notfall/" + language.guideFile
+        EmergencyGuide.parse(ctx.assets.open(file).bufferedReader().readText()).also { guideCache[language.guideFile] = it }
     } catch (e: Exception) {
         Log.e(TAG, "Notfall-Handbuch", e)
         emptyList()
@@ -273,7 +274,7 @@ class AiEngine(
                 }
                 if (image == null) {
                     // Eingebautes Notfall-Handbuch zuerst (geprüfte Texte, auch ohne Wikipedia)
-                    val guideHits = EmergencyGuide.match(guide(english), q)
+                    val guideHits = EmergencyGuide.match(guide(), q)
                     sources = guideHits.mapIndexed { i, g ->
                         RagSource(i + 1, g.title, PromptBuilder.guideBook(english), GUIDE_URL_PREFIX + g.title, g.text)
                     }

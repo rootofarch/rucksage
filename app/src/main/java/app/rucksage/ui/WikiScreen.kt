@@ -774,8 +774,8 @@ private fun fmtNum(n: Long): String = NumberFormat.getIntegerInstance(Locale.get
 @Composable
 private fun GuideCard() {
     val app = RucksageApp.instance
-    val english = Lang.english
-    val chapters = remember(english) { app.ai.guide(english) }
+    val language = Lang.current
+    val chapters = remember(language) { app.ai.guide(language) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var open by remember { mutableStateOf<GuideEntry?>(null) }
     InfoCard {

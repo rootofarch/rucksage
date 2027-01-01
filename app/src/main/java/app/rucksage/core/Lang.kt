@@ -30,6 +30,14 @@ enum class Language(
     TR("tr", "Türkçe", "tur", "tr"),
     ;
 
+    /** Notfall-Handbuch in assets/notfall/: wo es keine eigene Fassung gibt, die englische */
+    val guideFile: String
+        get() = when (this) {
+            DE -> "handbuch.txt"
+            TR -> "handbook_tr.txt"
+            else -> "handbook_en.txt"
+        }
+
     companion object {
         fun of(code: String): Language? = entries.firstOrNull { it.code == code }
     }
@@ -55,7 +63,7 @@ object Lang {
     val current: Language
         get() = choice.language ?: (Language.of(Locale.getDefault().language) ?: Language.EN)
 
-    /** Nicht Deutsch: Inhalte, die es nur deutsch und englisch gibt (Handbuch, KI-Anweisungen, Artnamen), auf Englisch */
+    /** Nicht Deutsch: Inhalte, die es nur deutsch und englisch gibt (KI-Anweisungen, Artnamen), auf Englisch */
     val english: Boolean get() = current != Language.DE
 
     /** ISO-639-3 für den Kiwix-Katalog */

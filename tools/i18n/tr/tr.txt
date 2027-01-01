@@ -610,3 +610,4 @@
 609|Sonuç net değil, ama öneriler arasında tehlikeli türler var:
 610|cinsinde ölümcül zehirli türler var
 611|cinsinde zehirli türler var
+612|Tür adları yalnızca Almanca ve İngilizce olduğu için burada İngilizce gösterilir. Bu çeviri AI ile yapıldı ve hata içerebilir.

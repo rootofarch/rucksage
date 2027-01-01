@@ -49,11 +49,12 @@ object PromptBuilder {
     /** Hat die KI in diesem Gespräch schon Sicherheitshinweise gegeben? Dann nicht bei jeder Folgefrage wiederholen. */
     fun safetyGiven(history: List<ChatMessage>): Boolean =
         history.any {
-            it.role == Role.ASSISTANT && (it.text.contains("sicherheit", ignoreCase = true) || it.text.contains("safety", ignoreCase = true))
+            it.role == Role.ASSISTANT && (it.text.contains("sicherheit", ignoreCase = true) || it.text.contains("safety", ignoreCase = true) ||
+                it.text.contains("güvenlik", ignoreCase = true))
         }
 
     fun withoutSafety(text: String): String =
-        text.split("\n\n").filterNot { val t = it.trimStart(); t.startsWith("Sicherheit:") || t.startsWith("Safety:") }.joinToString("\n\n")
+        text.split("\n\n").filterNot { val t = it.trimStart(); t.startsWith("Sicherheit:") || t.startsWith("Safety:") || t.startsWith("Güvenlik:") }.joinToString("\n\n")
 
     /** Ergebnis der Arterkennung als Hinweis für das Sprachmodell. */
     fun speciesHint(m: ChatMessage, english: Boolean = Lang.english): String {

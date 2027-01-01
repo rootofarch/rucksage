@@ -610,3 +610,4 @@
 609|El resultado no es claro, pero hay especies peligrosas entre las sugerencias:
 610|género con especies mortalmente venenosas
 611|género con especies venenosas
+612|Los nombres de las especies solo existen en alemán e inglés, por eso aquí se muestran en inglés. Esta traducción se hizo con IA y puede contener errores.

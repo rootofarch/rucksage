@@ -114,7 +114,8 @@ fun SettingsScreen(onBack: () -> Unit) {
                 )
                 if (Lang.current != Language.DE && Lang.current != Language.EN) {
                     Text(
-                        tx("The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors."),
+                        if (Lang.current == Language.TR) tx("The species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.")
+                        else tx("The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

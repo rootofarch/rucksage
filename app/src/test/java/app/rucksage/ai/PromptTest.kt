@@ -14,8 +14,12 @@ class PromptTest {
     private val guide = EmergencyGuide.parse(File("src/main/assets/notfall/handbuch.txt").readText())
     private val guideEn = EmergencyGuide.parse(File("src/main/assets/notfall/handbook_en.txt").readText())
 
+    private val guideTr = EmergencyGuide.parse(File("src/main/assets/notfall/handbook_tr.txt").readText())
+
     private fun best(q: String) = EmergencyGuide.match(guide, q).firstOrNull()?.title
     private fun bestEn(q: String) = EmergencyGuide.match(guideEn, q).firstOrNull()?.title
+
+    private fun bestTr(q: String) = EmergencyGuide.match(guideTr, q).firstOrNull()?.title
 
     @Before
     fun german() = Lang.select(Lang.Choice.DE)
@@ -51,6 +55,44 @@ class PromptTest {
         assertEquals(null, bestEn("What is the capital of Australia?"))
         assertEquals(null, bestEn("How do fireworks work?"))
         assertEquals(null, bestEn("Explain the theory of relativity"))
+    }
+
+    @Test
+    fun turkishHandbookParses() {
+        assertEquals(guide.size, guideTr.size)
+        guideTr.forEachIndexed { i, g ->
+            assertTrue(g.title, g.keywords.size >= 5 && g.wikiTitles.isNotEmpty())
+            assertTrue(g.title + " " + g.text.length, g.text.length in 400..PromptBuilder.GUIDE_CHARS)
+            val re = Regex("\\b1\\d{2,3}\\b")
+            val missing = re.findAll(guide[i].text).map { it.value }.toSet() - re.findAll(g.text).map { it.value }.toSet()
+            assertTrue(g.title + " " + missing, missing.isEmpty())
+        }
+        assertTrue(guideTr.last().text.contains("114"))
+        assertFalse(PromptBuilder.withoutSafety(guideTr.first().text).contains("Güvenlik:"))
+    }
+
+    @Test
+    fun turkishHandbookMatchesQuestions() {
+        fun check(chapter: Int, q: String) = assertEquals(q, guideTr[chapter].title, bestTr(q))
+        check(0, "Çakmağım yok, ateşi nasıl yakarım?")
+        check(0, "Kamp ateşi nasıl yakılır?")
+        check(1, "Odunum ıslak, yağmurda ateş yakabilir miyim?")
+        check(2, "Dere suyunu nasıl içilebilir hale getiririm?")
+        check(3, "Telefon çekmiyor, nasıl yardım çağırırım?")
+        check(4, "Arkadaşım çok üşüyor ve titriyor")
+        check(5, "Pusulam yok, kuzey ne tarafta?")
+        check(6, "Ormanda barınak nasıl yapılır?")
+        check(7, "Biri bayıldı, nefes almıyor")
+        check(8, "Bacağıma kene yapıştı ne yapmalıyım")
+        check(8, "KENE ISIRDI")
+        check(9, "Dağda fırtınaya yakalandım, yıldırımdan nasıl korunurum?")
+        check(10, "Beni yılan ısırdı")
+        check(10, "YILAN ISIRDI")
+        check(11, "Çocuğum zehirli olabilecek bir meyve yedi")
+        check(11, "Mantardan zehirlendim galiba")
+        assertEquals(null, bestTr("Avustralya'nın başkenti neresi?"))
+        assertEquals(null, bestTr("Görelilik kuramını açıkla"))
+        assertEquals(null, bestTr("Çocuğun ateşi 39 derece"))
     }
 
     @Test

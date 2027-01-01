@@ -640,20 +640,8 @@
 639|Mobil veri veya kotalı bir bağlantı kullanıyorsun. Boyut önceden bilinmiyor.
 640|Bekleyen indirmeler Wi-Fi'da devam eder. Etmezse uygulamayı kısaca aç.
 641|Wi-Fi'ı bekle
-642|Bu ne?
-643|Bitki, mantar veya hayvanın fotoğrafını çek. İnternetsiz çalışır.
-644|Acil durumda 112'yi ara. İnternetsiz yönergeler el kitabında.
 645|Çevrimiçi haritayı kullan
 646|Çevrimiçi · kapat
-647|Cins: {0} (%{1})
-648|Fotoğraflar türü söylemeye yetmiyor. Bunlar yalnızca olasılıklar:
-649|Aynı örneğin farklı açılardan fotoğrafları sonucu daha güvenilir yapar.
-650|Bir fotoğraf daha ekle ({0}/{1})
-651|Sıradaki: şapkanın altı
-652|Sıradaki: sapın tamamı, yandan
-653|Sıradaki: sapın dibi, kazılıp çıkarılmış
-654|Sıradaki: yaprak, çiçek veya meyve, yakından
-655|Sıradaki: aynı hayvan, başka bir yandan
 656|Tür hakkında
 657|Çevrimiçi AI açılsın mı?
 658|AI sohbeti artık çevrimdışı olmayacak.
@@ -710,7 +698,6 @@
 709|1 fotoğraf
 710|{0} fotoğraf
 711|Fotoğraf birden fazla türe uyuyor. {0} cinsine benziyor, daha ötesini söyleyemem.
-712|Fotoğraf birden fazla türe uyuyor veya net görünen bir canlı yok.
 713|Uyarı
 714|Hayati tehlike
 715|Zehirli veya zararlı

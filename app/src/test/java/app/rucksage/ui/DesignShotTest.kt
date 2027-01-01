@@ -105,4 +105,13 @@ class DesignShotTest {
     }
 
     @Test fun animal() = shot("6_animal_en", Lang.Choice.EN, dark = true) { Result(Ranking(listOf(hit("Anas platyrhynchos", 0.97f)), 0.8f), 1, true) }
+
+    @Test fun homeSpanish() = shot("7_home_es", Lang.Choice.ES) { HomeContent(HomeState(true, 2, false, app.rucksage.core.tr("", "Optional, from 0.5 GB")), HomeActions()) }
+
+    @Test fun homeRussian() = shot("8_home_ru", Lang.Choice.RU) { HomeContent(HomeState(true, 2, false, app.rucksage.core.tr("", "Optional, from 0.5 GB")), HomeActions()) }
+
+    @Test fun deadlyArabic() = shot("9_deadly_ar", Lang.Choice.AR) {
+        val h = listOf(hit("Amanita phalloides", 0.96f), hit("Amanita citrina", 0.03f))
+        Result(Ranking(h, 0.8f, risks = h), 2, true)
+    }
 }

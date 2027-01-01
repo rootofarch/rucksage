@@ -4352,7 +4352,8 @@
   "de": null,
   "files": [
    "v0.1"
-  ]
+  ],
+  "only": "tr"
  },
  {
   "en": "Asking Gemini (online) …",
@@ -4562,21 +4563,24 @@
   "de": "Was ist das?",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Photograph a plant, mushroom or animal. Works without internet.",
   "de": "Pflanze, Pilz oder Tier fotografieren. Funktioniert ohne Internet.",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Emergency: call 112. Instructions without internet are in the handbook.",
   "de": "Im Notfall 112 wählen. Anleitungen ohne Internet stehen im Handbuch.",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Use the online map",
@@ -4597,63 +4601,72 @@
   "de": "Gattung: {0} ({1} %)",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "The photos are not enough for a species. These are only possibilities:",
   "de": "Die Fotos reichen nicht für eine Art. Das sind nur Möglichkeiten:",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Several views of the same specimen make the result more reliable.",
   "de": "Mehrere Ansichten desselben Exemplars machen das Ergebnis zuverlässiger.",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Add another photo ({0} of {1})",
   "de": "Weiteres Foto ({0} von {1})",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Next: the underside of the cap",
   "de": "Als nächstes: die Unterseite des Huts",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Next: the whole stem, seen from the side",
   "de": "Als nächstes: den ganzen Stiel von der Seite",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Next: the base of the stem, dug out",
   "de": "Als nächstes: den Stielgrund, ausgegraben",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Next: a leaf, flower or fruit from close up",
   "de": "Als nächstes: Blatt, Blüte oder Frucht von nahem",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Next: the same animal from another side",
   "de": "Als nächstes: dasselbe Tier von einer anderen Seite",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "More about it",
@@ -5052,7 +5065,8 @@
   "de": "Das Foto passt zu mehreren Arten, oder es ist kein Lebewesen gut zu sehen.",
   "files": [
    "v0.1"
-  ]
+  ],
+  "unused": true
  },
  {
   "en": "Warning",

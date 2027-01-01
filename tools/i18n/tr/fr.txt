@@ -610,3 +610,113 @@
 609|Le résultat n’est pas clair, mais des espèces dangereuses figurent parmi les suggestions :
 610|genre comprenant des espèces mortellement toxiques
 611|genre comprenant des espèces toxiques
+613|Question envoyée à Gemini (en ligne)…
+614|Pas d’internet pour l’IA en ligne, et aucun modèle n’est actif sur le téléphone.
+615|Aucune clé enregistrée
+616|Google a refusé la clé. Vérifie-la dans les réglages.
+617|Ta clé a atteint sa limite. Réessaie plus tard ou utilise le modèle du téléphone.
+618|Les lactaires délicieux laissent couler à la coupe un lait orange carotte à rouge vin. Le lactaire à toison (Lactarius torminosus) a un lait blanchâtre et un bord de chapeau laineux et poilu.
+619|Les girolles ont des plis épais qui descendent sur le pied et poussent le plus souvent une par une dans la terre. Le clitocybe de l’olivier (Omphalotus) a des lames fines et tranchantes et pousse en touffes sur du bois ou des racines enterrées.
+620|Les agarics champêtres ont des lames roses, puis brunes, et pas de volve à la base du pied. L’amanite phalloïde et les amanites blanches mortelles gardent des lames blanches et ont à la base une enveloppe en forme de sac, souvent cachée dans la terre : déterre le pied entier. Les très jeunes champignons ne peuvent pas être distingués ainsi de façon sûre.
+621|L’agaric jaunissant (Agaricus xanthodermus) devient vite jaune vif là où l’on frotte le chapeau.
+622|Les morilles ont un chapeau à alvéoles et à côtes comme un rayon de miel et sont creuses de haut en bas. Les gyromitres sont plissées comme un cerveau et, à l’intérieur, cloisonnées ou pleines.
+623|Les feuilles d’ail des ours sentent l’ail quand on les froisse, celles du muguet et du colchique non. L’odeur reste sur les doigts : vérifie chaque feuille séparément et laisse-la en cas de doute.
+624|Allergie : son pollen peut déclencher un rhume des foins ou de l’asthme.
+625|Allergie : les piqûres peuvent provoquer une réaction allergique grave. En cas de visage gonflé, de gêne respiratoire ou de vertiges, appelle immédiatement les secours.
+626|Peau : la toucher peut provoquer une éruption, une irritation ou une allergie.
+627|Peau : sa sève, combinée au soleil, peut provoquer des cloques comme une brûlure. Lave la peau et protège-la du soleil.
+628|Allergie : les poils fins des chenilles peuvent irriter la peau, les yeux et les voies respiratoires.
+629|Allergie : connue pour provoquer des allergies alimentaires.
+630|Je ne sais pas
+631|IA en ligne (facultatif)
+632|Activée : la discussion est envoyée à Google (Gemini) dès qu’il y a internet.
+633|Utilise Gemini de Google au lieu de télécharger un modèle. La discussion n’est alors plus hors ligne.
+634|Désactiver
+635|● En ligne : Gemini – les questions sont envoyées à Google
+636|Pas d’internet, aucun modèle actif
+637|Utiliser les données mobiles
+638|Tu utilises des données mobiles ou une connexion limitée. Le téléchargement fait environ {0}.
+639|Tu utilises des données mobiles ou une connexion limitée. La taille n’est pas connue à l’avance.
+640|Les téléchargements en attente reprennent en Wi-Fi. Sinon, ouvre brièvement l’appli.
+641|Attendre le Wi-Fi
+645|Utiliser la carte en ligne
+646|En ligne · désactiver
+656|En savoir plus
+657|Activer l’IA en ligne ?
+658|La discussion avec l’IA ne sera alors plus hors ligne.
+659|Envoyés à Google (Gemini) : tes questions, la discussion jusqu’ici, les photos jointes et les extraits correspondants de l’appli.
+660|Avec l’offre gratuite, Google peut utiliser ces contenus pour améliorer ses produits, et des personnes peuvent les lire. N’envoie rien de privé.
+661|Nécessite internet et consomme des données mobiles. Sans connexion, le modèle du téléphone répond, s’il y en a un d’actif.
+662|La reconnaissance des espèces, le manuel et tout le reste restent hors ligne. Tu peux désactiver l’IA en ligne à tout moment.
+663|Il te faut ta propre clé gratuite de Google AI Studio. Elle est enregistrée chiffrée et uniquement sur ce téléphone.
+664|Obtenir une clé
+665|La clé enregistrée est utilisée
+666|Colle la clé
+667|Activer l’IA en ligne
+668|Rester hors ligne
+669|Activer la carte en ligne ?
+670|La carte ne sera alors plus hors ligne.
+671|Les zones de la carte que tu regardes sont chargées depuis OpenFreeMap. Le service voit ton adresse IP et la zone que tu regardes.
+672|Ta position GPS n’est pas envoyée. Si tu centres la carte dessus, la zone reste toutefois reconnaissable.
+673|Consomme des données mobiles tant que tu déplaces la carte.
+674|Sans internet, l’appli affiche de nouveau tes cartes téléchargées. Télécharge-les quand même avant un voyage.
+675|Activer la carte en ligne
+676|Fonctions en ligne facultatives
+677|IA en ligne (Gemini)
+678|Désactivée : l’IA fonctionne uniquement sur le téléphone. Activée : la discussion est envoyée à Google.
+679|Supprimer la clé enregistrée
+680|Carte en ligne
+681|Désactivée : uniquement les cartes téléchargées. Activée : carte d’OpenFreeMap dès qu’il y a internet.
+682|Photos d’exemple – CC0, CC BY, CC BY-SA, auteur indiqué sous chaque photo
+683|Remarques sur les allergies et la peau
+684|Carte en ligne (facultatif)
+685|Exception : l’IA en ligne et la carte en ligne. Les deux sont désactivées tant que tu ne les actives pas toi-même.
+686|Photo d’exemple
+687|Classée non comestible ou risquée. Ne la mange pas.
+688|Indiquée comme comestible dans les ouvrages de référence. Cela concerne l’espèce, pas ce que tu as devant toi : n’en mange jamais sur la foi d’une photo.
+689|Aucune information sur sa comestibilité. Cela ne veut pas dire qu’elle est sans danger.
+690|Sosies toxiques ou dangereux
+691|Ces espèces sont souvent confondues. La liste n’est pas complète.
+692|Qu’as-tu trouvé ?
+693|Plante, champignon ou animal. Fonctionne sans internet.
+694|Chargées : {0}
+695|Encore vide
+696|Espèces
+697|Manuel
+698|Urgences
+699|Dernière trouvaille
+700|En ligne : Gemini
+701|Prêt, fonctionne sur le téléphone
+702|Facultatif, à partir de 0,5 Go
+703|Non identifié
+704|Seulement des possibilités, pas un résultat
+705|Compare toi-même
+706|La photo est floue
+707|La photo est très sombre
+708|Le résultat est donc moins sûr. Une photo nette à la lumière du jour aide.
+709|1 photo
+710|{0} photos
+711|La photo correspond à plusieurs espèces. Cela ressemble au genre {0}, je ne peux pas être plus précis.
+713|Avertissement
+714|Danger de mort
+715|Toxique ou nocif
+716|À traiter comme mortel
+717|Ce pourrait être une espèce dangereuse
+718|N’en mange aucune partie. Si quelqu’un en a mangé, appelle les secours ou le centre antipoison.
+719|Première photo
+720|Dessous du chapeau
+721|Pied entier
+722|Base du pied
+723|Feuille de près
+724|Fleur ou fruit
+725|Plante entière
+726|De côté
+727|D’en haut
+728|Tête de près
+729|Pour en être plus sûr (facultatif)
+730|Pour les champignons, le dessous et la base du pied aident le plus.
+731|Une photo suffit. D’autres vues rendent le résultat plus fiable.
+732|Ajouter des photos
+733|Certaines espèces mortelles se reconnaissent au bulbe à la base du pied. Déterre-le avec précaution, puis lave-toi les mains.
+734|Je ne vois clairement aucun être vivant. Approche-toi pour que la plante, le champignon ou l’animal remplisse la photo.
+735|La photo correspond à plusieurs espèces.

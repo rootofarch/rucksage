@@ -34,7 +34,7 @@ are already in the code. The full look of these screens and saving finds to the 
 
 The interface is available in 11 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
 Bengali, Portuguese, Russian and Turkish. The handbook exists in English, German and Turkish. Species names:
-English, German, and Turkish for about 10,000 species. Newer texts are still English in the other languages.
+English, German, and Turkish for about 10,000 species.
 
 ## Requirements
 

@@ -610,3 +610,113 @@
 609|El resultado no es claro, pero hay especies peligrosas entre las sugerencias:
 610|género con especies mortalmente venenosas
 611|género con especies venenosas
+613|Preguntando a Gemini (en línea)…
+614|No hay internet para la IA en línea y ningún modelo está activo en el teléfono.
+615|No hay ninguna clave guardada
+616|Google rechazó la clave. Compruébala en los ajustes.
+617|Tu clave ha alcanzado su límite. Inténtalo más tarde o usa el modelo del teléfono.
+618|Los níscalos sueltan al cortarlos un látex de naranja zanahoria a rojo vino. El falso níscalo (Lactarius torminosus) tiene látex blanquecino y el borde del sombrero lanoso y peludo.
+619|Los rebozuelos tienen pliegues romos que bajan por el pie y suelen crecer de uno en uno en el suelo. La seta de olivo (Omphalotus) tiene láminas finas y afiladas y crece en grupos sobre madera o raíces enterradas.
+620|Los champiñones silvestres tienen láminas rosadas, después marrones, y ninguna bolsa en la base del pie. La oronja verde y los ángeles destructores conservan las láminas blancas y tienen en la base una funda en forma de saco, a menudo oculta en la tierra: desentierra el pie entero. Las setas muy jóvenes no se pueden distinguir así con seguridad.
+621|El agárico amarilleante (Agaricus xanthodermus) se vuelve enseguida amarillo vivo donde se frota el sombrero.
+622|Las colmenillas tienen un sombrero con huecos y crestas como un panal y son huecas de arriba abajo. Las falsas colmenillas (Gyromitra) tienen pliegues como un cerebro y por dentro están divididas en cámaras o rellenas.
+623|Las hojas del ajo de oso huelen a ajo al frotarlas; las del lirio de los valles y el cólquico, no. El olor se queda en los dedos: comprueba cada hoja por separado y, si dudas, déjala.
+624|Alergia: su polen puede provocar rinitis alérgica o asma.
+625|Alergia: las picaduras pueden causar una reacción alérgica grave. Si se hincha la cara, cuesta respirar o hay mareo, llama enseguida a emergencias.
+626|Piel: tocarla puede causar sarpullido, irritación o alergia.
+627|Piel: su savia junto con la luz del sol puede causar ampollas como de quemadura. Lávala y protege la piel del sol.
+628|Alergia: los pelos finos de las orugas pueden irritar la piel, los ojos y las vías respiratorias.
+629|Alergia: se sabe que causa alergias alimentarias.
+630|No lo sé
+631|IA en línea (opcional)
+632|Activada: el chat se envía a Google (Gemini) siempre que haya internet.
+633|Usa Gemini de Google en lugar de descargar un modelo. El chat deja entonces de funcionar sin conexión.
+634|Desactivar
+635|● En línea: Gemini – las preguntas se envían a Google
+636|Sin internet y sin modelo activo
+637|Usar datos móviles
+638|Estás usando datos móviles o una conexión con límite de datos. La descarga ocupa unos {0}.
+639|Estás usando datos móviles o una conexión con límite de datos. El tamaño no se conoce de antemano.
+640|Las descargas en espera continúan con wifi. Si no lo hacen, abre la app un momento.
+641|Esperar al wifi
+645|Usar el mapa en línea
+646|En línea · desactivar
+656|Más sobre la especie
+657|¿Activar la IA en línea?
+658|Con esto, el chat de IA deja de funcionar sin conexión.
+659|Se envía a Google (Gemini): tus preguntas, el chat hasta ahora, las fotos adjuntas y fragmentos relacionados de la app.
+660|En el plan gratuito, Google puede usar este contenido para mejorar sus productos y puede haber personas que lo lean. No envíes nada privado.
+661|Necesita internet y consume datos móviles. Sin conexión responde el modelo del teléfono, si hay uno activo.
+662|El reconocimiento de especies, el manual y todo lo demás siguen sin conexión. Puedes desactivar la IA en línea cuando quieras.
+663|Necesitas tu propia clave gratuita de Google AI Studio. Se guarda cifrada y solo en este teléfono.
+664|Obtener una clave
+665|Se usa la clave guardada
+666|Pega la clave
+667|Activar la IA en línea
+668|Seguir sin conexión
+669|¿Activar el mapa en línea?
+670|Con esto, el mapa deja de funcionar sin conexión.
+671|Las zonas del mapa que miras se cargan desde OpenFreeMap. El servicio ve tu dirección IP y qué zona miras.
+672|Tu posición GPS no se envía. Si centras el mapa en ella, aun así se puede reconocer la zona.
+673|Consume datos móviles mientras mueves el mapa.
+674|Sin internet, la app vuelve a mostrar tus mapas descargados. Descárgalos de todos modos antes de un viaje.
+675|Activar el mapa en línea
+676|Funciones en línea opcionales
+677|IA en línea (Gemini)
+678|Desactivada: la IA funciona solo en el teléfono. Activada: el chat se envía a Google.
+679|Borrar la clave guardada
+680|Mapa en línea
+681|Desactivado: solo mapas descargados. Activado: mapa de OpenFreeMap siempre que haya internet.
+682|Fotos de ejemplo – CC0, CC BY, CC BY-SA, autoría indicada en cada foto
+683|Notas sobre alergias y piel
+684|Mapa en línea (opcional)
+685|Excepción: la IA en línea y el mapa en línea. Ambos están desactivados hasta que tú los actives.
+686|Foto de ejemplo
+687|Figura como no comestible o arriesgada. No la comas.
+688|Figura como comestible en obras de referencia. Eso vale para la especie, no para lo que tienes delante: nunca la comas basándote en una foto.
+689|No hay información sobre si es comestible. Eso no significa que sea segura.
+690|Especies parecidas venenosas o peligrosas
+691|Estas especies se confunden a menudo. La lista no es completa.
+692|¿Qué has encontrado?
+693|Planta, seta o animal. Funciona sin internet.
+694|Cargados: {0}
+695|Aún vacío
+696|Especies
+697|Manual
+698|Emergencias
+699|Último hallazgo
+700|En línea: Gemini
+701|Listo, funciona en el teléfono
+702|Opcional, desde 0,5 GB
+703|Sin identificar
+704|Solo posibilidades, no un resultado
+705|Compara tú mismo
+706|La foto está borrosa
+707|La foto está muy oscura
+708|Por eso el resultado es menos seguro. Ayuda una foto nítida con luz de día.
+709|1 foto
+710|{0} fotos
+711|La foto encaja con varias especies. Parece del género {0}, pero no puedo precisar más.
+713|Advertencia
+714|Peligro de muerte
+715|Venenosa o dañina
+716|Trátala como mortal
+717|Podría ser una especie peligrosa
+718|No comas ninguna parte. Si alguien lo ha hecho, llama a emergencias o al centro de toxicología.
+719|Primera foto
+720|Parte inferior del sombrero
+721|Pie entero
+722|Base del pie
+723|Hoja de cerca
+724|Flor o fruto
+725|Planta entera
+726|De lado
+727|Desde arriba
+728|Cabeza de cerca
+729|¿Más seguridad? (opcional)
+730|En las setas, lo que más ayuda es la parte inferior y la base del pie.
+731|Una foto basta. Más vistas hacen el resultado más fiable.
+732|Añadir fotos
+733|Algunas especies mortales se reconocen por el bulbo de la base. Desentiérrala con cuidado y lávate las manos después.
+734|No veo con claridad ningún ser vivo. Acércate para que la planta, la seta o el animal llene la foto.
+735|La foto encaja con varias especies.

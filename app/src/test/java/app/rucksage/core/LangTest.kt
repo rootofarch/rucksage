@@ -36,19 +36,16 @@ class LangTest {
 
     @Test
     fun allTablesComplete() {
-        // Türkisch ist vollständig. Texte ab Nummer 612 (v0.1) sind in den übrigen Sprachen noch offen und erscheinen englisch.
-        val en = JSONObject(File(assets, "i18n/tr.json").readText()).keys().asSequence().toSet()
-        val strings = org.json.JSONArray(File("../tools/i18n/strings.json").readText())
-        val required = (0 until 612).map { strings.getJSONObject(it).getString("en") }.toSet()
-        assertEquals((0 until strings.length()).map { strings.getJSONObject(it).getString("en") }.toSet(), en)
-        assertTrue(en.size > 500)
+        val list = org.json.JSONArray(File("../tools/i18n/strings.json").readText())
+        val strings = (0 until list.length()).map { list.getJSONObject(it) }.filter { !it.optBoolean("unused") }
+        assertTrue(strings.size > 500)
         for (l in Language.entries.filter { it != Language.DE && it != Language.EN }) {
             val f = File(assets, "i18n/${l.code}.json")
             assertTrue("fehlt: $f", f.exists())
             val o = JSONObject(f.readText())
             val keys = o.keys().asSequence().toSet()
-            assertEquals(l.code, emptySet<String>(), required - keys)
-            assertEquals(l.code, emptySet<String>(), keys - en)
+            val needed = strings.filter { it.optString("only", l.code) == l.code }.map { it.getString("en") }.toSet()
+            assertEquals(l.code, needed, keys)
             for (k in keys) {
                 val v = o.getString(k)
                 assertTrue("$l leer: $k", v.isNotBlank())
@@ -114,6 +111,17 @@ class LangTest {
             assertTrue(fr.contains("\"name:fr\"") && !fr.contains("\"name:de\""))
             assertTrue(style("/ru/style-light.json").contains("\"name:ru\""))
             assertEquals("en", Language.AR.mapLabels)
+        }
+    }
+
+    /** Every danger note of the species list exists in every language: a warning must never appear half translated. */
+    @Test
+    fun dangerNotesAreTranslated() {
+        val notes = File(assets, "nature/species.tsv").useLines { l -> l.mapNotNull { it.split('\t').getOrNull(6)?.takeIf { d -> d.isNotBlank() } }.toSet() }
+        assertTrue(notes.size > 10)
+        for (l in Language.entries.filter { it != Language.DE && it != Language.EN }) {
+            val keys = JSONObject(File(assets, "i18n/${l.code}.json").readText()).keys().asSequence().toSet()
+            assertEquals(l.code, emptySet<String>(), notes - keys)
         }
     }
 }

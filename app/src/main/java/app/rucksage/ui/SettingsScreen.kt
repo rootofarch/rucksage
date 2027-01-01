@@ -217,6 +217,7 @@ private val LICENSES: List<Pair<String, String>>
         "WHO/IUIS, DermNet, CAES" to tr("Hinweise zu Allergien und Haut", "Allergy and skin notes"),
         "OpenFreeMap, OpenMapTiles" to tr("Online-Karte (freiwillig)", "Online map (optional)"),
         "ONNX Runtime" to "MIT",
+        "Figtree, Bricolage Grotesque" to "SIL Open Font License 1.1",
         "AndroidX, Jetpack Compose, Kotlin" to "Apache-2.0",
     )
 

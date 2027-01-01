@@ -39,10 +39,17 @@ import app.rucksage.nature.Species
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Für Tests austauschbar */
+val LocalSpeciesExtras = androidx.compose.runtime.staticCompositionLocalOf<app.rucksage.nature.SpeciesExtras?> { null }
+
+@Composable
+private fun extras() = LocalSpeciesExtras.current ?: RucksageApp.instanceOrNull?.speciesExtras
+
 @Composable
 private fun photoOf(s: Species): ImageBitmap? {
+    val ex = extras()
     val bmp by produceState<ImageBitmap?>(null, s.index) {
-        value = withContext(Dispatchers.IO) { RucksageApp.instance.speciesExtras.photo(s)?.asImageBitmap() }
+        value = withContext(Dispatchers.IO) { ex?.photo(s)?.asImageBitmap() }
     }
     return bmp
 }
@@ -78,7 +85,7 @@ fun SpeciesPhoto(s: Species) {
             modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(RoundedCornerShape(12.dp)),
         )
         Text(
-            tr("Beispielfoto", "Example photo") + " · " + RucksageApp.instance.speciesExtras.credit(s).orEmpty() + " · iNaturalist",
+            tr("Beispielfoto", "Example photo") + " · " + extras()?.credit(s).orEmpty() + " · iNaturalist",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -113,8 +120,9 @@ fun EdibilityNote(s: Species) {
 /** Gefährliche Doppelgänger mit Foto, Warnung und – wo geprüft – Unterscheidungsmerkmalen */
 @Composable
 fun Lookalikes(s: Species) {
+    val ex = extras()
     val list by produceState(emptyList<Species>(), s.index) {
-        value = withContext(Dispatchers.Default) { RucksageApp.instance.speciesExtras.lookalikes(s) }
+        value = withContext(Dispatchers.Default) { ex?.lookalikes(s).orEmpty() }
     }
     if (list.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

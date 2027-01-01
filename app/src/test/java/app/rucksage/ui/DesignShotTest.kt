@@ -1,0 +1,108 @@
+package app.rucksage.ui
+
+import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
+import app.rucksage.core.AppSettings
+import app.rucksage.core.Lang
+import app.rucksage.nature.Ranking
+import app.rucksage.nature.Species
+import app.rucksage.nature.SpeciesExtras
+import app.rucksage.nature.SpeciesHit
+import app.rucksage.nature.SpeciesTable
+import org.junit.After
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Draws the main screens with real data, to look at them without a phone (only with SHOT_DIR, see screenshots.yml). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class, qualifiers = "w390dp-h1500dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class DesignShotTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+    private val dir = System.getenv("SHOT_DIR")
+    private val all: List<Species> by lazy { File("src/main/assets/nature/species.tsv").bufferedReader().use { SpeciesTable.readList(it) } }
+    private fun sp(n: String) = all.first { it.scientific == n }
+    private fun hit(n: String, p: Float) = SpeciesHit(sp(n), p, 0.7f)
+    private val extras by lazy { SpeciesExtras(rule.activity) { all } }
+    private fun photo(n: String) = extras.photo(sp(n))!!.asImageBitmap()
+
+    private fun shot(name: String, lang: Lang.Choice = Lang.Choice.TR, dark: Boolean = false, content: @Composable () -> Unit) {
+        assumeTrue(dir != null)
+        Lang.init(rule.activity)
+        Lang.select(lang)
+        AppSettings.select(if (dark) AppSettings.Theme.DARK else AppSettings.Theme.LIGHT)
+        rule.setContent {
+            RucksageTheme {
+                CompositionLocalProvider(LocalSpeciesExtras provides extras) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { content() }
+                    }
+                }
+            }
+        }
+        // photos are decoded in the background
+        repeat(10) { rule.waitForIdle(); Thread.sleep(150) }
+        rule.waitForIdle()
+        val v = rule.activity.window.decorView
+        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(b))
+        File(dir!!).mkdirs()
+        File(dir, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @After
+    fun reset() = Lang.select(Lang.Choice.DE)
+
+    @Composable
+    private fun Result(r: Ranking, photos: Int, open: Boolean) {
+        val name = { h: SpeciesHit -> h.species.displayName }
+        ResultHeader(r, photos, name)
+        DangerBanner(r, name)
+        MorePhotos(r.top?.species, List(photos) { photo(r.top!!.species.scientific) }, open, {}, {}, {})
+        r.hits.forEachIndexed { i, h -> HitCard(h, null, showEdibility = i == 0 && r.risks.isEmpty() && r.level == Ranking.Level.SURE) }
+        if (r.level != Ranking.Level.UNKNOWN) Lookalikes(r.top!!.species)
+    }
+
+    private val home
+        get() = HomeState(true, 2, false, "İsteğe bağlı, 0,5 GB'tan başlar", photo("Amanita muscaria"), sp("Amanita muscaria").displayName, sp("Amanita muscaria").dangerText, sp("Amanita muscaria").severity)
+
+    @Test fun home() = shot("1_home_tr") { HomeContent(home, HomeActions()) }
+
+    @Test fun homeDark() = shot("2_home_dark", dark = true) { HomeContent(home, HomeActions()) }
+
+    @Test fun sureEdible() = shot("3_sure_tr") { Result(Ranking(listOf(hit("Lactarius deliciosus", 0.96f), hit("Lactarius deterrimus", 0.03f)), 0.8f), 1, false) }
+
+    @Test fun deadly() = shot("4_deadly_tr") {
+        val h = listOf(hit("Amanita phalloides", 0.96f), hit("Amanita citrina", 0.03f))
+        Result(Ranking(h, 0.8f, risks = h), 2, true)
+    }
+
+    @Test fun unknown() = shot("5_unknown_tr") {
+        val h = listOf(hit("Cortinarius violaceus", 0.31f), hit("Collybia nuda", 0.2f))
+        Result(Ranking(h, 0.72f, genus = "Cortinarius", genusProbability = 0.7f, risks = listOf(h[0], hit("Cortinarius orellanus", 0.02f))), 1, false)
+    }
+
+    @Test fun animal() = shot("6_animal_en", Lang.Choice.EN, dark = true) { Result(Ranking(listOf(hit("Anas platyrhynchos", 0.97f)), 0.8f), 1, true) }
+}

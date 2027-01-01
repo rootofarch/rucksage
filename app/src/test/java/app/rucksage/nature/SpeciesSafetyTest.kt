@@ -94,7 +94,8 @@ class SpeciesSafetyTest {
     @Test
     fun doubtfulResultsNameTheGenusAtMost() {
         fun r(p: Float) = Ranking(listOf(SpeciesHit(sp("Lactarius deliciosus"), p, 0.7f)), 0.7f)
-        assertEquals(Ranking.Level.SURE, r(0.9f).level)
+        assertEquals(Ranking.Level.SURE, r(0.96f).level)
+        assertEquals(Ranking.Level.POSSIBLE, r(0.9f).level)
         assertEquals(Ranking.Level.POSSIBLE, r(0.6f).level)
         assertEquals(Ranking.Level.UNKNOWN, r(0.49f).level)
         assertEquals(Ranking.Level.UNKNOWN, Ranking(emptyList(), 0f).level)
@@ -104,5 +105,28 @@ class SpeciesSafetyTest {
     fun severalPhotosCountEqually() {
         val m = NatureEngine.meanEmbedding(listOf(floatArrayOf(10f, 0f), floatArrayOf(0f, 1f)))
         assertEquals(m[0], m[1], 1e-5f)
+    }
+
+    @Test
+    fun warningsHaveTwoLevelsAndReachBeyondTheShownSuggestions() {
+        assertEquals(Species.Severity.DEADLY, sp("Amanita phalloides").severity)
+        assertEquals(Species.Severity.DEADLY, sp("Colchicum autumnale").severity)
+        assertEquals(Species.Severity.HARMFUL, sp("Lactarius torminosus").severity)
+        assertEquals(Species.Severity.NONE, sp("Lactarius deliciosus").severity)
+        fun risk(rank: Int, n: String, p: Float) = SpeciesTable.isRisk(rank, SpeciesHit(sp(n), p, 0.7f))
+        assertTrue(risk(15, "Amanita phalloides", 0.003f))
+        assertFalse(risk(15, "Amanita phalloides", 0.001f))
+        assertFalse(risk(3, "Lactarius torminosus", 0.003f))
+        assertTrue(risk(0, "Lactarius torminosus", 0.003f))
+        assertFalse(risk(0, "Lactarius deliciosus", 1f))
+    }
+
+    @Test
+    fun photoQualityFindsBlurAndDarkness() {
+        val n = 300
+        fun img(f: (Int, Int) -> Int) = IntArray(n * n) { val v = f(it % n, it / n); (255 shl 24) or (v shl 16) or (v shl 8) or v }
+        assertEquals(null, PhotoQuality.check(img { x, y -> if ((x / 6 + y / 6) % 2 == 0) 220 else 40 }, n, n))
+        assertEquals(PhotoQuality.BLURRY, PhotoQuality.check(img { x, _ -> 60 + x / 3 }, n, n))
+        assertEquals(PhotoQuality.DARK, PhotoQuality.check(img { x, y -> if ((x / 6 + y / 6) % 2 == 0) 20 else 2 }, n, n))
     }
 }

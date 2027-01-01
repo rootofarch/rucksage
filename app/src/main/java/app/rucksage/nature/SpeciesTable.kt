@@ -59,7 +59,23 @@ data class Species(
 
     val groupLabel: String get() = tr(group, GROUP_EN[group] ?: group)
 
-    val dangerText: String get() = tr(danger, dangerEn.ifBlank { danger })
+    val dangerText: String
+        get() = tr(danger, dangerEn.ifBlank { danger }).let { t ->
+            val first = t.take(1)
+            (if (first == "i" && Lang.current == Language.TR) "İ" else first.uppercase()) + t.drop(1)
+        }
+
+    enum class Severity { NONE, HARMFUL, DEADLY }
+
+    /** Wie ernst der Warnhinweis ist. «highly poisonous» zählt zu den lebensgefährlichen. */
+    val severity: Severity by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        val d = dangerEn.ifBlank { danger }.lowercase()
+        when {
+            d.isBlank() -> Severity.NONE
+            DEADLY.any { d.contains(it) } -> Severity.DEADLY
+            else -> Severity.HARMFUL
+        }
+    }
 
     val edibleRisk: Boolean get() = group == "Pflanze" || group == "Pilz"
 
@@ -67,6 +83,8 @@ data class Species(
     val isAnimal: Boolean get() = !edibleRisk
 
     companion object {
+        private val DEADLY = listOf("deadly", "extremely poisonous", "highly poisonous", "life-threaten", "kidney", "tödlich")
+
         private val GROUP_EN = mapOf(
             "Pflanze" to "Plant", "Pilz" to "Fungus", "Vogel" to "Bird", "Säugetier" to "Mammal", "Reptil" to "Reptile",
             "Amphibie" to "Amphibian", "Insekt" to "Insect", "Spinnentier" to "Arachnid", "Weichtier" to "Mollusc", "Fisch" to "Fish",
@@ -85,12 +103,17 @@ data class Ranking(
     /** Wahrscheinlichste Gattung und ihre Wahrscheinlichkeit, über alle Arten zusammengezählt */
     val genus: String = "",
     val genusProbability: Float = 0f,
+    /** Gefährliche Arten, die in Frage kommen – auch solche, die nicht unter den angezeigten Vorschlägen sind */
+    val risks: List<SpeciesHit> = emptyList(),
 ) {
+    val noLife: Boolean get() = bestSimilarity < LIFE_FROM
+    val severity: Species.Severity get() = risks.maxOfOrNull { it.species.severity } ?: Species.Severity.NONE
+
     enum class Level { SURE, POSSIBLE, UNKNOWN }
 
     /**
-     * Drei ehrliche Ergebnisse. Messung (762 Fotos, benchmark/): unter 50 % stimmte die Art nur bei 27 %,
-     * die Gattung bei 54 % der Fotos; ab 85 % stimmte die Art bei 95 %.
+     * Drei ehrliche Ergebnisse. Messung (benchmark/): unter 50 % stimmte die Art nur bei 27 %, die Gattung bei 54 % der Fotos;
+     * ab 95 % stimmte die Art bei giftigen Funden in 97 %, bei zufälligen in 99 %.
      */
     val level: Level
         get() {
@@ -112,7 +135,10 @@ data class Ranking(
 
     companion object {
         const val UNCLEAR_BELOW = 0.25f
-        const val SURE_FROM = 0.85f
+        const val SURE_FROM = 0.95f
+
+        /** Darunter ist wahrscheinlich kein Lebewesen zu sehen: 99,5 % der echten Funde liegen darüber (benchmark/9_photo_quality.py) */
+        const val LIFE_FROM = 0.69f
         const val POSSIBLE_FROM = 0.5f
 
         /** Gattung nur nennen, wenn sie selbst wahrscheinlich ist */
@@ -165,18 +191,19 @@ class SpeciesTable private constructor(
         var sum = 0.0
         for (i in 0 until size) sum += exp((logits[i] - best).toDouble())
 
-        // die besten topK heraussuchen
-        val idx = IntArray(topK) { -1 }
+        // die besten heraussuchen: mehr als angezeigt werden, für die Warnungen
+        val depth = maxOf(topK, RISK_DEPTH)
+        val idx = IntArray(depth) { -1 }
         for (i in 0 until size) {
             val l = logits[i]
-            var pos = topK
+            var pos = depth
             while (pos > 0 && (idx[pos - 1] < 0 || logits[idx[pos - 1]] < l)) pos--
-            if (pos < topK) {
-                for (k in topK - 1 downTo pos + 1) idx[k] = idx[k - 1]
+            if (pos < depth) {
+                for (k in depth - 1 downTo pos + 1) idx[k] = idx[k - 1]
                 idx[pos] = i
             }
         }
-        val hits = idx.filter { it >= 0 }.map { i ->
+        val all = idx.filter { it >= 0 }.map { i ->
             SpeciesHit(species[i], (exp((logits[i] - best).toDouble()) / sum).toFloat(), sims[i])
         }
         // Gattung: Wahrscheinlichkeiten aller Arten zusammenzählen (vernachlässigbare auslassen)
@@ -185,7 +212,9 @@ class SpeciesTable private constructor(
             genera.merge(species[i].scientific.substringBefore(' '), exp((logits[i] - best).toDouble()) / sum, Double::plus)
         }
         val g = genera.maxByOrNull { it.value }
-        return Ranking(hits, bestSim, genus = g?.key.orEmpty(), genusProbability = g?.value?.toFloat() ?: 0f)
+        val hits = all.take(topK)
+        val risks = all.filterIndexed { i, h -> isRisk(i, h) }
+        return Ranking(hits, bestSim, risks = risks, genus = g?.key.orEmpty(), genusProbability = g?.value?.toFloat() ?: 0f)
     }
 
     fun byName(scientific: String): Species? = species.firstOrNull { it.scientific == scientific }
@@ -193,6 +222,19 @@ class SpeciesTable private constructor(
     companion object {
         const val LOGIT_SCALE = 100f
         const val PRIOR_WEIGHT = 0.5f
+
+        /** So viele Kandidaten werden auf Gefahren geprüft */
+        const val RISK_DEPTH = 20
+
+        /** Ab dieser Wahrscheinlichkeit wird gewarnt. Gewählt und geprüft in benchmark/8_warning_levels.py. */
+        const val RISK_DEADLY = 0.002f
+        const val RISK_HARMFUL = 0.01f
+
+        fun isRisk(rank: Int, h: SpeciesHit): Boolean = when (h.species.severity) {
+            Species.Severity.NONE -> false
+            Species.Severity.DEADLY -> rank == 0 || h.probability >= RISK_DEADLY
+            Species.Severity.HARMFUL -> rank == 0 || h.probability >= RISK_HARMFUL
+        }
 
         fun read(emb: InputStream, tsv: BufferedReader): SpeciesTable =
             read(ByteBuffer.wrap(emb.readBytes()), tsv)

@@ -15,8 +15,8 @@ is useful without them.
 - **It stays on your phone.** No account, no tracking. The internet is only used for downloads you start yourself, and
   downloads wait for Wi-Fi unless you allow mobile data. Online AI (Gemini, with your own key) and an online map exist as
   options. Both are off until you turn them on, and the app first says what leaves the phone.
-- **It is measured in the open.** On photos of poisonous mushrooms the first guess is right 60% of the time, and the danger
-  card is missing in 3.2%. [All numbers and scripts](benchmark/README.md)
+- **It is measured in the open.** On photos of poisonous mushrooms the first guess is right about 65% of the time, and the
+  warning is missing in 0.9% (343 photos of species that were not used to set the rules). [All numbers and scripts](benchmark/README.md)
 
 **Status:** early development, no release yet. You can build it yourself, see [Building](#building).
 

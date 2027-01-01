@@ -690,3 +690,47 @@
 689|Yenip yenmediğine dair bilgi yok. Bu, güvenli olduğu anlamına gelmez.
 690|Zehirli veya tehlikeli benzerleri
 691|Bu türler sık karıştırılır. Liste eksiksiz değildir.
+692|Ne buldun?
+693|Bitki, mantar veya hayvan. İnternetsiz çalışır.
+694|{0} harita yüklü
+695|Henüz boş
+696|Türler
+697|El kitabı
+698|Acil durumlar
+699|Son bulduğun
+700|Çevrimiçi: Gemini
+701|Hazır, telefonda çalışıyor
+702|İsteğe bağlı, 0,5 GB'tan başlar
+703|Tanınamadı
+704|Yalnızca olasılıklar, sonuç değil
+705|Kendin karşılaştır
+706|Fotoğraf bulanık
+707|Fotoğraf çok karanlık
+708|Sonuç bu yüzden daha az güvenilir. Gün ışığında net bir fotoğraf yardımcı olur.
+709|1 fotoğraf
+710|{0} fotoğraf
+711|Fotoğraf birden fazla türe uyuyor. {0} cinsine benziyor, daha ötesini söyleyemem.
+712|Fotoğraf birden fazla türe uyuyor veya net görünen bir canlı yok.
+713|Uyarı
+714|Hayati tehlike
+715|Zehirli veya zararlı
+716|Ölümcülmüş gibi davran
+717|Tehlikeli bir tür olabilir
+718|Hiçbir yerini yeme. Yiyen biri varsa 112'yi veya zehir danışma hattını ara.
+719|İlk fotoğraf
+720|Şapkanın altı
+721|Sapın tamamı
+722|Sapın dibi
+723|Yaprak, yakından
+724|Çiçek veya meyve
+725|Bitkinin tamamı
+726|Yandan
+727|Üstten
+728|Baş, yakından
+729|Daha emin ol (isteğe bağlı)
+730|Mantarlarda en çok şapkanın altı ve sapın dibi yardımcı olur.
+731|Tek fotoğraf yeter. Ek açılar sonucu daha güvenilir yapar.
+732|Fotoğraf ekle
+733|Bazı ölümcül türler sapın dibindeki yumrudan tanınır. Dikkatle kaz, sonra ellerini yıka.
+734|Net görünen bir canlı göremiyorum. Yaklaş; bitki, mantar veya hayvan fotoğrafı doldursun.
+735|Fotoğraf birden fazla türe uyuyor.

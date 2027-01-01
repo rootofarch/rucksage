@@ -35,6 +35,31 @@ guess was one of these species.
 **Saying "I do not know".** Below 50% probability the species was right for 27% of the photos, the genus for 54%. So the app
 then names the genus at most, not a species. From 85% on, the species was right for 95%.
 
+## Second set (v2): 2,301 finds, 4,595 photos
+
+Collected on 1 January 2027 from photos posted in 2026, without overlap with the first set. Every species belongs to one half:
+rules were chosen on "tune" and are reported on "test", so the app never saw the test species while its rules were set.
+
+**Warnings** (test half). The app now looks at the 20 most likely species and warns in two levels.
+
+| | Old rule | New rule |
+|---|---:|---:|
+| No warning on poisonous mushrooms (343) | 2.6% | 0.9% |
+| No warning on poisonous plants (215) | 2.3% | 1.4% |
+| Needless warning on harmless mushrooms (278) | 9.0% | 13.3% |
+| Needless warning on harmless plants (210) | 1.4% | 3.3% |
+| Deadly mushroom shown as less than deadly (58) | | 5.2% |
+
+**"Sure" starts at 95% now** (was 85%). Right when sure: 98.6% on random finds, 96.6% on poisonous ones (genus 99%). The goal
+of 97% on poisonous finds was met on the tune half (97.7%) and narrowly missed here.
+
+**Several photos** (539 finds): first guess 68.8% with one photo, 73.5% with all of them, and no poisonous find without a
+warning (281). On poisonous mushrooms the first guess stays below the goal of 70%.
+
+**Photo quality.** Blurring a photo by 1% of its width lowers the first guess from 72.5% to 43.3% (120 photos). The app points out
+blurry and very dark photos. On 300 photos of objects it was never sure. It says that it sees no living thing below a similarity
+of 0.69, which more than 99% of the real finds exceed. Animals are not in this test.
+
 ## Limits
 
 - The random sets are small. Read those rows as estimates.
@@ -54,7 +79,11 @@ python 3_report.py        # accuracy and missed warnings
 python 4_warning_rules.py # compare warning rules
 python 5_multi_photo.py   # several photos of one find
 python 6_danger_card.py   # danger card: missing or shown without need
-python 7_gate.py          # same photos as meta.json; fails if the safety numbers get worse
+python 7_gate.py          # fails if the safety numbers get worse (limits.json)
+
+python 2b_run_v2.py          # second set from meta2.json (made by 1b_fetch_v2.py)
+python 8_warning_levels.py   # choose thresholds on "tune", report on "test"
+python 9_photo_quality.py DIR # blur, darkness, objects (DIR: imagenette2-320/val)
 ```
 
 Run the scripts from this folder. They read the app's data one folder up; set `RUCKSAGE_SRC=/path` to measure another version.

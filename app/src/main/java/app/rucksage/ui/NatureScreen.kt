@@ -62,6 +62,9 @@ import app.rucksage.core.Storage
 import app.rucksage.core.formatBytes
 import app.rucksage.nature.Identification
 import app.rucksage.nature.NatureEngine
+import app.rucksage.nature.PhotoQuality
+import app.rucksage.PhotoSource
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.rucksage.nature.Ranking
 import app.rucksage.nature.SpeciesHit
 import app.rucksage.wiki.RagSource
@@ -110,6 +113,7 @@ fun NatureScreen() {
         val u = moreUri
         if (ok && u != null) app.nature.addPhoto(u)
     }
+    val morePick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) app.nature.addPhoto(uri) }
     fun takeAnother() {
         val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", ImagePrep.cameraFile(ctx))
         moreUri = u
@@ -119,9 +123,13 @@ fun NatureScreen() {
     // Auslöser auf der Startseite
     val wantPhoto by app.takePhoto.collectAsState()
     LaunchedEffect(wantPhoto) {
-        if (wantPhoto) {
-            app.takePhoto.value = false
-            if (installed) takePhoto()
+        val w = wantPhoto
+        if (w != null) {
+            app.takePhoto.value = null
+            if (installed) {
+                if (w == PhotoSource.CAMERA) takePhoto()
+                else pickLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
         }
     }
 
@@ -222,7 +230,9 @@ fun NatureScreen() {
                     }
                 }
             } else {
-                resultItems(id, onAnother = { takeAnother() })
+                resultItems(id, onAnother = { takeAnother() }, onAnotherFromGallery = {
+                    morePick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                })
             }
         }
 
@@ -263,25 +273,16 @@ fun NatureScreen() {
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Identification, onAnother: () -> Unit) {
+private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Identification, onAnother: () -> Unit, onAnotherFromGallery: () -> Unit) {
     item {
         val thumb = remember(id.photo) { ImagePrep.thumbnail(id.photo.absolutePath, 900)?.asImageBitmap() }
         if (thumb != null) {
-            // Genau der Ausschnitt, den die Erkennung auswertet
             Image(
                 thumb,
                 contentDescription = tr("Foto", "Photo"),
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)),
+                modifier = Modifier.fillMaxWidth().aspectRatio(1.25f).clip(RoundedCornerShape(20.dp)),
                 contentScale = ContentScale.Crop,
             )
-        }
-    }
-    if (id.more.isNotEmpty()) item {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            id.more.forEach { f ->
-                val t = remember(f) { ImagePrep.thumbnail(f.absolutePath, 300)?.asImageBitmap() }
-                if (t != null) Image(t, contentDescription = tr("Foto", "Photo"), contentScale = ContentScale.Crop, modifier = Modifier.size(84.dp).clip(RoundedCornerShape(10.dp)))
-            }
         }
     }
     if (id.busy) {
@@ -298,21 +299,24 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     }
     val r = id.ranking ?: return
     val shown = r.hits.filterIndexed { i, h -> i == 0 || h.probability >= 0.01f }
+    val name = { h: SpeciesHit -> nameOf(h, id.articles[h.species.scientific]) }
 
+    item { ResultHeader(r, id.more.size + 1, name) }
+    id.quality?.let { q -> item { QualityHint(q) } }
+    item { DangerBanner(r, name) }
+    if (!id.busy) item {
+        var open by rememberSaveable(id.photo.name) { mutableStateOf(false) }
+        val files = listOf(id.photo) + id.more
+        val thumbs = remember(files) { files.map { ImagePrep.thumbnail(it.absolutePath, 300)?.asImageBitmap() } }
+        MorePhotos(r.top?.species, thumbs, open, onToggle = { open = !open }, onCamera = onAnother, onGallery = onAnotherFromGallery)
+    }
     item {
         Column {
-            Text(r.verdict, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            if (r.level == Ranking.Level.UNKNOWN) {
-                if (r.genusProbability >= Ranking.GENUS_FROM) Text(
-                    tr("Gattung: ${r.genus} (${(r.genusProbability * 100).toInt()} %)", "Genus: ${r.genus} (${(r.genusProbability * 100).toInt()} %)"),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontStyle = FontStyle.Italic,
-                )
-                Text(
-                    tr("Die Fotos reichen nicht für eine Art. Das sind nur Möglichkeiten:", "The photos are not enough for a species. These are only possibilities:"),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+            Text(
+                if (r.level == Ranking.Level.UNKNOWN) tr("Nur Möglichkeiten, kein Ergebnis", "Only possibilities, not a result") else tr("Vergleiche selbst", "Compare for yourself"),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
             r.region?.let { reg ->
                 Text(
                     tr("Arten aus $reg werden bevorzugt (Ort des Fotos oder Standort).", "Species from $reg are preferred (photo location or your location)."),
@@ -320,61 +324,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (r.unclear) {
-                Text(
-                    tr(
-                        "Vielleicht ist kein Tier, keine Pflanze und kein Pilz zu sehen, das Foto ist unscharf, " +
-                            "oder die Art ist nicht in der Liste. Versuche ein näheres, scharfes Foto.",
-                        "Maybe there is no animal, plant or fungus in the photo, it is blurry, " +
-                            "or the species is not in the list. Try a closer, sharper photo.",
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
         }
     }
 
-    // Bei Pilzen immer nach Lamellen, Stiel und Stielgrund fragen, sonst nur wenn das Ergebnis nicht sicher ist
-    val askMore = r.level != Ranking.Level.SURE || r.top?.species?.group == "Pilz"
-    if (!id.busy && askMore && id.more.size + 1 < NatureEngine.MAX_PHOTOS) item {
-        InfoCard {
-            Text(nextPhotoHint(r.top?.species, id.more.size), fontWeight = FontWeight.SemiBold)
-            Text(
-                tr("Mehrere Ansichten desselben Exemplars machen das Ergebnis zuverlässiger.", "Several views of the same specimen make the result more reliable."),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            FilledTonalButton(onClick = onAnother) {
-                Text(tr("Weiteres Foto (${id.more.size + 2} von ${NatureEngine.MAX_PHOTOS})", "Add another photo (${id.more.size + 2} of ${NatureEngine.MAX_PHOTOS})"))
-            }
-        }
-    }
-
-    val dangerous = shown.filter { it.species.danger.isNotBlank() }
-    if (dangerous.isNotEmpty()) {
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(tr("⚠ Achtung", "⚠ Warning"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onErrorContainer)
-                    if (r.unclear) {
-                        Text(
-                            tr("Das Ergebnis ist unklar, aber unter den Vorschlägen sind gefährliche Arten:",
-                                "The result is unclear, but there are dangerous species among the suggestions:"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                        )
-                    }
-                    Text(
-                        dangerous.joinToString("\n") { "${nameOf(it, id.articles[it.species.scientific])}: ${it.species.dangerText}" },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                    )
-                }
-            }
-        }
-    }
-
-    val sure = r.level == Ranking.Level.SURE && dangerous.isEmpty()
+    val sure = r.level == Ranking.Level.SURE && r.risks.isEmpty()
     itemsIndexed(shown, key = { _, h -> h.species.scientific }) { i, h -> HitCard(h, id.articles[h.species.scientific], showEdibility = sure && i == 0) }
     if (!r.unclear) r.top?.species?.takeIf { it.edibleRisk }?.let { s -> item { Lookalikes(s) } }
 
@@ -396,15 +349,22 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item { AskAiButton(id) }
 }
 
-/** Was als nächstes am meisten hilft */
-private fun nextPhotoHint(s: app.rucksage.nature.Species?, taken: Int): String = when {
-    s?.group == "Pilz" -> when (taken) {
-        0 -> tr("Als nächstes: die Unterseite des Huts", "Next: the underside of the cap")
-        1 -> tr("Als nächstes: den ganzen Stiel von der Seite", "Next: the whole stem, seen from the side")
-        else -> tr("Als nächstes: den Stielgrund, ausgegraben", "Next: the base of the stem, dug out")
+/** Hinweis bei schlechtem Foto – das Ergebnis wird trotzdem gezeigt */
+@Composable
+private fun QualityHint(q: PhotoQuality) {
+    InfoCard {
+        Text(
+            when (q) {
+                PhotoQuality.BLURRY -> tr("Das Foto ist unscharf", "The photo is blurry")
+                PhotoQuality.DARK -> tr("Das Foto ist sehr dunkel", "The photo is very dark")
+            },
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            tr("Das Ergebnis ist deshalb unsicherer. Ein scharfes Foto bei Tageslicht hilft.", "The result is less certain because of this. A sharp photo in daylight helps."),
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
-    s == null || s.group == "Pflanze" -> tr("Als nächstes: Blatt, Blüte oder Frucht von nahem", "Next: a leaf, flower or fruit from close up")
-    else -> tr("Als nächstes: dasselbe Tier von einer anderen Seite", "Next: the same animal from another side")
 }
 
 private fun nameOf(h: SpeciesHit, article: RagSource?): String {
@@ -414,11 +374,14 @@ private fun nameOf(h: SpeciesHit, article: RagSource?): String {
     return s.scientific
 }
 
-private fun percent(p: Float): String = if (p < 0.01f) "< 1 %" else "${(p * 100).toInt()} %"
+/** «91 %», auf Türkisch «%91» */
+internal fun percent(p: Float): String {
+    val n = if (p < 0.01f) "< 1" else "${(p * 100).toInt()}"
+    return if (app.rucksage.core.Lang.current == app.rucksage.core.Language.TR) "%$n".replace("%< ", "< %") else "$n %"
+}
 
 @Composable
-private fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean) {
-    val app = RucksageApp.instance
+internal fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean) {
     val s = h.species
     InfoCard {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -450,7 +413,7 @@ private fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean) 
                 Text(tr("Mehr zur Art", "More about it"))
             }
             if (article != null && article.url.isNotBlank()) {
-                TextButton(onClick = { app.pendingArticle.value = article.url }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                TextButton(onClick = { RucksageApp.instance.pendingArticle.value = article.url }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                     Text(tr("Nachlesen", "Read more"))
                 }
             }

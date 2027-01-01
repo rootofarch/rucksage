@@ -4906,5 +4906,313 @@
   "files": [
    "v0.1"
   ]
+ },
+ {
+  "en": "What did you find?",
+  "de": "Was hast du gefunden?",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Plant, mushroom or animal. Works without internet.",
+  "de": "Pflanze, Pilz oder Tier. Funktioniert ohne Internet.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "{0} loaded",
+  "de": "{0} geladen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Still empty",
+  "de": "Noch leer",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Species",
+  "de": "Arten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Handbook",
+  "de": "Handbuch",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Emergencies",
+  "de": "Notfälle",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Last find",
+  "de": "Letzter Fund",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Online: Gemini",
+  "de": "Online: Gemini",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Ready, runs on the phone",
+  "de": "Bereit, läuft auf dem Handy",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Optional, from 0.5 GB",
+  "de": "Freiwillig, ab 0,5 GB",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Not identified",
+  "de": "Nicht bestimmt",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Only possibilities, not a result",
+  "de": "Nur Möglichkeiten, kein Ergebnis",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Compare for yourself",
+  "de": "Vergleiche selbst",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photo is blurry",
+  "de": "Das Foto ist unscharf",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photo is very dark",
+  "de": "Das Foto ist sehr dunkel",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The result is less certain because of this. A sharp photo in daylight helps.",
+  "de": "Das Ergebnis ist deshalb unsicherer. Ein scharfes Foto bei Tageslicht hilft.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "1 photo",
+  "de": "1 Foto",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "{0} photos",
+  "de": "{0} Fotos",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photo fits several species. It looks like the genus {0}, but that is as far as I can go.",
+  "de": "Das Foto passt zu mehreren Arten. Es sieht nach der Gattung {0} aus, genauer geht es nicht.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photo fits several species, or no living thing is clearly visible.",
+  "de": "Das Foto passt zu mehreren Arten, oder es ist kein Lebewesen gut zu sehen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Warning",
+  "de": "Warnung",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Life-threatening",
+  "de": "Lebensgefährlich",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Poisonous or harmful",
+  "de": "Giftig oder schädlich",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Treat it as deadly",
+  "de": "Wie eine tödliche Art behandeln",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "It could be a dangerous species",
+  "de": "Kann eine gefährliche Art sein",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Do not eat any part of it. If someone has, call emergency services or poison control.",
+  "de": "Nichts davon essen. Hat jemand davon gegessen: Notruf oder Giftnotruf anrufen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "First photo",
+  "de": "Erstes Foto",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Underside of the cap",
+  "de": "Hutunterseite",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Whole stem",
+  "de": "Ganzer Stiel",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Base of the stem",
+  "de": "Stielgrund",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Leaf from close up",
+  "de": "Blatt von nahem",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Flower or fruit",
+  "de": "Blüte oder Frucht",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Whole plant",
+  "de": "Ganze Pflanze",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "From the side",
+  "de": "Von der Seite",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "From above",
+  "de": "Von oben",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Head from close up",
+  "de": "Kopf von nahem",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Want to be more certain? (optional)",
+  "de": "Noch sicherer? (freiwillig)",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "For mushrooms, the underside and the base of the stem help most.",
+  "de": "Bei Pilzen helfen Unterseite und Stielgrund am meisten.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "One photo is enough. More views make the result more reliable.",
+  "de": "Ein Foto reicht. Weitere Ansichten machen das Ergebnis zuverlässiger.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Add photos",
+  "de": "Fotos hinzufügen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Some deadly species are recognised by the bulb at the base. Dig carefully and wash your hands afterwards.",
+  "de": "Manche tödlichen Arten erkennt man an der Knolle am Stielgrund. Vorsichtig ausgraben und danach die Hände waschen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "I cannot clearly see a living thing. Move closer so that the plant, mushroom or animal fills the photo.",
+  "de": "Ich sehe kein Lebewesen deutlich. Geh näher heran und fotografiere Pflanze, Pilz oder Tier bildfüllend.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "The photo fits several species.",
+  "de": "Das Foto passt zu mehreren Arten.",
+  "files": [
+   "v0.1"
+  ]
  }
 ]

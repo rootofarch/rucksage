@@ -39,6 +39,8 @@ data class Identification(
     val articles: Map<String, RagSource> = emptyMap(),
     /** Aufnahmeort des ersten Fotos */
     val latLon: DoubleArray? = null,
+    /** Mangel des zuletzt gemachten Fotos */
+    val quality: PhotoQuality? = null,
 )
 
 /**
@@ -220,10 +222,33 @@ class NatureEngine(
         }
     }
 
+    private fun qualityOf(photo: File): PhotoQuality? {
+        val b = BitmapFactory.decodeFile(photo.absolutePath) ?: return null
+        val px = IntArray(b.width * b.height)
+        b.getPixels(px, 0, b.width, 0, 0, b.width, b.height)
+        return PhotoQuality.check(px, b.width, b.height).also { b.recycle() }
+    }
+
+    /** Letzter Fund für die Startseite: Artname (leer bei «Ich weiss es nicht»), Foto liegt in «nature-images». */
+    class LastFind(val photo: File, val scientific: String)
+
+    private val _last = MutableStateFlow(
+        prefs.getString("lastPhoto", null)?.let { File(it) }?.takeIf { it.exists() }?.let { LastFind(it, prefs.getString("lastName", "").orEmpty()) },
+    )
+    val last = _last.asStateFlow()
+
+    private fun saveLastFind(photo: File, r: Ranking) {
+        val name = if (r.level == Ranking.Level.UNKNOWN) "" else r.top?.species?.scientific.orEmpty()
+        prefs.edit().putString("lastPhoto", photo.absolutePath).putString("lastName", name).apply()
+        _last.value = LastFind(photo, name)
+    }
+
     private suspend fun finish(photos: List<File>, latLon: DoubleArray?) {
         try {
             val r = identify(photos, latLon = latLon)
-            _current.update { it?.copy(ranking = r, busy = false) }
+            val q = withContext(Dispatchers.Default) { runCatching { qualityOf(photos.last()) }.getOrNull() }
+            _current.update { it?.copy(ranking = r, busy = false, quality = q) }
+            saveLastFind(photos.first(), r)
             val articles = HashMap<String, RagSource>()
             for (h in r.hits) {
                 val s = h.species

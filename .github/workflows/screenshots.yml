@@ -1,0 +1,39 @@
+# Draws the main screens (Robolectric) and keeps them as an artifact. Started by hand or when the interface changes.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "ui-*"]
+    paths:
+      - "app/src/main/java/app/rucksage/ui/**"
+      - "app/src/test/java/app/rucksage/ui/DesignShotTest.kt"
+      - ".github/workflows/screenshots.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: ./scripts/fetch-llama.sh
+      - name: NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-36" "build-tools;36.0.0"
+      - name: Draw
+        env:
+          SHOT_DIR: ${{ github.workspace }}/shots
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "app.rucksage.ui.DesignShotTest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots

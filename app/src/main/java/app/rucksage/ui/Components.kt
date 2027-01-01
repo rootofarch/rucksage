@@ -89,6 +89,7 @@ fun ProgressBar(progress: () -> Float, modifier: androidx.compose.ui.Modifier = 
     androidx.compose.material3.LinearProgressIndicator(
         progress = progress,
         modifier = modifier,
+        trackColor = MaterialTheme.colorScheme.outlineVariant,
         gapSize = 0.dp,
         drawStopIndicator = {},
     )

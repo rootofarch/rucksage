@@ -39,6 +39,11 @@ private val LightColors = lightColorScheme(
     surfaceContainerLow = Color(0xFFF1EDDE),
     surfaceContainerHigh = Color(0xFFE8E2CE),
     outline = Color(0xFF7B776C),
+    outlineVariant = Color(0xFFD5CFB9),
+    error = Color(0xFF9B2C12),
+    onError = Color.White,
+    errorContainer = Color(0xFFF8DACE),
+    onErrorContainer = Color(0xFF6A1E0C),
 )
 
 private val DarkColors = darkColorScheme(
@@ -52,7 +57,21 @@ private val DarkColors = darkColorScheme(
     onSecondaryContainer = Color(0xFFF6DCCB),
     background = Color(0xFF151513),
     surface = Color(0xFF151513),
+    surfaceContainer = Color(0xFF1F1F1B),
+    surfaceContainerHigh = Color(0xFF292923),
+    surfaceVariant = Color(0xFF34342D),
+    onSurfaceVariant = Color(0xFFC9C6B8),
+    outlineVariant = Color(0xFF45443B),
+    error = Color(0xFFFFB59D),
+    errorContainer = Color(0xFF5C1D0C),
+    onErrorContainer = Color(0xFFFFDBCF),
 )
+
+/** Grün der grossen Karte auf der Startseite und Rot für tödliche Arten: in hell und dunkel gleich */
+val HeroGreen = Forest
+val HeroButton = Color(0xFFEAE3C8)
+val HeroOnButton = Color(0xFF1F3326)
+val DeadlyRed = Color(0xFF7D1D0A)
 
 @Composable
 fun RucksageTheme(content: @Composable () -> Unit) {
@@ -60,6 +79,7 @@ fun RucksageTheme(content: @Composable () -> Unit) {
     AppDensity {
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
+            typography = RucksageTypography,
             content = content,
         )
     }

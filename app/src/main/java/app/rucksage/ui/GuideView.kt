@@ -33,6 +33,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -275,4 +277,30 @@ private fun GuideSection(s: GuideFormat.Section) {
         ) { content() }
         GuideFormat.Kind.NORMAL -> content()
     }
+}
+
+/** Alle Kapitel des Notfall-Handbuchs, direkt von der Startseite erreichbar */
+@Composable
+fun HandbookDialog(onClose: () -> Unit) {
+    val chapters = androidx.compose.runtime.remember(app.rucksage.core.Lang.current) { RucksageApp.instance.ai.guide() }
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<app.rucksage.ai.GuideEntry?>(null) }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        AppDensity { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState())) {
+                Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(tr("Notfall-Handbuch", "Emergency handbook"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                }
+                chapters.forEach { c ->
+                    Text(
+                        c.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth().clickable { open = c }.padding(horizontal = 20.dp, vertical = 16.dp),
+                    )
+                    HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                }
+            }
+        } }
+    }
+    open?.let { c -> GuideDialog(c.title, c.text, c.wikiTitles) { open = null } }
 }

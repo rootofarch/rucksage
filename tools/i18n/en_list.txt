@@ -690,3 +690,47 @@
 689|No information on whether it is edible. That does not mean it is safe.
 690|Poisonous or dangerous look-alikes
 691|These species are often confused. The list is not complete.
+692|What did you find?
+693|Plant, mushroom or animal. Works without internet.
+694|{0} loaded
+695|Still empty
+696|Species
+697|Handbook
+698|Emergencies
+699|Last find
+700|Online: Gemini
+701|Ready, runs on the phone
+702|Optional, from 0.5 GB
+703|Not identified
+704|Only possibilities, not a result
+705|Compare for yourself
+706|The photo is blurry
+707|The photo is very dark
+708|The result is less certain because of this. A sharp photo in daylight helps.
+709|1 photo
+710|{0} photos
+711|The photo fits several species. It looks like the genus {0}, but that is as far as I can go.
+712|The photo fits several species, or no living thing is clearly visible.
+713|Warning
+714|Life-threatening
+715|Poisonous or harmful
+716|Treat it as deadly
+717|It could be a dangerous species
+718|Do not eat any part of it. If someone has, call emergency services or poison control.
+719|First photo
+720|Underside of the cap
+721|Whole stem
+722|Base of the stem
+723|Leaf from close up
+724|Flower or fruit
+725|Whole plant
+726|From the side
+727|From above
+728|Head from close up
+729|Want to be more certain? (optional)
+730|For mushrooms, the underside and the base of the stem help most.
+731|One photo is enough. More views make the result more reliable.
+732|Add photos
+733|Some deadly species are recognised by the bulb at the base. Dig carefully and wash your hands afterwards.
+734|I cannot clearly see a living thing. Move closer so that the plant, mushroom or animal fills the photo.
+735|The photo fits several species.

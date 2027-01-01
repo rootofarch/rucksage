@@ -52,7 +52,7 @@ class RucksageApp : Application() {
     val mapFocus = kotlinx.coroutines.flow.MutableStateFlow<MapFocus?>(null)
 
     /** Auf der Startseite «Foto aufnehmen» getippt: der Tab «Natur» öffnet die Kamera */
-    val takePhoto = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val takePhoto = kotlinx.coroutines.flow.MutableStateFlow<PhotoSource?>(null)
 
     /** Wechsel zu einem Tab anfordern (z.B. "WIKI"). */
     val openTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
@@ -133,6 +133,8 @@ class RucksageApp : Application() {
         val instanceOrNull: RucksageApp? get() = if (::instance.isInitialized) instance else null
     }
 }
+
+enum class PhotoSource { CAMERA, GALLERY }
 
 /** Länder, die auf der Karte eingefärbt werden (Verbreitung einer Art) */
 data class MapFocus(val title: String, val subtitle: String, val regionIds: List<String>)

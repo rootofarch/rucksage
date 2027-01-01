@@ -33,11 +33,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.rucksage.PhotoSource
 import app.rucksage.RucksageApp
+import app.rucksage.ai.ImagePrep
+import app.rucksage.maps.RegionDef
+import app.rucksage.nature.Species
 import app.rucksage.core.Storage
 import app.rucksage.core.formatBytes
 
@@ -52,7 +57,6 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
     val ctx = LocalContext.current
     val books by app.wiki.books.collectAsState()
     val mapFiles by app.mapLibrary.files.collectAsState()
-    val mapJobs by app.mapLibrary.jobs.collectAsState()
     val loaded by app.ai.loadedModel.collectAsState()
     val downloads by app.downloads.active.collectAsState()
     val models = remember(downloads.size, loaded) { app.ai.localModels() }
@@ -60,101 +64,63 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
     val free = remember(downloads.size, books.size) { Storage.freeBytes(ctx) }
     val total = remember { Storage.totalBytes(ctx) }
 
+    val recognition by app.nature.installed.collectAsState()
+    val onlineAi by app.ai.online.enabled.collectAsState()
+    val last by app.nature.last.collectAsState()
+    var handbook by rememberSaveable { mutableStateOf(false) }
+    var speciesOf by remember { mutableStateOf<RegionDef?>(null) }
+    var pickCountry by remember { mutableStateOf(false) }
+    val lastSpecies by androidx.compose.runtime.produceState<Species?>(null, last) {
+        value = last?.scientific?.takeIf { it.isNotEmpty() }?.let { n ->
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { app.atlas.byScientific(n) }
+        }
+    }
+    val lastPhoto = remember(last) { last?.let { ImagePrep.thumbnail(it.photo.absolutePath, 300)?.asImageBitmap() } }
+
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
-                BrandTitle()
-                Text(
-                    tr("Wissen, Karten, Naturführer und KI – auf deinem Handy, ohne Internet.", "Knowledge, maps, nature guide and AI – on your phone, without internet."),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            IconButton(onClick = { settings = true }) {
-                Icon(Icons.Filled.Settings, contentDescription = tr("Einstellungen", "Settings"))
-            }
-        }
-
-        // Der Kern der App: fotografieren und wissen, was es ist
-        val recognition by app.nature.installed.collectAsState()
-        androidx.compose.material3.Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-        ) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(tr("Was ist das?", "What is this?"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                Text(
-                    tr("Pflanze, Pilz oder Tier fotografieren. Funktioniert ohne Internet.", "Photograph a plant, mushroom or animal. Works without internet."),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                androidx.compose.material3.Button(
-                    onClick = {
-                        app.takePhoto.value = recognition
-                        onOpen(Tab.NATURE)
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(if (recognition) tr("Foto aufnehmen", "Take photo") else tr("Arterkennung einrichten", "Set up species recognition")) }
-            }
-        }
-
-        InfoCard {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    tr("Im Notfall 112 wählen. Anleitungen ohne Internet stehen im Handbuch.", "Emergency: call 112. Instructions without internet are in the handbook."),
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = { onOpen(Tab.WIKI) }) { Text(tr("Notfall-Handbuch", "Emergency handbook")) }
-            }
-        }
-
-        val wikiDone = books.isNotEmpty()
-        val mapDone = mapFiles.isNotEmpty()
-        val aiDone = models.isNotEmpty()
-
-        StepCard(
-            done = wikiDone,
-            title = tr("Wissen", "Library"),
-            text = if (wikiDone) tr("${books.size} Bibliothek(en): ", "${books.size} book(s): ") + books.joinToString { it.title }
-            else tr("Lade Wikipedia oder andere Nachschlagewerke herunter.", "Download Wikipedia or other reference works."),
-            button = if (wikiDone) tr("Öffnen", "Open") else tr("Einrichten", "Set up"),
-            onClick = { onOpen(Tab.WIKI) },
+        HomeContent(
+            HomeState(
+                recognition = recognition,
+                maps = mapFiles.size,
+                aiReady = loaded != null || onlineAi || models.isNotEmpty(),
+                aiText = when {
+                    onlineAi -> tr("Online: Gemini", "Online: Gemini")
+                    loaded != null -> tr("Bereit, läuft auf dem Handy", "Ready, runs on the phone")
+                    models.isNotEmpty() -> tr("${models.size} Modell(e) heruntergeladen.", "${models.size} model(s) downloaded.")
+                    else -> tr("Freiwillig, ab 0,5 GB", "Optional, from 0.5 GB")
+                },
+                lastPhoto = lastPhoto,
+                lastTitle = if (last?.scientific.isNullOrEmpty()) tr("Nicht bestimmt", "Not identified") else lastSpecies?.displayName ?: last?.scientific.orEmpty(),
+                lastNote = lastSpecies?.let { if (it.danger.isNotBlank()) it.dangerText else it.groupLabel }.orEmpty(),
+                lastSeverity = lastSpecies?.severity ?: Species.Severity.NONE,
+            ),
+            HomeActions(
+                settings = { settings = true },
+                photo = {
+                    if (recognition) app.takePhoto.value = PhotoSource.CAMERA
+                    onOpen(Tab.NATURE)
+                },
+                gallery = {
+                    app.takePhoto.value = PhotoSource.GALLERY
+                    onOpen(Tab.NATURE)
+                },
+                map = { onOpen(Tab.MAP) },
+                species = {
+                    val iso = java.util.Locale.getDefault().country
+                    val home = app.mapLibrary.regions.firstOrNull { it.iso.equals(iso, ignoreCase = true) }
+                    if (home != null) speciesOf = home else pickCountry = true
+                },
+                handbook = { handbook = true },
+                ai = { onOpen(Tab.AI) },
+                last = { onOpen(Tab.NATURE) },
+            ),
         )
-        StepCard(
-            done = mapDone,
-            title = tr("Karte", "Map"),
-            text = when {
-                mapFiles.isNotEmpty() -> tr("${mapFiles.size} Karte(n): ", "${mapFiles.size} map(s): ") + mapFiles.joinToString { it.name } +
-                    if (mapJobs.isNotEmpty()) tr(" · ${mapJobs.size} im Download", " · ${mapJobs.size} downloading") else ""
-                mapJobs.isNotEmpty() -> tr("${mapJobs.size} Karte(n) im Download", "${mapJobs.size} map(s) downloading")
-                else -> tr("Lade die Weltkarte und die Länder herunter, die du brauchst.", "Download the world map and the countries you need.")
-            },
-            button = if (mapDone) tr("Öffnen", "Open") else tr("Einrichten", "Set up"),
-            onClick = { onOpen(Tab.MAP) },
-        )
-        val natureDone by app.nature.installed.collectAsState()
-        StepCard(
-            done = natureDone,
-            title = tr("Natur", "Nature"),
-            text = if (natureDone) tr("Arterkennung bereit: Pflanzen, Pilze und Tiere fotografieren und bestimmen.", "Species recognition ready: photograph and identify plants, fungi and animals.")
-            else tr("Pflanzen, Pilze und Tiere per Foto bestimmen – rund 90 000 Arten weltweit, offline.", "Identify plants, fungi and animals by photo – about 90,000 species worldwide, offline."),
-            button = if (natureDone) tr("Öffnen", "Open") else tr("Einrichten", "Set up"),
-            onClick = { onOpen(Tab.NATURE) },
-        )
-        StepCard(
-            done = aiDone,
-            title = tr("KI-Assistent", "AI assistant"),
-            text = when {
-                loaded != null -> tr("Bereit: ${loaded!!.name}", "Ready: ${loaded!!.name}")
-                aiDone -> tr("${models.size} Modell(e) heruntergeladen.", "${models.size} model(s) downloaded.")
-                else -> tr("Lade ein Sprachmodell herunter, das direkt auf dem Handy läuft.", "Download a language model that runs directly on your phone.")
-            },
-            button = if (aiDone) tr("Öffnen", "Open") else tr("Einrichten", "Set up"),
-            onClick = { onOpen(Tab.AI) },
-        )
+        if (handbook) HandbookDialog { handbook = false }
+        speciesOf?.let { r -> SpeciesListDialog(r) { speciesOf = null } }
+        if (pickCountry) CountryPicker(tr("Land wählen", "Choose country"), onPick = { speciesOf = it; pickCountry = false }, onDismiss = { pickCountry = false })
 
         if (downloads.isNotEmpty()) {
             SectionTitle("Downloads")
@@ -182,25 +148,5 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
             )
         }
         TextButton(onClick = { settings = true }) { Text(tr("Einstellungen, Sprache, Hinweis und Haftung", "Settings, language, notice and liability")) }
-    }
-}
-
-@Composable
-private fun StepCard(done: Boolean, title: String, text: String, button: String, onClick: () -> Unit) {
-    InfoCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.Filled.CheckCircle,
-                contentDescription = if (done) tr("Erledigt", "Done") else null,
-                tint = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
-            )
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.SemiBold)
-                Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
-            }
-            Spacer(Modifier.width(8.dp))
-            FilledTonalButton(onClick = onClick) { Text(button) }
-        }
     }
 }

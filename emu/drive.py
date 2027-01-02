@@ -45,7 +45,6 @@ sh("emu", "geo", "fix", "29.25", "41.15")
 sh("shell", "am", "start", "-n", P + "/.MainActivity"); time.sleep(12); shot("start")
 tap("I have read this notice and agree.", 60); tap("Agree and continue"); time.sleep(3); shot("setup")
 tap("Lite*", must=False); tap("Download", 30); time.sleep(5); shot("after-setup")
-tap("Download anyway", 5, False, False)
 # photo with a known species into the gallery
 print(sh("push", "emu/fly.jpg", "/sdcard/DCIM/fly.jpg"), sh("shell", "ls", "-la", "/sdcard/DCIM"))
 for u in ("file:///storage/emulated/0/DCIM/fly.jpg", "file:///sdcard/DCIM/fly.jpg"): print(sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", u))
@@ -58,10 +57,7 @@ for i in range(40):
     time.sleep(5)
 shot("nature-ready")
 tap("From gallery"); time.sleep(5); shot("picker")
-x = dump(); print(texts(x)[:40])
-# first picture of the picker
-m = [re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', a[0]) for a in re.finditer(r"<node[^>]*>", x) if re.search(r'content-desc="(Photo taken|Photo|fly)|text="fly|icon_thumb', a[0])]
-if m: b = [int(v) for v in m[0].groups()]; sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+tap("Show roots", 10, False, False); time.sleep(2); shot("roots"); tap("Images", 10, False, False); time.sleep(2); tap("DCIM", 10, False, False); time.sleep(2); shot("album"); tap("fly*", 10, False, False) or tap("Photo*", 5, False, False)
 time.sleep(3); shot("picked")
 see("Save this find", 60) or tap("Save this find", 30)
 shot("result"); tap("Save this find", 30); time.sleep(2); shot("saved")

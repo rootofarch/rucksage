@@ -108,7 +108,7 @@ object PromptBuilder {
                 val atlas = s.url.startsWith(ATLAS_SPECIES_PREFIX) || s.url.startsWith(ATLAS_REGION_PREFIX)
                 val limit = if (guide) maxOf(chars, GUIDE_CHARS) else if (atlas) maxOf(chars, 1800) else chars
                 // In follow-up questions leave out the safety section, otherwise the model repeats it every time
-                val text = if (!guide) EatingGuard.withoutClaims(s.text) else if (!repeatSafety) withoutSafety(s.text) else s.text
+                val text = if (!guide && !atlas) EatingGuard.withoutClaims(s.text) else if (!repeatSafety) withoutSafety(s.text) else s.text
                 append('[').append(s.index).append("] ").append(s.title).append(": ")
                 append(TextTools.truncate(text, limit).replace("\n\n", "\n")).append("\n\n")
             }

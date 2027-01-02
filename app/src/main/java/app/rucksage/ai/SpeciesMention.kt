@@ -19,6 +19,7 @@ object SpeciesMention {
     fun find(question: String, species: List<Species>): Result {
         val words = fold(question).split(' ').filter { it.isNotEmpty() }
         if (words.isEmpty()) return Result(null, false)
+        val joined = words.joinToString(" ")
         val grams = HashSet<String>()
         val singles = HashSet<String>()
         for (i in words.indices) for (n in 1..5) {
@@ -38,6 +39,7 @@ object SpeciesMention {
         var parts = 0
         for (s in species) {
             var partHit = false
+            var plain = false
             for (k in 0..3) {
                 val name = when (k) { 0 -> s.scientific; 1 -> s.german; 2 -> s.english; else -> s.turkish }
                 if (name.length < 4) continue
@@ -45,23 +47,30 @@ object SpeciesMention {
                 var f = name.lowercase().replace("i\u0307", "i").replace('ı', 'i')
                 if (f.any { c -> !c.isLetterOrDigit() && c != ' ' }) f = fold(f)
                 if (name.length > bestLength && (f in grams || k == 3 && f.endsWith(" mantari") && f.removeSuffix(" mantari") in grams)) {
+                    // «istiridye mantarı» is a mushroom, not the oyster
+                    if (k == 3 && s.group != "Pilz" && "$f mantar" in joined) continue
                     best = s
                     bestLength = name.length
                 }
                 // part of a name: the last word of a German or English one («King Bolete»), the first of a Turkish one
                 if (k == 0) continue
                 val word = if (k == 3) f.substringBefore(' ') else f.substringAfterLast(' ')
-                if (word.length < f.length && word in singles) partHit = true
+                if (word.length < f.length && word in singles) {
+                    partHit = true
+                    // «Gemeiner Steinpilz» is the Steinpilz; «Ruby Porcini» is not the porcini
+                    if (k != 3 && ordinary.matches(f.substringBeforeLast(' '))) plain = true
+                }
             }
             if (partHit) {
                 parts++
-                part = s
+                if (plain && part == null) part = s
             }
         }
         best?.let { return Result(it, false) }
         // words such as «spider» end hundreds of names and say nothing about one species
-        return Result(part.takeIf { parts == 1 }, parts in 1..MANY)
+        return Result(part, parts in 1..MANY)
     }
 
     private const val MANY = 40
+    private val ordinary = Regex("gemeiner?|gemeines|gewöhnlicher?|gewöhnliches|echter?|echtes|europäischer?|european|eurasian|true")
 }

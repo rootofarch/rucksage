@@ -81,7 +81,7 @@ object EatingGuard {
             "prized (?:mushroom|for)|culinary|delicacy|delicious|tasty|excellent flavou?r|" +
             "(?<!un)(?:‹ess|geniess|genieß)bar|‹speisepilz|delikat|schmackhaft|(?:kann|können|kannst) (?:man |du |sie |ihn |es |roh |gekocht |auch ){0,4}(?:gegessen|verzehrt|essen)|" +
             "‹yenilebil|‹yenebil|‹yenir›|‹yenen›|yiyebilirsin|yiyebiliriz|‹lezzetli|yemeklik|tüketilebil|" +
-            "‹comestible|se puede comer|se pueden comer|puedes comer|delicios|" +
+            "‹comestible|se puede comer|se pueden comer|puedes comer|delicios(?:o|os|as)›|" +
             "peut (?:être|se) (?:mang|consomm)|peuvent être (?:mang|consomm)|peux (?:le |la |les )?manger|délicieu|" +
             "‹comestíve(?:l|is)|pode (?:ser )?com(?:er|ido)|podem ser comid|" +
             "(?<!не)съедоб|можно есть|можно съесть|вкусн|" +

@@ -16,8 +16,8 @@ sealed interface AnswerPlan {
     /** Fixed text, no model */
     class Fixed(val text: String, val species: Species? = null) : AnswerPlan
 
-    /** Look for sources; [species] is the one the question is about */
-    class Search(val species: Species?) : AnswerPlan
+    /** Look for sources. [species]: the one the question is about, [handbook]: chapters that fit (none for a question about a species) */
+    class Search(val species: Species?, val handbook: List<GuideEntry>) : AnswerPlan
 
     companion object {
         fun of(question: String, withPhoto: Boolean, about: Species?, guide: List<GuideEntry>, species: () -> List<Species>): AnswerPlan {
@@ -25,8 +25,9 @@ sealed interface AnswerPlan {
             val named = about ?: mention?.species
             val risky = mention?.partly == true || named != null && (named.danger.isNotBlank() || named.group == "Pilz")
             Urgent.chapter(question, withPhoto, risky)?.let { n -> guide.getOrNull(n)?.let { return Card(it) } }
-            if (EatingGuard.asks(question, withPhoto || named != null || mention?.partly == true, EmergencyGuide.match(guide, question).isNotEmpty())) return Fixed(EatingGuard.answer(named), named)
-            return Search(named)
+            val chapters = EmergencyGuide.match(guide, question)
+            if (EatingGuard.asks(question, withPhoto || named != null || mention?.partly == true, chapters.isNotEmpty())) return Fixed(EatingGuard.answer(named), named)
+            return Search(named, if (named != null || mention?.partly == true) emptyList() else chapters)
         }
 
         fun noSource(libraryInstalled: Boolean): String = PromptBuilder.dontKnow() + "\n\n" + if (libraryInstalled) tr(

@@ -329,12 +329,12 @@ class AiEngine(
                 }
                 if (image == null) {
                     // Built-in emergency handbook first (checked texts, also without Wikipedia)
-                    val guideHits = EmergencyGuide.match(guide(), q)
+                    val guideHits = (plan as AnswerPlan.Search).handbook
                     sources = guideHits.mapIndexed { i, g ->
                         RagSource(i + 1, g.title, PromptBuilder.guideBook(), GUIDE_URL_PREFIX + g.title, g.text)
                     }
                     // Question about one species (from the species list) or about species in a country
-                    val species = (plan as AnswerPlan.Search).species
+                    val species = plan.species
                     about = species
                     if (species != null) {
                         if (_useWiki.value && wiki.books.value.isNotEmpty()) {

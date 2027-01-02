@@ -21,7 +21,10 @@ class AiBenchTest {
 
     private fun guide(l: Lang.Choice) = EmergencyGuide.parse(File("src/main/assets/notfall/" + (l.language ?: app.rucksage.core.Language.EN).guideFile).readText())
 
-    private fun lang(code: String) = Lang.Choice.entries.first { it.language?.code == code }.also { Lang.select(it) }
+    private fun lang(code: String) = Lang.Choice.entries.first { it.language?.code == code }.also {
+        if (code != "en") app.rucksage.core.I18n.load(code, File("src/main/assets/i18n/$code.json").readText())
+        Lang.select(it)
+    }
 
     @Test
     fun prepare() {
@@ -40,7 +43,7 @@ class AiBenchTest {
                     is AnswerPlan.Search -> {
                         // same order as in AiEngine: handbook, article, species data
                         val s = ArrayList<RagSource>()
-                        EmergencyGuide.match(guide, q).forEach { s += RagSource(s.size + 1, it.title, "", GUIDE_URL_PREFIX + it.title, it.text) }
+                        plan.handbook.forEach { s += RagSource(s.size + 1, it.title, "", GUIDE_URL_PREFIX + it.title, it.text) }
                         titles.split(';').filter { it.isNotBlank() }.forEach { t ->
                             articles.optString("$code:$t").takeIf { it.isNotBlank() }?.let { s += RagSource(s.size + 1, t, "Wikipedia", "x", TextTools.truncate(it, 1000)) }
                         }

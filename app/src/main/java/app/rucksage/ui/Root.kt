@@ -92,6 +92,10 @@ fun RucksageRoot() {
     LaunchedEffect(pendingArticle) {
         if (pendingArticle != null) tabIndex = Tab.WIKI.ordinal
     }
+    val showFind by app.showFind.collectAsState()
+    LaunchedEffect(showFind) {
+        if (showFind != null) tabIndex = Tab.MAP.ordinal
+    }
     LaunchedEffect(openTab) {
         openTab?.let { name ->
             Tab.entries.firstOrNull { it.name == name }?.let { tabIndex = it.ordinal }

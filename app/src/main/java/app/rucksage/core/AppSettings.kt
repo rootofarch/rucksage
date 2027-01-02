@@ -37,6 +37,10 @@ object AppSettings {
     var onlineMap by mutableStateOf(false)
         private set
 
+    /** Show saved finds on the map */
+    var findsOnMap by mutableStateOf(true)
+        private set
+
     val FONT_STEPS = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f)
 
     fun init(ctx: Context) {
@@ -47,6 +51,7 @@ object AppSettings {
         darkArticles = p.getBoolean("darkArticles", true)
         keepScreenOn = p.getBoolean("keepScreenOn", false)
         onlineMap = p.getBoolean("onlineMap", false)
+        findsOnMap = p.getBoolean("findsOnMap", true)
     }
 
     fun select(t: Theme) {
@@ -67,6 +72,11 @@ object AppSettings {
     fun selectKeepScreenOn(on: Boolean) {
         keepScreenOn = on
         prefs?.edit()?.putBoolean("keepScreenOn", on)?.apply()
+    }
+
+    fun selectFindsOnMap(on: Boolean) {
+        findsOnMap = on
+        prefs?.edit()?.putBoolean("findsOnMap", on)?.apply()
     }
 
     fun selectOnlineMap(on: Boolean) {

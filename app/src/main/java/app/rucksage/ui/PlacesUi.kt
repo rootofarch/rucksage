@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.rucksage.RucksageApp
 import app.rucksage.core.formatBytes
+import app.rucksage.core.AppSettings
 import app.rucksage.core.tr
 import app.rucksage.maps.RegionDef
 import app.rucksage.maps.continentLabel
@@ -107,6 +108,18 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).width(260.dp),
             )
+        }
+        val finds by app.finds.store.finds.collectAsState()
+        val onMap = finds.count { it.place != null }
+        if (onMap > 0) {
+            val on = AppSettings.findsOnMap
+            DropdownMenuItem(
+                leadingIcon = { Icon(LeafIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                text = { Text(tr("Meine Funde", "My finds") + " ($onMap)") },
+                trailingIcon = { Checkbox(checked = on, onCheckedChange = { AppSettings.selectFindsOnMap(it) }) },
+                onClick = { AppSettings.selectFindsOnMap(!on) },
+            )
+            HorizontalDivider()
         }
         for (k in PlaceKind.entries) {
             DropdownMenuItem(

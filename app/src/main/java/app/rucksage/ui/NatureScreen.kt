@@ -90,7 +90,7 @@ fun NatureScreen() {
     }
     val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val u = cameraUri
-        if (ok && u != null) app.nature.identifyPhoto(u)
+        if (ok && u != null) app.nature.identifyPhoto(u, fromCamera = true)
     }
 
     fun takePhoto() {
@@ -190,6 +190,7 @@ fun NatureScreen() {
             }
         }
 
+        item { FindsCard() }
         item { AtlasCard() }
         item { PhotosCard() }
 
@@ -260,6 +261,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item { ResultHeader(r, id.more.size + 1, name) }
     id.quality?.let { q -> item { QualityHint(q) } }
     item { DangerBanner(r, name) }
+    if (!id.busy) item { SaveFindButton(id) }
     if (!id.busy) item {
         var open by rememberSaveable(id.photo.name) { mutableStateOf(false) }
         val files = listOf(id.photo) + id.more

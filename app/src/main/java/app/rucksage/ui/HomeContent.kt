@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -51,6 +52,8 @@ class HomeState(
     val lastTitle: String = "",
     val lastNote: String = "",
     val lastSeverity: Species.Severity = Species.Severity.NONE,
+    /** Number of saved finds */
+    val finds: Int = 0,
 )
 
 class HomeActions(
@@ -62,6 +65,7 @@ class HomeActions(
     val handbook: () -> Unit = {},
     val ai: () -> Unit = {},
     val last: () -> Unit = {},
+    val finds: () -> Unit = {},
 )
 
 @Composable
@@ -127,8 +131,18 @@ fun HomeContent(s: HomeState, a: HomeActions) {
             ) { Text(if (s.aiReady) tr("Öffnen", "Open") else tr("Einrichten", "Set up")) }
         }
 
+        if (s.finds > 0) Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).clickable(onClick = a.finds).padding(horizontal = 14.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(Icons.Filled.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+            Text(tr("Meine Funde", "My finds"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text("${s.finds}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        }
+
         if (s.lastPhoto != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(tr("Letzter Fund", "Last find"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(tr("Letzte Bestimmung", "Last identification"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = a.last),
                 verticalAlignment = Alignment.CenterVertically,

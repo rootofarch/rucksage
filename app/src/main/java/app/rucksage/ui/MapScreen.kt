@@ -88,6 +88,9 @@ fun MapScreen() {
     var managerOpen by rememberSaveable { mutableStateOf(false) }
     var bounds by remember { mutableStateOf<ViewBounds?>(null) }
 
+    val showFind by RucksageApp.instance.showFind.collectAsState()
+    LaunchedEffect(showFind) { if (showFind != null) managerOpen = false }
+
     if (managerOpen) {
         BackHandler(enabled = LocalTabActive.current) { managerOpen = false }
         MapManager(currentView = bounds, onClose = { managerOpen = false })
@@ -121,6 +124,11 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     var askOnline by remember { mutableStateOf(false) }
     var searchOpen by remember { mutableStateOf(false) }
     var pin by remember { mutableStateOf<app.rucksage.search.SearchHit?>(null) }
+    val finds by app.finds.store.finds.collectAsState()
+    val findSpecies = rememberFindSpecies(finds)
+    val findsVisible = AppSettings.findsOnMap
+    val showFind by app.showFind.collectAsState()
+    var selectedFind by rememberSaveable { mutableStateOf<Long?>(null) }
     val currentSets by androidx.compose.runtime.rememberUpdatedState(placeSets)
 
     LaunchedEffect(mapView) {
@@ -136,7 +144,17 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             m.addOnMapClickListener { p ->
                 val sp = m.projection.toScreenLocation(p)
                 val r = 28f * ctx.resources.displayMetrics.density
-                val hits = m.queryRenderedFeatures(android.graphics.RectF(sp.x - r, sp.y - r, sp.x + r, sp.y + r), *MapLayers.placeLayerIds)
+                val box = android.graphics.RectF(sp.x - r, sp.y - r, sp.x + r, sp.y + r)
+                val find = m.queryRenderedFeatures(box, MapLayers.FINDS).minByOrNull { f ->
+                    val g = f.geometry() as? org.maplibre.geojson.Point
+                    if (g == null) Double.MAX_VALUE else LatLng(g.latitude(), g.longitude()).distanceTo(p)
+                }?.getStringProperty("id")?.toLongOrNull()
+                selectedFind = find
+                if (find != null) {
+                    selectedPlace = null
+                    return@addOnMapClickListener true
+                }
+                val hits = m.queryRenderedFeatures(box, *MapLayers.placeLayerIds)
                 val key = hits.firstOrNull()?.getStringProperty("id")
                 selectedPlace = key?.let { MapLayers.findPlace(currentSets, it) }
                 key != null
@@ -176,6 +194,26 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     LaunchedEffect(style, visibleKinds) {
         val s = style ?: return@LaunchedEffect
         if (s.isFullyLoaded) MapLayers.setVisible(s, visibleKinds)
+    }
+    // Saved finds, above everything else
+    LaunchedEffect(style, finds, findSpecies, findsVisible, placesVersion) {
+        val s = style ?: return@LaunchedEffect
+        if (!s.isFullyLoaded) return@LaunchedEffect
+        try {
+            MapLayers.showFinds(s, if (findsVisible) finds else emptyList()) { f -> findSpecies[f.scientific]?.danger?.isNotBlank() == true || f.risks.isNotEmpty() }
+        } catch (e: Exception) {
+            android.util.Log.w("MapScreen", "finds", e)
+        }
+    }
+    LaunchedEffect(map, showFind) {
+        val m = map ?: return@LaunchedEffect
+        val id = showFind ?: return@LaunchedEffect
+        app.showFind.value = null
+        val p = app.finds.store.get(id)?.place ?: return@LaunchedEffect
+        AppSettings.selectFindsOnMap(true)
+        selectedPlace = null
+        selectedFind = id
+        m.cameraPosition = CameraPosition.Builder().target(LatLng(p.lat, p.lon)).zoom(maxOf(m.cameraPosition.zoom, 14.0)).build()
     }
     // Stecknadel des Suchtreffers
     LaunchedEffect(style, pin) {
@@ -398,6 +436,11 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
 
         selectedPlace?.let { p ->
             PlaceCard(p, lastLoc, onClose = { selectedPlace = null }, modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 72.dp, bottom = 80.dp))
+        }
+        selectedFind?.let { id ->
+            finds.firstOrNull { it.id == id }?.let { f ->
+                FindMapCard(f, findSpecies[f.scientific], onClose = { selectedFind = null }, modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 72.dp, bottom = 80.dp))
+            }
         }
         speciesRegion?.let { r -> SpeciesListDialog(r) { speciesRegion = null } }
 

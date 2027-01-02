@@ -48,6 +48,10 @@ data class ChatMessage(
     val aboutImage: Boolean = false,  // Antwort bezieht sich auf ein Foto
     val species: List<SpeciesHit> = emptyList(), // Ergebnis der Arterkennung zum Foto
     val speciesUnclear: Boolean = false,
+    /** Title of the handbook chapter shown instead of an AI answer */
+    val card: String? = null,
+    /** Not written by a language model */
+    val fixed: Boolean = false,
 )
 
 /** Quellen aus dem Notfall-Handbuch haben diese «Adresse»; der Chat zeigt den Text dann direkt an. */
@@ -235,17 +239,17 @@ class AiEngine(
     }
 
     /** Frage an Gemini, mit denselben Anweisungen, Auszügen und Sicherheitsregeln wie beim Modell auf dem Handy. */
-    private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, english: Boolean, answerId: Long) {
+    private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, answerId: Long) {
         _status.value = tr("Fragt Gemini (online) …", "Asking Gemini (online) …")
         val window = PromptBuilder.cleanHistory(history).takeLast(ONLINE_HISTORY)
-        val msgs = PromptBuilder.build(window, userMsg, sources, SOURCE_CHARS * 2, imageInChat, true, english)
+        val msgs = PromptBuilder.build(window, userMsg, sources, SOURCE_CHARS * 2, imageInChat, true)
         val jpeg = (window + userMsg).lastOrNull { it.image != null }?.image?.let { File(it) }?.takeIf { it.exists() }?.readBytes()
         val raw = StringBuilder()
         withContext(Dispatchers.IO) {
             try {
                 online.stream(msgs, jpeg) { piece ->
                     raw.append(piece)
-                    val shown = raw.toString()
+                    val shown = EatingGuard.clean(raw.toString())
                     updateMsg(answerId) { it.copy(text = shown) }
                 }
             } catch (e: java.io.IOException) {
@@ -253,7 +257,7 @@ class AiEngine(
                 if (isActive) updateMsg(answerId) { it.copy(note = tr("Fehler: ${e.message}", "Error: ${e.message}")) }
             }
         }
-        updateMsg(answerId) { it.copy(text = raw.toString().trim()) }
+        updateMsg(answerId) { it.copy(text = EatingGuard.clean(raw.toString().trim())) }
     }
 
     private fun updateMsg(id: Long, f: (ChatMessage) -> ChatMessage) {
@@ -281,6 +285,14 @@ class AiEngine(
             _error.value = null
             try {
                 var sources = emptyList<RagSource>()
+                // Emergencies and questions about eating never reach a language model
+                val plan = withContext(Dispatchers.Default) {
+                    AnswerPlan.of(q, imageInChat, aboutSpecies, guide()) { runCatching { app.rucksage.RucksageApp.instance.atlas.species }.getOrDefault(emptyList()) }
+                }
+                if (plan is AnswerPlan.Card) {
+                    updateMsg(answer.id) { it.copy(text = plan.chapter.text, card = plan.chapter.title, fixed = true) }
+                    return@launch
+                }
                 // Arterkennung: spezialisiertes Modell, viel treffsicherer als das Sprachmodell
                 if (image != null && nature.installed.value) {
                     _status.value = tr("Bestimmt die Art …", "Identifying the species …")
@@ -307,31 +319,47 @@ class AiEngine(
                         }
                     }
                 }
+                if (plan is AnswerPlan.Fixed) {
+                    val known = plan.species ?: userMsg.species.firstOrNull()?.species?.takeIf { !userMsg.speciesUnclear }
+                    val src = known?.let { atlasSpeciesSource(it, 1) }
+                    updateMsg(answer.id) { it.copy(text = EatingGuard.answer(known), sources = listOfNotNull(src), fixed = true) }
+                    return@launch
+                }
                 if (image == null) {
                     // Eingebautes Notfall-Handbuch zuerst (geprüfte Texte, auch ohne Wikipedia)
                     val guideHits = EmergencyGuide.match(guide(), q)
                     sources = guideHits.mapIndexed { i, g ->
-                        RagSource(i + 1, g.title, PromptBuilder.guideBook(english), GUIDE_URL_PREFIX + g.title, g.text)
+                        RagSource(i + 1, g.title, PromptBuilder.guideBook(), GUIDE_URL_PREFIX + g.title, g.text)
                     }
                     // Frage zu einer bestimmten Art (aus der Artenliste) oder zu Arten in einem Land
-                    if (aboutSpecies != null) {
+                    val species = (plan as AnswerPlan.Search).species
+                    if (species != null) {
                         if (_useWiki.value && wiki.books.value.isNotEmpty()) {
-                            wiki.findArticle(speciesNames(aboutSpecies, english), SOURCE_CHARS)?.let { sources = sources + it.copy(index = sources.size + 1) }
+                            wiki.findArticle(speciesNames(species, english), SOURCE_CHARS)?.let { sources = sources + it.copy(index = sources.size + 1) }
                         }
-                        atlasSpeciesSource(aboutSpecies, sources.size + 1)?.let { sources = sources + it }
+                        atlasSpeciesSource(species, sources.size + 1)?.let { sources = sources + it }
                     } else {
                         atlasRegionSource(q, sources.size + 1)?.let { sources = sources + it }
                     }
-                    if (aboutSpecies == null && _useWiki.value && wiki.books.value.isNotEmpty() && sources.size < MAX_SOURCES) {
+                    if (species == null && _useWiki.value && wiki.books.value.isNotEmpty() && sources.size < MAX_SOURCES) {
                         _status.value = tr("Sucht in der Offline-Bibliothek …", "Searching the offline library …")
                         val wikiSources = wiki.searchForRag(q, MAX_SOURCES - sources.size, SOURCE_CHARS, guideHits.flatMap { it.wikiTitles })
                         sources = sources + wikiSources.mapIndexed { i, s -> s.copy(index = sources.size + i + 1) }
                     }
+                    // Follow-up question («and how long?»): keep the sources of the last answer
+                    if (sources.isEmpty()) sources = history.lastOrNull { it.role == Role.ASSISTANT }?.sources.orEmpty()
                     if (sources.isNotEmpty()) updateMsg(answer.id) { it.copy(sources = sources) }
+                }
+                val canSee = useOnline || _vision.value
+                if (sources.isEmpty() && !(imageInChat && canSee)) {
+                    updateMsg(answer.id) {
+                        it.copy(text = if (image != null) AnswerPlan.noPhotoResult() else AnswerPlan.noSource(_useWiki.value && wiki.books.value.isNotEmpty()), fixed = true)
+                    }
+                    return@launch
                 }
 
                 if (useOnline) {
-                    answerOnline(history, userMsg, sources, imageInChat, english, answer.id)
+                    answerOnline(history, userMsg, sources, imageInChat, answer.id)
                     return@launch
                 }
                 if (_loadedModel.value == null) {
@@ -344,7 +372,7 @@ class AiEngine(
                 var rc: Int
                 while (true) {
                     val window = PromptBuilder.cleanHistory(history).takeLast(keepHistory)
-                    val msgs = PromptBuilder.build(window, userMsg, sources, chars, imageInChat, _vision.value, english)
+                    val msgs = PromptBuilder.build(window, userMsg, sources, chars, imageInChat, _vision.value)
                     val roles = msgs.map { it.first.toByteArray(Charsets.UTF_8) }.toTypedArray()
                     val contents = msgs.map { it.second.toByteArray(Charsets.UTF_8) }.toTypedArray()
                     // Das neueste Foto im Gespräch mitschicken (für Rückfragen dazu)
@@ -395,12 +423,12 @@ class AiEngine(
                         val now = System.currentTimeMillis()
                         if (now - lastUi > 60) {
                             lastUi = now
-                            val shown = TextTools.stripThinking(raw.toString())
+                            val shown = EatingGuard.clean(TextTools.stripThinking(raw.toString()))
                             updateMsg(answer.id) { it.copy(text = shown) }
                         }
                     }
                 }
-                updateMsg(answer.id) { it.copy(text = TextTools.stripThinking(raw.toString()).trim()) }
+                updateMsg(answer.id) { it.copy(text = EatingGuard.clean(TextTools.stripThinking(raw.toString()).trim())) }
             } catch (e: CancellationException) {
                 // vom Benutzer gestoppt
             } catch (e: Throwable) {

@@ -70,6 +70,8 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
     val recognition by app.nature.installed.collectAsState()
     val onlineAi by app.ai.online.enabled.collectAsState()
     val last by app.nature.last.collectAsState()
+    val finds by app.finds.store.finds.collectAsState()
+    var findsOpen by rememberSaveable { mutableStateOf(false) }
     var handbook by rememberSaveable { mutableStateOf(false) }
     var speciesOf by remember { mutableStateOf<RegionDef?>(null) }
     var pickCountry by remember { mutableStateOf(false) }
@@ -99,6 +101,7 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
                 lastTitle = if (last?.scientific.isNullOrEmpty()) tr("Nicht bestimmt", "Not identified") else lastSpecies?.displayName ?: last?.scientific.orEmpty(),
                 lastNote = lastSpecies?.let { if (it.danger.isNotBlank()) it.dangerText else it.groupLabel }.orEmpty(),
                 lastSeverity = lastSpecies?.severity ?: Species.Severity.NONE,
+                finds = finds.size,
             ),
             HomeActions(
                 settings = { settings = true },
@@ -119,8 +122,10 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
                 handbook = { handbook = true },
                 ai = { onOpen(Tab.AI) },
                 last = { onOpen(Tab.NATURE) },
+                finds = { findsOpen = true },
             ),
         )
+        if (findsOpen) FindsDialog { findsOpen = false }
         if (handbook) HandbookDialog { handbook = false }
         speciesOf?.let { r -> SpeciesListDialog(r) { speciesOf = null } }
         if (pickCountry) CountryPicker(tr("Land wählen", "Choose country"), onPick = { speciesOf = it; pickCountry = false }, onDismiss = { pickCountry = false })

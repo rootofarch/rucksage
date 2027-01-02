@@ -41,6 +41,10 @@ data class Identification(
     val latLon: DoubleArray? = null,
     /** Mangel des zuletzt gemachten Fotos */
     val quality: PhotoQuality? = null,
+    /** Just taken with the camera (not picked from the gallery) */
+    val fromCamera: Boolean = false,
+    /** Saved find this result belongs to */
+    val savedAs: Long? = null,
 )
 
 /**
@@ -314,7 +318,7 @@ class NatureEngine(
                 return@launch
             }
             val more = before.more + photo
-            _current.value = before.copy(more = more, busy = true, error = null)
+            _current.value = before.copy(more = more, busy = true, error = null, savedAs = null)
             finish(listOf(before.photo) + more, before.latLon)
         }
     }
@@ -390,7 +394,7 @@ class NatureEngine(
     }
 
     /** Foto aus Kamera oder Galerie bestimmen und Artikel dazu suchen (für den Tab «Natur»). */
-    fun identifyPhoto(uri: Uri) {
+    fun identifyPhoto(uri: Uri, fromCamera: Boolean = false) {
         identifyJob?.cancel()
         identifyJob = scope.launch {
             val dir = File(ctx.filesDir, "nature-images").apply { mkdirs() }
@@ -412,7 +416,7 @@ class NatureEngine(
                 _error.value = tr("Das Foto konnte nicht geöffnet werden.", "The photo could not be opened.")
                 return@launch
             }
-            _current.value = Identification(photo, latLon = latLon)
+            _current.value = Identification(photo, latLon = latLon, fromCamera = fromCamera)
             finish(listOf(photo), latLon)
         }
     }
@@ -420,6 +424,10 @@ class NatureEngine(
     fun clear() {
         identifyJob?.cancel()
         _current.value = null
+    }
+
+    fun markSaved(photo: File, findId: Long?) {
+        _current.update { if (it?.photo == photo) it.copy(savedAs = findId) else it }
     }
 
     fun clearError() {

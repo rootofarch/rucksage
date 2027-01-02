@@ -60,6 +60,12 @@ class RucksageApp : Application() {
     /** Wird gesetzt, wenn ein Artikel aus dem KI-Chat geöffnet werden soll. */
     val pendingArticle = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
+    lateinit var finds: app.rucksage.finds.FindRecorder
+        private set
+
+    /** Saved find to show on the map */
+    val showFind = kotlinx.coroutines.flow.MutableStateFlow<Long?>(null)
+
     override fun onCreate() {
         super.onCreate()
         instance = this
@@ -74,6 +80,7 @@ class RucksageApp : Application() {
         nature = NatureEngine(this, scope, downloads, wiki)
         ai = AiEngine(this, scope, wiki, nature)
         mapLibrary = MapLibrary(this)
+        finds = app.rucksage.finds.FindRecorder(this, scope, app.rucksage.finds.FindStore(java.io.File(filesDir, "finds")))
         places = app.rucksage.places.PlacesLibrary(this, scope)
         places.init()
         // Wechsel von WLAN auf mobile Daten: laufende Downloads anhalten, nicht ungefragt weiterladen

@@ -40,6 +40,70 @@ object MapLayers {
     private const val RANGE_FILL = "rk-range-fill"
     private const val RANGE_LINE = "rk-range-line"
 
+    /** Layer and source of the saved finds */
+    const val FINDS = "rk-finds"
+    private const val FIND_SAFE = "rk-find"
+    private const val FIND_DANGER = "rk-find-danger"
+
+    /** Saved finds as leaf badges; red if the species or a look-alike is dangerous. */
+    fun showFinds(style: Style, finds: List<app.rucksage.finds.Find>, dangerous: (app.rucksage.finds.Find) -> Boolean) {
+        val features = finds.mapNotNull { f ->
+            val p = f.place ?: return@mapNotNull null
+            Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).apply {
+                addStringProperty("id", f.id.toString())
+                addStringProperty("icon", if (dangerous(f)) FIND_DANGER else FIND_SAFE)
+            }
+        }
+        val fc = FeatureCollection.fromFeatures(features)
+        style.getSourceAs<GeoJsonSource>(FINDS)?.let {
+            it.setGeoJson(fc)
+            return
+        }
+        style.addImage(FIND_SAFE, findIcon(0xFF2F6B3A.toInt()))
+        style.addImage(FIND_DANGER, findIcon(0xFFB3261E.toInt()))
+        style.addSource(GeoJsonSource(FINDS, fc))
+        style.addLayer(
+            SymbolLayer(FINDS, FINDS).withProperties(
+                PropertyFactory.iconImage(get("icon")),
+                PropertyFactory.iconAllowOverlap(true),
+                PropertyFactory.iconIgnorePlacement(true),
+                PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(4, 0.6f), stop(12, 0.9f))),
+            ),
+        )
+    }
+
+    /** White badge with a leaf, 40 dp */
+    fun findIcon(color: Int): Bitmap {
+        val size = 120
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        bmp.density = DisplayMetrics.DENSITY_DEFAULT * 3
+        val c = Canvas(bmp)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val r = size / 2f
+        p.color = 0x66000000
+        c.drawCircle(r, r, r, p)
+        p.color = color
+        c.drawCircle(r, r, r * 0.93f, p)
+        p.color = Color.WHITE
+        c.drawCircle(r, r, r * 0.76f, p)
+        p.color = color
+        c.save()
+        c.rotate(45f, r, r)
+        val h = size * 0.27f
+        val leaf = Path().apply {
+            moveTo(r, r - h)
+            cubicTo(r + h * 1.05f, r - h * 0.35f, r + h * 0.75f, r + h * 0.55f, r, r + h * 0.7f)
+            cubicTo(r - h * 0.75f, r + h * 0.55f, r - h * 1.05f, r - h * 0.35f, r, r - h)
+            close()
+        }
+        c.drawPath(leaf, p)
+        c.drawRect(r - size * 0.022f, r + h * 0.6f, r + size * 0.022f, r + h * 1.15f, p)
+        p.color = Color.WHITE
+        c.drawRect(r - size * 0.014f, r - h * 0.45f, r + size * 0.014f, r + h * 0.55f, p)
+        c.restore()
+        return bmp
+    }
+
     fun layerId(k: PlaceKind) = "rk-place-${k.code}"
     private fun iconId(k: PlaceKind) = "rk-icon-${k.code}"
     val placeLayerIds: Array<String> get() = PlaceKind.entries.map { layerId(it) }.toTypedArray()

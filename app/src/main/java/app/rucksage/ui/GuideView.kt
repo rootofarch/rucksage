@@ -210,7 +210,7 @@ fun GuideBody(sections: List<GuideFormat.Section>, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun GuideSection(s: GuideFormat.Section) {
+internal fun GuideSection(s: GuideFormat.Section) {
     val highlight = MaterialTheme.colorScheme.primary
     val body = MaterialTheme.typography.bodyLarge
     val content: @Composable () -> Unit = {

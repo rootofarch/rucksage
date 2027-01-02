@@ -409,32 +409,20 @@ private fun ChatView(onManageModels: () -> Unit) {
                         Text(tr("Frag mich etwas", "Ask me something"), fontWeight = FontWeight.SemiBold)
                         Text(
                             tr(
-                                "Zum Beispiel: «Wie reinige ich Wasser zum Trinken?», «Was hilft bei einem Bienenstich?» " +
-                                    "oder «Erkläre mir, wie eine Solarzelle funktioniert.»",
-                                "For example: “How do I make water safe to drink?”, “What helps with a bee sting?” " +
-                                    "or “Explain how a solar cell works.”",
+                                "Zum Beispiel: «Wie mache ich Wasser trinkbar?», «Ist der Fliegenpilz giftig?» oder «Welche Schlangen gibt es in der Türkei?»",
+                                "For example: “How do I make water safe to drink?”, “Is the fly agaric poisonous?” or “Which snakes live in Turkey?”",
                             ),
                             style = MaterialTheme.typography.bodySmall,
                         )
-                        if (wikiAvailable && useWiki) {
-                            Text(
-                                tr("Ich suche dafür zuerst passende Artikel in deiner Offline-Bibliothek und nenne sie als Quellen.", "I first look for matching articles in your offline library and cite them as sources."),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else if (!wikiAvailable) {
-                            Text(
-                                tr(
-                                    "Ohne Wikipedia antwortet die KI nur aus dem Gedächtnis. Kleine Modelle liegen dabei oft daneben. " +
-                                        "Mit der Wikipedia-Kurzfassung (4,7 GB) werden die Antworten deutlich zuverlässiger.",
-                                    "Without Wikipedia the AI answers from memory only, and small models are often wrong. " +
-                                        "With the short Wikipedia edition the answers become much more reliable.",
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            TextButton(onClick = { app.openTab.value = "WIKI" }) { Text(tr("Wikipedia herunterladen", "Download Wikipedia")) }
-                        }
+                        Text(
+                            tr(
+                                "Ich antworte nur mit Quellen: Notfall-Handbuch, Artendaten und deine Bibliothek. Steht dort nichts, sage ich das. Bei Notfällen zeige ich direkt das Handbuch.",
+                                "I only answer from sources: the emergency handbook, the species data and your library. If they say nothing, I tell you. In an emergency I show the handbook directly.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        if (!wikiAvailable) TextButton(onClick = { app.openTab.value = "WIKI" }) { Text(tr("Wikipedia herunterladen", "Download Wikipedia")) }
                         val ram = remember { app.ai.totalRamGb() }
                         val loadedId = Models.byFile(loaded?.name ?: "")?.id
                         val better = Models.recommendedId(ram)
@@ -566,6 +554,10 @@ private fun MessageBubble(m: ChatMessage) {
         }
     }
     guideOpen?.let { g -> GuideDialog(g.title, g.text, app.ai.guide().firstOrNull { it.title == g.title }?.wikiTitles.orEmpty()) { guideOpen = null } }
+    m.card?.let { title ->
+        EmergencyCard(title, m.text)
+        return
+    }
     Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
         Column(
             Modifier
@@ -599,7 +591,7 @@ private fun MessageBubble(m: ChatMessage) {
                 Text("…", style = MaterialTheme.typography.bodyMedium)
             }
             m.note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-            if (m.aboutImage && !m.pending && m.role == Role.ASSISTANT) {
+            if (m.aboutImage && !m.fixed && !m.pending && m.role == Role.ASSISTANT) {
                 Text(
                     tr("⚠ Die Bilderkennung irrt sich oft, besonders bei Pflanzen und Pilzen. Wilde Pflanzen, Pilze und Beeren nie aufgrund dieser Antwort essen.", "⚠ Image recognition is often wrong, especially with plants and fungi. Never eat wild plants, mushrooms or berries based on this answer."),
                     style = MaterialTheme.typography.labelSmall,
@@ -624,6 +616,26 @@ private fun MessageBubble(m: ChatMessage) {
                         },
                     )
                 }
+            }
+        }
+    }
+}
+
+/** Emergency: the handbook chapter as it is. No language model is involved. */
+@Composable
+fun EmergencyCard(title: String, text: String) {
+    val sections = remember(text) { GuideFormat.parse(text) }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer).padding(16.dp)) {
+            Text(tr("Aus dem Notfall-Handbuch, nicht von der KI", "From the emergency handbook, not from the AI"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onErrorContainer)
+        }
+        SelectionContainer {
+            Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                sections.forEach { GuideSection(it) }
             }
         }
     }

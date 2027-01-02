@@ -45,7 +45,7 @@ object EmergencyGuide {
     }
 
     /** Kleinschreibung; türkische i-Formen vereinheitlicht («Isırdı», «İlk»), sonst passen die Stichwörter nicht */
-    private fun fold(s: String): String = s.lowercase().replace("i\u0307", "i").replace('ı', 'i')
+    internal fun fold(s: String): String = s.lowercase().replace("i\u0307", "i").replace('ı', 'i')
 
     private fun words(text: String): List<String> =
         fold(text).split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }

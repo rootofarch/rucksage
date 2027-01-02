@@ -2,4 +2,6 @@
 <paths>
     <!-- Fotos von der Kamera-App -->
     <cache-path name="camera" path="camera/" />
+    <!-- Exported finds, shared only when the user asks for it -->
+    <cache-path name="export" path="export/" />
 </paths>

@@ -17,8 +17,8 @@ is useful without them.
   options. Both are off until you turn them on, and the app first says what leaves the phone.
 - **It fits older phones.** Two recognition packages: Full (410 MB, about 90,000 species) and Lite (40 MB, plants and fungi only).
   The app looks at your phone and recommends one. On our test photos Full names the right species in 77%, Lite in 70%.
-- **It is measured in the open.** On photos of poisonous mushrooms the first guess is the right species 79% of the time, and no
-  warning appears in 0.9% (642 photos of species that were not used to set the rules).
+- **It is measured in the open.** On photos of poisonous mushrooms the first guess is the right species 78% of the time, and no
+  warning appears in 0.9% (648 photos of species that were not used to set the rules).
   [All results](https://rootofarch.github.io/rucksage/results/), and [how to repeat them](benchmark/v3/README.md)
 
 **[Download Rucksage 0.3.0 (APK, 167 MB)](https://github.com/rootofarch/rucksage/releases/download/v0.3.0/Rucksage-0.3.0.apk)** · [What is new](https://github.com/rootofarch/rucksage/releases/tag/v0.3.0)

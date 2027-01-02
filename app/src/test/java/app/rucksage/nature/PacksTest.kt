@@ -33,6 +33,15 @@ class PacksTest {
         }
     }
 
+    /** Häufige Giftpflanzen, bei denen bis 0.3 der Hinweis fehlte (tools/nature/world/danger_garden.py) */
+    @Test
+    fun commonPoisonousPlantsCarryAWarning() {
+        val danger = File("src/main/assets/nature/species.tsv").readLines().map { it.split('\t') }.associate { it[0] to it.getOrElse(6) { "" } }
+        for (n in listOf("Ornithogalum umbellatum", "Narcissus tazetta", "Galanthus nivalis", "Hyacinthoides non-scripta", "Ranunculus acris",
+            "Lupinus polyphyllus", "Hedera helix", "Drimia maritima", "Chelidonium majus", "Convallaria majalis", "Colchicum autumnale", "Xanthium strumarium"))
+            assertTrue(n, danger.getValue(n).isNotBlank())
+    }
+
     @Test
     fun recommendsTheSmallOneForOldPhones() {
         assertEquals(Pack.LITE, PackList.recommend(2_900_000_000, 20_000_000_000)) // Xperia Z5, 3 GB

@@ -40,5 +40,5 @@ another version, `RUCKSAGE_VERSION=0.2` uses the weights of 0.2.
   that were used to choose rules before are in `tune` here too.
 - No find, and no observer-species pair, from the earlier sets.
 - `poisonous` follows the app's species list. We corrected the list after this measurement showed gaps (208 species, see
-  `tools/nature/world/danger_more.py`); both versions are scored with the corrected labels.
+  `tools/nature/world/danger_more.py`); all versions are scored with the corrected labels. In 0.4 another 1,582 species got a warning (`danger_garden.py`), and 117 photos changed sides.
 - The photos are not in this repository. They belong to their authors, and most are CC BY-NC.

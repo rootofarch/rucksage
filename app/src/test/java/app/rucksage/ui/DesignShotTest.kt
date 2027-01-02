@@ -86,7 +86,7 @@ class DesignShotTest {
     }
 
     private val home
-        get() = HomeState(true, 2, false, "İsteğe bağlı, 0,5 GB'tan başlar", photo("Amanita muscaria"), sp("Amanita muscaria").displayName, sp("Amanita muscaria").dangerText, sp("Amanita muscaria").severity)
+        get() = HomeState(true, 2, false, "İsteğe bağlı, 0,5 GB'tan başlar", photo("Amanita muscaria"), sp("Amanita muscaria").displayName, sp("Amanita muscaria").dangerText, sp("Amanita muscaria").severity, finds = 7)
 
     @Test fun home() = shot("1_home_tr") { HomeContent(home, HomeActions()) }
 
@@ -120,4 +120,24 @@ class DesignShotTest {
     @Test fun setupOldPhone() = shot("8_setup_tr") { SetupContent(DeviceFacts(2_900_000_000, 17_000_000_000), sizes, 48_000_000, {}, { _, _ -> }) }
 
     @Test fun setupNewPhone() = shot("9_setup_dark_en", Lang.Choice.EN, dark = true) { SetupContent(DeviceFacts(7_600_000_000, 64_000_000_000), sizes, 48_000_000, {}, { _, _ -> }) }
+
+    @Composable
+    private fun Saving() {
+        SaveFindContent(false, false, false, PlaceState.NONE, {}, {}, {})
+        SaveFindContent(true, false, false, PlaceState.SEARCHING, {}, {}, {})
+        SaveFindContent(true, false, false, PlaceState.KNOWN, {}, {}, {})
+        FindRow(sp("Lactarius deliciosus").displayName, "2 Oca 2027 14:05", "Dere kenarında, çamların altında", photo("Lactarius deliciosus"), "") {}
+        FindRow(sp("Amanita phalloides").displayName, "1 Oca 2027 11:20 · konum yok", "", photo("Amanita phalloides"), sp("Amanita phalloides").dangerText) {}
+        androidx.compose.foundation.layout.Row {
+            for (c in listOf(0xFF2F6B3A, 0xFFB3261E)) androidx.compose.foundation.Image(MapLayers.findIcon(c.toInt()).asImageBitmap(), null)
+        }
+    }
+
+    @Test fun finds() = shot("10_finds_tr") { Saving() }
+
+    @Test fun findsGerman() = shot("11_finds_de_dark", Lang.Choice.DE, dark = true) { Saving() }
+
+    private fun chapter(file: String, n: Int) = app.rucksage.ai.EmergencyGuide.parse(File("src/main/assets/notfall/$file").readText())[n]
+
+    @Test fun emergency() = shot("12_emergency_tr") { chapter("handbook_tr.txt", 11).let { EmergencyCard(it.title, it.text) } }
 }

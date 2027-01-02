@@ -402,7 +402,8 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             )
         }
 
-        if (files.isEmpty() && !searchOpen && !online) {
+        // not over a find that was just opened from the list
+        if (files.isEmpty() && !searchOpen && !online && selectedFind == null) {
             InfoCard(Modifier.align(Alignment.Center).padding(24.dp)) {
                 Text(tr("No offline maps yet"), fontWeight = FontWeight.SemiBold)
                 Text(

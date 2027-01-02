@@ -97,6 +97,17 @@ fun RucksageTheme(content: @Composable () -> Unit) {
  */
 @Composable
 fun AppDensity(content: @Composable () -> Unit) {
+    // full-screen dialogs have their own window: dark status bar icons on a light background
+    val view = androidx.compose.ui.platform.LocalView.current
+    val dark = AppSettings.isDark()
+    androidx.compose.runtime.SideEffect {
+        (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { w ->
+            androidx.core.view.WindowCompat.getInsetsController(w, view).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
     val ctx = LocalContext.current
     val cfg = LocalConfiguration.current
     val density = Density(ctx.resources.displayMetrics.density, cfg.fontScale * AppSettings.fontScale)

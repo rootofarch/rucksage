@@ -46,6 +46,9 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Species table and photos for the tests
+        run: python3 tools/packs.py fetch
+
       - name: Test and build
         env:
           RUCKSAGE_KEYSTORE_PASSWORD: ${{ secrets.RUCKSAGE_KEYSTORE_PASSWORD }}

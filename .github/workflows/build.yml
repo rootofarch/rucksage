@@ -19,6 +19,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Artentabelle und Fotos für die Tests
+        run: python3 tools/packs.py fetch
+
       - name: llama.cpp holen
         run: ./scripts/fetch-llama.sh
 

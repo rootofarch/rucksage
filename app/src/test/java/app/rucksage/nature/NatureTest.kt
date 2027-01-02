@@ -36,7 +36,7 @@ class NatureTest {
 
     private fun table(): SpeciesTable {
         val dir = File("src/main/assets/nature")
-        return File(dir, "species.emb").inputStream().buffered().use { emb ->
+        return File("../packs/species-full-2.emb").inputStream().buffered().use { emb ->
             File(dir, "species.tsv").bufferedReader().use { SpeciesTable.read(emb, it) }
         }
     }

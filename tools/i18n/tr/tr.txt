@@ -731,3 +731,26 @@
 743|Kara mürver odunsu bir çalı veya küçük ağaçtır, meyve salkımları aşağı sarkar. Cüce mürver odunsu değildir, yaklaşık 1,5 m'ye ulaşır ve meyve salkımları dik durur.
 744|Sarı afatta (Gentiana lutea) sap yaprakları karşılıklı çiftler hâlindedir. Akçöplemede (Veratrum album) yapraklar sapta sırayla dizilir ve altları tüylüdür. Çiçek açmadan önce ikisi kolayca karıştırılır.
 745|İstiridye mantarının eti kalındır ve neredeyse hep yapraklı ağaç odununda büyür. Zehirli istiridye mantarının eti çok ince ve esnektir, iğne yapraklı ağaç odununda büyür.
+747|Nasıl çalışır: Telefonundaki bir görüntü modeli, fotoğrafı dünyanın her yerinden türlerle (iNaturalist) karşılaştırır; yaygın türler ve fotoğrafın çekildiği ülkenin türleri öne alınır. Tam model BioCLIP 2'dir (Imageomics Institute, MIT lisansı), Lite onunla eğitildi. Çoğu zaman doğru bilir ama bir uzmanın teşhisinin yerini tutmaz.
+748|Tam
+749|Lite
+750|Yaklaşık 90.000 bitki, mantar ve hayvan. En isabetlisi.
+751|Yalnızca bitkiler ve mantarlar, yaklaşık 38.000 tür. Küçük ve hızlı, eski telefonlarda daha iyi. İsabeti biraz daha düşük.
+752|Telefonun için önerilen
+753|Yalnızca {0} boş, {1} gerekiyor. Yine de denensin mi?
+754|Bir dosya hâlâ eksik ({0}). Tanıma modelinin kendisi zaten telefonunda.
+755|Tamamen telefonda çalışır, internet gerekmez. Tanıma modeli bir kez indirilir.
+756|Tanıma
+757|{0} modeline geç
+758|Önerilen her türün yanında küçük bir fotoğraf: internetsiz karşılaştırman için.
+759|Yaygın türler
+760|Diğer türler
+761|Örnek fotoğrafları sil
+762|Bitkileri ve mantarları internetsiz tanı
+763|Bunun için bir kez tanıma modeli indirirsin. Uygulamadaki diğer her şey onsuz da çalışır.
+764|Telefonun: {0} bellek, {1} boş alan
+765|Şimdi değil
+766|Bunu istediğin zaman Doğa bölümünde değiştirebilirsin.
+746|Örnek fotoğraflar
+767|Bir bölüm hâlâ eksik ({0}). Telefonunda zaten olanlar yeniden indirilmez.
+768|Bu bir bitkiye veya mantara benzemiyor ya da fotoğrafta çok küçük. Lite hayvanları tanımaz; onlar için Tam tanıma gerekir.

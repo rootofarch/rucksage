@@ -42,7 +42,7 @@ class RucksageApp : Application() {
     val net = kotlinx.coroutines.flow.MutableStateFlow(app.rucksage.core.NetState(online = false, metered = false))
 
     /** Beispielfotos und Doppelgänger */
-    val speciesExtras by lazy { app.rucksage.nature.SpeciesExtras(this) { atlas.species } }
+    val speciesExtras by lazy { app.rucksage.nature.SpeciesExtras(this, { nature.photos.value.map { nature.photoFile(it) } }) { atlas.species } }
 
     /** Mitte der Karte bzw. Standort (Breite, Länge): Reihenfolge beim Laden von Notfall-Orten und Suchindex */
     @Volatile
@@ -106,9 +106,7 @@ class RucksageApp : Application() {
                 if (info.kind == DownloadKind.MODEL && info.fileName.startsWith("mmproj")) {
                     ai.enableVision()
                 }
-                if (info.kind == DownloadKind.MODEL && info.fileName == NatureEngine.MODEL_FILE) {
-                    nature.onDownloaded()
-                }
+                if (info.kind == DownloadKind.MODEL) nature.onDownloaded(info.fileName)
                 if (info.kind == DownloadKind.ZIM) {
                     // ältere Ausgabe desselben Werks ersetzen
                     val base = app.rucksage.wiki.Recommendations.baseOf(info.fileName)

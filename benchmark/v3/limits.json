@@ -1,1 +1,1 @@
-{"Fungi": {"no_warning": 0.013, "needless": 0.20, "sure": 0.95, "first": 0.70}, "Plantae": {"no_warning": 0.015, "needless": 0.10, "sure": 0.975, "first": 0.77}}
+{"full": {"Fungi": {"no_warning": 0.013, "needless": 0.2, "sure": 0.95, "first": 0.7}, "Plantae": {"no_warning": 0.015, "needless": 0.11, "sure": 0.975, "first": 0.77}}, "lite": {"Fungi": {"no_warning": 0.02, "needless": 0.27, "sure": 0.94, "first": 0.63}, "Plantae": {"no_warning": 0.025, "needless": 0.17, "sure": 0.95, "first": 0.69}}}

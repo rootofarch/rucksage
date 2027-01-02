@@ -13,8 +13,8 @@ android {
         applicationId = "app.rucksage"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
 
         // Fertige Notfall-Orte pro Land (GitHub-Release «places», siehe tools/places/README.md).
         // Leer = nur die öffentlichen Overpass-Server. Setzen mit -PplacesUrl=… oder in gradle.properties.
@@ -90,11 +90,6 @@ android {
     testOptions {
         // Robolectric-Tests brauchen Manifest und Assets (Artenliste)
         unitTests.isIncludeAndroidResources = true
-    }
-
-    androidResources {
-        // Artenliste der Arterkennung unkomprimiert lassen (lässt sich ohnehin kaum packen)
-        noCompress += listOf("emb", "pack")
     }
 
     packaging {

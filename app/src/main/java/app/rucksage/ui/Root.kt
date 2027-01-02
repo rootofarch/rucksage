@@ -65,6 +65,20 @@ fun RucksageRoot() {
         }
         return
     }
+    var setup by remember { androidx.compose.runtime.mutableStateOf(!Setup.done(ctx)) }
+    if (setup) {
+        // schon eingerichtet (Update): nicht fragen
+        if (app.nature.wanted.value != null || app.nature.installed.value) {
+            Setup.finish(ctx)
+            setup = false
+        } else {
+            SetupScreen {
+                Setup.finish(ctx)
+                setup = false
+            }
+            return
+        }
+    }
     var tabIndex by rememberSaveable { mutableIntStateOf(0) }
     val tab = Tab.entries[tabIndex]
     val pendingArticle by app.pendingArticle.collectAsState()

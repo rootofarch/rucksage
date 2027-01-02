@@ -5298,5 +5298,166 @@
   "files": [
    "v0.1"
   ]
+ },
+ {
+  "en": "Example photos",
+  "de": "Beispielfotos",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "How it works: an image model on your phone compares the photo with species from around the world (iNaturalist); common species and species from the photo's country are preferred. The full model is BioCLIP 2 (Imageomics Institute, MIT license), Lite was trained with it. It is often right, but it does not replace identification by an expert.",
+  "de": "So funktioniert es: Ein Bildmodell vergleicht das Foto auf dem Handy mit Arten aus aller Welt (iNaturalist); häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. Das grosse Modell ist BioCLIP 2 (Imageomics Institute, MIT-Lizenz), Lite wurde damit trainiert. Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Full",
+  "de": "Voll",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Lite",
+  "de": "Lite",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "About 90,000 plants, fungi and animals. The most accurate.",
+  "de": "Rund 90 000 Pflanzen, Pilze und Tiere. Am genauesten.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Plants and fungi only, about 38,000 species. Small and fast, better on older phones. Somewhat less accurate.",
+  "de": "Nur Pflanzen und Pilze, rund 38 000 Arten. Klein und schnell, auf älteren Handys besser. Etwas weniger genau.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Recommended for your phone",
+  "de": "Empfohlen für dein Handy",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Only {0} free, {1} needed. Try anyway?",
+  "de": "Nur noch {0} frei, gebraucht werden {1}. Trotzdem versuchen?",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "One file is still missing ({0}). The recognition model itself is already on your phone.",
+  "de": "Es fehlt noch eine Datei ({0}). Das Erkennungsmodell selbst ist schon auf dem Handy.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Runs entirely on the phone, without internet. A recognition model is downloaded once.",
+  "de": "Läuft komplett auf dem Handy, ohne Internet. Dafür wird einmalig ein Erkennungsmodell geladen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Recognition",
+  "de": "Erkennung",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Switch to {0}",
+  "de": "Zu {0} wechseln",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "A small photo next to each suggested species, to compare without internet.",
+  "de": "Ein kleines Foto zu jeder vorgeschlagenen Art, zum Vergleichen ohne Internet.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Common species",
+  "de": "Häufige Arten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "More species",
+  "de": "Weitere Arten",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Delete example photos",
+  "de": "Beispielfotos löschen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Identify plants and fungi without internet",
+  "de": "Pflanzen und Pilze ohne Internet bestimmen",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "For this you download a recognition model once. Everything else in the app works without it.",
+  "de": "Dafür lädst du einmal ein Erkennungsmodell. Alles andere in der App geht auch ohne.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Your phone: {0} memory, {1} free",
+  "de": "Dein Handy: {0} Arbeitsspeicher, {1} frei",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "Not now",
+  "de": "Jetzt nicht",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "You can change this at any time in the Nature section.",
+  "de": "Ändern kannst du das jederzeit im Bereich «Natur».",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "One part is still missing ({0}). What is already on your phone is not downloaded again.",
+  "de": "Es fehlt noch ein Teil ({0}). Was schon auf dem Handy ist, wird nicht nochmals geladen.",
+  "files": [
+   "v0.1"
+  ]
+ },
+ {
+  "en": "This does not look like a plant or fungus, or it is too small in the photo. Lite does not know animals; for those you need the Full recognition.",
+  "de": "Das sieht nicht nach einer Pflanze oder einem Pilz aus, oder es ist zu klein im Bild. Lite kennt keine Tiere; dafür brauchst du die Erkennung «Voll».",
+  "files": [
+   "v0.1"
+  ]
  }
 ]

@@ -2,8 +2,8 @@
 import collections, csv, html, json, os, re
 import identify as app, score
 OUT = os.path.join(app.HERE, "../../docs/results"); os.makedirs(OUT, exist_ok=True)
-VERSION = "0.3.0"; R = list(csv.DictReader(open("results.csv", encoding="utf8"))); T = [r for r in R if r["half"] == "test"]
-S = json.load(open("summary.json")); OLD = json.load(open("summary_0.2.0.json")); CONF = json.load(open("confusions.json")); CAL = json.load(open("calibration.json"))
+VERSION = "0.4.0"; R = list(csv.DictReader(open("results.csv", encoding="utf8"))); T = [r for r in R if r["half"] == "test"]
+S = json.load(open("summary.json")); OLD = json.load(open("summary_0.3.0.json")); SMALL = json.load(open("summary_lite.json")); CONF = json.load(open("confusions.json"))
 CMP = json.load(open("compare.json")) if os.path.exists("compare.json") else {}
 e = html.escape; pc = lambda x, d=0: "–" if not x else f"{x['rate'] * 100:.{d}f}%"; n = lambda x: f"{x:,}"
 bar = lambda x, cls="": f'<td class="b {cls}" style="--v:{x["rate"] * 100:.0f}"><span>{pc(x)}</span><small>{x["low"] * 100:.0f} to {x["high"] * 100:.0f}%</small></td>' if x and x["n"] else '<td class="na">–</td>'
@@ -29,9 +29,12 @@ def split(key, order):
 lev = ""
 for k, l, d in (("sure", "Quite sure", "from 95%"), ("likely", "Likely", "50 to 95%"), ("unknown", "I do not know", "below 50%, no species is named")):
     a = [r for r in T if r["level"] == k]; s = score.stats(a); lev += f'<tr><th scope="row">{l} <small>{d}</small></th>{bar(s["first"])}<td>{pc(s["genus"])}</td><td>{len(a) / len(T):.0%}</td></tr>'
-bins = "".join(f'<tr><th scope="row">{int(b[0] * 100)} to {int(b[0] * 100) + 10}% <small>{b[1]} photos</small></th><td>{b[2]:.0%}</td><td>{b[3]:.0%}</td></tr>' for b in CAL["test"]["fitted"]["bins"])
-old, new = OLD["test"], S["test"]
-cmpv = "".join(f'<tr><th scope="row">{l}</th><td>{pc(old[k], 1)}</td><td>{pc(new[k], 1)}</td></tr>' for l, k in (("Species right", "first"), ("Right when “quite sure”", "sure"), ("Says “quite sure”", "answered_sure"), ("Warning missing on poisonous species", "no_warning"), ("Needless warning on other species", "needless")))
+bins = ""
+for b in range(10):
+    a = [r for r in T if b / 10 <= float(r["probability"]) < (b + 1) / 10 + (b == 9)]
+    if a: bins += f'<tr><th scope="row">{b * 10} to {b * 10 + 10}% <small>{len(a)} photos</small></th><td>{sum(float(r["probability"]) for r in a) / len(a):.0%}</td><td>{sum(map(score.right, a)) / len(a):.0%}</td></tr>'
+old, new, small = OLD["test"], S["test"], SMALL["test"]; K = (("Species right", "first"), ("Genus right", "genus"), ("Right when “quite sure”", "sure"), ("Says “quite sure”", "answered_sure"), ("Warning missing on poisonous species", "no_warning"), ("Needless warning on other species", "needless"))
+cmpv = "".join(f'<tr><th scope="row">{l}</th><td>{pc(old[k], 1)}</td><td>{pc(new[k], 1)}</td></tr>' for l, k in K); packs = "".join(f'<tr><th scope="row">{l}</th><td>{pc(new[k], 1)}</td><td>{pc(small[k], 1)}</td></tr>' for l, k in K)
 pairs = "".join(f'<tr{" class=more" if i >= 25 else ""}><td>{both(p["poisonous"])}<small>{e(p["warning"])}</small></td><td>{both(p["other"])}</td><td>{p["first"]} of {p["photos"]}</td><td>{p["warned"]} of {p["first"]}</td></tr>' for i, p in enumerate([p for p in CONF["pairs"] if p["first"]][:150]))
 models = ""
 if CMP:
@@ -59,7 +62,8 @@ species = [[s, common(s), len(a), sum(map(score.right, a)), sum(map(score.genus,
 json.dump(species, open(OUT + "/species.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 site = open(os.path.join(app.HERE, "../../docs/index.html"), encoding="utf8").read(); logo = re.search(r'<a class="brand" href="./">(<svg.*?</svg>)', site, re.S)[1]
 known = sum(r["known"] == "1" for r in R) / len(R)
-open(OUT + "/index.html", "w", encoding="utf8").write(f'''<!doctype html>
+B = lambda s, g, k: pc(s['by'][g][k], 1)
+PAGE = (f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -83,6 +87,9 @@ open(OUT + "/index.html", "w", encoding="utf8").write(f'''<!doctype html>
 <p class="lead">The app gives one of three answers. Below 50% it says “I do not know” and names the genus at most.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Answer</th><th scope="col">Species right</th><th scope="col">Genus right</th><th scope="col">Share of photos</th></tr></thead><tbody>{lev}</tbody></table></div>
 <details><summary>Are the percentages honest?</summary><p>For each group of answers: the average percentage shown, and how often the first guess was right.</p><div class="scroll"><table class="narrow"><thead><tr><th scope="col">App says</th><th scope="col">On average</th><th scope="col">Right</th></tr></thead><tbody>{bins}</tbody></table></div></details></div></section>
+<section class="wrap" id="lite"><h2>Full or Lite</h2><p class="lead">Lite is for older phones: 40 MB instead of 410 MB, and only plants and fungi. It learned from the full model.</p>
+<div class="scroll"><table class="narrow"><thead><tr><th scope="col">Same {n(len(T))} photos</th><th scope="col">Full</th><th scope="col">Lite</th></tr></thead><tbody>{packs}</tbody></table></div>
+<p class="fine">All other tables on this page are about Full. Lite does not know animals. When a photo does not look like any plant or fungus it knows, it says “I do not know”. Of 583 animal photos it still named a plant or fungus as likely in 10%.</p></section>
 <section class="wrap"><h2>Where and when</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Continent</th><th scope="col">Mushrooms, species right</th><th scope="col">Plants, species right</th><th scope="col">Warning missing</th></tr></thead><tbody>{split("continent", ("Europe", "North America", "South America", "Asia", "Africa", "Oceania"))}</tbody></table></div>
 <div class="scroll"><table><thead><tr><th scope="col">Months</th><th scope="col">Mushrooms, species right</th><th scope="col">Plants, species right</th><th scope="col">Warning missing</th></tr></thead><tbody>{split("quarter", ("Dec-Feb", "Mar-May", "Jun-Aug", "Sep-Nov"))}</tbody></table></div></section>
@@ -93,14 +100,15 @@ open(OUT + "/index.html", "w", encoding="utf8").write(f'''<!doctype html>
 {models}
 <section class="tint" id="lookup"><div class="wrap"><h2>Look up a species</h2><label for="q">English or scientific name</label><input id="q" type="search" autocomplete="off" placeholder="Fly agaric"><div id="hits" aria-live="polite"></div>
 <p class="fine">Most species have one to eight photos here. That says little about a single species; the tables above are the reliable part.</p></div></section>
-<section class="wrap"><h2>From 0.2 to 0.3</h2>
-<div class="scroll"><table class="narrow"><thead><tr><th scope="col">Same {n(len(T))} photos</th><th scope="col">0.2.0</th><th scope="col">{VERSION}</th></tr></thead><tbody>{cmpv}</tbody></table></div>
-<p class="fine">Two things changed: how strongly the app weighs common and local species, fitted on the other half of the photos, and 208 species that were missing a warning. We found those gaps in these very photos, so the drop in missing warnings looks a little better than it would on new ones.</p></section>
+<section class="wrap"><h2>From 0.3 to 0.4</h2>
+<div class="scroll"><table class="narrow"><thead><tr><th scope="col">Same {n(len(T))} photos</th><th scope="col">0.3.0</th><th scope="col">{VERSION}, Full</th></tr></thead><tbody>{cmpv}</tbody></table></div>
+<p class="fine">The model is the same. New is a second list for plants and fungi that also knows the average of real photos of each species, about one million in total, none of them from this test. Three things got worse: on plants without a known danger a needless warning came up in PLANT_OLD before and PLANT_NEW now, and the species was right in FIRST_OLD before and FIRST_NEW now. On poisonous mushrooms “quite sure” was right in SURE_OLD before and SURE_NEW now. Animals are identified as before: 79% right on 583 photos of eight animal groups.</p></section>
 <section class="tint"><div class="wrap"><h2>Limits, and how to check us</h2>
 <ul class="plain"><li>The photos come from iNaturalist, where people photograph for identification. A hurried photo will do worse.</li><li>The names were agreed on by iNaturalist users, mostly from photos. Some will be wrong.</li><li>{1 - known:.0%} of the photos show species that are not on our list. They count as wrong.</li><li>Our model learned from iNaturalist photos too, but from before these were posted.</li><li>This was measured on a computer with the app’s model, list and rules, not on a phone.</li></ul>
 <p>One command repeats the measurement. It downloads the model and the photos, and counts everything again. We did that on a fresh machine: all rates stayed within about half a percentage point, but the first guess differed on 273 of the 6,044 photos, because the compressed model rounds differently from one processor to another.</p><pre><code>git clone https://github.com/rootofarch/rucksage
 cd rucksage/benchmark/v3
 pip install numpy onnxruntime pillow
+python ../../tools/packs.py fetch
 python measure.py --fresh</code></pre>
 <p><a href="https://github.com/rootofarch/rucksage/tree/main/benchmark/v3">Scripts, photo list with authors and licenses, and every single answer</a></p></div></section>
 </main>
@@ -118,6 +126,8 @@ q.addEventListener('input',find);
 </body>
 </html>
 ''')
+for a, b in (("PLANT_OLD", B(OLD, "group/Plantae/other", "needless")), ("PLANT_NEW", B(S, "group/Plantae/other", "needless")), ("FIRST_OLD", B(OLD, "group/Plantae/other", "first")), ("FIRST_NEW", B(S, "group/Plantae/other", "first")), ("SURE_OLD", B(OLD, "group/Fungi/poisonous", "sure")), ("SURE_NEW", B(S, "group/Fungi/poisonous", "sure"))): PAGE = PAGE.replace(a, b)
+open(OUT + "/index.html", "w", encoding="utf8").write(PAGE)
 open(OUT + "/results.css", "w").write('''.report main>section{padding-block:72px}.report .tint{background:var(--cream)}
 .intro{padding-block:36px 64px;display:flex;flex-direction:column;gap:22px}.intro p{font-size:20px;line-height:1.5;max-width:38em}
 .report h2{max-width:20em}.report h3{font:700 26px/1.2 Bricolage,system-ui,sans-serif;letter-spacing:-.01em;margin:44px 0 10px}.report p{max-width:44em}

@@ -730,3 +730,26 @@
 743|O sabugueiro-preto é um arbusto lenhoso ou uma árvore pequena com cachos de bagas pendentes. O sabugueiro-anão não é lenhoso, chega a cerca de 1,5 m e os seus cachos de bagas ficam direitos para cima.
 744|Na genciana-amarela as folhas do caule estão em pares opostos. No heléboro-branco (Veratrum album) alternam ao longo do caule e têm pelos por baixo. Antes da floração é fácil confundi-las.
 745|Os cogumelos-ostra têm carne grossa e crescem quase sempre em madeira de árvores de folha larga. As asas-de-anjo têm carne muito fina e flexível e crescem em madeira de coníferas.
+747|Como funciona: um modelo de imagem no seu telefone compara a foto com espécies do mundo todo (iNaturalist); espécies comuns e espécies do país da foto têm preferência. O modelo completo é o BioCLIP 2 (Imageomics Institute, licença MIT); o Lite foi treinado com ele. Costuma acertar, mas não substitui a identificação por um especialista.
+748|Completo
+749|Lite
+750|Cerca de 90.000 plantas, fungos e animais. O mais preciso.
+751|Só plantas e fungos, cerca de 38.000 espécies. Pequeno e rápido, melhor em telefones antigos. Um pouco menos preciso.
+752|Recomendado para o seu telefone
+753|Apenas {0} livres, são necessários {1}. Tentar mesmo assim?
+754|Ainda falta um arquivo ({0}). O modelo de reconhecimento já está no seu telefone.
+755|Funciona inteiramente no telefone, sem internet. O modelo de reconhecimento é baixado uma única vez.
+756|Reconhecimento
+757|Mudar para {0}
+758|Uma foto pequena ao lado de cada espécie sugerida, para comparar sem internet.
+759|Espécies comuns
+760|Mais espécies
+761|Excluir fotos de exemplo
+762|Identifique plantas e fungos sem internet
+763|Para isso você baixa uma vez um modelo de reconhecimento. Todo o resto do aplicativo funciona sem ele.
+764|Seu telefone: {0} de memória, {1} livres
+765|Agora não
+766|Você pode mudar isso a qualquer momento na seção Natureza.
+746|Fotos de exemplo
+767|Ainda falta uma parte ({0}). O que já está no seu telefone não é baixado de novo.
+768|Isto não parece uma planta nem um fungo, ou está pequeno demais na foto. O Lite não conhece animais; para eles você precisa do reconhecimento Completo.

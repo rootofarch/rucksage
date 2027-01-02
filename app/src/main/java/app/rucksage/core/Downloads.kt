@@ -134,7 +134,8 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
 
     fun start(url: String, kind: DownloadKind, fileName: String, title: String, allowMetered: Boolean = false): Long {
         fast.value.firstOrNull { it.fileName == fileName }?.let { return it.id }
-        val id = -System.currentTimeMillis()
+        // zwei Downloads in derselben Millisekunde brauchen verschiedene Nummern
+        val id = minOf(-System.currentTimeMillis(), (fast.value.minOfOrNull { it.id } ?: 0L) - 1)
         File(dirFor(kind), "$fileName.dl").delete()
         File(dirFor(kind), "$fileName.dl.state").delete()
         fast.update { it + FastJob(id, url, kind, fileName, title, allowMetered = allowMetered) }

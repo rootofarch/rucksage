@@ -44,9 +44,8 @@ data class Identification(
 )
 
 /**
- * Arterkennung offline: BioCLIP 2 (Bild-Teil, int8) vergleicht ein Foto mit rund 90 000 Arten aus aller Welt,
- * (iNaturalist). Das Modell (307 MB) wird einmalig heruntergeladen,
- * die Artenliste ist in der App enthalten.
+ * Arterkennung offline: ein Bildmodell macht aus dem Foto einen Vektor, und dieser wird mit der Artentabelle verglichen.
+ * Modell und Tabelle gehören zusammen ([Pack]) und werden einmalig heruntergeladen; die Artnamen sind in der App enthalten.
  */
 class NatureEngine(
     private val ctx: Context,
@@ -54,15 +53,46 @@ class NatureEngine(
     private val downloads: Downloads,
     private val wiki: WikiLibrary,
 ) {
-    data class Mirror(val url: String, val sha256: String)
-
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "nature") }.asCoroutineDispatcher()
     private val prefs = ctx.getSharedPreferences("nature", Context.MODE_PRIVATE)
 
-    val modelFile: File get() = File(Storage.modelDir(ctx), MODEL_FILE)
+    val packs: PackList by lazy { PackList.load(ctx) }
 
-    private val _installed = MutableStateFlow(modelFile.exists() && prefs.getBoolean(KEY_VERIFIED, false))
+    private fun fileOf(f: PackFile) = File(Storage.modelDir(ctx), f.name)
+    private fun ok(f: PackFile) = prefs.getBoolean(KEY_OK + f.name, false) && fileOf(f).exists()
+
+    init {
+        // bis 0.3 gab es nur das grosse Modell, die Tabelle war in der App
+        if (prefs.getBoolean("verified", false)) {
+            prefs.edit().remove("verified").putBoolean(KEY_OK + PackList.BIOCLIP.name, true).putString(KEY_WANTED, Pack.FULL.name).apply()
+        }
+    }
+
+    /** Gewählte Erkennung: wird geladen oder ist schon da */
+    private val _wanted = MutableStateFlow(prefs.getString(KEY_WANTED, null)?.let { n -> Pack.entries.firstOrNull { it.name == n } }?.takeIf { it in packs.available })
+    val wanted = _wanted.asStateFlow()
+
+    /** Erkennung, die jetzt benutzt wird */
+    private val _pack = MutableStateFlow(firstReady())
+    val pack = _pack.asStateFlow()
+
+    private val _installed = MutableStateFlow(_pack.value != null)
     val installed = _installed.asStateFlow()
+
+    private val _photos = MutableStateFlow(packs.photos.filter { ok(it) }.map { it.name })
+
+    /** Namen der vorhandenen Foto-Pakete */
+    val photos = _photos.asStateFlow()
+
+    private fun ready(p: Pack) = packs.files(p).let { l -> l.isNotEmpty() && l.all { ok(it) } }
+    private fun firstReady(): Pack? = (listOfNotNull(_wanted.value) + packs.available).firstOrNull { ready(it) }
+
+    /** Was für [p] noch fehlt, z.B. nach dem Update von 0.3 nur die Artentabelle */
+    fun missing(p: Pack): List<PackFile> = packs.files(p).filter { !ok(it) }
+
+    fun photoFile(name: String) = File(Storage.modelDir(ctx), name)
+
+    fun usedBytes(): Long = packs.all.distinctBy { it.name }.sumOf { fileOf(it).let { f -> if (f.exists()) f.length() else 0L } }
 
     private val _verifying = MutableStateFlow(false)
     val verifying = _verifying.asStateFlow()
@@ -74,49 +104,83 @@ class NatureEngine(
     val current = _current.asStateFlow()
 
     private var table: SpeciesTable? = null
+    private var plants: SpeciesTable? = null
     private var encoder: Encoder? = null
     private var releaseJob: Job? = null
     private var identifyJob: Job? = null
 
     init {
         // Download fertig, aber noch nicht geprüft (z.B. App beendet während der Prüfung)
-        if (modelFile.exists() && !_installed.value && !downloads.isDownloading(MODEL_FILE)) {
-            scope.launch { verify() }
+        val open = packs.all.distinctBy { it.name }.filter { fileOf(it).exists() && !ok(it) && !downloads.isDownloading(it.name) }
+        if (open.isNotEmpty()) scope.launch { open.forEach { verify(it) } }
+    }
+
+    private fun title(f: PackFile) = when (f) {
+        in packs.photos -> tr("Beispielfotos", "Example photos")
+        PackList.BIOCLIP -> tr("Arterkennung (BioCLIP 2)", "Species recognition (BioCLIP 2)")
+        else -> tr("Arterkennung", "Species recognition")
+    }
+
+    private fun startDownload(f: PackFile, allowMetered: Boolean) {
+        val s = f.sources[prefs.getInt(KEY_MIRROR, 0).mod(f.sources.size)]
+        downloads.start(s.url, DownloadKind.MODEL, f.name, title(f), allowMetered)
+    }
+
+    fun download(p: Pack, allowMetered: Boolean = false) {
+        _error.value = null
+        // eine andere, noch nicht fertige Auswahl nicht weiterladen
+        _wanted.value?.takeIf { it != p && !ready(it) }?.let { old -> cancelDownloads(packs.files(old)) }
+        prefs.edit().putString(KEY_WANTED, p.name).apply()
+        _wanted.value = p
+        missing(p).forEach { startDownload(it, allowMetered) }
+        if (ready(p)) scope.launch { activate() }
+    }
+
+    fun downloadPhotos(f: PackFile, allowMetered: Boolean = false) {
+        if (!ok(f)) startDownload(f, allowMetered)
+    }
+
+    private fun cancelDownloads(files: List<PackFile>) {
+        val names = files.map { it.name }
+        downloads.active.value.filter { it.fileName in names }.forEach { downloads.cancel(it.id) }
+    }
+
+    /** Download abbrechen; eine schon eingerichtete Erkennung bleibt. */
+    fun cancelDownload() {
+        _wanted.value?.let { cancelDownloads(packs.files(it)) }
+        // ohne fertige Erkennung bleibt die Auswahl: dann wird angeboten, was noch fehlt
+        val now = _pack.value ?: return
+        prefs.edit().putString(KEY_WANTED, now.name).apply()
+        _wanted.value = now
+    }
+
+    /** Download fehlgeschlagen: nochmals, bei mehreren Quellen von einer anderen. */
+    fun retryOtherSource(failed: List<app.rucksage.core.DownloadInfo>, allowMetered: Boolean = false) {
+        prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
+        failed.forEach { d ->
+            downloads.cancel(d.id)
+            packs.byName(d.fileName)?.let { startDownload(it, allowMetered) }
         }
     }
 
-    fun download(allowMetered: Boolean = false) {
-        _error.value = null
-        val m = MIRRORS[prefs.getInt(KEY_MIRROR, 0).mod(MIRRORS.size)]
-        downloads.start(m.url, DownloadKind.MODEL, MODEL_FILE, tr("Arterkennung (BioCLIP 2)", "Species recognition (BioCLIP 2)"), allowMetered)
+    fun onDownloaded(fileName: String) {
+        packs.byName(fileName)?.let { f -> scope.launch { verify(f) } }
     }
 
-    /** Download fehlgeschlagen: andere Quelle versuchen. */
-    fun retryOtherSource(failedDownloadId: Long?, allowMetered: Boolean = false) {
-        failedDownloadId?.let { downloads.cancel(it) }
-        prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
-        download(allowMetered)
-    }
-
-    fun onDownloaded() {
-        scope.launch { verify() }
-    }
-
-    private suspend fun verify() {
-        val f = modelFile
-        if (!f.exists()) return
+    private suspend fun verify(f: PackFile) {
+        val file = fileOf(f)
+        if (!file.exists()) return
         _verifying.value = true
         try {
-            val hash = withContext(Dispatchers.IO) { sha256(f) }
-            if (MIRRORS.any { it.sha256 == hash }) {
-                prefs.edit().putBoolean(KEY_VERIFIED, true).apply()
-                _installed.value = true
+            val hash = withContext(Dispatchers.IO) { sha256(file) }
+            if (f.accepts(hash)) {
+                prefs.edit().putBoolean(KEY_OK + f.name, true).apply()
                 _error.value = null
+                if (f in packs.photos) _photos.value = packs.photos.filter { ok(it) }.map { it.name } else activate()
             } else {
                 Log.w(TAG, "Prüfsumme stimmt nicht: $hash")
-                f.delete()
-                prefs.edit().putBoolean(KEY_VERIFIED, false).putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
-                _installed.value = false
+                file.delete()
+                prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
                 _error.value = tr("Die heruntergeladene Datei ist beschädigt oder unvollständig. Bitte nochmals herunterladen.", "The downloaded file is damaged or incomplete. Please download it again.")
             }
         } finally {
@@ -124,32 +188,65 @@ class NatureEngine(
         }
     }
 
+    /** Ist die gewählte Erkennung vollständig, wird sie benutzt und die bisherige gelöscht. */
+    private suspend fun activate() {
+        val p = _wanted.value ?: return
+        if (!ready(p) || _pack.value == p) return
+        unload()
+        _pack.value = p
+        _installed.value = true
+        packs.available.filter { it != p }.forEach { remove(packs.files(it)) }
+    }
+
+    private suspend fun unload() = withContext(worker) {
+        encoder?.close()
+        encoder = null
+        table = null
+        plants = null
+        embeddings.clear()
+    }
+
+    private fun remove(files: List<PackFile>) {
+        val e = prefs.edit()
+        files.forEach { f ->
+            fileOf(f).delete()
+            e.remove(KEY_OK + f.name)
+        }
+        e.apply()
+    }
+
     fun delete() {
         scope.launch {
-            withContext(worker) {
-                encoder?.close()
-                encoder = null
-            }
-            modelFile.delete()
-            prefs.edit().putBoolean(KEY_VERIFIED, false).apply()
+            unload()
+            packs.available.forEach { remove(packs.files(it)) }
+            prefs.edit().remove(KEY_WANTED).apply()
+            _wanted.value = null
+            _pack.value = null
             _installed.value = false
             _current.value = null
         }
     }
 
+    fun deletePhotos() {
+        remove(packs.photos)
+        _photos.value = emptyList()
+    }
+
     private fun threads(): Int = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
 
-    private fun loadTable(): SpeciesTable = table ?: run {
-        // Die Datei ist unkomprimiert in der App (noCompress) und wird direkt eingeblendet: ~70 MB ohne Java-Speicher
-        val fd = ctx.assets.openFd("nature/species.emb")
-        val buf = java.io.FileInputStream(fd.fileDescriptor).channel.use { ch ->
-            ch.map(java.nio.channels.FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.length)
-        }
-        fd.close()
-        val t = ctx.assets.open("nature/species.tsv").bufferedReader(Charsets.UTF_8).use { tsv -> SpeciesTable.read(buf, tsv) }
-        table = t
-        t
+    private fun readTable(f: PackFile): SpeciesTable {
+        // Die Datei wird direkt eingeblendet: 72 MB ohne Java-Speicher
+        val buf = java.io.FileInputStream(fileOf(f)).channel.use { ch -> ch.map(java.nio.channels.FileChannel.MapMode.READ_ONLY, 0, ch.size()) }
+        return ctx.assets.open("nature/species.tsv").bufferedReader(Charsets.UTF_8).use { tsv -> SpeciesTable.read(buf, tsv) }
     }
+
+    private fun loadTable(): SpeciesTable = table ?: run {
+        val p = _pack.value!!
+        plants = packs.plants(p)?.let { readTable(it) }
+        readTable(packs.table(p)).also { table = it }
+    }
+
+    private fun loadEncoder(): Encoder = encoder ?: Encoder(fileOf(packs.model(_pack.value!!)).absolutePath, threads()).also { encoder = it }
 
     /**
      * Land für die Bevorzugung einheimischer Arten: Ort aus dem Foto, sonst letzter bekannter Standort
@@ -177,12 +274,12 @@ class NatureEngine(
         try {
             return withContext(worker) {
                 val t = loadTable()
-                val enc = encoder ?: Encoder(modelFile.absolutePath, threads()).also { encoder = it }
+                val enc = loadEncoder()
                 val start = System.currentTimeMillis()
                 val emb = meanEmbedding(photos.map { photo -> embeddings.getOrPut(photo.name) { embed(enc, photo) } })
                 val region = try { regionFor(latLon) } catch (e: Exception) { null }
                 val bonus = region?.let { runCatching { app.rucksage.RucksageApp.instance.atlas.locationBonus(it) }.getOrNull() }
-                val r = t.rank(emb, topK, bonus = bonus).copy(region = region?.displayName)
+                val r = t.rank(emb, topK, bonus = bonus, plants = plants).copy(region = region?.displayName)
                 Log.i(TAG, "Bestimmung in ${System.currentTimeMillis() - start} ms: ${r.top?.species?.scientific}")
                 r
             }
@@ -270,7 +367,7 @@ class NatureEngine(
             try {
                 withContext(worker) {
                     loadTable()
-                    if (encoder == null) encoder = Encoder(modelFile.absolutePath, threads())
+                    loadEncoder()
                 }
             } catch (e: Throwable) {
                 Log.w(TAG, "prewarm", e)
@@ -345,31 +442,10 @@ class NatureEngine(
         }
 
         private const val TAG = "Nature"
-        const val MODEL_FILE = "bioclip2-vision-int8.onnx"
-        const val MODEL_BYTES = 307_500_000L
-        private const val KEY_VERIFIED = "verified"
+        private const val KEY_OK = "ok:"
+        private const val KEY_WANTED = "pack"
         private const val KEY_MIRROR = "mirror"
         private const val RELEASE_AFTER_MS = 5 * 60_000L
-
-        /**
-         * Int8-Fassungen des Bild-Teils von BioCLIP 2 (MIT-Lizenz) auf Hugging Face.
-         * Auf einen festen Stand fixiert und per Prüfsumme kontrolliert; alle drei wurden gegen
-         * das Originalmodell getestet und liefern praktisch dieselben Ergebnisse.
-         */
-        val MIRRORS = listOf(
-            Mirror(
-                "https://huggingface.co/chichama/bioclip-2-onnx-int8/resolve/aedd6fb54160bdca757abb027993744604f55323/bioclip2-image-int8.onnx",
-                "fb59cbb9c2b6118b47d74105dad9532151945fc00d02462767c58456534f9f35",
-            ),
-            Mirror(
-                "https://huggingface.co/fushanbobfan/bioclip2-vitl14-image-onnx/resolve/64ecf34f3565d92945dfd51ebba0cd4341a90cff/bioclip2_vitl14_image_int8.onnx",
-                "c95ddf2d2b5cf6ab18ac34fc341aea1f841235a19100a08323546f83eab26a04",
-            ),
-            Mirror(
-                "https://huggingface.co/mahan-ym/bioclip-2-quantized/resolve/28df31a338efac8366d66660aed4753a528eae8b/onnx/bioclip2_model_int8.onnx",
-                "6932aadb7f54f33a40ce0d38acf5e867de015eded62632f984d49cd2b1431f3f",
-            ),
-        )
 
         fun sha256(f: File): String {
             val md = MessageDigest.getInstance("SHA-256")

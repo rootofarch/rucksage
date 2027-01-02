@@ -61,10 +61,15 @@ class PhotoFlowTest {
     fun natureEngineIdentifiesGalleryPhoto() {
         val model = System.getenv("NATURE_MODEL")
         assumeTrue("NATURE_MODEL nicht gesetzt", model != null && File(model).exists())
-        val target = File(Storage.modelDir(ctx), NatureEngine.MODEL_FILE)
-        target.delete()
-        Files.createSymbolicLink(target.toPath(), File(model!!).toPath())
-        ctx.getSharedPreferences("nature", Context.MODE_PRIVATE).edit().putBoolean("verified", true).commit()
+        val list = PackList.load(ctx)
+        val e = ctx.getSharedPreferences("nature", Context.MODE_PRIVATE).edit().putString("pack", Pack.FULL.name)
+        for ((f, src) in list.files(Pack.FULL).zip(listOf(File(model!!), File("../packs/" + list.table(Pack.FULL).name)))) {
+            val target = File(Storage.modelDir(ctx), f.name)
+            target.delete()
+            Files.createSymbolicLink(target.toPath(), src.absoluteFile.toPath())
+            e.putBoolean("ok:" + f.name, true)
+        }
+        e.commit()
 
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val downloads = Downloads(ctx, scope)

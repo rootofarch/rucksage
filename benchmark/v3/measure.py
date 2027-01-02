@@ -9,7 +9,8 @@ summary.json. Takes one to two hours on a laptop; start it again without --fresh
 were deleted from iNaturalist since then are skipped and counted.
 
 Without --fresh it starts from vectors.npz, what the model saw in every photo. That takes a minute and is enough to check
-the scoring, or to try other rules and species lists."""
+the scoring, or to try other rules and species lists. --lite measures the small model instead.
+The tables and the small model come from: python ../../tools/packs.py fetch"""
 import concurrent.futures as cf, csv, io, json, os, sys, time, urllib.request
 import numpy as np
 from PIL import Image, ImageOps
@@ -47,8 +48,9 @@ def vectors(finds=FINDS, file="vectors.npz"):
     return done, missing
 
 if __name__ == "__main__":
-    if "--fresh" in sys.argv and os.path.exists("vectors.npz"): os.remove("vectors.npz")
-    vec, missing = vectors(); out = []
+    S = "_lite" if app.LITE else ""; file = f"vectors{S}.npz"
+    if "--fresh" in sys.argv and os.path.exists(file): os.remove(file)
+    vec, missing = vectors(file=file); out = []
     for r in FINDS:
         v = vec.get(int(r["id"]))
         if v is None: continue
@@ -57,5 +59,5 @@ if __name__ == "__main__":
             country=(app.region(float(r["lat"]), float(r["lon"])) or {}).get("iso", ""), first=app.NAMES[t[0]], probability=round(float(p[0]), 4),
             level=score.level(p[0]), warning=app.warning(t, p), true_severity=int(app.SEVERITY[app.INDEX[r["species"]]]) if r["species"] in app.INDEX else 0,
             top5="|".join(f"{app.NAMES[a]}:{q:.4f}" for a, q in zip(t[:5], p[:5])), similarity=round(sim, 4)))
-    with open("results.csv", "w", newline="", encoding="utf8") as f: w = csv.DictWriter(f, out[0].keys()); w.writeheader(); w.writerows(out)
-    s = score.summary(out); s["missing_photos"] = len(missing); json.dump(s, open("summary.json", "w"), indent=1); print(score.text(s))
+    with open(f"results{S}.csv", "w", newline="", encoding="utf8") as f: w = csv.DictWriter(f, out[0].keys()); w.writeheader(); w.writerows(out)
+    s = score.summary(out); s["missing_photos"] = len(missing); json.dump(s, open(f"summary{S}.json", "w"), indent=1); print(score.text(s))

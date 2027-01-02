@@ -222,7 +222,18 @@ def settings():
 <div class="c">{kv("Maps", "355.4 MB")}{kv("Species recognition", "307.5 MB")}<hr>{kv("Free on the phone", "53.4 GB", "font-weight:600")}</div><div class="t">Optional online features</div>
 <div class="c" style="gap:10px">{switch("Online AI (Gemini)", "Off: the AI runs only on the phone. On: the chat goes to Google.")}<hr>{switch("Online map", "Off: only downloaded maps. On: map from OpenFreeMap whenever there is internet.")}</div></main>''' + nav("Home")
 
-SCREENS = dict(home=home, result=result, unknown=unknown, lookalikes=lookalikes, map=map_, maps=maps, nature=nature, library=library, ai=ai, settings=settings)
+def setup():
+    def opt(name, size, about, on):
+        ring = f'<span style="width:20px;height:20px;border-radius:50%;border:2px solid var(--{"primary" if on else "outline"});display:grid;place-items:center;flex:none;margin-top:1px">' + (f'<i style="width:10px;height:10px;border-radius:50%;background:var(--primary)"></i>' if on else "") + '</span>'
+        return f'<div class="r" style="align-items:flex-start;gap:12px;padding:14px;border-radius:14px;border:{"2px solid var(--primary)" if on else "1px solid var(--outline)"}">{ring}<div class="g"><b>{name} · {size}</b><div class="sm v">{about}</div>' + ('<div class="sm" style="color:var(--primary);font-weight:600;margin-top:3px">Recommended for your phone</div>' if on else "") + '</div></div>'
+    b = lambda t: f'<div style="flex:1;border:1px solid var(--outline);border-radius:24px;height:48px;display:grid;place-items:center;color:var(--primary);font-weight:600">{t}</div>'
+    return f'''<main style="gap:14px;padding-top:34px"><h1 style="font-size:25px">Identify plants and fungi without internet</h1><div>For this you download a recognition model once. Everything else in the app works without it.</div>
+<div class="sm v">Your phone: 2.9 GB memory, 17.0 GB free</div>{opt("Full", FULL_SIZE, "About 90,000 plants, fungi and animals. The most accurate.", False)}{opt("Lite", LITE_SIZE, "Plants and fungi only, about 38,000 species. Small and fast, better on older phones. Somewhat less accurate.", True)}
+<div class="r" style="gap:12px"><span style="width:20px;height:20px;border-radius:4px;background:var(--primary);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700">✓</span><div>Example photos (48.1 MB)</div></div>
+<div class="r" style="gap:10px">{b("Not now")}{b("Download")}</div><div class="sm v">You can change this at any time in the Nature section.</div></main>'''
+FULL_SIZE, LITE_SIZE = "409.7 MB", "40.4 MB"
+
+SCREENS = dict(setup=setup, home=home, result=result, unknown=unknown, lookalikes=lookalikes, map=map_, maps=maps, nature=nature, library=library, ai=ai, settings=settings)
 
 def page(html, theme):
     fonts = ROOT / "docs/fonts"

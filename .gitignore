@@ -15,3 +15,4 @@ tools/nature/world/edible_cache/
 benchmark/img/
 benchmark/*.npy
 benchmark/*.onnx
+packs/

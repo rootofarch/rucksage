@@ -8,6 +8,7 @@ on:
     tags: ["v*"]
     paths:
       - "app/src/main/assets/nature/species.*"
+      - "app/src/main/assets/nature/packs.json"
       - "app/src/main/assets/nature/range.bin"
       - "app/src/main/assets/maps/regions.json"
       - "benchmark/v3/**"
@@ -35,18 +36,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install onnxruntime numpy pillow
+      - run: python3 ../../tools/packs.py fetch
       - name: Measure
         env:
           FRESH: ${{ inputs.fresh && '--fresh' || '' }}
         run: |
           python measure.py $FRESH | tee report.txt
+          python measure.py --lite $FRESH | tee -a report.txt
           python gate.py | tee -a report.txt
+          python gate.py --lite | tee -a report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: benchmark
           path: |
-            benchmark/v3/results.csv
-            benchmark/v3/summary.json
+            benchmark/v3/results*.csv
+            benchmark/v3/summary*.json
             benchmark/v3/report.txt

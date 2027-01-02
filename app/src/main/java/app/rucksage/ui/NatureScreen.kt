@@ -75,14 +75,11 @@ fun NatureScreen() {
     val app = RucksageApp.instance
     val ctx = LocalContext.current
     val installed by app.nature.installed.collectAsState()
-    val verifying by app.nature.verifying.collectAsState()
+    val pack by app.nature.pack.collectAsState()
     val error by app.nature.error.collectAsState()
     val current by app.nature.current.collectAsState()
-    val downloads by app.downloads.active.collectAsState()
-    val download = downloads.firstOrNull { it.kind == DownloadKind.MODEL && it.fileName == NatureEngine.MODEL_FILE }
     val active = LocalTabActive.current
     var cameraUri by remember { mutableStateOf<Uri?>(null) }
-    val gate = rememberDownloadGate()
     var confirmDelete by remember { mutableStateOf(false) }
 
     BackHandler(enabled = active && current != null) { app.nature.clear() }
@@ -133,15 +130,6 @@ fun NatureScreen() {
         }
     }
 
-    fun requestDownload() {
-        val free = Storage.freeBytes(ctx)
-        val problems = if (free in 0 until NatureEngine.MODEL_BYTES + 200_000_000) listOf(
-            tr("Nur noch ${formatBytes(free)} frei, das Erkennungsmodell braucht ${formatBytes(NatureEngine.MODEL_BYTES)}. Trotzdem versuchen?",
-                "Only ${formatBytes(free)} free, the recognition model needs ${formatBytes(NatureEngine.MODEL_BYTES)}. Try anyway?"),
-        ) else emptyList()
-        gate.request(NatureEngine.MODEL_BYTES, problems) { app.nature.download(it) }
-    }
-
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -159,41 +147,7 @@ fun NatureScreen() {
         }
 
         if (!installed) {
-            item {
-                InfoCard {
-                    Text(tr("Arterkennung einrichten", "Set up species recognition"), fontWeight = FontWeight.SemiBold)
-                    Text(
-                        tr(
-                            "Erkennt rund 90 000 Pflanzen, Pilze, Vögel, Insekten und andere Tiere aus aller Welt. " +
-                                "Die Erkennung läuft komplett auf dem Handy. Dafür wird einmalig ein Erkennungsmodell " +
-                                "geladen (${formatBytes(NatureEngine.MODEL_BYTES)}).",
-                            "Recognises about 90,000 plants, fungi, birds, insects and other animals from around the world. " +
-                                "Recognition runs entirely on the phone. A recognition model is downloaded once " +
-                                "(${formatBytes(NatureEngine.MODEL_BYTES)}).",
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    when {
-                        verifying -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                            Spacer(Modifier.width(8.dp))
-                            Text(tr("Download wird geprüft …", "Checking download …"), style = MaterialTheme.typography.bodySmall)
-                        }
-                        download != null -> {
-                            DownloadRow(download, canRetry = false) { app.downloads.cancel(download.id) }
-                            if (download.failed) {
-                                FilledTonalButton(onClick = {
-                                    gate.request(NatureEngine.MODEL_BYTES) { app.nature.retryOtherSource(download.id, it) }
-                                }) { Text(tr("Andere Quelle versuchen", "Try another source")) }
-                            }
-                        }
-                        else -> FilledTonalButton(onClick = { requestDownload() }) {
-                            Text(if (error != null) tr("Nochmals herunterladen", "Download again") else tr("Herunterladen", "Download"))
-                        }
-                    }
-                    error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-                }
-            }
+            item { PackSetupCard() }
         } else {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -237,23 +191,25 @@ fun NatureScreen() {
         }
 
         item { AtlasCard() }
+        item { PhotosCard() }
 
         item {
             Text(
                 tr(
-                    "So funktioniert es: Das Bildmodell BioCLIP 2 (Imageomics Institute, MIT-Lizenz) vergleicht das Foto mit " +
-                        "rund 90 000 Arten aus aller Welt (iNaturalist); häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. " +
-                        "Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.",
-                    "How it works: the image model BioCLIP 2 (Imageomics Institute, MIT license) compares the photo with " +
-                        "about 90,000 species from around the world (iNaturalist); common species and species from the photo's country are preferred. " +
-                        "It is often right, but it does not replace identification by an expert.",
+                    "So funktioniert es: Ein Bildmodell vergleicht das Foto auf dem Handy mit Arten aus aller Welt (iNaturalist); " +
+                        "häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. Das grosse Modell ist BioCLIP 2 (Imageomics Institute, " +
+                        "MIT-Lizenz), Lite wurde damit trainiert. Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.",
+                    "How it works: an image model on your phone compares the photo with species from around the world (iNaturalist); " +
+                        "common species and species from the photo's country are preferred. The full model is BioCLIP 2 (Imageomics Institute, " +
+                        "MIT license), Lite was trained with it. It is often right, but it does not replace identification by an expert.",
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            if (installed) {
-                TextButton(onClick = { confirmDelete = true }) { Text(tr("Erkennungsmodell löschen", "Delete recognition model") + " (${formatBytes(NatureEngine.MODEL_BYTES)})") }
-            }
+        }
+        if (installed) item {
+            PackSwitch()
+            TextButton(onClick = { confirmDelete = true }) { Text(tr("Erkennungsmodell löschen", "Delete recognition model") + " (${formatBytes(pack?.let { app.nature.packs.bytes(it) } ?: 0)})") }
         }
     }
 

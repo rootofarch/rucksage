@@ -272,9 +272,10 @@ private fun StorageCard() {
     val books by app.wiki.books.collectAsState()
     val maps by app.mapLibrary.files.collectAsState()
     val natureInstalled by app.nature.installed.collectAsState()
-    val rows = remember(books, maps, natureInstalled) {
+    val photos by app.nature.photos.collectAsState()
+    val rows = remember(books, maps, natureInstalled, photos) {
         val models = Storage.modelDir(ctx).listFiles { f -> f.isFile && f.name.endsWith(".gguf") }?.sumOf { it.length() } ?: 0L
-        val nature = app.nature.modelFile.let { if (it.exists()) it.length() else 0L }
+        val nature = app.nature.usedBytes()
         listOf(
             tr("Wissen", "Library") to books.sumOf { it.sizeBytes },
             tr("Karten", "Maps") to maps.sumOf { it.bytes },

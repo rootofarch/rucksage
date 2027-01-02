@@ -45,7 +45,7 @@ class DesignShotTest {
     private val all: List<Species> by lazy { File("src/main/assets/nature/species.tsv").bufferedReader().use { SpeciesTable.readList(it) } }
     private fun sp(n: String) = all.first { it.scientific == n }
     private fun hit(n: String, p: Float) = SpeciesHit(sp(n), p, 0.7f)
-    private val extras by lazy { SpeciesExtras(rule.activity) { all } }
+    private val extras by lazy { SpeciesExtras(rule.activity, { listOf(File("../packs/photos-1.pack")) }) { all } }
     private fun photo(n: String) = extras.photo(sp(n))!!.asImageBitmap()
 
     private fun shot(name: String, lang: Lang.Choice = Lang.Choice.TR, dark: Boolean = false, content: @Composable () -> Unit) {
@@ -114,4 +114,10 @@ class DesignShotTest {
         val h = listOf(hit("Amanita phalloides", 0.96f), hit("Amanita citrina", 0.03f))
         Result(Ranking(h, 0.8f, risks = h), 2, true)
     }
+
+    private val sizes = listOf(app.rucksage.nature.Pack.FULL to 409_700_000L, app.rucksage.nature.Pack.LITE to 40_400_000L)
+
+    @Test fun setupOldPhone() = shot("8_setup_tr") { SetupContent(DeviceFacts(2_900_000_000, 17_000_000_000), sizes, 48_000_000, {}, { _, _ -> }) }
+
+    @Test fun setupNewPhone() = shot("9_setup_dark_en", Lang.Choice.EN, dark = true) { SetupContent(DeviceFacts(7_600_000_000, 64_000_000_000), sizes, 48_000_000, {}, { _, _ -> }) }
 }

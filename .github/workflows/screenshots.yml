@@ -24,6 +24,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: ./scripts/fetch-llama.sh
+      - run: python3 tools/packs.py fetch
       - name: NDK and CMake
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true

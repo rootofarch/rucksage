@@ -105,8 +105,11 @@ data class Ranking(
     val genusProbability: Float = 0f,
     /** Gefährliche Arten, die in Frage kommen – auch solche, die nicht unter den angezeigten Vorschlägen sind */
     val risks: List<SpeciesHit> = emptyList(),
+    val lifeFrom: Float = LIFE_FROM,
+    /** Lite: kennt keine Tiere und würde sonst für ein Tier eine Pflanze nennen */
+    val plantsOnly: Boolean = false,
 ) {
-    val noLife: Boolean get() = bestSimilarity < LIFE_FROM
+    val noLife: Boolean get() = bestSimilarity < lifeFrom
     val severity: Species.Severity get() = risks.maxOfOrNull { it.species.severity } ?: Species.Severity.NONE
 
     enum class Level { SURE, POSSIBLE, UNKNOWN }
@@ -118,7 +121,7 @@ data class Ranking(
     val level: Level
         get() {
             val p = top?.probability ?: 0f
-            return if (p >= SURE_FROM) Level.SURE else if (p >= POSSIBLE_FROM) Level.POSSIBLE else Level.UNKNOWN
+            return if (plantsOnly && noLife) Level.UNKNOWN else if (p >= SURE_FROM) Level.SURE else if (p >= POSSIBLE_FROM) Level.POSSIBLE else Level.UNKNOWN
         }
 
     val top: SpeciesHit? get() = hits.firstOrNull()
@@ -146,9 +149,18 @@ data class Ranking(
     }
 }
 
+/** Was zu einem Modell gehört und mit ihm gemessen wurde (benchmark/v3): steht in der Artentabelle. */
+class Tuning(
+    val logitScale: Float = SpeciesTable.LOGIT_SCALE,
+    val priorWeight: Float = SpeciesTable.PRIOR_WEIGHT,
+    /** Faktor auf den Zuschlag für Arten des Landes */
+    val bonusWeight: Float = 1f,
+    /** siehe [Ranking.LIFE_FROM] */
+    val lifeFrom: Float = Ranking.LIFE_FROM,
+)
+
 /**
- * Die Artenliste mit den vorberechneten Text-Embeddings von BioCLIP 2 (rund 90 000 Arten weltweit,
- * aus iNaturalist). Ein Foto wird mit allen Arten verglichen; häufig beobachtete
+ * Die Artentabelle mit einem Vektor je Art (Arten weltweit, aus iNaturalist). Ein Foto wird mit allen Arten verglichen; häufig beobachtete
  * Arten bekommen dabei einen kleinen Vorsprung, weil man ihnen schlicht öfter begegnet.
  */
 class SpeciesTable private constructor(
@@ -159,21 +171,19 @@ class SpeciesTable private constructor(
     /** int8-Vektoren, eine Zeile pro Art. Auf dem Handy direkt aus der App-Datei eingeblendet (kein Speicher im Java-Heap). */
     private val data: java.nio.ByteBuffer,
     val species: List<Species>,
+    val tuning: Tuning = Tuning(),
 ) {
-    /**
-     * [bonus]: Zuschlag je Art, z.B. für Arten, die im Land des Fotos vorkommen (siehe [Atlas.locationBonus]).
-     */
-    fun rank(embedding: FloatArray, topK: Int = 5, priorWeight: Float = PRIOR_WEIGHT, bonus: FloatArray? = null): Ranking {
+    private val plantsOnly = species.none { it.isAnimal }
+
+    /** Wahrscheinlichkeit je Zeile; [sims] bekommt die Ähnlichkeiten */
+    private fun probabilities(embedding: FloatArray, priorWeight: Float, bonus: FloatArray?, sims: FloatArray): DoubleArray {
         require(embedding.size == dim)
         var norm = 0f
         for (v in embedding) norm += v * v
         norm = sqrt(norm).coerceAtLeast(1e-6f)
         val e = FloatArray(dim) { embedding[it] / norm }
-
-        val logits = FloatArray(size)
-        val sims = FloatArray(size)
-        var best = Float.NEGATIVE_INFINITY
-        var bestSim = -1f
+        val p = DoubleArray(size)
+        var best = Double.NEGATIVE_INFINITY
         val row = ByteArray(dim)
         val buf = data.duplicate()
         buf.position(0)
@@ -183,38 +193,56 @@ class SpeciesTable private constructor(
             for (k in 0 until dim) acc += row[k] * e[k]
             val sim = acc * scale[i]
             sims[i] = sim
-            val l = LOGIT_SCALE * sim + priorWeight * prior[i] + (bonus?.get(i) ?: 0f)
-            logits[i] = l
+            val l = (tuning.logitScale * sim + priorWeight * prior[i] + (bonus?.get(species[i].index) ?: 0f) * tuning.bonusWeight).toDouble()
+            p[i] = l
             if (l > best) best = l
-            if (sim > bestSim) bestSim = sim
         }
         var sum = 0.0
-        for (i in 0 until size) sum += exp((logits[i] - best).toDouble())
+        for (i in 0 until size) {
+            p[i] = exp(p[i] - best)
+            sum += p[i]
+        }
+        for (i in 0 until size) p[i] /= sum
+        return p
+    }
+
+    /**
+     * [bonus]: Zuschlag je Art der ganzen Artenliste ([Species.index]), z.B. für Arten, die im Land des Fotos vorkommen
+     * (siehe [Atlas.locationBonus]).
+     * [plants]: genauere Tabelle für Pflanzen und Pilze. Diese Tabelle entscheidet dann nur noch, wie wahrscheinlich das Foto
+     * überhaupt eine Pflanze oder einen Pilz zeigt; welche, entscheidet [plants]. So bleiben die Tiere unverändert.
+     */
+    fun rank(embedding: FloatArray, topK: Int = 5, priorWeight: Float = tuning.priorWeight, bonus: FloatArray? = null, plants: SpeciesTable? = null): Ranking {
+        val sims = FloatArray(size)
+        val p = probabilities(embedding, priorWeight, bonus, sims)
+        val bestSim = sims.max()
+        if (plants != null) {
+            val own = FloatArray(plants.size)
+            val q = plants.probabilities(embedding, plants.tuning.priorWeight, bonus, own)
+            var mass = 0.0
+            for (s in plants.species) mass += p[s.index]
+            for (i in q.indices) p[plants.species[i].index] = mass * q[i]
+        }
 
         // die besten heraussuchen: mehr als angezeigt werden, für die Warnungen
         val depth = maxOf(topK, RISK_DEPTH)
         val idx = IntArray(depth) { -1 }
         for (i in 0 until size) {
-            val l = logits[i]
             var pos = depth
-            while (pos > 0 && (idx[pos - 1] < 0 || logits[idx[pos - 1]] < l)) pos--
+            while (pos > 0 && (idx[pos - 1] < 0 || p[idx[pos - 1]] < p[i])) pos--
             if (pos < depth) {
                 for (k in depth - 1 downTo pos + 1) idx[k] = idx[k - 1]
                 idx[pos] = i
             }
         }
-        val all = idx.filter { it >= 0 }.map { i ->
-            SpeciesHit(species[i], (exp((logits[i] - best).toDouble()) / sum).toFloat(), sims[i])
-        }
+        val all = idx.filter { it >= 0 }.map { i -> SpeciesHit(species[i], p[i].toFloat(), sims[i]) }
         // Gattung: Wahrscheinlichkeiten aller Arten zusammenzählen (vernachlässigbare auslassen)
         val genera = HashMap<String, Double>()
-        for (i in 0 until size) if (logits[i] > best - 14f) {
-            genera.merge(species[i].scientific.substringBefore(' '), exp((logits[i] - best).toDouble()) / sum, Double::plus)
-        }
+        for (i in 0 until size) if (p[i] > 1e-6) genera.merge(species[i].scientific.substringBefore(' '), p[i], Double::plus)
         val g = genera.maxByOrNull { it.value }
         val hits = all.take(topK)
         val risks = all.filterIndexed { i, h -> isRisk(i, h) }
-        return Ranking(hits, bestSim, risks = risks, genus = g?.key.orEmpty(), genusProbability = g?.value?.toFloat() ?: 0f)
+        return Ranking(hits, bestSim, risks = risks, genus = g?.key.orEmpty(), genusProbability = g?.value?.toFloat() ?: 0f, lifeFrom = tuning.lifeFrom, plantsOnly = plantsOnly)
     }
 
     fun byName(scientific: String): Species? = species.firstOrNull { it.scientific == scientific }
@@ -239,7 +267,11 @@ class SpeciesTable private constructor(
         fun read(emb: InputStream, tsv: BufferedReader): SpeciesTable =
             read(ByteBuffer.wrap(emb.readBytes()), tsv)
 
-        /** Aus einem Puffer, z.B. der eingeblendeten Datei (FileChannel.map) – die Vektoren werden nicht kopiert. */
+        /**
+         * Version 1: eine Zeile je Art der Artenliste. Version 2: eigene Werte ([Tuning]) und nur ein Teil der Arten,
+         * dann stehen vor den Vektoren ihre Plätze in der Artenliste.
+         *
+         * Aus einem Puffer, z.B. der eingeblendeten Datei (FileChannel.map) – die Vektoren werden nicht kopiert. */
         fun read(emb: ByteBuffer, tsv: BufferedReader): SpeciesTable {
             val hb = emb.duplicate().order(ByteOrder.LITTLE_ENDIAN)
             val head = ByteArray(4)
@@ -248,7 +280,12 @@ class SpeciesTable private constructor(
             val version = hb.int
             val n = hb.int
             val d = hb.int
-            require(version == 1 && n > 0 && d > 0)
+            require(version in 1..2 && n > 0 && d > 0)
+            val tuning = if (version == 1) Tuning() else Tuning(hb.float, hb.float, hb.float, hb.float)
+            val place = if (version == 1) null else IntArray(n).also {
+                hb.asIntBuffer().get(it)
+                hb.position(hb.position() + 4 * n)
+            }
             val scale = FloatArray(n)
             val prior = FloatArray(n)
             hb.asFloatBuffer().get(scale)
@@ -258,9 +295,10 @@ class SpeciesTable private constructor(
             val data = hb.slice()
             require(data.remaining() >= n * d) { "Artenliste ist unvollständig" }
 
-            val list = readList(tsv)
+            val all = readList(tsv)
+            val list = place?.map { all[it] } ?: all
             require(list.size == n) { "Artenliste passt nicht zusammen (${list.size} statt $n)" }
-            return SpeciesTable(n, d, scale, prior, data, list)
+            return SpeciesTable(n, d, scale, prior, data, list, tuning)
         }
 
         /** Nur die Namensliste (ohne die grossen Bildvektoren), z.B. für die Artenliste eines Landes. */

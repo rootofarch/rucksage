@@ -7,8 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ASSETS = os.path.join(os.envi
 MODEL_URL = "https://huggingface.co/chichama/bioclip-2-onnx-int8/resolve/aedd6fb54160bdca757abb027993744604f55323/bioclip2-image-int8.onnx"
 MEAN = np.array([.48145466, .4578275, .40821073], "f4"); SD = np.array([.26862954, .26130258, .27577711], "f4")
 
-# ---- species list (species.emb, species.tsv), species per country (range.bin), country borders (regions.json)
-_b = open(ASSETS + "nature/species.emb", "rb").read(); _, N, D = struct.unpack("<iii", _b[4:16])
+# ---- species list (table from tools/packs.py fetch, species.tsv), species per country (range.bin), country borders (regions.json)
+_b = open(os.environ.get("TABLE") or ASSETS + "../../../../packs/species-full-2.emb", "rb").read(); _, N, D = struct.unpack("<iii", _b[4:16])
 _scale = np.frombuffer(_b, "<f4", N, 16); PRIOR = np.frombuffer(_b, "<f4", N, 16 + 4 * N)
 TEXT = np.frombuffer(_b, "i1", N * D, 16 + 8 * N).reshape(N, D).astype("f4") * _scale[:, None]
 ROWS = [l.rstrip("\n").split("\t") for l in open(ASSETS + "nature/species.tsv", encoding="utf8") if l.strip()]
@@ -19,7 +19,7 @@ DEADLY = ("deadly", "extremely poisonous", "highly poisonous", "life-threaten", 
 SEVERITY = np.array([0 if not w else 2 if any(d in w.lower() for d in DEADLY) else 1 for w in WARNING])
 # sharpness, weight of common species, bonus for the country and for the rest of the continent (SpeciesTable.kt, Atlas.kt).
 # 0.3 was fitted on the "tune" half, see calibrate.py
-WEIGHTS = {"0.2": (100, .5, 3, 1.5), "0.3": (90, .4, 3.5, .5)}[os.environ.get("RUCKSAGE_VERSION", "0.3")]
+VERSION = os.environ.get("RUCKSAGE_VERSION", "0.4"); WEIGHTS = {"0.2": (100, .5, 3, 1.5)}.get(VERSION, (90, .4, 3.5, .5))
 REGIONS = json.load(open(ASSETS + "maps/regions.json"))
 
 def _ranges():
@@ -53,6 +53,7 @@ def bonus(r):
 
 def model(path="model.onnx"):
     import onnxruntime as ort   # only needed for photos, not for the scoring
+    if LITE: path = ASSETS + "../../../../packs/rucksage-lite-1.onnx"
     if not os.path.exists(path): print("downloading the model (307 MB)"); urllib.request.urlretrieve(MODEL_URL, path + ".part"); os.rename(path + ".part", path)
     return ort.InferenceSession(path)
 
@@ -66,10 +67,28 @@ def embed(session, im):
     f = session.run(None, {session.get_inputs()[0].name: ((np.asarray(crop(im), "f4") / 255 - MEAN) / SD).transpose(2, 0, 1)[None]})[0].reshape(-1)
     return f / np.linalg.norm(f)
 
+class Table:
+    """Version 2 of the table: some of the species, with its own weights (tools/lite/fit.py)"""
+    def __init__(s, path):
+        b = open(path, "rb").read(); v, n, d = struct.unpack("<iii", b[4:16]); assert v == 2; s.scale, s.prior_weight, s.bonus_weight, s.life = struct.unpack("<ffff", b[16:32]); take = lambda o, t, c: np.frombuffer(b, t, c, o)
+        s.place = take(32, "<i4", n); sc = take(32 + 4 * n, "<f4", n); s.prior = take(32 + 8 * n, "<f4", n); s.v = take(32 + 12 * n, "i1", n * d).reshape(n, d).astype("f4") * sc[:, None]
+    def scores(s, v, b): sim = s.v @ v; return s.scale * sim + s.prior_weight * s.prior + s.bonus_weight * (b[s.place] if isinstance(b, np.ndarray) else 0), sim
+PLANTS = Table(ASSETS + "../../../../packs/species-plants-1.emb") if VERSION == "0.4" else None
+import sys
+LITE = Table(ASSETS + "../../../../packs/species-lite-1.emb") if "--lite" in sys.argv else None   # the small model and its table
+def _soft(l): p = np.exp(l - l.max()); return p / p.sum()
+
 def rank(v, lat, lon, k=20):
     """The k most likely species (indices) with their probabilities, and the similarity of the best one"""
-    sim = TEXT @ v; l = WEIGHTS[0] * sim + WEIGHTS[1] * PRIOR + bonus(region(lat, lon)); p = np.exp(l - l.max()); p /= p.sum()
-    t = np.argpartition(-l, k)[:k]; t = t[np.argsort(-l[t])]; return t, p[t], float(sim.max())
+    b = bonus(region(lat, lon))
+    if LITE: l, sim = LITE.scores(v, b); p = np.zeros(N); p[LITE.place] = _soft(l)
+    else:
+        sim = TEXT @ v; p = _soft(WEIGHTS[0] * sim + WEIGHTS[1] * PRIOR + b)
+        # since 0.4: this table decides how likely it is a plant or fungus at all, a second one which
+        if PLANTS: m = p[PLANTS.place].sum(); p[PLANTS.place] = m * _soft(PLANTS.scores(v, b)[0])
+    t = np.argpartition(-p, k)[:k]; t = t[np.argsort(-p[t])]; q = p[t]
+    if LITE and sim.max() < LITE.life: q = np.minimum(q, .49)   # not like any plant or fungus it knows: the app says "I do not know"
+    return t, q, float(sim.max())
 
 def warning(t, p):
     """Level of the danger card: 0 none, 1 harmful, 2 deadly"""

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.4.0
+
+This version is for more phones.
+
+**Two packages**
+- Lite is new: 40 MB, plants and fungi only, made for older phones. Full has 410 MB and also knows animals. On the same test photos Full names the right species in 77%, Lite in 70%. Warnings go missing in 1.1% with Full and 1.3% with Lite.
+- On first start the app looks at memory and free space and recommends one. "Not now" is just as easy to tap.
+- You can switch later. The old package stays until the new one is complete and checked.
+
+**Smaller and sharper**
+- The app itself shrank from 167 MB to 49 MB. Species list and example photos are downloads now.
+- Full is right more often on plants and fungi (77% instead of 75%), and says "quite sure" in 41% of the photos instead of 33%. It is right just as often when it does.
+- Example photos for 15,981 more species, as a separate download. About 90% of all fungi on the list now have one.
+
+**Updating from 0.3**
+- Identification needs one more download, 102 MB. The large model is not loaded again. Do this before you go somewhere without internet.
+- Example photos are no longer built in. You can load them in the Nature section (48 MB, and 95 MB for the rarer species).
+
+**Good to know**
+- Some things got worse with Full: a needless warning appears on 11% of harmless plants (9% before), and harmless plants are named correctly in 70% (72% before).
+- Lite does not know animals. It says "I do not know" when a photo does not look like a plant or fungus, but it can still be fooled.
+- Measured on a computer, not on a phone. Never eat a plant or mushroom because of an app.
+
 ## 0.3.0
 
 This version is about measuring in the open.

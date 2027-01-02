@@ -1,0 +1,35 @@
+{
+ "base": "https://raw.githubusercontent.com/rootofarch/rucksage/3a1be10304755ad310da5cb32ea2dd2e6d0027b0",
+ "files": {
+  "full-table": {
+   "name": "species-full-2.emb",
+   "bytes": 72034544,
+   "sha256": "0649c3048c3eadbe8dbb12fbfe46e847318cfdc2e12ca577f0fe10baf0b456b2"
+  },
+  "full-plants": {
+   "name": "species-plants-1.emb",
+   "bytes": 30132212,
+   "sha256": "04584a3b1ca1b4e42b603f3eb0c927c0ae966fff1291d00b28adf7615fa7f604"
+  },
+  "lite-model": {
+   "name": "rucksage-lite-1.onnx",
+   "bytes": 25105958,
+   "sha256": "8d59a98c33e825d72aeca2490b18f4dde94cbb4103d06394375b7627650228cd"
+  },
+  "lite-table": {
+   "name": "species-lite-1.emb",
+   "bytes": 15297908,
+   "sha256": "d44161a67048e5b18e72f1f70194659e8335a4cd23bf85ef74dea9a2b7e15397"
+  },
+  "photos": {
+   "name": "photos-1.pack",
+   "bytes": 48093143,
+   "sha256": "1ee4bce277b4d3f1b4c1bd427c54ff9de90c43a9a46828f251662d4cde6e6a71"
+  },
+  "photos-more": {
+   "name": "photos-more-1.pack",
+   "bytes": 95246262,
+   "sha256": "566616f9ea178836588681bda312f77879130206daca2011f2b46d968676c0e5"
+  }
+ }
+}

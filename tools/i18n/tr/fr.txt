@@ -730,3 +730,26 @@
 743|Le sureau noir est un arbuste ligneux ou un petit arbre dont les grappes de baies pendent. Le sureau yèble n’est pas ligneux, atteint environ 1,5 m et ses grappes de baies sont dressées.
 744|Chez la gentiane jaune, les feuilles de la tige sont opposées par paires. Chez le vératre blanc, elles alternent le long de la tige et sont poilues dessous. Avant la floraison, on les confond facilement.
 745|Les pleurotes ont une chair épaisse et poussent presque toujours sur du bois de feuillus. Les ailes d’ange ont une chair très mince et souple et poussent sur du bois de conifères.
+747|Fonctionnement : un modèle d'image sur votre téléphone compare la photo à des espèces du monde entier (iNaturalist) ; les espèces communes et celles du pays de la photo sont privilégiées. Le modèle complet est BioCLIP 2 (Imageomics Institute, licence MIT) ; Lite a été entraîné avec lui. Il a souvent raison, mais ne remplace pas l'identification par un expert.
+748|Complet
+749|Lite
+750|Environ 90 000 plantes, champignons et animaux. Le plus précis.
+751|Plantes et champignons seulement, environ 38 000 espèces. Petit et rapide, mieux sur les anciens téléphones. Un peu moins précis.
+752|Recommandé pour votre téléphone
+753|Seulement {0} libres, {1} nécessaires. Essayer quand même ?
+754|Il manque encore un fichier ({0}). Le modèle de reconnaissance est déjà sur votre téléphone.
+755|Fonctionne entièrement sur le téléphone, sans internet. Le modèle de reconnaissance est téléchargé une seule fois.
+756|Reconnaissance
+757|Passer à {0}
+758|Une petite photo à côté de chaque espèce proposée, pour comparer sans internet.
+759|Espèces communes
+760|Autres espèces
+761|Supprimer les photos d'exemple
+762|Identifier plantes et champignons sans internet
+763|Pour cela, vous téléchargez une fois un modèle de reconnaissance. Tout le reste de l'application fonctionne sans lui.
+764|Votre téléphone : {0} de mémoire, {1} libres
+765|Pas maintenant
+766|Vous pouvez changer cela à tout moment dans la section Nature.
+746|Photos d'exemple
+767|Il manque encore une partie ({0}). Ce qui est déjà sur votre téléphone n’est pas téléchargé à nouveau.
+768|Cela ne ressemble pas à une plante ni à un champignon, ou c’est trop petit sur la photo. Lite ne connaît pas les animaux ; pour eux, il faut la reconnaissance Complet.

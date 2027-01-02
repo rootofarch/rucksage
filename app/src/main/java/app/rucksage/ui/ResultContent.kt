@@ -46,7 +46,10 @@ fun ResultHeader(r: Ranking, photos: Int, name: (SpeciesHit) -> String) {
         if (r.level == Ranking.Level.UNKNOWN || top == null) {
             Text(tr("Ich weiss es nicht", "I do not know"), style = MaterialTheme.typography.headlineLarge)
             Text(
-                if (r.noLife) tr(
+                if (r.noLife && r.plantsOnly) tr(
+                    "Das sieht nicht nach einer Pflanze oder einem Pilz aus, oder es ist zu klein im Bild. Lite kennt keine Tiere; dafür brauchst du die Erkennung «Voll».",
+                    "This does not look like a plant or fungus, or it is too small in the photo. Lite does not know animals; for those you need the Full recognition.",
+                ) else if (r.noLife) tr(
                     "Ich sehe kein Lebewesen deutlich. Geh näher heran und fotografiere Pflanze, Pilz oder Tier bildfüllend.",
                     "I cannot clearly see a living thing. Move closer so that the plant, mushroom or animal fills the photo.",
                 ) else if (r.genus.isNotEmpty() && r.genusProbability >= Ranking.GENUS_FROM) tr(

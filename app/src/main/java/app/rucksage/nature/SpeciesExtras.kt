@@ -7,12 +7,30 @@ import android.util.Log
 import android.util.LruCache
 import app.rucksage.core.tr
 import java.io.BufferedReader
+import java.io.File
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.zip.GZIPInputStream
 
-/** Beispielfotos (photos.pack) und gefährliche Doppelgänger (similar.tsv) zu den Arten der Artenliste. */
-class SpeciesExtras(private val ctx: Context, private val species: () -> List<Species>) {
-    class PhotoRef(val offset: Long, val length: Int, val credit: String)
+/** Beispielfotos (herunterladbare Foto-Pakete) und gefährliche Doppelgänger (similar.tsv) zu den Arten der Artenliste. */
+class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File>, private val species: () -> List<Species>) {
+    class PhotoRef(val file: File, val offset: Long, val length: Int, val credit: String)
 
-    private val photos: Map<Int, PhotoRef> by lazy { read("nature/photos.tsv", emptyMap()) { parsePhotos(it) } }
+    private var loaded: List<File> = emptyList()
+    private var index: Map<Int, PhotoRef> = emptyMap()
+
+    /** Verzeichnis aller vorhandenen Pakete; neu gelesen, wenn eines dazukommt oder wegfällt */
+    private val photos: Map<Int, PhotoRef>
+        @Synchronized get() {
+            val now = packs()
+            if (now != loaded) {
+                index = now.reversed().fold(HashMap()) { m, f -> m.apply { putAll(runCatching { readIndex(f) }.getOrDefault(emptyMap())) } }
+                loaded = now
+                cache.evictAll()
+            }
+            return index
+        }
     private val similar: Map<Int, List<Int>> by lazy { read("nature/similar.tsv", emptyMap()) { parseSimilar(it) } }
     private val cache = LruCache<Int, Bitmap>(24)
 
@@ -30,16 +48,9 @@ class SpeciesExtras(private val ctx: Context, private val species: () -> List<Sp
         cache.get(s.index)?.let { return it }
         val ref = photos[s.index] ?: return null
         return try {
-            val bytes = ctx.assets.openFd("nature/photos.pack").use { fd ->
-                fd.createInputStream().use { input ->
-                    var left = ref.offset
-                    while (left > 0) {
-                        val n = input.skip(left)
-                        if (n <= 0) return null
-                        left -= n
-                    }
-                    ByteArray(ref.length).also { java.io.DataInputStream(input).readFully(it) }
-                }
+            val bytes = RandomAccessFile(ref.file, "r").use { f ->
+                f.seek(ref.offset)
+                ByteArray(ref.length).also { f.readFully(it) }
             }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.also { cache.put(s.index, it) }
         } catch (e: Exception) {
@@ -59,11 +70,18 @@ class SpeciesExtras(private val ctx: Context, private val species: () -> List<Sp
     companion object {
         const val MAX = 4
 
-        fun parsePhotos(r: BufferedReader): Map<Int, PhotoRef> {
+        /** Aufbau: «RKPH», Länge des Verzeichnisses (int, little endian), Verzeichnis (gzip: Art, Ort, Länge, Urheber), WebP-Dateien */
+        fun readIndex(file: File): Map<Int, PhotoRef> {
             val out = HashMap<Int, PhotoRef>()
-            r.forEachLine { l ->
-                val c = l.split('\t')
-                if (c.size >= 4) out[c[0].toInt()] = PhotoRef(c[1].toLong(), c[2].toInt(), c[3])
+            RandomAccessFile(file, "r").use { f ->
+                val head = ByteArray(8).also { f.readFully(it) }
+                require(String(head, 0, 4, Charsets.US_ASCII) == "RKPH")
+                val n = ByteBuffer.wrap(head, 4, 4).order(ByteOrder.LITTLE_ENDIAN).int
+                val packed = ByteArray(n).also { f.readFully(it) }
+                GZIPInputStream(packed.inputStream()).bufferedReader().forEachLine { l ->
+                    val c = l.split('\t')
+                    if (c.size >= 4) out[c[0].toInt()] = PhotoRef(file, 8L + n + c[1].toLong(), c[2].toInt(), c[3])
+                }
             }
             return out
         }

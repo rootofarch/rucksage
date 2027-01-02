@@ -8,8 +8,10 @@ most). The results are on [this page](https://rootofarch.github.io/rucksage/resu
 
 ```
 pip install numpy onnxruntime pillow
+python ../../tools/packs.py fetch    # species tables and Lite, 190 MB
 python measure.py --fresh    # model (307 MB) and photos (about 1 GB), one to two hours
-python measure.py            # only the scoring, from the stored image vectors: one minute
+python measure.py            # only the scoring, from the stored image vectors: a few minutes
+python measure.py --lite     # the small model
 ```
 
 We tried it on a fresh machine: all rates stayed within about half a percentage point, but the first guess differed on 273 of the 6,044 photos, because the compressed model rounds differently from one processor to another.
@@ -22,7 +24,7 @@ another version, `RUCKSAGE_VERSION=0.2` uses the weights of 0.2.
 | | |
 |---|---|
 | `finds.csv` | the fixed set: species, place, month, half, license, author, link to the photo |
-| `vectors.npz` | what the model makes of each photo, half precision |
+| `vectors.npz`, `vectors_lite.npz` | what each model makes of each photo, half precision |
 | `identify.py`, `score.py`, `measure.py` | the app's identification in Python, the counting, the one command |
 | `gate.py`, `limits.json` | CI fails when warnings are missing more often or "quite sure" becomes less reliable |
 | `calibrate.py` | fits the weights behind the percentages on the "tune" half -> `calibration.json` |

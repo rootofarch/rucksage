@@ -2,7 +2,7 @@
 import os, json, struct, numpy as np, onnxruntime as ort, time
 from PIL import Image, ImageOps
 A=os.environ.get("RUCKSAGE_SRC","..")+"/app/src/main/assets/"
-b=open(A+"nature/species.emb","rb").read(); ver,n,d=struct.unpack("<iii",b[4:16]); o=16
+b=open(os.environ.get("RUCKSAGE_SRC","..")+"/packs/species-full-2.emb","rb").read(); ver,n,d=struct.unpack("<iii",b[4:16]); o=16
 scale=np.frombuffer(b,"<f4",n,o); o+=4*n; prior=np.frombuffer(b,"<f4",n,o); o+=4*n
 E=np.frombuffer(b,"i1",n*d,o).reshape(n,d).astype(np.float32)*scale[:,None]
 rows=[l.rstrip("\n").split("\t") for l in open(A+"nature/species.tsv",encoding="utf8") if l.strip()]

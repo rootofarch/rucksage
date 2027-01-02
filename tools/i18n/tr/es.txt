@@ -730,3 +730,26 @@
 743|El saúco negro es un arbusto leñoso o árbol pequeño con racimos de bayas que cuelgan. El yezgo no es leñoso, llega a 1,5 m más o menos y sus racimos de bayas están erguidos.
 744|En la genciana amarilla las hojas del tallo están en pares opuestos. En el eléboro blanco (Veratrum album) se alternan a lo largo del tallo y tienen pelos por debajo. Antes de florecer es fácil confundirlas.
 745|Las setas de ostra tienen carne gruesa y crecen casi siempre sobre madera de árboles de hoja ancha. Las alas de ángel tienen carne muy fina y flexible y crecen sobre madera de coníferas.
+747|Cómo funciona: un modelo de imagen en tu teléfono compara la foto con especies de todo el mundo (iNaturalist); se prefieren las especies comunes y las del país de la foto. El modelo completo es BioCLIP 2 (Imageomics Institute, licencia MIT); Lite se entrenó con él. Suele acertar, pero no sustituye la identificación por un experto.
+748|Completo
+749|Lite
+750|Unas 90 000 plantas, hongos y animales. El más preciso.
+751|Solo plantas y hongos, unas 38 000 especies. Pequeño y rápido, mejor en teléfonos antiguos. Algo menos preciso.
+752|Recomendado para tu teléfono
+753|Solo quedan {0} libres y se necesitan {1}. ¿Intentarlo de todos modos?
+754|Todavía falta un archivo ({0}). El modelo de reconocimiento ya está en tu teléfono.
+755|Funciona por completo en el teléfono, sin internet. El modelo de reconocimiento se descarga una sola vez.
+756|Reconocimiento
+757|Cambiar a {0}
+758|Una foto pequeña junto a cada especie sugerida, para comparar sin internet.
+759|Especies comunes
+760|Más especies
+761|Borrar fotos de ejemplo
+762|Identifica plantas y hongos sin internet
+763|Para esto descargas una vez un modelo de reconocimiento. Todo lo demás en la aplicación funciona sin él.
+764|Tu teléfono: {0} de memoria, {1} libres
+765|Ahora no
+766|Puedes cambiarlo cuando quieras en la sección Naturaleza.
+746|Fotos de ejemplo
+767|Todavía falta una parte ({0}). Lo que ya está en tu teléfono no se descarga de nuevo.
+768|Esto no parece una planta ni un hongo, o es demasiado pequeño en la foto. Lite no conoce animales; para ellos necesitas el reconocimiento Completo.

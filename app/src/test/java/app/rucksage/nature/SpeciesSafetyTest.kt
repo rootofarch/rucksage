@@ -43,11 +43,14 @@ class SpeciesSafetyTest {
 
     @Test
     fun photosFitThePackAndNameTheirAuthor() {
-        val photos = File("src/main/assets/nature/photos.tsv").bufferedReader().use { SpeciesExtras.parsePhotos(it) }
-        val size = File("src/main/assets/nature/photos.pack").length()
+        val pack = File("../packs/photos-1.pack")
+        val photos = SpeciesExtras.readIndex(pack)
         assertTrue(photos.size > 4000)
-        assertEquals(size, photos.values.sumOf { it.length.toLong() })
-        assertTrue(photos.values.all { it.offset + it.length <= size && Regex("\\((CC BY(-SA)? 4\\.0|CC0|public domain)\\)$").containsMatchIn(it.credit) })
+        assertTrue(photos.values.all { it.offset + it.length <= pack.length() && Regex("\\((CC BY(-SA)? 4\\.0|CC0|public domain)\\)$").containsMatchIn(it.credit) })
+        // jede Stelle beginnt wirklich mit einem WebP-Bild
+        java.io.RandomAccessFile(pack, "r").use { f ->
+            photos.values.filterIndexed { i, _ -> i % 50 == 0 }.forEach { f.seek(it.offset); assertEquals("RIFF", ByteArray(4).also { b -> f.readFully(b) }.decodeToString()) }
+        }
     }
 
     @Test

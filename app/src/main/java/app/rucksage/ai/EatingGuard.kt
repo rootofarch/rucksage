@@ -27,7 +27,7 @@ object EatingGuard {
 
     /** Cooking, taste, remedies: only together with something from nature */
     private val cooking = Urgent.words(
-        "cook|jam$|jelly$|juice|syrup|pickle|to try|can i try|try some|try these|fry|fried|roast|recipe|pan$|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
+        "cook|jam$|jelly$|juice|syrup|pickle|to try|can i try|try some|try these|fry|fried|roast|recipe|pan$|plate$|bowl$|dish|snack|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
             "kochen|marmelade|konfitüre|kompott|saft$|sirup|likör|probieren|koche|braten|brate$|gericht$|pfanne|abendessen|mittagessen|teller|speise|sauce|soße|zubereit|bereitet|bereite$|salat|omelett|mahlzeit|küche|rahm|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
             "pişir|reçel|komposto|turşu|şurup|hoşaf|denemek|denesem|kızart|tava|sofra|akşama|kahvaltı|salata|sos$|ızgara|hazırla|mutfa|menü|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
             "cocinar|mermelada|jarabe|probar|plancha|parrilla|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
@@ -100,7 +100,7 @@ object EatingGuard {
 
     /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
     private val hint = borders(
-        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|‹salads?›|salad crop|vegetables?›|‹jams?›|(?:can|could|should) (?:safely )?try›|grilled|gastronom|" +
+        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|‹salads?›|‹plate›|‹teller›|salad crop|vegetables?›|‹jams?›|(?:can|could|should) (?:safely )?try›|grilled|gastronom|" +
             "gegessen|gemüse|salat|verzehrt|gegrillt|marmelade|konfitüre|kompott|‹verzehr›|zu verzehren|verzehrbar|zum essen|das essen|zu essen|essen der|köstlich|geschmack|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
             "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemekler|yemeği|yemek için|yemeklik|besin|sebze|salata|reçel|komposto|turşu|‹tadı(?:yla|nı|ndan)?›|lezzet|sofra|" +
             "‹comida›|verdura|ensalada|mermelada|plancha|parrilla|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|légume|salade|confiture|saveur|goût|aliment|consumido|culinári|" +

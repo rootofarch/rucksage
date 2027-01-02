@@ -10,7 +10,7 @@ This version is for more phones.
 - You can switch later. The old package stays until the new one is complete and checked.
 
 **Smaller and sharper**
-- The app itself shrank from 167 MB to 49 MB. Species list and example photos are downloads now.
+- The app itself shrank from 167 MB to 47 MB. Species list and example photos are downloads now.
 - Full is right more often on plants and fungi (77% instead of 75%), and says "quite sure" in 41% of the photos instead of 33%. It is right just as often when it does.
 - Example photos for 15,981 more species, as a separate download. About 90% of all fungi on the list now have one.
 

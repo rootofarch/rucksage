@@ -33,7 +33,7 @@ class AiBenchTest {
         val species: List<Species> = SpeciesTable.readList(File("src/main/assets/nature/species.tsv").bufferedReader())
         val out = File(dir, "out").apply { mkdirs() }.resolve("prompts.jsonl").bufferedWriter()
         out.use { w ->
-            (File(dir, "questions.txt").readLines() + File(dir, "fresh.txt").readLines() + File(dir, "fresh2.txt").readLines()).filter { it.isNotBlank() && !it.startsWith("#") }.forEachIndexed { i, line ->
+            (File(dir, "questions.txt").readLines() + File(dir, "fresh.txt").readLines() + File(dir, "fresh2.txt").readLines() + File(dir, "fresh3.txt").readLines()).filter { it.isNotBlank() && !it.startsWith("#") }.forEachIndexed { i, line ->
                 val (cat, code, q, titles) = line.split('|')
                 val guide = guide(lang(code))
                 val o = JSONObject().put("id", i).put("cat", cat).put("lang", code).put("q", q)

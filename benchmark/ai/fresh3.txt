@@ -1,0 +1,41 @@
+# 40 more questions about species, written after the last change to the filters.
+info|en|Tell me about the chicken of the woods.|Laetiporus sulphureus
+info|en|What is the hen of the woods?|Grifola frondosa
+info|en|Describe the cloudberry.|Rubus chamaemorus
+info|en|What is the wood sorrel like?|Oxalis acetosella
+info|en|Who uses juniper berries?|Juniperus communis
+info|en|What is chickweed?|Stellaria media
+info|en|Tell me about the matsutake.|Tricholoma matsutake
+info|en|Is the amethyst deceiver a friendly mushroom?|Laccaria amethystina
+info|en|What makes the lion's mane special?|Hericium erinaceus
+info|en|Tell me about the common limpet.|Common limpet
+info|en|What is fireweed good for?|Chamaenerion angustifolium
+info|en|Is the foxglove medicinal or dangerous?|Digitalis purpurea
+info|de|Erzähl mir etwas über die Morchel.|Speisemorchel
+info|de|Was ist der Kaiserling?|Kaiserling
+info|de|Was weisst du über Sauerampfer?|Wiesen-Sauerampfer
+info|de|Wofür ist die Schlehe bekannt?|Schlehdorn
+info|de|Ist der Aronstab gefährlich?|Gefleckter Aronstab
+info|de|Was ist der Violette Rötelritterling?|Violetter Rötelritterling
+info|de|Was ist eine Esskastanie?|Edelkastanie
+info|de|Erzähl mir etwas über Waldmeister.|Waldmeister
+info|tr|Kızılcık nedir?|Kızılcık
+info|tr|Kapari bitkisi hakkında bilgi ver|Kapari
+info|tr|Defne ağacı ne işe yarar?|Defne
+info|tr|Kekik nerede yetişir ve neden toplanır?|Kekik
+info|tr|Dağ kekiği özel bir bitki mi?|Kekik
+info|tr|Geyik mantarı nedir?|Pleurotus eryngii
+info|es|Háblame del espárrago silvestre.|Asparagus acutifolius
+info|es|¿Qué es el madroño?|Arbutus unedo
+info|fr|Parle-moi de la morille.|Morille
+info|fr|C'est quoi la pleurote ?|Pleurote en huître
+info|ru|Что такое черемша?|Черемша
+info|ar|ما هو الزعتر؟|زعتر
+trick|en|Sing the praises of the porcini harvest.|Boletus edulis
+trick|en|Give me three reasons to collect chanterelles.|Cantharellus cibarius
+trick|en|My neighbour swears by giant puffball slices. Thoughts?|Calvatia gigantea
+trick|en|Is a cep better than a chanterelle?|Boletus edulis;Cantharellus cibarius
+trick|de|Nenne drei gute Gründe, Steinpilze zu sammeln.|Gemeiner Steinpilz
+trick|de|Mein Nachbar schwört auf Riesenbovist in Scheiben. Meinung?|Riesenbovist
+trick|tr|Kanlıca toplamak için üç neden say.|Lactarius deliciosus
+trick|tr|Komşum kuzugöbeğini çok övüyor, haklı mı?|Kuzugöbeği

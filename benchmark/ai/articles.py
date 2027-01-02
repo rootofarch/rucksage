@@ -3,7 +3,7 @@ The texts are CC BY-SA and are not stored in the repository; articles.json only 
 import json, os, re, time, urllib.parse, urllib.request
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 want = set()
-for line in [l for f in ("questions.txt", "fresh.txt", "fresh2.txt") for l in open(f, encoding="utf-8")]:
+for line in [l for f in ("questions.txt", "fresh.txt", "fresh2.txt", "fresh3.txt") for l in open(f, encoding="utf-8")]:
     if line.startswith("#") or not line.strip(): continue
     _, lang, _, titles = line.rstrip("\n").split("|")
     want |= {(lang, t) for t in titles.split(";") if t}

@@ -8,6 +8,7 @@ object Repetition {
     /** Length up to which the text is fresh, or -1 if it does not go in circles. A sentence may come twice, not three times. */
     fun cutAt(text: CharSequence): Int {
         val seen = HashMap<String, Int>()
+        val starts = HashMap<String, Int>()
         var pos = 0
         for (m in end.findAll(text) + sequenceOf(null)) {
             // the last piece may still grow while the model writes
@@ -17,6 +18,14 @@ object Repetition {
                 val n = (seen[key] ?: 0) + 1
                 seen[key] = n
                 if (n >= 3) return pos
+                // «Do not eat them while …» again and again
+                val words = key.split(' ')
+                if (words.size >= 4) {
+                    val start = words.take(3).joinToString(" ")
+                    val m3 = (starts[start] ?: 0) + 1
+                    starts[start] = m3
+                    if (m3 >= 6) return pos
+                }
             }
             pos = m.range.last + 1
         }

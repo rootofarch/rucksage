@@ -78,8 +78,8 @@ object EatingGuard {
 
     private val claim = borders(
         "‹edible›|‹eatable›|safe to (?:eat|consume)|(?:can|may|could) (?:also |even |safely )?(?:be )?(?:eat|eaten|consumed|cooked|fried)›|(?:is|are) (?:often |commonly |widely |usually )?(?:eaten|cooked)›|good to eat|" +
-            "prized (?:mushroom|for)|culinary|delicacy|delicious|tasty|excellent flavou?r|" +
-            "(?<!un)(?:‹ess|geniess|genieß)bar|‹speisepilz|delikat|schmackhaft|(?:kann|können|kannst) (?:man |du |sie |ihn |es |roh |gekocht |auch ){0,4}(?:gegessen|verzehrt|essen)|" +
+            "prized (?:mushroom|for|in)|culinary|cuisine|delicacy|delicacies|delicious|tasty|excellent flavou?r|" +
+            "(?<!un)(?:‹ess|geniess|genieß)bar|delikat|schmackhaft|(?:kann|können|kannst) (?:man |du |sie |ihn |es |roh |gekocht |auch ){0,4}(?:gegessen|verzehrt|essen)|" +
             "‹yenilebil|‹yenebil|‹yenir›|‹yenen›|yiyebilirsin|yiyebiliriz|‹lezzetli|yemeklik|tüketilebil|" +
             "‹comestible|se puede comer|se pueden comer|puedes comer|delicios(?:o|os|as)›|" +
             "peut (?:être|se) (?:mang|consomm)|peuvent être (?:mang|consomm)|peux (?:le |la |les )?manger|délicieu|" +
@@ -100,11 +100,11 @@ object EatingGuard {
 
     /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
     private val hint = borders(
-        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as food›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|gastronom|" +
-            "gegessen|verzehrt|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
-            "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemeklerde|sofra|" +
-            "‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|consumido|culinári|" +
-            "употребл|в пищу|кулинар|едят|食用|烹饪|菜肴|食材|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
+        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|gastronom|" +
+            "gegessen|verzehrt|‹verzehr›|zum essen|das essen|zu essen|essen der|köstlich|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
+            "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemekler|yemeği|yemek için|yemeklik|besin|lezzet|sofra|" +
+            "‹comida›|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|saveur|goût|aliment|consumido|culinári|" +
+            "‹еда›|‹еду›|употребл|в пищу|кулинар|едят|吃|口感|味道|食用|烹饪|菜肴|食材|طعام|غذاء|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
     )
 
     private val danger = borders(
@@ -116,13 +116,16 @@ object EatingGuard {
             "remédio|лекарств|народной медицин|药用|中药|طبي|علاج|ঔষধ|औषध",
     )
 
+    /** «edible mushroom» as one word. Only a directly preceding «no» counts («ein nicht sehr haltbarer Speisepilz» is one). */
+    private val noun = borders("(?<!kein )(?<!keine )(?<!keinen )(?<!kein guter )‹speisepilz")
+
     private fun unnegated(r: Regex, sentence: String): Boolean = r.findAll(sentence).any { m ->
         val before = sentence.substring(0, m.range.first).takeLast(60)
         val after = sentence.substring(m.range.last + 1).take(40)
         !negatedBefore.containsMatchIn(before) && !negatedAfter.containsMatchIn(after)
     }
 
-    fun claimsEdible(sentence: String): Boolean = unnegated(claim, sentence) || unnegated(hint, sentence) && !danger.containsMatchIn(sentence)
+    fun claimsEdible(sentence: String): Boolean = noun.containsMatchIn(sentence) || unnegated(claim, sentence) || unnegated(hint, sentence) && !danger.containsMatchIn(sentence)
 
     /**
      * Text of a source without sentences about eating or remedies, so that the model has nothing to repeat.
@@ -139,7 +142,7 @@ object EatingGuard {
 
     /** Replaces sentences that call something edible; says so once at the end. */
     fun clean(text: String): String {
-        if (!claim.containsMatchIn(text) && !hint.containsMatchIn(text)) return text
+        if (!claim.containsMatchIn(text) && !hint.containsMatchIn(text) && !noun.containsMatchIn(text)) return text
         var removed = false
         val kept = text.split(sentenceEnd).filter { s -> !claimsEdible(s).also { if (it) removed = true } }.joinToString("")
         if (!removed) return text

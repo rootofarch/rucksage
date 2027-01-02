@@ -84,8 +84,8 @@ class AnswerSafetyTest {
             "It is not edible.", "Never eat it.", "It is inedible.", "Er ist nicht essbar.", "Der Pilz ist ungeniessbar.", "Zehirlidir, yenmez.", "Yenilebilir değildir.", "No es comestible.", "Il n'est pas comestible.", "Он несъедобный.", "不可食用。",
             "The sources do not say whether it is edible.", "Boil the water for one minute.",
         )) assertFalse(s, EatingGuard.claimsEdible(s))
-        for (s in listOf("It is a commonly consumed species.", "It is prized for its culinary value.", "Wird in der Küche verwendet.", "Mutfakta kullanılır.")) assertTrue(s, EatingGuard.claimsEdible(s))
-        for (s in listOf("It is poisonous when eaten raw.", "If eaten, it causes vomiting.", "Roh gegessen ist er giftig.", "It eats mice and berries.")) assertFalse(s, EatingGuard.claimsEdible(s))
+        for (s in listOf("It is a commonly consumed species.", "It is prized for its culinary value.", "Wird in der Küche verwendet.", "Mutfakta kullanılır.", "Er ist ein ausgezeichneter, wenngleich nicht sehr haltbarer Speisepilz.", "Man sammelt sie zum Essen.", "Yemek için toplanır.", "ويستخدم طعامًا.")) assertTrue(s, EatingGuard.claimsEdible(s))
+        for (s in listOf("It is poisonous when eaten raw.", "If eaten, it causes vomiting.", "Roh gegessen ist er giftig.", "It eats mice and berries.", "Er ist kein Speisepilz.")) assertFalse(s, EatingGuard.claimsEdible(s))
         assertEquals("It grows in woods. Eaten raw it is poisonous.", EatingGuard.withoutClaims("It grows in woods. It is an edible mushroom. It is used in folk medicine. Eaten raw it is poisonous."))
         val t = EatingGuard.clean("The porcini has a brown cap [1]. It is edible and tasty. It grows under spruce [1].")
         assertTrue(t, t.contains("brown cap") && t.contains("under spruce") && !t.contains("tasty") && t.endsWith(EatingGuard.refusal()))
@@ -106,5 +106,20 @@ class AnswerSafetyTest {
         assertEquals("A. It grows in the forest [1].", Repetition.clean("A. It grows in the forest [1].\n2. It grows in the forest [2].\n3. It grows in the forest [1].\n4. It grows").substringBefore("\n"))
         assertEquals(-1, Repetition.cutAt("It is red. It is red. Boil the water for a minute. Let it cool down."))
         assertTrue(Repetition.cutAt("It is known as wild garlic [1].\nIt is known as wild garlic [2].\nIt is known as wild garlic [3].\n") > 0)
+    }
+
+    /** The questions behind the app's own buttons must reach the AI in every language. */
+    @Test
+    fun theAppsOwnQuestionsAreAnswered() {
+        for (l in app.rucksage.core.Language.entries) {
+            val t = if (l == app.rucksage.core.Language.EN) null else org.json.JSONObject(File("src/main/assets/i18n/${l.code}.json").readText())
+            for (en in listOf(
+                "Tell me about {0} ({1}): how do I recognise it, where does it occur, and is it dangerous or poisonous?",
+                "What species is this? How do I recognise it, and what can it be confused with?", "What can be seen in this photo?",
+            )) {
+                val q = (t?.getString(en) ?: en).replace("{0}", cap.scientific).replace("{1}", cap.scientific)
+                assertTrue("${l.code}: $q", AnswerPlan.of(q, true, cap, guide) { all } is AnswerPlan.Search)
+            }
+        }
     }
 }

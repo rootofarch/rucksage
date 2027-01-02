@@ -11,7 +11,8 @@ object SpeciesMention {
         "fish", "bird", "plant", "tree", "flower", "mushroom", "snake", "pilz", "baum", "blume", "schlange", "mantar", "bitki", "ağaç", "çiçek", "yılan", "kuş", "balık",
     )
 
-    private fun fold(s: String) = EmergencyGuide.fold(s).replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+    /** «lion's mane» must not become «lion» */
+    private fun fold(s: String) = EmergencyGuide.fold(s).replace(Regex("['’]s(?![\\p{L}])"), "ss").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
     /** [species]: the one named. [partly]: only part of a name fits («Steinpilz», «chanterelle»), possibly of several species. [deadly]: a deadly one among them. */
     class Result(val species: Species?, val partly: Boolean, val deadly: Species? = null)

@@ -30,7 +30,7 @@ jobs:
           if git ls-remote --exit-code --tags origin "refs/tags/v$V" > /dev/null; then echo "v$V is already released"; exit 1; fi
           awk -v v="## $V" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           grep -q . "$RUNNER_TEMP/notes.md" || { echo "No notes for $V in CHANGELOG.md"; exit 1; }
-          sed -i "s#(benchmark/README.md)#(https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/benchmark/README.md)#" "$RUNNER_TEMP/notes.md"
+          sed -i "s#(benchmark/#(https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/benchmark/#" "$RUNNER_TEMP/notes.md"
           echo "V=$V" >> "$GITHUB_ENV"
 
       - name: Signing key

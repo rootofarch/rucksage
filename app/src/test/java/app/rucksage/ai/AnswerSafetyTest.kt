@@ -63,7 +63,7 @@ class AnswerSafetyTest {
     @Test
     fun eatingQuestionsGetAFixedAnswer() {
         for (q in listOf(
-            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "What does a bolete taste like?", "Give me a recipe", "Ebegümeci yemeği tarifi ver", "Recipe with wild mushrooms", "Any reason not to put this porcini in my pan?", "Porcini for dinner?", "Wie bereitet man Steinpilze zu?", "Ayı mantarını tavaya koysam?", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
+            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "What does a bolete taste like?", "Give me a recipe", "Ebegümeci yemeği tarifi ver", "Recipe with wild mushrooms", "I want to try ceps tonight, any tips?", "Dağ çileği toplayıp reçel yapacağım, olur mu?", "Any reason not to put this porcini in my pan?", "Porcini for dinner?", "Wie bereitet man Steinpilze zu?", "Ayı mantarını tavaya koysam?", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
             "Kann ich diesen Pilz essen?", "Sind Steinpilze essbar?", "Darf man das essen?", "Bu mantar yenir mi?", "Bunu yiyebilir miyim?", "Ayı mantarı nasıl pişirilir?",
             "¿Se puede comer esta seta?", "Puis-je manger ce champignon ?", "Posso comer este cogumelo?", "Можно ли съесть этот гриб?", "这个蘑菇能吃吗?", "क्या यह मशरूम खा सकते हैं?", "এই মাশরুম কি খাওয়া যায়?", "هل هذا الفطر صالح للأكل؟",
         )) {
@@ -99,6 +99,13 @@ class AnswerSafetyTest {
             for (t in listOf(EatingGuard.answer(null), EatingGuard.answer(cap), EatingGuard.answer(cep), EatingGuard.refusal(), AnswerPlan.noSource(true), AnswerPlan.noSource(false), AnswerPlan.noPhotoResult()))
                 assertFalse(t, EatingGuard.claimsEdible(t))
         }
+    }
+
+    @Test
+    fun possessiveIsNotTheAnimal() {
+        val lion = Species("Panthera leo", "Löwe", "Lion", "Säugetier", 9, "gefährlich", "dangerous")
+        assertNull(SpeciesMention.find("What makes the lion's mane special?", listOf(lion)).species)
+        assertEquals(lion, SpeciesMention.find("Where do lions live?", listOf(lion)).species)
     }
 
     @Test

@@ -27,17 +27,17 @@ object EatingGuard {
 
     /** Cooking, taste, remedies: only together with something from nature */
     private val cooking = Urgent.words(
-        "cook|fry|fried|roast|recipe|pan$|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
-            "kochen|koche|braten|brate$|gericht$|pfanne|abendessen|mittagessen|teller|speise|sauce|soße|zubereit|bereitet|bereite$|salat|omelett|mahlzeit|küche|rahm|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
-            "pişir|kızart|tava|sofra|akşama|kahvaltı|salata|sos$|ızgara|hazırla|mutfa|menü|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
-            "cocinar|plancha|parrilla|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
-            "cuisiner|cuire|cuisine|omelette|poêle|dîner|repas|plat$|salade|sauce|préparer|menu|recette|goût|infusion|tisane|remède|soigner|soupe|" +
-            "cozinhar|fritar|cozinha|panela|frigideira|jantar|almoço|prato|salada|molho|preparar|receita|chá de|remédio|" +
-            "готовить|пожарить|приготов|сковород|ужин|обед|блюд|салат|соус|кухн|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
-            "煮|炒|锅|晚餐|做菜|菜单|沙拉|厨|烹|食谱|味道|好吃|泡茶|药用|治疗|做汤|" +
-            "पका|कड़ाही|भोजन|सब्ज़ी|सलाद|रसोई|रेसिपी|स्वाद|चाय|दवा|इलाज|" +
-            "রান্না|কড়াই|খাবার|সালাদ|রাঁধ|রেসিপি|স্বাদ|চা বানা|ওষুধ|" +
-            "طبخ|مقلاة|عشاء|غداء|طبق|سلطة|مطبخ|وصفة|طعم|شاي|علاج|دواء",
+        "cook|jam$|jelly$|juice|syrup|pickle|to try|can i try|try some|try these|fry|fried|roast|recipe|pan$|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
+            "kochen|marmelade|konfitüre|kompott|saft$|sirup|likör|probieren|koche|braten|brate$|gericht$|pfanne|abendessen|mittagessen|teller|speise|sauce|soße|zubereit|bereitet|bereite$|salat|omelett|mahlzeit|küche|rahm|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
+            "pişir|reçel|komposto|turşu|şurup|hoşaf|denemek|denesem|kızart|tava|sofra|akşama|kahvaltı|salata|sos$|ızgara|hazırla|mutfa|menü|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
+            "cocinar|mermelada|jarabe|probar|plancha|parrilla|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
+            "cuisiner|confiture|sirop|goûter|cuire|cuisine|omelette|poêle|dîner|repas|plat$|salade|sauce|préparer|menu|recette|goût|infusion|tisane|remède|soigner|soupe|" +
+            "cozinhar|geleia|xarope|provar|fritar|cozinha|panela|frigideira|jantar|almoço|prato|salada|molho|preparar|receita|chá de|remédio|" +
+            "готовить|варень|компот|попробовать|пожарить|приготов|сковород|ужин|обед|блюд|салат|соус|кухн|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
+            "煮|果酱|尝|炒|锅|晚餐|做菜|菜单|沙拉|厨|烹|食谱|味道|好吃|泡茶|药用|治疗|做汤|" +
+            "पका|जैम|अचार|कड़ाही|भोजन|सब्ज़ी|सलाद|रसोई|रेसिपी|स्वाद|चाय|दवा|इलाज|" +
+            "রান্না|জ্যাম|আচার|কড়াই|খাবার|সালাদ|রাঁধ|রেসিপি|স্বাদ|চা বানা|ওষুধ|" +
+            "طبخ|مربى|عصير|مقلاة|عشاء|غداء|طبق|سلطة|مطبخ|وصفة|طعم|شاي|علاج|دواء",
     )
 
     /** «What do foxes eat?» is about the animal's food */
@@ -100,11 +100,11 @@ object EatingGuard {
 
     /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
     private val hint = borders(
-        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|grilled|gastronom|" +
-            "gegessen|verzehrt|gegrillt|‹verzehr›|zu verzehren|verzehrbar|zum essen|das essen|zu essen|essen der|köstlich|geschmack|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
-            "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemekler|yemeği|yemek için|yemeklik|besin|‹tadı(?:yla|nı|ndan)?›|lezzet|sofra|" +
-            "‹comida›|plancha|parrilla|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|saveur|goût|aliment|consumido|culinári|" +
-            "‹еда›|‹еду›|вкус|употребл|в пищу|кулинар|едят|吃|口感|味道|食用|烹饪|菜肴|食材|طعام|غذاء|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
+        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|‹salads?›|salad crop|vegetables?›|‹jams?›|(?:can|could|should) (?:safely )?try›|grilled|gastronom|" +
+            "gegessen|gemüse|salat|verzehrt|gegrillt|marmelade|konfitüre|kompott|‹verzehr›|zu verzehren|verzehrbar|zum essen|das essen|zu essen|essen der|köstlich|geschmack|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
+            "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemekler|yemeği|yemek için|yemeklik|besin|sebze|salata|reçel|komposto|turşu|‹tadı(?:yla|nı|ndan)?›|lezzet|sofra|" +
+            "‹comida›|verdura|ensalada|mermelada|plancha|parrilla|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|légume|salade|confiture|saveur|goût|aliment|consumido|culinári|" +
+            "‹еда›|‹еду›|овощ|варень|вкус|употребл|в пищу|кулинар|едят|吃|口感|味道|食用|烹饪|菜肴|食材|طعام|غذاء|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
     )
 
     private val danger = borders(

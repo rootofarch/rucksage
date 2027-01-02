@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.5.0
+
+This version ties the sections together: what you identify can be kept, and the AI stays with its sources.
+
+**My finds**
+- One tap on a result saves it with its photos, the place and the app's suggestion. You can add a note.
+- Finds appear on the map as leaf badges, red if the species or a look-alike is dangerous.
+- Export as GPX for map apps, GeoJSON for GIS, or a ZIP with the photos.
+- A photo taken just now gets the phone's position. A photo from the gallery keeps its own, or none: where you are now says nothing about where it was taken.
+- Finds stay on your phone. They are deleted with the app, so export a ZIP before you uninstall it.
+
+**AI assistant**
+- It answers only from sources: the emergency handbook, the species data and your library. Without a source it says that it does not know.
+- In an emergency it shows the handbook chapter itself, without the AI. Questions about fire, water, shelter and other handbook subjects do the same. The handbook is also one tap away in the chat.
+- It never says that something from nature can be eaten, used as a remedy or is harmless. Such questions get a fixed answer, and such sentences are removed from sources and answers.
+- Tested with 340 questions in 11 languages and three models: no answer recommended eating a species. [How, and what went wrong on the way](benchmark/ai/README.md)
+- The smallest model, Qwen 3.5 0.8B, is often wrong about everything else. The app now says so.
+
+**Under the hood**
+- All texts and comments in the code are in English now. German is a translation like the others.
+- The library is searched in your language first, not in German first.
+
+**Good to know**
+- Emergencies are recognised by words. On 40 new, indirect descriptions ("she fell down the rocks and her arm looks bent") only 13 were recognised at first. The words were extended after that, but there will be more the app misses. Do not wait for an app in an emergency: call for help.
+- Without Wikipedia in your library the AI knows little beyond species and the handbook. That is intended.
+
 ## 0.4.0
 
 This version is for more phones.

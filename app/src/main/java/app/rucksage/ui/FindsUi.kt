@@ -197,7 +197,7 @@ fun SaveFindContent(saved: Boolean, saving: Boolean, failed: Boolean, place: Pla
             PlaceState.KNOWN -> {}
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (place == PlaceState.KNOWN) FilledTonalButton(onClick = onMap) { Text(tr("On the map")) }
+            if (place == PlaceState.KNOWN) Button(onClick = onMap) { Text(tr("On the map")) }
             OutlinedButton(onClick = onOpen) { Text(tr("Note and details")) }
         }
     }
@@ -216,7 +216,7 @@ fun FindsCard() {
                 Text(tr("My finds") + " (${finds.size})", fontWeight = FontWeight.SemiBold)
                 Text(tr("Stored on this phone only."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            FilledTonalButton(onClick = { open = true }) { Text(tr("Open")) }
+            Button(onClick = { open = true }) { Text(tr("Open")) }
         }
     }
     if (open) FindsDialog { open = false }

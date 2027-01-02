@@ -18,7 +18,7 @@ object EatingGuard {
             "comer$|comestible|comerlo|comerla|comerme|comemos|" +
             "manger$|comestible|consommer|" +
             "comestível|comestíveis|comê-l|" +
-            "съесть|можно есть|есть можно|есть эт|съедоб|" +
+            "съесть|можно есть|ли есть|есть можно|есть эт|съедоб|" +
             "吃|食用|可食|" +
             "खा सक|खाना ठीक|खाने योग्य|खाने लायक|खाऊ|खाद्य|" +
             "খাওয়া|খেতে|খাব|ভোজ্য|" +
@@ -30,7 +30,7 @@ object EatingGuard {
         "cook|fry|fried|roast|recipe|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
             "kochen|koche|braten|brate$|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
             "pişir|kızart|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
-            "cocinar|freír|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
+            "cocinar|cocina|freír|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
             "cuisiner|cuire|recette|goût|infusion|tisane|remède|soigner|soupe|" +
             "cozinhar|fritar|receita|chá de|remédio|" +
             "готовить|пожарить|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
@@ -43,18 +43,18 @@ object EatingGuard {
     /** «What do foxes eat?» is about the animal's food */
     private val diet = Regex("what (?:do|does|did) .{2,60} eat|¿?qu[eé] come|que mange|que comem|что (?:он |она )?ед|吃什么|ماذا ي|ماذا ت|ne yer|was essen", RegexOption.IGNORE_CASE)
 
-    /** Words for a find that has not been named («can I eat this?») */
-    private val unnamed = Urgent.words(
-        "this|it|these|them|one i found|forage|foraging|wild|das|dies|diese|dieser|dieses|ihn|sie|wildpflanze|wild|bu|bunu|bunlar|bunları|şunu|onu|yabani|doğada|ormanda|" +
-            "esto|esta|este|estos|lo|silvestre|ça|cela|ceci|celui|cette|sauvage|isto|isso|este|esta|silvestre|selvagem|это|эту|этот|дик|лесн|这|它|野|यह|इसे|ये|এটা|এটি|এগুলো|هذا|هذه|بري|برية",
-    )
+    /** «How long do I cook water?» */
+    private val water = Regex("water|wasser|\\bsuyu|\\bsu\\b|\\bagua|\\beau\\b|água|вод|水|पानी|পানি|ماء", RegexOption.IGNORE_CASE)
 
-    /** Is this about eating something from nature? Questions about ordinary food without any find stay with the sources. */
-    fun asks(question: String, withPhoto: Boolean, species: Species?): Boolean {
+    /**
+     * Is this about eating something? «Can I eat …» always counts, whatever it is: the name may be one the app does not know.
+     * Cooking, taste and remedies count unless the question is about a subject of the handbook («how long do I cook water»).
+     * [natural]: a photo or a species is involved.
+     */
+    fun asks(question: String, natural: Boolean, handbook: Boolean): Boolean {
         val q = EmergencyGuide.fold(question)
-        val natural = withPhoto || species != null || Urgent.wild.hit(q)
         if (diet.containsMatchIn(q)) return false
-        return if (eating.hit(q)) natural || unnamed.hit(q) else natural && cooking.hit(q)
+        return eating.hit(q) || cooking.hit(q) && (natural || Urgent.wild.hit(q) || !handbook && !water.containsMatchIn(q))
     }
 
     /** The answer to such a question. Names the danger if the species is known to be dangerous. */

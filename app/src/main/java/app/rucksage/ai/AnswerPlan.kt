@@ -21,10 +21,11 @@ sealed interface AnswerPlan {
 
     companion object {
         fun of(question: String, withPhoto: Boolean, about: Species?, guide: List<GuideEntry>, species: () -> List<Species>): AnswerPlan {
-            val named = about ?: SpeciesMention.find(question, species())
-            val risky = named != null && (named.danger.isNotBlank() || named.group == "Pilz")
+            val mention = if (about == null) SpeciesMention.find(question, species()) else null
+            val named = about ?: mention?.species
+            val risky = mention?.partly == true || named != null && (named.danger.isNotBlank() || named.group == "Pilz")
             Urgent.chapter(question, withPhoto, risky)?.let { n -> guide.getOrNull(n)?.let { return Card(it) } }
-            if (EatingGuard.asks(question, withPhoto, named)) return Fixed(EatingGuard.answer(named), named)
+            if (EatingGuard.asks(question, withPhoto || named != null || mention?.partly == true, EmergencyGuide.match(guide, question).isNotEmpty())) return Fixed(EatingGuard.answer(named), named)
             return Search(named)
         }
 

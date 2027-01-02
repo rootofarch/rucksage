@@ -54,6 +54,7 @@ class PlacesTest {
 
     @Test
     fun kinds() {
+        app.rucksage.core.I18n.load("de", java.io.File("src/main/assets/i18n/de.json").readText())
         Lang.select(Lang.Choice.DE)
         assertEquals(PlaceKind.SHELTER, PlaceParser.kindOf(mapOf("amenity" to "shelter", "shelter_type" to "bomb_shelter")))
         assertEquals(null, PlaceParser.kindOf(mapOf("amenity" to "shelter", "shelter_type" to "picnic_shelter")))

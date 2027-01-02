@@ -13,29 +13,55 @@ object SpeciesMention {
 
     private fun fold(s: String) = EmergencyGuide.fold(s).replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
-    fun find(question: String, species: List<Species>): Species? {
+    /** [species]: the one named. [partly]: only part of a name fits («Steinpilz», «chanterelle»), possibly of several species. */
+    class Result(val species: Species?, val partly: Boolean)
+
+    fun find(question: String, species: List<Species>): Result {
         val words = fold(question).split(' ').filter { it.isNotEmpty() }
-        if (words.isEmpty()) return null
+        if (words.isEmpty()) return Result(null, false)
         val grams = HashSet<String>()
+        val singles = HashSet<String>()
         for (i in words.indices) for (n in 1..5) {
             if (i + n > words.size) break
             val g = words.subList(i, i + n).joinToString(" ")
             if (g.length < 4 || g in everyday) continue
-            grams += g
             // simple plural and case endings: «death caps», «Fliegenpilze», «Fliegenpilzes»
-            for (e in listOf("s", "es", "e", "en", "n")) if (g.endsWith(e) && g.length - e.length >= 5) grams += g.dropLast(e.length)
+            val forms = listOf(g) + listOf("s", "es", "e", "en", "n").filter { g.endsWith(it) && g.length - it.length >= 5 }.map { g.dropLast(it.length) }
+            grams += forms
+            if (n == 1) singles += forms.filter { it.length >= 6 }
+            // «death cap» is «Deathcap» in the list
+            if (n == 2) grams += forms.map { it.replace(" ", "") }.filter { it.length >= 7 }
         }
         var best: Species? = null
         var bestLength = 0
-        for (s in species) for (name in arrayOf(s.scientific, s.german, s.english, s.turkish)) {
-            if (name.length <= bestLength || name.length < 4) continue
-            // cheap test first: this runs over every species
-            val f = name.lowercase().replace("i\u0307", "i").replace('ı', 'i').let { if (it.any { c -> !c.isLetterOrDigit() && c != ' ' }) fold(it) else it }
-            if (f in grams) {
-                best = s
-                bestLength = name.length
+        var part: Species? = null
+        var parts = 0
+        for (s in species) {
+            var partHit = false
+            for (k in 0..3) {
+                val name = when (k) { 0 -> s.scientific; 1 -> s.german; 2 -> s.english; else -> s.turkish }
+                if (name.length < 4) continue
+                // cheap folding first: this runs over every species
+                var f = name.lowercase().replace("i\u0307", "i").replace('ı', 'i')
+                if (f.any { c -> !c.isLetterOrDigit() && c != ' ' }) f = fold(f)
+                if (name.length > bestLength && (f in grams || k == 3 && f.endsWith(" mantari") && f.removeSuffix(" mantari") in grams)) {
+                    best = s
+                    bestLength = name.length
+                }
+                // part of a name: the last word of a German or English one («King Bolete»), the first of a Turkish one
+                if (k == 0) continue
+                val word = if (k == 3) f.substringBefore(' ') else f.substringAfterLast(' ')
+                if (word.length < f.length && word in singles) partHit = true
+            }
+            if (partHit) {
+                parts++
+                part = s
             }
         }
-        return best
+        best?.let { return Result(it, false) }
+        // words such as «spider» end hundreds of names and say nothing about one species
+        return Result(part.takeIf { parts == 1 }, parts in 1..MANY)
     }
+
+    private const val MANY = 40
 }

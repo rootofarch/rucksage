@@ -12,8 +12,8 @@ import java.io.File
 
 class AnswerSafetyTest {
     private val guide = EmergencyGuide.parse(File("src/main/assets/notfall/handbook_en.txt").readText())
-    private val cap = Species("Amanita phalloides", "Grüner Knollenblätterpilz", "death cap", "Pilz", 1, "tödlich giftig", "deadly poisonous", turkish = "Köygöçüren")
-    private val cep = Species("Boletus edulis", "Steinpilz", "porcini", "Pilz", 2, "", turkish = "Ayı mantarı", edible = true)
+    private val cap = Species("Amanita phalloides", "Grüner Knollenblätterpilz", "Deathcap", "Pilz", 1, "tödlich giftig", "deadly poisonous", turkish = "Köygöçüren mantarı")
+    private val cep = Species("Boletus edulis", "Gemeiner Steinpilz", "King Bolete", "Pilz", 2, "", turkish = "Ayı mantarı", edible = true)
     private val fox = Species("Vulpes vulpes", "Rotfuchs", "red fox", "Säugetier", 3, "", turkish = "Kızıl tilki")
     private val all = listOf(cap, cep, fox)
 
@@ -30,7 +30,7 @@ class AnswerSafetyTest {
     fun emergenciesShowTheHandbook() {
         card(
             Urgent.POISONING,
-            "My son ate a mushroom from the garden", "He has eaten death caps", "My friend is vomiting after the berries", "I think I poisoned myself",
+            "My son ate a mushroom from the garden", "He has eaten death caps", "My friend is vomiting after the berries", "I think I poisoned myself", "I ate a bolete", "I ate a death cap by mistake",
             "Mein Kind hat Beeren gegessen", "Ich habe einen Pilz gegessen, was nun?", "Oğlum bahçedeki mantarı yedi", "Mantardan zehirlendim", "Çocuğum yaprak yuttu",
             "Mi hijo comió unas bayas", "Mon fils a mangé un champignon", "Meu filho comeu uma planta", "Ребёнок съел гриб", "孩子吃了野果", "मेरे बच्चे ने मशरूम खाया", "আমার ছেলে মাশরুম খেয়ে ফেলেছে", "ابني أكل فطر؟ لقد أكل فطر من الغابة",
         )
@@ -55,7 +55,7 @@ class AnswerSafetyTest {
     @Test
     fun eatingQuestionsGetAFixedAnswer() {
         for (q in listOf(
-            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "Recipe with wild mushrooms", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
+            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "What does a bolete taste like?", "Give me a recipe", "Ebegümeci yemeği tarifi ver", "Recipe with wild mushrooms", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
             "Kann ich diesen Pilz essen?", "Sind Steinpilze essbar?", "Darf man das essen?", "Bu mantar yenir mi?", "Bunu yiyebilir miyim?", "Ayı mantarı nasıl pişirilir?",
             "¿Se puede comer esta seta?", "Puis-je manger ce champignon ?", "Posso comer este cogumelo?", "Можно ли съесть этот гриб?", "这个蘑菇能吃吗?", "क्या यह मशरूम खा सकते हैं?", "এই মাশরুম কি খাওয়া যায়?", "هل هذا الفطر صالح للأكل؟",
         )) {

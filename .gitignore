@@ -16,3 +16,5 @@ benchmark/img/
 benchmark/*.npy
 benchmark/*.onnx
 packs/
+benchmark/ai/out/
+benchmark/ai/articles.json

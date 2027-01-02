@@ -1,4 +1,8 @@
-import subprocess, re, time, json, sys, html
+import subprocess, re, time, json, sys, html, atexit
+@atexit.register
+def _log():
+    print("CRASHLOG", subprocess.run(["adb", "logcat", "-d", "-b", "crash"], capture_output=True, text=True).stdout[-5000:])
+    print("AMLOG", "\n".join(l for l in subprocess.run(["adb", "logcat", "-d"], capture_output=True, text=True).stdout.splitlines() if re.search("ActivityManager.*rucksage|lowmemorykiller|ANR in", l))[-4000:])
 def sh(*a, **k): return subprocess.run(["adb", *a], capture_output=True, text=True, **k).stdout
 def dump():
     for _ in range(4):

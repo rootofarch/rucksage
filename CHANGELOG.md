@@ -17,6 +17,9 @@ This version is for more phones.
 **Warnings**
 - 1,582 more plants and fungi carry a warning, among them star-of-Bethlehem, daffodils, snowdrops, bluebells, buttercups, lupins, ivy and squill. They had been missing since 0.1. The list follows the Royal Horticultural Society, the University of California and poison reports.
 
+**Library**
+- The main page of the Wikipedia packages stayed empty and could cover the search field. Fixed.
+
 **Updating from 0.3**
 - Identification needs one more download, 102 MB. The large model is not loaded again. Do this before you go somewhere without internet.
 - Example photos are no longer built in. You can load them in the Nature section (48 MB, and 95 MB for the rarer species).

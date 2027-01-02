@@ -213,6 +213,8 @@ a{color:$link;text-decoration:none}
             "img,video,picture,svg image,canvas,[style*=\"background-image\"]{filter:invert(1) hue-rotate(180deg)}</style>"
 
     fun injectDark(html: String): String {
+        // Startseite der Wikipedia-Pakete: Fotos auf schwarzem Grund, schon dunkel; umgekehrt würde sie weiss
+        if (html.contains("class=\"page-list-home")) return html
         val i = html.indexOf("</head>", ignoreCase = true)
         return if (i >= 0) html.substring(0, i) + DARK_CSS + html.substring(i) else DARK_CSS + html
     }

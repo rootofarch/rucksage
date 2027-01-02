@@ -57,6 +57,9 @@ class ZimUrlsTest {
         val html = ZimPages.searchResults("Wikipedia", "feuer", listOf(ZimPages.Hit("Feuer", "u", "<b>Feuer</b> ist")), 1, 0, null, false)
         assertTrue(html.contains("Suche: «feuer»"))
         assertTrue(ZimPages.injectDark("<html><head><title>x</title></head><body></body></html>").contains("rucksage-dark\">html{"))
+        // Startseite der Wikipedia-Pakete ist schon dunkel
+        val home = "<html><head></head><body class=\"page-list-home mw-body-content nojs\"></body></html>"
+        assertEquals(home, ZimPages.injectDark(home))
         assertTrue(ZimPages.notFound("Wikipedia", "m", "r", true).contains("Seite nicht gefunden"))
     }
 }

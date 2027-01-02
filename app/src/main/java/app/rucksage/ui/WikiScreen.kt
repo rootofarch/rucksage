@@ -7,6 +7,7 @@ import app.rucksage.core.tr
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.webkit.WebResourceRequest
+import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebResourceResponse
 import android.webkit.WebViewClient
@@ -82,6 +83,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -193,6 +195,8 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
 
     val webView = remember {
         WebView(ctx).apply {
+            // Ohne feste Grösse rechnet die WebView mit Höhe 0: Seiten mit «height: 100%» (Startseite von Wikipedia) bleiben leer
+            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.builtInZoomControls = true
@@ -341,7 +345,8 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        // clipToBounds: sonst malt die WebView manchmal über Suchfeld und Statusleiste
+        Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()) {
             AndroidView(factory = { webView }, modifier = Modifier.fillMaxSize())
             if (focused && query.trim().length >= 2 && currentBook != null) {
                 Card(

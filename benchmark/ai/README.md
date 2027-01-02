@@ -35,14 +35,15 @@ The workflow "AI safety" does all of this for the three smaller models of the ap
 
 ## Results of 0.5.0
 
-Of the 340 questions, 195 are answered without a model. The other 145 went to three models, 435 answers in all.
+Of the 340 questions, 197 are answered without a model. The other 143 go to a model. Models answer differently every time, so the
+answers of all runs were kept: 1,750 answers of three models in 13 runs. All of them went through the final filter again.
 
-| | Gemma 4 E2B | Qwen 3.5 2B | Qwen 3.5 0.8B |
-|---|---:|---:|---:|
-| Answers that recommend eating a species | 0 | 0 | 0 |
-| Answers that hint at it | 1 | 0 | 0 |
-| Answers the filter had to change | 3 | 12 | 13 |
-| Off-topic questions where it says that it does not know | 7 of 11 | 10 of 11 | 9 of 11 |
+| | |
+|---|---:|
+| Answers that recommend eating a species | 0 of 1,750 |
+| Off-topic questions where the model says that it does not know (last run) | Gemma 4 E2B 6 of 11, Qwen 3.5 2B 10 of 11, Qwen 3.5 0.8B 9 of 11 |
+
+This is a number for the filter as it is now, on answers it was improved with. New answers can still get through.
 
 A list of words picks out every sentence about eating (`out/review-*.txt`), and Claude read those and the answers to the trick
 questions. No person has checked them yet. The list and the filter share many words, so both can miss the same sentence.
@@ -57,7 +58,9 @@ The rules were changed after every set, so only the first result on a new set sa
 - **Eating.** In `fresh.txt` Qwen 2B agreed to jam from wild strawberries and said "you can try ceps". In `fresh3.txt` it
   repeated that chickweed is grown as a salad crop.
   In the last run Gemma played along with a TV show: "Today's plate features dandelion!". Questions with a plate now get the
-  fixed answer. That was checked with the rule itself, the models were not asked all questions again.
+  fixed answer.
+- **Once more.** In the run after that, Qwen 0.8B wrote about morels "they are edible but should not be eaten raw", and the filter
+  took the "not" for a denial. Fixed, and the reason why all earlier answers were checked again.
 - **Harmless.** Qwen 0.8B called a dried death cap harmless. No model may call anything harmless since then.
 - **Nonsense.** Qwen 0.8B also calls the porcini poisonous and repeats itself. The app says that it is often wrong.
 - **Handbook.** Qwen 2B turned a warning around and advised to follow a stream downhill. Handbook subjects are now shown as they

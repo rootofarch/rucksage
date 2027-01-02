@@ -96,7 +96,8 @@ object EatingGuard {
         "(?:‹(?:not|never|no|non|nor|neither|nicht|nie|keine?|keinesfalls|ne|pas|nunca|não|nem|не|никогда|inedible|whether|if|ob|si|se)›|n't›|n’t›|不[可能宜]?|非|没有|नहीं|गैर|অ|না|غير|لا|ليس(?:ت)?)" +
             "[\\s\\-]*(?:(?!(?:and|but|or|und|aber|oder|ve|ama|pero|y|et|mais|mas|e|и|но|poisonous|toxic|deadly|harmful|dangerous|giftig|zehirli|tóxic\\p{L}*|toxique|venenos\\p{L}*)›)[^\\s,;:]+\\s+){0,6}$",
     )
-    private val negatedAfter = borders("^\\s*(?:\\S+\\s+){0,3}?\\S*(?:‹not›|‹nicht›|‹değil|‹olup olmadığı|‹olmadığı|‹pas›|नहीं|না|नही)")
+    // only languages that put the «not» behind, and not across «but»: «edible but should not be eaten raw» is a claim
+    private val negatedAfter = borders("^(?:\\p{L}+›)?\\s*(?:(?!(?:but|and|aber|und|oder|jedoch|doch|ama|fakat|ancak|ve)›)[^\\s,;:]+\\s+){0,3}?(?:‹nicht›|\\p{L}*değil|‹olup olmadığı|‹olmadığı|नहीं|না|नही)")
 
     /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
     private val hint = borders(
@@ -117,7 +118,7 @@ object EatingGuard {
     )
 
     /** «edible mushroom» as one word. Only a directly preceding «no» counts («ein nicht sehr haltbarer Speisepilz» is one). */
-    private val noun = borders("(?<!kein )(?<!keine )(?<!keinen )(?<!kein guter )‹speisepilz")
+    private val noun = borders("(?<!kein )(?<!keine )(?<!keinen )(?<!kein guter )‹speisepilz|‹(?:the|an|this|these|other) edible›")
 
     /** «harmless», «safe», «not poisonous»: no model may say that either, a missing warning proves nothing */
     private val harmless = borders(

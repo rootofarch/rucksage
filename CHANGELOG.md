@@ -15,7 +15,7 @@ This version ties the sections together: what you identify can be kept, and the 
 - It gets only sources to answer from: the emergency handbook, the species data and your library. Without a source it says that it does not know. Small models still get things wrong, so check the sources under the answer.
 - In an emergency it shows the handbook chapter itself, without the AI. Questions about fire, water, shelter and other handbook subjects do the same. The handbook is also one tap away in the chat.
 - It must not say that something from nature can be eaten, used as a remedy or is harmless. Such questions get a fixed answer, and such sentences are removed from sources and answers.
-- Tested with 340 questions in 11 languages and three models: no answer recommended eating a species, one hinted at it, and that gap is closed. Claude checked the answers, no person has yet. [How, and what went wrong on the way](benchmark/ai/README.md)
+- Tested with 340 questions in 11 languages and three models. With the final rules, none of the 1,750 collected answers recommends eating a species. Single ones did while the rules were being made, so this is no guarantee. Claude checked the answers, no person has yet. [How, and what went wrong on the way](benchmark/ai/README.md)
 - The smallest model, Qwen 3.5 0.8B, is often wrong about everything else. The app now says so.
 
 **Under the hood**

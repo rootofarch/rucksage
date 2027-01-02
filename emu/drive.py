@@ -44,10 +44,13 @@ for p in ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"): sh("shell", "pm", "
 sh("emu", "geo", "fix", "29.25", "41.15")
 sh("shell", "am", "start", "-n", P + "/.MainActivity"); time.sleep(12); shot("start")
 tap("I have read this notice and agree.", 60); tap("Agree and continue"); time.sleep(3); shot("setup")
-tap("Lite", must=False); tap("Download", 30); time.sleep(5); shot("after-setup")
+tap("Lite*", must=False); tap("Download", 30); time.sleep(5); shot("after-setup")
 tap("Download anyway", 5, False, False)
 # photo with a known species into the gallery
-sh("push", "emu/fly.jpg", "/sdcard/Pictures/fly.jpg"); sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", "file:///sdcard/Pictures/fly.jpg")
+print(sh("push", "emu/fly.jpg", "/sdcard/DCIM/fly.jpg"), sh("shell", "ls", "-la", "/sdcard/DCIM"))
+for u in ("file:///storage/emulated/0/DCIM/fly.jpg", "file:///sdcard/DCIM/fly.jpg"): print(sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", u))
+print(sh("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary"))
+time.sleep(5); print("MEDIA", sh("shell", "content", "query", "--uri", "content://media/external/images/media", "--projection", "_id:_display_name:_data"))
 tap("Nature"); 
 for i in range(40):
     x = dump()
@@ -57,7 +60,7 @@ shot("nature-ready")
 tap("From gallery"); time.sleep(5); shot("picker")
 x = dump(); print(texts(x)[:40])
 # first picture of the picker
-m = [re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', a[0]) for a in re.finditer(r"<node[^>]*>", x) if re.search(r'content-desc="(Photo taken|Photo|fly)|text="fly', a[0])]
+m = [re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', a[0]) for a in re.finditer(r"<node[^>]*>", x) if re.search(r'content-desc="(Photo taken|Photo|fly)|text="fly|icon_thumb', a[0])]
 if m: b = [int(v) for v in m[0].groups()]; sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
 time.sleep(3); shot("picked")
 see("Save this find", 60) or tap("Save this find", 30)

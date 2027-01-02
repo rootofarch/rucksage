@@ -30,9 +30,13 @@ object Storage {
     fun usedBy(dir: File): Long = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
 }
 
-/** "1,3 GB" usw. */
+/** "1.3 GB", with a comma where the language writes one */
 fun formatBytes(bytes: Long): String {
     if (bytes < 0) return "?"
+    val locale = when (Lang.current) {
+        Language.EN, Language.ZH, Language.HI, Language.BN, Language.AR -> Locale.ROOT
+        else -> Locale.GERMAN
+    }
     val units = listOf("B", "KB", "MB", "GB", "TB")
     var v = bytes.toDouble()
     var i = 0
@@ -40,6 +44,6 @@ fun formatBytes(bytes: Long): String {
         v /= 1000
         i++
     }
-    return if (i <= 1) String.format(Locale.GERMAN, "%.0f %s", v, units[i])
-    else String.format(Locale.GERMAN, "%.1f %s", v, units[i])
+    return if (i <= 1) String.format(locale, "%.0f %s", v, units[i])
+    else String.format(locale, "%.1f %s", v, units[i])
 }

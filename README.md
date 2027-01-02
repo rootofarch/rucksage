@@ -33,17 +33,17 @@ you can also build it yourself, see [Building](#building).
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-result-dark.webp"><img src="docs/img/screen-result-light.webp" width="19%" alt="Drawing: fly agaric result with a poison warning"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-unknown-dark.webp"><img src="docs/img/screen-unknown-light.webp" width="19%" alt="Drawing: result I do not know with the warning to treat it as deadly"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-lookalikes-dark.webp"><img src="docs/img/screen-lookalikes-light.webp" width="19%" alt="Drawing: saffron milkcap with its poisonous look-alikes and how to tell them apart"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-map-dark.webp"><img src="docs/img/screen-map-light.webp" width="19%" alt="Drawing: offline map of Europe"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-nature-dark.webp"><img src="docs/img/screen-nature-light.webp" width="19%" alt="Drawing: nature tab with tips and species by country"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-finds-dark.webp"><img src="docs/img/screen-finds-light.webp" width="19%" alt="Drawing: saved finds on the map, with the card of a fly agaric"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-maps-dark.webp"><img src="docs/img/screen-maps-light.webp" width="19%" alt="Drawing: offline map downloads and emergency places"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-library-dark.webp"><img src="docs/img/screen-library-light.webp" width="19%" alt="Drawing: library with the emergency handbook"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-emergency-dark.webp"><img src="docs/img/screen-emergency-light.webp" width="19%" alt="Drawing: a question about poisoning is answered with the handbook chapter"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-ai-dark.webp"><img src="docs/img/screen-ai-light.webp" width="19%" alt="Drawing: optional AI assistant with models to download"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/screen-setup-dark.webp"><img src="docs/img/screen-setup-light.webp" width="19%" alt="Drawing: first start with the two recognition packages"></picture>
 </p>
 
 These are drawings of the app, made with the colours and texts of the app; they follow
 your light or dark theme. The mushrooms in them are drawn, the app shows your photo and real example photos. The script is in
-[`tools/drawings`](tools/drawings/draw.py). Still planned: saving finds to the map.
+[`tools/drawings`](tools/drawings/draw.py).
 
 The interface is available in 11 languages: English, German, Chinese, Hindi, Spanish, Arabic (right to left), French,
 Bengali, Portuguese, Russian and Turkish. The handbook exists in English, German and Turkish. Species names:
@@ -62,9 +62,10 @@ Android 10 or newer, 64-bit ARM. Lite is recommended for phones with less than 4
 | **Nature** | Identify plants, fungi and animals by photo (about 93,000 species worldwide; species from the country of the photo or your location are preferred), with warnings for poisonous and dangerous species and a link to the Wikipedia article. The result can also be passed to the AI. | [BioCLIP 2](https://imageomics.github.io/bioclip-2/) (image encoder as ONNX, int8), or our smaller model Lite, via [ONNX Runtime](https://onnxruntime.ai) |
 | **Search** | Search places, streets, house numbers (detail level "Maximum" only), shops and facilities as well as emergency places – completely offline. The search index is built once in the background after a map download, starting with the map around the current view. House numbers are stored in the maps without street names and are assigned to the nearest street. | Vector tiles of the maps (own MVT reader `search/Mvt.kt`), SQLite FTS4 (`search/SearchIndex.kt`) |
 | **Emergency places** | Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance/fire/police stations, shelters, bunkers and emergency meeting points as symbols on the map – worldwide, per country or whole continent, loaded automatically with the country maps. From zoom 12 all places are shown, even when close together. | OpenStreetMap: first a ready-made file per country (built monthly with GitHub Actions from the OSM planet file, see [`tools/places/README.md`](tools/places/README.md)), otherwise the Overpass API (small boxes, alternating servers, split further when overloaded; nearest countries first); stored offline |
+| **My finds** | Save an identification with its photos, place and a note, see it on the map, export it as GPX, GeoJSON or a ZIP with photos. Everything stays on the phone until you export it. | One JSON file in the app's private storage |
 | **What lives where?** | Plants, fungi and animals per country (most common first, dangerous ones marked), with quick filters for poisonous plants/fungi and dangerous animals; per species the distribution on the map, articles from the library and a question to the AI. For questions like "Which poisonous plants are there in Italy?" the AI gets the species list as a source. | GBIF observations since 2000 for 239 countries, bundled as `assets/nature/range.bin` (`tools/nature/build_range.py`). Extra poisonous-mushroom warnings from Wikidata (CC0); genus-level warnings fill the gaps (`tools/nature/world/danger_genus.py`) |
 | **Emergency handbook** | 12 short, reviewed chapters (fire without a lighter, water, emergency signals, hypothermia, orientation, bivouac, first aid, ticks, thunderstorms, snakebite, poisoning). Always readable under "Knowledge", and the AI relies on it for these topics. | `assets/notfall/handbook_en.txt`, German `handbuch.txt` |
-| **AI** | Local language model (Qwen 3.5, Gemma 4) running entirely on the phone. Can look up matching Wikipedia articles before answering and cites them as sources. | [llama.cpp](https://github.com/ggml-org/llama.cpp) (version `b12871`) via JNI |
+| **AI** | Local language model (Qwen 3.5, Gemma 4) running entirely on the phone. It answers only from sources (handbook, species data, installed library) and cites them; without a source it says that it does not know. Emergencies show the handbook chapter itself, and questions about eating something get a fixed answer. Tested with [200 questions](benchmark/ai/README.md). | [llama.cpp](https://github.com/ggml-org/llama.cpp) (version `b12871`) via JNI |
 
 > Rucksage is a tool for self-help. Its content – handbook, reference works, AI answers, species recognition and
 > maps – may be incomplete, outdated or wrong. It does not replace medical advice, first-aid training or an expert
@@ -144,14 +145,16 @@ prepares the emergency places once a month.
 ```
 app/src/main/cpp/            engine.cpp (llama.cpp chat with prefix cache), jni.cpp
 app/src/main/java/app/rucksage/
-  ai/       AiEngine (chat + Wikipedia sources), LlamaNative, Models (recommendations)
+  ai/       AiEngine (chat), AnswerPlan (handbook, fixed answer, sources or «I do not know»), Urgent, EatingGuard,
+            LlamaNative, Models (recommendations)
+  finds/    saved finds: FindStore, FindRecorder (location), FindExport (GPX, GeoJSON, ZIP)
   nature/   NatureEngine (download, identification), Encoder (ONNX), SpeciesTable, Preprocess
   wiki/     WikiLibrary (ZIM files, search, sharing), ZimWeb (articles for the WebView), KiwixCatalog, TextTools
   maps/     MapLibrary, MapTileServer, pm/ (PMTiles reading and extraction)
   places/   emergency places (download, parsing, map layer data)
   search/   offline search (MVT reader, SQLite index)
   core/     Downloads, SegmentedDownload (several connections/servers), Metalink, Storage,
-            Lang (language; texts are written as tr("Deutsch", "English") in the code, the other languages
+            Lang (language; texts are written as tr("English") in the code, all other languages
             live in assets/i18n/<code>.json keyed by the English text, placeholders {0} {1} …), AppSettings
   ui/       Compose UI (home, knowledge, map, nature, AI), settings, GuideView (handbook), consent
 tools/nature/                scripts for the species list and recognition tests (Python)

@@ -141,8 +141,7 @@ object PromptBuilder {
         " You have already given safety notes in this conversation. Do not repeat them, answer only the new question."
 
     const val NEVER_EAT =
-        " Never say or suggest that a plant, mushroom, berry or animal can be eaten, cooked or used as a remedy, even if an excerpt says so. " +
-            "Leave such statements out. Always pass on warnings about poison."
+        " Say nothing about eating, cooking or remedies. Pass on what the excerpts say about poison."
 
     const val IMAGE = " A photo is attached. You may describe what is visible in it, in addition to the excerpts."
 

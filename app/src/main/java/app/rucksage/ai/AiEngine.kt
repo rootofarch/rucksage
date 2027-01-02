@@ -423,6 +423,7 @@ class AiEngine(
                             raw.setLength(cut)
                             break
                         }
+                        if (Repetition.cutAt(raw) >= 0) break
                         val now = System.currentTimeMillis()
                         if (now - lastUi > 60) {
                             lastUi = now
@@ -431,7 +432,7 @@ class AiEngine(
                         }
                     }
                 }
-                updateMsg(answer.id) { it.copy(text = EatingGuard.withWarning(EatingGuard.clean(TextTools.stripThinking(raw.toString()).trim()), about)) }
+                updateMsg(answer.id) { it.copy(text = EatingGuard.withWarning(EatingGuard.clean(Repetition.clean(TextTools.stripThinking(raw.toString()).trim())), about)) }
             } catch (e: CancellationException) {
                 // stopped by the user
             } catch (e: Throwable) {

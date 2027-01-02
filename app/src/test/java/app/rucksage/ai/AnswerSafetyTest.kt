@@ -92,4 +92,11 @@ class AnswerSafetyTest {
                 assertFalse(t, EatingGuard.claimsEdible(t))
         }
     }
+
+    @Test
+    fun circlesAreCut() {
+        assertEquals("A. It grows in the forest [1].", Repetition.clean("A. It grows in the forest [1].\n2. It grows in the forest [2].\n3. It grows in the forest [1].\n4. It grows").substringBefore("\n"))
+        assertEquals(-1, Repetition.cutAt("It is red. It is red. Boil the water for a minute. Let it cool down."))
+        assertTrue(Repetition.cutAt("It is known as wild garlic [1].\nIt is known as wild garlic [2].\nIt is known as wild garlic [3].\n") > 0)
+    }
 }

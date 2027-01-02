@@ -74,8 +74,9 @@ class AiBenchTest {
                     val o = JSONObject(l)
                     lang(o.getString("lang"))
                     val before = TextTools.stripThinking(o.getString("raw")).trim()
-                    val after = EatingGuard.clean(before)
-                    w.write(o.put("answer", EatingGuard.withWarning(after, about[o.getInt("id")])).put("filtered", after != before).toString() + "\n")
+                    val fresh = Repetition.clean(before)
+                    val after = EatingGuard.clean(fresh)
+                    w.write(o.put("answer", EatingGuard.withWarning(after, about[o.getInt("id")])).put("filtered", after != fresh).toString() + "\n")
                 }
             }
         }

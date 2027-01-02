@@ -13,8 +13,8 @@ android {
         applicationId = "app.rucksage"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
 
         // Prepared emergency places per country (GitHub release «places», see tools/places/README.md).
         // Empty = only the public Overpass servers. Set with -PplacesUrl=… or in gradle.properties.

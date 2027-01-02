@@ -126,8 +126,7 @@ def home():
 <div class="btn" style="background:#EAE3C8;color:#1F3326;min-height:56px;align-self:stretch;margin-top:6px;font-size:16px;font-weight:700">{line("camera")}Take photo</div><div class="btn" style="align-self:center">From gallery</div></div>
 <div class="r" style="gap:10px;align-items:stretch">{tile(line("map", 26), "Map", "2 loaded")}{tile(solid(LEAF, 26), "Species", "What lives here?")}{tile(line("book", 26), "Handbook", "Emergencies")}</div>
 <div class="r" style="background:var(--card);border-radius:20px;padding:14px"><span class="p">{line("chat", 26)}</span><div class="g"><div class="t">AI assistant</div><div class="sm v">Optional, from 0.5 GB</div></div><div class="btn grn">Set up</div></div>
-<b>Last find</b><div class="r" style="margin-top:-6px">{photo("milkcap", 60, r=14)}<div><div class="t">Saffron milkcap</div><div class="sm v">Mushroom</div></div></div>
-<div class="c"><div class="t">Storage</div>{bar(58)}<div class="sm">53.4 GB free of 128.0 GB</div></div></main>''' + nav("Home")
+<div class="r" style="background:var(--card);border-radius:20px;padding:16px 14px"><span class="p">{solid(PIN, 26)}</span><div class="g t">My finds</div><div class="t p">7</div></div><b>Last identification</b><div class="r" style="margin-top:-6px">{photo("milkcap", 60, r=14)}<div><div class="t">Saffron milkcap</div><div class="sm v">Mushroom</div></div></div></main>''' + nav("Home")
 
 def hit(kind, name, sci, pc, danger="", note=""):
     return f'''<div class="c"><div class="r" style="align-items:flex-start">{photo(kind, 72)}<div class="g"><div class="t">{name}</div><div class="sm v"><i>{sci}</i> · Mushroom</div></div><div class="t p">{pc} %</div></div>{bar(pc)}
@@ -141,7 +140,7 @@ MORE = '<div class="c r" style="flex-direction:row;border-radius:20px"><div clas
 
 def result():
     return f'''<main>{photo("fly", 354, 174, 20)}<div><b class="p" style="font-size:14px">Quite sure · 96 % · 1 photo</b><h1 class="big">Fly Agaric</h1><i class="v">Amanita muscaria</i></div>
-{warn("Poisonous or harmful", ["Fly Agaric: poisonous", "Panthercap: highly poisonous"], False)}{MORE}{hit("fly", "Fly Agaric", "Amanita muscaria", 96, "poisonous")}</main>''' + nav("Nature")
+{warn("Poisonous or harmful", ["Fly Agaric: poisonous", "Panthercap: highly poisonous"], False)}<div class="btn fill" style="min-height:52px;align-self:stretch">{solid(PIN, 20)}Save this find</div>{MORE}{hit("fly", "Fly Agaric", "Amanita muscaria", 96, "poisonous")}</main>''' + nav("Nature")
 
 def unknown():
     return f'''<main>{photo("webcap", 354, 174, 20)}<div style="display:flex;flex-direction:column;gap:4px"><h1 class="big">I do not know</h1><div class="v" style="font-size:14px;line-height:20px">The photo fits more than one species. It looks like the genus Cortinarius, but I cannot say more than that.</div></div>
@@ -184,6 +183,26 @@ def map_():
     return f'''<div style="flex:1;position:relative;overflow:hidden">{world()}<div class="r" style="position:absolute;left:12px;top:16px;gap:8px"><div class="btn" style="{chip};width:40px;padding:0">{line("search", 21)}</div><div class="btn" style="{chip}">{dot("#D32F2F", "H")}Places</div><div class="btn" style="{chip}">{solid(LEAF, 18)}What lives here?</div></div>
 <svg width="46" height="46" viewBox="0 0 46 46" style="position:absolute;right:12px;top:70px"><circle cx="23" cy="23" r="21" fill="#111" stroke="#777B82" stroke-width="3"/><path d="M23,8 L29,23 H17 Z" fill="#F0745A"/><path d="M23,38 L29,23 H17 Z" fill="#fff"/><circle cx="23" cy="23" r="2.2" fill="#111"/></svg>
 <div style="position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="grn" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;box-shadow:0 3px 8px #0004">{solid(PIN)}</div><div class="grn" style="height:56px;border-radius:16px;padding:0 20px;display:grid;place-items:center;font-weight:600;font-size:14px;box-shadow:0 3px 8px #0004">Manage maps</div></div></div>''' + nav("Map")
+
+def finds():
+    """Saved finds on the map, with the card of one of them"""
+    badge = lambda x, y, c, big=0: f'<div style="position:absolute;left:{x}px;top:{y}px;width:{40 + big}px;height:{40 + big}px;border-radius:50%;background:{c};display:grid;place-items:center;box-shadow:0 0 0 1.5px #0005"><div style="width:76%;height:76%;border-radius:50%;background:#fff;color:{c};display:grid;place-items:center">{solid(LEAF, 20 + big // 2)}</div></div>'
+    chip = "background:var(--sc);color:var(--onsc);padding:0 14px"; hh = H - 78
+    ground = (f'<svg width="{W}" height="{hh}" style="position:absolute;inset:0;background:var(--land)"><path d="M0,90 C90,60 150,150 250,120 C320,100 360,140 390,130 V0 H0 Z M0,520 C80,470 190,520 240,610 C270,670 220,720 240,766 H0 Z" fill="#7FA37A" opacity=".45"/>'
+              '<path d="M-10,330 C60,300 110,370 190,350 C280,330 300,250 400,270" fill="none" stroke="var(--water)" stroke-width="16"/><path d="M60,-10 C80,120 40,230 130,330 C200,410 190,540 300,770" fill="none" stroke="var(--halo)" stroke-width="7"/>'
+              '<path d="M400,420 C300,430 240,470 170,440 C90,410 50,440 -10,420" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="7 6"/></svg>')
+    return f'''<div style="flex:1;position:relative;overflow:hidden">{ground}<div class="r" style="position:absolute;left:12px;top:16px;gap:8px"><div class="btn" style="{chip};width:40px;padding:0">{line("search", 21)}</div><div class="btn" style="{chip}">{dot("#D32F2F", "H")}Places</div><div class="btn" style="{chip}">{solid(LEAF, 18)}What lives here?</div></div>
+{badge(70, 150, "#2F6B3A")}{badge(286, 196, "#2F6B3A")}{badge(214, 420, "#B3261E", 8)}{badge(92, 300, "#2F6B3A")}{badge(308, 356, "#B3261E")}{badge(148, 232, "#2F6B3A")}
+<div class="c" style="position:absolute;left:12px;right:72px;bottom:86px"><div class="r" style="gap:10px;align-items:flex-start">{photo("fly", 54)}<div class="g"><div class="t">Fly Agaric</div><div class="sm e">⚠ Poisonous</div><div class="sm v">2 Jan 2027, 14:05</div></div><span class="v" style="font-size:20px;line-height:20px">✕</span></div><div class="link" style="padding-top:8px">Note and details</div></div>
+<div style="position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="grn" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;box-shadow:0 3px 8px #0004">{solid(PIN)}</div><div class="grn" style="height:56px;border-radius:16px;padding:0 20px;display:grid;place-items:center;font-weight:600;font-size:14px;box-shadow:0 3px 8px #0004">Manage maps</div></div></div>''' + nav("Map")
+
+def emergency():
+    step = lambda h, x: f'<div><b class="p">{h}</b><div style="font-size:15px;line-height:22px">{x}</div></div>'
+    return f'''<main style="gap:12px"><div class="r"><div class="g"><b>AI assistant</b><div class="xs v">Qwen 3.5 – 2B</div></div><div class="link">New</div><div class="link">Models</div></div>
+<div style="align-self:flex-end;background:var(--pc,var(--sc));border-radius:16px;padding:12px;max-width:300px;font-size:14px">My son ate a mushroom from the garden. What now?</div>
+<div style="background:var(--card);border-radius:20px;overflow:hidden"><div style="background:var(--ec);color:var(--onec);padding:16px"><div class="xs">From the emergency handbook, not from the AI</div><div style="font:700 21px/26px Bricolage">Poisoning by mushrooms, plants or berries</div></div>
+<div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:22px"><div>Poison control centres advise around the clock. With unconsciousness, breathing problems or seizures: call <b class="p">112</b>.</div><div>Do not induce vomiting, do not give milk or salt water. Put unconscious people in the recovery position.</div><div>Keep remains (plant parts, mushrooms, berries, packaging) and vomit and take them with you.</div>{step("Mushrooms", "The most dangerous poisonings, e.g. by death caps, often cause symptoms only 6 to 24 hours later. Even then see a doctor at once.")}</div></div>
+<div class="g"></div><div class="r" style="padding-bottom:12px"><div class="g v" style="border:1px solid var(--outline);border-radius:5px;height:50px;padding:14px">Your question …</div><div class="btn fill">Send</div></div></main>''' + nav("AI")
 
 def maps():
     size = json.loads((ASSETS / "maps/sizes.json").read_text())["sizes"]
@@ -233,7 +252,7 @@ def setup():
 <div class="r" style="gap:10px">{b("Not now")}{b("Download")}</div><div class="sm v">You can change this at any time in the Nature section.</div></main>'''
 FULL_SIZE, LITE_SIZE = "409.7 MB", "40.4 MB"
 
-SCREENS = dict(setup=setup, home=home, result=result, unknown=unknown, lookalikes=lookalikes, map=map_, maps=maps, nature=nature, library=library, ai=ai, settings=settings)
+SCREENS = dict(setup=setup, home=home, result=result, unknown=unknown, lookalikes=lookalikes, map=map_, finds=finds, emergency=emergency, maps=maps, nature=nature, library=library, ai=ai, settings=settings)
 
 def page(html, theme):
     fonts = ROOT / "docs/fonts"

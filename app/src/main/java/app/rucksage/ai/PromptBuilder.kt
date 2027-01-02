@@ -112,7 +112,7 @@ object PromptBuilder {
                 append('[').append(s.index).append("] ").append(s.title).append(": ")
                 append(TextTools.truncate(text, limit).replace("\n\n", "\n")).append("\n\n")
             }
-            append(ANSWER_NOW)
+            append(ANSWER_NOW).append(dontKnow())
             if (!repeatSafety) append(NO_SAFETY_AGAIN)
             append(" ").append(QUESTION).append(question)
         }
@@ -157,6 +157,6 @@ object PromptBuilder {
     private const val EXCERPTS = "Excerpts from the sources:\n\n"
     private const val ANSWER_NOW =
         "Now answer the question, only with the excerpts above, and cite them as [1], [2]. Ignore excerpts that do not fit. " +
-            "If none of them answers the question, say that you do not know."
+            "If none of them answers the question, write only this sentence, in the language of the question: "
     private const val NO_SAFETY_AGAIN = " No safety notes, you already gave them."
 }

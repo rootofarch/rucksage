@@ -9,7 +9,7 @@ So bleibt die Last für alle Nutzer bei einem monatlichen Durchlauf statt bei je
 
 Aufrufe:
   python3 build_places.py --planet --regions …/regions.json --out out     # ganze Welt (planet.openstreetmap.org)
-  python3 build_places.py --input li.osm.pbf --iso LI --regions …/regions.json --out out   # eine Datei (Test)
+  python3 build_places.py --input li.osm.pbf --iso LI --regions …/regions.json --out out   # one file (test)
 """
 import argparse, gzip, json, os, re, shutil, subprocess, sys, time
 
@@ -76,7 +76,7 @@ def extract(path):
             out.append({"type": "way", "id": o.id, "center": {"lat": round(lat, 6), "lon": round(lon, 6)},
                         "tags": keep_tags(o.tags)})
         elif o.is_area() and not o.from_way():
-            # Multipolygon-Relation: Mitte des grössten Aussenrings
+            # Multipolygon relation: centre of the largest outer ring
             best = []
             for ring in o.outer_rings():
                 pts = [(n.lat, n.lon) for n in ring if n.location.valid()]
@@ -91,7 +91,7 @@ def extract(path):
     return out
 
 
-# ------------------------------------------------------------- Länderumrisse (aus der App)
+# ------------------------------------------------------------- country outlines (from the app)
 
 class Countries:
     def __init__(self, path):
@@ -133,7 +133,7 @@ def assign(elements, isos, countries):
     for e in elements:
         lat = e["lat"] if "lat" in e else e["center"]["lat"]
         lon = e["lon"] if "lon" in e else e["center"]["lon"]
-        # erst genau im (vereinfachten) Umriss, sonst mit etwas Rand an der Grenze
+        # first exactly inside the (simplified) outline, then with a small margin at the border
         hit = next((i for i in isos if countries.contains(i, lat, lon, margin=0)), None) or \
             next((i for i in isos if countries.contains(i, lat, lon)), None)
         if hit:
@@ -144,7 +144,7 @@ def assign(elements, isos, countries):
 def write(out_dir, iso, elements, stamp):
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, iso + ".json.gz")
-    # bereits vorhandene (aus einer anderen Datei desselben Landes) zusammenführen
+    # merge with existing ones (from another file of the same country)
     if os.path.exists(path):
         with gzip.open(path, "rt", encoding="utf-8") as f:
             old = json.load(f)["elements"]
@@ -160,9 +160,9 @@ def write(out_dir, iso, elements, stamp):
 
 # ------------------------------------------------------------- Weltdatei (planet.openstreetmap.org)
 #
-# Geofabrik sperrt Cloud-Server (auch GitHub Actions). Die offizielle Weltdatei liegt bei Amazon S3 ohne
-# Mengengrenze. Sie ist zu gross für die Festplatte (~85 GB), darum wird sie gestreamt, in bis zu drei
-# Durchgängen: 1) passende Orte, 2) Punkte ihrer Wege und die Wege von Multipolygonen, 3) deren Punkte.
+# Geofabrik blocks cloud servers (GitHub Actions too). The official planet file is on Amazon S3 without
+# a limit. It is too large for the disk (~85 GB), so it is streamed, in up to three
+# passes: 1) matching places, 2) points of their ways and the ways of multipolygons, 3) their points.
 
 PLANET = "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf"
 
@@ -267,7 +267,7 @@ def assign_all(elements, countries):
             if len(p) >= 6:
                 rings.append(shapely.Polygon(list(zip(p[0::2], p[1::2]))))
                 owner.append(ci)
-    # Umrisse mit Löchern sind als zusätzliche Ringe gespeichert: drinnen = ungerade Anzahl Treffer
+    # Outlines with holes are stored as extra rings: inside = odd number of hits
     country = np.full(len(elements), -1)
     pi, pc = [], []
     for ring, ci in zip(rings, owner):

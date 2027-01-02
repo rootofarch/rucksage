@@ -39,7 +39,7 @@ import app.rucksage.nature.Species
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Für Tests austauschbar */
+/** Can be replaced in tests */
 val LocalSpeciesExtras = androidx.compose.runtime.staticCompositionLocalOf<app.rucksage.nature.SpeciesExtras?> { null }
 
 @Composable
@@ -54,7 +54,7 @@ private fun photoOf(s: Species): ImageBitmap? {
     return bmp
 }
 
-/** Kleines Beispielfoto zum Vergleichen; antippen zeigt es gross mit Urheber. Ohne Foto wird nichts gezeigt. */
+/** Small example photo for comparing; a tap shows it large with its author. Without a photo nothing is shown. */
 @Composable
 fun SpeciesThumb(s: Species, size: Dp = 76.dp) {
     var large by remember { mutableStateOf(false) }
@@ -73,7 +73,7 @@ fun SpeciesThumb(s: Species, size: Dp = 76.dp) {
     )
 }
 
-/** Grosses Beispielfoto mit Urheber und Lizenz */
+/** Large example photo with author and license */
 @Composable
 fun SpeciesPhoto(s: Species) {
     val bmp = photoOf(s) ?: return
@@ -92,7 +92,7 @@ fun SpeciesPhoto(s: Species) {
     }
 }
 
-/** Hinweise zu Allergie und Haut. Quellen: WHO/IUIS Allergen Nomenclature, DermNet, CAES. */
+/** Notes about allergy and skin. Sources: WHO/IUIS Allergen Nomenclature, DermNet, CAES. */
 @Composable
 fun AllergyNotes(s: Species) {
     s.allergyTexts.forEach {
@@ -100,7 +100,7 @@ fun AllergyNotes(s: Species) {
     }
 }
 
-/** Was Nachschlagewerke zur Essbarkeit sagen – immer mit der Einschränkung, nie als Urteil über das Foto. */
+/** What reference works say about edibility – always with the caveat, never as a verdict about the photo. */
 @Composable
 fun EdibilityNote(s: Species) {
     if (!s.edibleRisk || s.danger.isNotBlank()) return
@@ -115,7 +115,7 @@ fun EdibilityNote(s: Species) {
     )
 }
 
-/** Gefährliche Doppelgänger mit Foto, Warnung und – wo geprüft – Unterscheidungsmerkmalen */
+/** Dangerous look-alikes with photo, warning and – where checked – distinguishing features */
 @Composable
 fun Lookalikes(s: Species) {
     val ex = extras()

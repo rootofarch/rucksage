@@ -104,7 +104,7 @@ fun NatureScreen() {
         }
     }
 
-    // Weiteres Foto desselben Exemplars
+    // Another photo of the same specimen
     var moreUri by remember { mutableStateOf<Uri?>(null) }
     val moreCamera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val u = moreUri
@@ -117,7 +117,7 @@ fun NatureScreen() {
         runCatching { moreCamera.launch(u) }
     }
 
-    // Auslöser auf der Startseite
+    // Shutter button on the home screen
     val wantPhoto by app.takePhoto.collectAsState()
     LaunchedEffect(wantPhoto) {
         val w = wantPhoto
@@ -299,7 +299,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item { AskAiButton(id) }
 }
 
-/** Hinweis bei schlechtem Foto – das Ergebnis wird trotzdem gezeigt */
+/** Hint for a bad photo – the result is shown anyway */
 @Composable
 private fun QualityHint(q: PhotoQuality) {
     InfoCard {
@@ -324,7 +324,7 @@ private fun nameOf(h: SpeciesHit, article: RagSource?): String {
     return s.scientific
 }
 
-/** «91 %», auf Türkisch «%91» */
+/** «91 %», in Turkish «%91» */
 internal fun percent(p: Float): String {
     val n = if (p < 0.01f) "< 1" else "${(p * 100).toInt()}"
     return if (app.rucksage.core.Lang.current == app.rucksage.core.Language.TR) "%$n".replace("%< ", "< %") else "$n %"
@@ -354,7 +354,7 @@ internal fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean)
         if (s.danger.isNotBlank()) {
             Text("⚠ ${s.dangerText}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.error)
         }
-        // Essbarkeit nur, wenn das Ergebnis sicher ist und kein Vorschlag gefährlich ist
+        // Edibility only if the result is sure and no suggestion is dangerous
         if (showEdibility) EdibilityNote(s)
         AllergyNotes(s)
         var detail by remember { mutableStateOf(false) }
@@ -372,7 +372,7 @@ internal fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean)
     }
 }
 
-/** «Was lebt wo?»: Artenliste eines Landes, ohne Foto und ohne Erkennungsmodell */
+/** «What lives where?»: species list of a country, without a photo and without a recognition model */
 @Composable
 private fun AtlasCard() {
     val app = RucksageApp.instance
@@ -411,7 +411,7 @@ private fun AskAiButton(id: Identification) {
         enabled = !busy,
         onClick = {
             if (ready) {
-                // Foto in den Chat übernehmen (der Natur-Ordner wird beim nächsten Foto geleert)
+                // Take the photo into the chat (the nature folder is emptied with the next photo)
                 val copy = File(ImagePrep.chatDir(ctx), "natur_${System.currentTimeMillis()}.jpg")
                 runCatching { id.photo.copyTo(copy, overwrite = true) }
                 val question = if (id.ranking?.unclear == true) tr("What can be seen in this photo?")

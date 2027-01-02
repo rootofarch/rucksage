@@ -74,13 +74,13 @@ fun formatDuration(seconds: Long): String = when {
 }
 
 /**
- * Grosse Downloads (Wikipedia, KI-Modelle). Sie laufen in einem eigenen Vordergrund-Dienst über
- * mehrere Verbindungen gleichzeitig ([SegmentedDownload]); Wikipedia & Co. zusätzlich von mehreren
- * Kiwix-Spiegelservern mit Prüfsumme pro Stück. Während des Downloads heisst die Datei "<name>.dl"
- * und wird erst am Schluss umbenannt.
+ * Large downloads (Wikipedia, AI models). They run in their own foreground service over
+ * several connections at once ([SegmentedDownload]); Wikipedia & co. also from several
+ * Kiwix mirrors with a checksum per piece. While downloading the file is called "<name>.dl"
+ * and is renamed only at the end.
  *
- * Downloads aus älteren Versionen liefen über den DownloadManager von Android. Noch laufende werden
- * beim Start übernommen: Das bisher Geladene wird geprüft und weiterverwendet.
+ * Downloads from older versions used Android's DownloadManager. Those still running are
+ * taken over at the start: what has been loaded so far is checked and reused.
  */
 class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
     private val dm = ctx.getSystemService(DownloadManager::class.java)
@@ -102,7 +102,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         val speed: Long = 0,
         val note: String? = null,
         val error: String? = null,
-        /** Ausdrücklich erlaubt: auch über mobile Daten laden */
+        /** Explicitly allowed: load over mobile data too */
         val allowMetered: Boolean = false,
     )
 
@@ -120,7 +120,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
     @Volatile private var cancelFlag = AtomicBoolean(false)
 
     init {
-        // Nach einem Absturz oder Neustart: «läuft» gibt es nicht mehr
+        // After a crash or restart «running» no longer exists
         fast.update { l -> l.map { if (it.state == FastState.RUNNING) it.copy(state = FastState.WAITING, speed = 0) else it } }
         publish()
     }
@@ -168,7 +168,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         startService()
     }
 
-    /** Beim Öffnen der App: alte Downloads übernehmen, wartende fortsetzen. */
+    /** When the app opens: take over old downloads, resume waiting ones. */
     fun resume() {
         migrateLegacy()
         var any = false
@@ -186,17 +186,17 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         try {
             ContextCompat.startForegroundService(ctx, Intent(ctx, FileDownloadService::class.java))
         } catch (e: Exception) {
-            // z.B. App im Hintergrund: wird beim nächsten Öffnen fortgesetzt
-            Log.w(TAG, "Download-Dienst konnte nicht starten", e)
+            // e.g. app in the background: resumed the next time it is opened
+            Log.w(TAG, "Download service could not start", e)
         }
     }
 
-    // ---------- Für den Download-Dienst ----------
+    // ---------- for the download service ----------
 
-    /** Nächster Download, der jetzt laufen kann (oder null). */
+    /** Next download that can run now (or null). */
     fun nextJob(): FastJob? {
         val net = NetState.now(ctx)
-        // Nicht ungefragt das Datenvolumen verbrauchen
+        // Do not use up mobile data without asking
         if (fast.value.any { it.state == FastState.WAITING && !net.allows(it.allowMetered) }) {
             fast.update { l -> l.map { if (it.state == FastState.WAITING && !net.allows(it.allowMetered)) it.copy(state = FastState.WAIT_WIFI) else it } }
             saveFastJobs()
@@ -211,7 +211,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
 
     fun waitsForWifi(): Boolean = fast.value.any { it.state == FastState.WAIT_WIFI }
 
-    /** Verbindung hat gewechselt: auf mobilen Daten sofort anhalten, im WLAN weitermachen. */
+    /** The connection has changed: stop at once on mobile data, continue on Wi-Fi. */
     fun onNetworkChanged(net: NetState) {
         val running = fast.value.firstOrNull { it.id == runningId }
         if (running != null && !net.allows(running.allowMetered)) {
@@ -222,14 +222,14 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    /** Android 15+ begrenzt die Laufzeit des Dienstes: laufenden Download anhalten. */
+    /** Android 15+ limits how long the service runs: pause the running download. */
     fun pauseAll() {
         cancelFlag.set(true)
         fast.update { l -> l.map { if (it.state == FastState.WAITING || it.state == FastState.RUNNING) it.copy(state = FastState.PAUSED, speed = 0) else it } }
         saveFastJobs()
     }
 
-    /** Führt einen Download aus (blockierend, im Dienst-Thread). */
+    /** Runs a download (blocking, in the service thread). */
     fun run(job: FastJob, onUpdate: (FastJob) -> Unit) {
         val dir = dirFor(job.kind)
         val target = File(dir, "${job.fileName}.dl")
@@ -280,9 +280,9 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                     saveFastJobs()
                     _finished.tryEmit(DownloadInfo(job.id, job.kind, job.fileName, job.title, size, size, DownloadManager.STATUS_SUCCESSFUL, 0))
                 }
-                !stillWanted -> deleteTemp(job)   // vom Benutzer abgebrochen
+                !stillWanted -> deleteTemp(job)   // cancelled by the user
                 else -> updateFast(job.id) {
-                    // angehalten (z.B. Zeitlimit von Android): beim nächsten Öffnen weiter
+                    // paused (e.g. Android's time limit): continue the next time the app opens
                     it.copy(state = if (it.state == FastState.RUNNING) FastState.PAUSED else it.state, speed = 0, note = null, adoptUpTo = 0)
                 }
             }
@@ -299,7 +299,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                         error = e.message ?: e.javaClass.simpleName,
                         speed = 0,
                         note = null,
-                        // Übernahme nur beim ersten Mal; danach gilt der gespeicherte Stand
+                        // Taken over only the first time; after that the stored state counts
                         adoptUpTo = if (stateFile.exists()) 0 else it.adoptUpTo,
                     )
                 }
@@ -312,7 +312,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
 
     private fun deleteTemp(job: FastJob) {
         Thread {
-            Thread.sleep(1500) // laufende Schreibvorgänge abwarten
+            Thread.sleep(1500) // wait for running writes
             File(dirFor(job.kind), "${job.fileName}.dl").delete()
             File(dirFor(job.kind), "${job.fileName}.dl.state").delete()
             File(dirFor(job.kind), "${job.fileName}.dl.state.tmp").delete()
@@ -374,7 +374,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         _active.value = legacy.value + fast.value.map { it.toInfo() }
     }
 
-    // ---------- Übernahme alter Downloads des Android-DownloadManagers ----------
+    // ---------- taking over old downloads of Android's DownloadManager ----------
 
     private fun migrateLegacy() {
         for ((k, v) in prefs.all) {
@@ -398,7 +398,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                 val part = File(dir, "$fileName.part")
                 val dl = File(dir, "$fileName.dl")
                 File(dir, "$fileName.dl.state").delete()
-                // Datei erst umbenennen, dann den alten Download entfernen (sonst löscht Android sie)
+                // Rename the file first, then remove the old download (otherwise Android deletes it)
                 var adopt = 0L
                 if (part.exists()) {
                     dl.delete()
@@ -409,7 +409,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                 if (fast.value.none { it.fileName == fileName }) {
                     fast.update { it + FastJob(-System.currentTimeMillis() - fast.value.size, uri, kind, fileName, title, adoptUpTo = adopt) }
                 }
-                Log.i(TAG, "Alten Download übernommen: $fileName (${formatBytes(adopt)} vorhanden)")
+                Log.i(TAG, "Took over old download: $fileName (${formatBytes(adopt)} present)")
             } catch (e: Exception) {
                 Log.w(TAG, "Übernahme fehlgeschlagen: $fileName", e)
             }
@@ -434,7 +434,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    /** Liest den Stand der alten DownloadManager-Downloads. Gibt true zurück, solange noch etwas läuft. */
+    /** Reads the state of the old DownloadManager downloads. Returns true while something is still running. */
     @Synchronized
     fun refresh(): Boolean {
         val entries = prefs.all.mapNotNull { (k, v) ->
@@ -479,7 +479,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                 }
                 prefs.edit().remove(id.toString()).apply()
                 try {
-                    dm.remove(id) // Datei ist bereits umbenannt, wird also nicht gelöscht
+                    dm.remove(id) // The file has already been renamed, so it is not deleted
                 } catch (_: Exception) {
                 }
                 _finished.tryEmit(info)

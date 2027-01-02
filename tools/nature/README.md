@@ -1,38 +1,38 @@
-# Artenliste für die Arterkennung
+# Species list for the recognition
 
-Reihenfolge (Python 3, `pip install torch open_clip_torch onnx onnxruntime numpy pillow`):
+Order (Python 3, `pip install torch open_clip_torch onnx onnxruntime numpy pillow`):
 
-1. `fetch_inat.py 5` – Arten mit mindestens 5 geprüften Beobachtungen in Europa (iNaturalist, deutsche Namen)
-2. `gbif_match.py` – Namen, die TreeOfLife nicht kennt, über GBIF auflösen
-3. `build_subset.py` – Text-Vektoren aus `txt_emb_species.npy` (TreeOfLife-200M) zuordnen, fehlende mit `txtemb.py` berechnen
-4. `build_assets.py` – schreibt `app/src/main/assets/nature/species.emb` und `species.tsv` (inkl. Warnhinweise)
+1. `fetch_inat.py 5` – species with at least 5 verified observations in Europe (iNaturalist, German names)
+2. `gbif_match.py` – resolve names that TreeOfLife does not know through GBIF
+3. `build_subset.py` – assign text vectors from `txt_emb_species.npy` (TreeOfLife-200M), compute missing ones with `txtemb.py`
+4. `build_assets.py` – writes `app/src/main/assets/nature/species.emb` and `species.tsv` (with warnings)
 
-Benötigt `txt_emb_species.json/.npy` aus `huggingface.co/datasets/imageomics/TreeOfLife-200M/embeddings`
-und BioCLIP 2 (`huggingface.co/imageomics/bioclip-2`) im Ordner `bioclip2/`.
+Needs `txt_emb_species.json/.npy` from `huggingface.co/datasets/imageomics/TreeOfLife-200M/embeddings`
+and BioCLIP 2 (`huggingface.co/imageomics/bioclip-2`) in the folder `bioclip2/`.
 
-`prep_ref.py` ist die Referenz für die Bildvorverarbeitung der App, `export_onnx.py` zeigt den
-Export des Bild-Teils nach ONNX (int8), `test_onnx.py` prüft Modell und Artenliste mit Testfotos.
+`prep_ref.py` is the reference for the app's image preprocessing, `export_onnx.py` shows how the image part is
+exported to ONNX (int8), `test_onnx.py` checks model and species list with test photos.
 
-## Zusätze: Namen, Essbarkeit, Allergie, Doppelgänger, Fotos (`world/extras.py`, `world/photos.py`)
+## Additions: names, edibility, allergy, look-alikes, photos (`world/extras.py`, `world/photos.py`)
 
-`extras.py <ordner>` ergänzt `species.tsv` um Spalte 8 (türkischer Name), 9 (`e` in Nachschlagewerken essbar, `x` ungeniessbar
-oder heikel) und 10 (Allergie/Haut: `p` Pollen, `s` Stich, `c` Kontakt, `u` Saft und Sonne, `h` Haare, `f` Nahrungsmittel) und
-schreibt `similar.tsv`. `photos.py <ordner> 48` schreibt `photos.pack` und `photos.tsv`.
+`extras.py <folder>` adds column 8 (Turkish name), 9 (`e` edible in reference works, `x` inedible or doubtful) and
+10 (allergy/skin: `p` pollen, `s` sting, `c` contact, `u` sap and sun, `h` hairs, `f` food) to `species.tsv` and
+writes `similar.tsv`. `photos.py <folder> 48` writes `photos.pack` and `photos.tsv`.
 
-| Daten | Quelle |
+| Data | Source |
 |---|---|
-| Türkische Namen | iNaturalist (Taxonomie-Archiv), Wikidata und türkische Wikipedia |
-| Ungeniessbar | Wikidata P789 (CC0) |
-| Essbar | kurze, von Hand geprüfte Liste in `extras.py`. Wikidata allein ist zu unsicher: Es führt z.B. *Lactarius pubescens* als essbar |
-| Allergie | WHO/IUIS Allergen Nomenclature (allergen.org), DermNet, Connecticut Agricultural Experiment Station |
-| Doppelgänger | iNaturalist «similar species» (Arten, die Menschen dort wirklich verwechseln), nur solche mit Warnhinweis |
-| Fotos | iNaturalist, nur CC0, gemeinfrei, CC BY und CC BY-SA |
+| Turkish names | iNaturalist (taxonomy archive), Wikidata and Turkish Wikipedia |
+| Inedible | Wikidata P789 (CC0) |
+| Edible | short list checked by hand in `extras.py`. Wikidata alone is too unreliable: it lists e.g. *Lactarius pubescens* as edible |
+| Allergy | WHO/IUIS Allergen Nomenclature (allergen.org), DermNet, Connecticut Agricultural Experiment Station |
+| Look-alikes | iNaturalist «similar species» (species people really confuse there), only those with a warning |
+| Photos | iNaturalist, only CC0, public domain, CC BY and CC BY-SA |
 
-Unterscheidungsmerkmale (`Distinguish` in `SpeciesExtras.kt`): Milchlinge (wildfooduk.com), Pfifferling/Ölbaumpilz (Missouri
-Department of Conservation, University of Florida IFAS), Champignon/Knollenblätterpilz (MDC, Beaty Museum UBC),
-Morchel/Lorchel (Bay Area Mycological Society), Bärlauch (BfR, AGES). Hallimasch/Gifthäubling (MDC, Beaty Museum
-UBC), Wilde Möhre/Schierling (Penn State, Michigan State und Ohio State University Extension), Perlpilz/Pantherpilz (First Nature,
-wildfooduk.com), Parasol und Safranschirmling/Grünsporschirmling (MDC, University of Florida IFAS, University of Colorado),
-Beinwell/Fingerhut (Woodland Trust, Cornell, BMJ Case Reports, MSKCC), Heidelbeere/Tollkirsche (BfR, Techniker Krankenkasse),
-Holunder/Zwergholunder (Öko-Test, utopia.de), Enzian/Germer (Ann Med Interne 1985, University of Virginia, guterboden.de),
-Austernseitling/Ohrförmiger Seitling (First Nature, Messiah University, Beaty Museum UBC). Noch nicht von einer Fachperson geprüft.
+Distinguishing features (`Distinguish` in `SpeciesExtras.kt`): milk caps (wildfooduk.com), chanterelle/jack-o'-lantern (Missouri
+Department of Conservation, University of Florida IFAS), field mushroom/death cap (MDC, Beaty Museum UBC),
+morel/false morel (Bay Area Mycological Society), wild garlic (BfR, AGES), honey fungus/funeral bell (MDC, Beaty Museum
+UBC), wild carrot/hemlock (Penn State, Michigan State and Ohio State University Extension), blusher/panther cap (First Nature,
+wildfooduk.com), parasol and shaggy parasol/green-spored parasol (MDC, University of Florida IFAS, University of Colorado),
+comfrey/foxglove (Woodland Trust, Cornell, BMJ Case Reports, MSKCC), bilberry/deadly nightshade (BfR, Techniker Krankenkasse),
+elder/dwarf elder (Öko-Test, utopia.de), gentian/false hellebore (Ann Med Interne 1985, University of Virginia, guterboden.de),
+oyster mushroom/angel wings (First Nature, Messiah University, Beaty Museum UBC). Not yet checked by an expert.

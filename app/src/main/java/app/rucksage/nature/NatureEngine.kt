@@ -27,19 +27,19 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.Executors
 
-/** Ein bestimmtes Foto mit Ergebnis (für die Anzeige im Tab «Natur»). */
+/** A photo with its result (shown in the «Nature» tab). */
 data class Identification(
     val photo: File,
-    /** Weitere Fotos desselben Exemplars (ohne das erste) */
+    /** More photos of the same specimen (without the first) */
     val more: List<File> = emptyList(),
     val ranking: Ranking? = null,
     val busy: Boolean = true,
     val error: String? = null,
-    /** Artikel in der Offline-Bibliothek, nach wissenschaftlichem Namen */
+    /** Articles in the offline library, by scientific name */
     val articles: Map<String, RagSource> = emptyMap(),
-    /** Aufnahmeort des ersten Fotos */
+    /** Where the first photo was taken */
     val latLon: DoubleArray? = null,
-    /** Mangel des zuletzt gemachten Fotos */
+    /** Flaw of the last photo taken */
     val quality: PhotoQuality? = null,
     /** Just taken with the camera (not picked from the gallery) */
     val fromCamera: Boolean = false,
@@ -48,8 +48,8 @@ data class Identification(
 )
 
 /**
- * Arterkennung offline: ein Bildmodell macht aus dem Foto einen Vektor, und dieser wird mit der Artentabelle verglichen.
- * Modell und Tabelle gehören zusammen ([Pack]) und werden einmalig heruntergeladen; die Artnamen sind in der App enthalten.
+ * Offline species recognition: an image model turns the photo into a vector, which is compared with the species table.
+ * Model and table belong together ([Pack]) and are downloaded once; the species names are part of the app.
  */
 class NatureEngine(
     private val ctx: Context,
@@ -66,17 +66,17 @@ class NatureEngine(
     private fun ok(f: PackFile) = prefs.getBoolean(KEY_OK + f.name, false) && fileOf(f).exists()
 
     init {
-        // bis 0.3 gab es nur das grosse Modell, die Tabelle war in der App
+        // up to 0.3 there was only the large model and the table was inside the app
         if (prefs.getBoolean("verified", false)) {
             prefs.edit().remove("verified").putBoolean(KEY_OK + PackList.BIOCLIP.name, true).putString(KEY_WANTED, Pack.FULL.name).apply()
         }
     }
 
-    /** Gewählte Erkennung: wird geladen oder ist schon da */
+    /** Chosen recognition: being downloaded or already there */
     private val _wanted = MutableStateFlow(prefs.getString(KEY_WANTED, null)?.let { n -> Pack.entries.firstOrNull { it.name == n } }?.takeIf { it in packs.available })
     val wanted = _wanted.asStateFlow()
 
-    /** Erkennung, die jetzt benutzt wird */
+    /** Recognition in use now */
     private val _pack = MutableStateFlow(firstReady())
     val pack = _pack.asStateFlow()
 
@@ -85,13 +85,13 @@ class NatureEngine(
 
     private val _photos = MutableStateFlow(packs.photos.filter { ok(it) }.map { it.name })
 
-    /** Namen der vorhandenen Foto-Pakete */
+    /** Names of the photo packs on the phone */
     val photos = _photos.asStateFlow()
 
     private fun ready(p: Pack) = packs.files(p).let { l -> l.isNotEmpty() && l.all { ok(it) } }
     private fun firstReady(): Pack? = (listOfNotNull(_wanted.value) + packs.available).firstOrNull { ready(it) }
 
-    /** Was für [p] noch fehlt, z.B. nach dem Update von 0.3 nur die Artentabelle */
+    /** What [p] still needs, e.g. only the species table after updating from 0.3 */
     fun missing(p: Pack): List<PackFile> = packs.files(p).filter { !ok(it) }
 
     fun photoFile(name: String) = File(Storage.modelDir(ctx), name)
@@ -114,7 +114,7 @@ class NatureEngine(
     private var identifyJob: Job? = null
 
     init {
-        // Download fertig, aber noch nicht geprüft (z.B. App beendet während der Prüfung)
+        // Download finished but not checked yet (e.g. app closed during the check)
         val open = packs.all.distinctBy { it.name }.filter { fileOf(it).exists() && !ok(it) && !downloads.isDownloading(it.name) }
         if (open.isNotEmpty()) scope.launch { open.forEach { verify(it) } }
     }
@@ -132,7 +132,7 @@ class NatureEngine(
 
     fun download(p: Pack, allowMetered: Boolean = false) {
         _error.value = null
-        // eine andere, noch nicht fertige Auswahl nicht weiterladen
+        // do not continue another choice that is not complete
         _wanted.value?.takeIf { it != p && !ready(it) }?.let { old -> cancelDownloads(packs.files(old)) }
         prefs.edit().putString(KEY_WANTED, p.name).apply()
         _wanted.value = p
@@ -149,16 +149,16 @@ class NatureEngine(
         downloads.active.value.filter { it.fileName in names }.forEach { downloads.cancel(it.id) }
     }
 
-    /** Download abbrechen; eine schon eingerichtete Erkennung bleibt. */
+    /** Cancel the download; a recognition already set up stays. */
     fun cancelDownload() {
         _wanted.value?.let { cancelDownloads(packs.files(it)) }
-        // ohne fertige Erkennung bleibt die Auswahl: dann wird angeboten, was noch fehlt
+        // without a complete recognition the choice stays: the missing files are then offered
         val now = _pack.value ?: return
         prefs.edit().putString(KEY_WANTED, now.name).apply()
         _wanted.value = now
     }
 
-    /** Download fehlgeschlagen: nochmals, bei mehreren Quellen von einer anderen. */
+    /** Download failed: try again, with several sources from another one. */
     fun retryOtherSource(failed: List<app.rucksage.core.DownloadInfo>, allowMetered: Boolean = false) {
         prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
         failed.forEach { d ->
@@ -182,7 +182,7 @@ class NatureEngine(
                 _error.value = null
                 if (f in packs.photos) _photos.value = packs.photos.filter { ok(it) }.map { it.name } else activate()
             } else {
-                Log.w(TAG, "Prüfsumme stimmt nicht: $hash")
+                Log.w(TAG, "Checksum does not match: $hash")
                 file.delete()
                 prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
                 _error.value = tr("The downloaded file is damaged or incomplete. Please download it again.")
@@ -192,7 +192,7 @@ class NatureEngine(
         }
     }
 
-    /** Ist die gewählte Erkennung vollständig, wird sie benutzt und die bisherige gelöscht. */
+    /** If the chosen recognition is complete it is used and the previous one is deleted. */
     private suspend fun activate() {
         val p = _wanted.value ?: return
         if (!ready(p) || _pack.value == p) return
@@ -239,7 +239,7 @@ class NatureEngine(
     private fun threads(): Int = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
 
     private fun readTable(f: PackFile): SpeciesTable {
-        // Die Datei wird direkt eingeblendet: 72 MB ohne Java-Speicher
+        // The file is memory-mapped: 72 MB without Java memory
         val buf = java.io.FileInputStream(fileOf(f)).channel.use { ch -> ch.map(java.nio.channels.FileChannel.MapMode.READ_ONLY, 0, ch.size()) }
         return ctx.assets.open("nature/species.tsv").bufferedReader(Charsets.UTF_8).use { tsv -> SpeciesTable.read(buf, tsv) }
     }
@@ -253,8 +253,8 @@ class NatureEngine(
     private fun loadEncoder(): Encoder = encoder ?: Encoder(fileOf(packs.model(_pack.value!!)).absolutePath, threads()).also { encoder = it }
 
     /**
-     * Land für die Bevorzugung einheimischer Arten: Ort aus dem Foto, sonst letzter bekannter Standort
-     * des Handys (ohne neue Messung), sonst das Land, auf das das Handy eingestellt ist.
+     * Country for preferring local species: place from the photo, otherwise the phone's last known
+     * location (no new measurement), otherwise the country the phone is set to.
      */
     private fun regionFor(latLon: DoubleArray?): app.rucksage.maps.RegionDef? {
         val atlas = app.rucksage.RucksageApp.instance.atlas
@@ -262,16 +262,16 @@ class NatureEngine(
         try {
             app.rucksage.maps.DeviceLocation(ctx).lastKnown()?.let { atlas.regionAt(it.longitude, it.latitude)?.let { r -> return r } }
         } catch (e: SecurityException) {
-            // keine Erlaubnis für den Standort
+            // no permission for the location
         }
         val iso = java.util.Locale.getDefault().country
         return app.rucksage.RucksageApp.instance.mapLibrary.regions.firstOrNull { it.iso.equals(iso, ignoreCase = true) }
     }
 
-    /** Bestimmt die Art auf einem (bereits verkleinerten) Foto. [latLon]: Aufnahmeort, falls bekannt. */
+    /** Identifies the species in an (already shrunk) photo. [latLon]: where it was taken, if known. */
     suspend fun identify(photo: File, topK: Int = 5, latLon: DoubleArray? = null): Ranking = identify(listOf(photo), topK, latLon)
 
-    /** Mehrere Fotos desselben Exemplars: Mittelwert der normierten Bildvektoren (wie in benchmark/5_multi_photo.py). */
+    /** Several photos of the same specimen: mean of the normalised image vectors (as in benchmark/5_multi_photo.py). */
     suspend fun identify(photos: List<File>, topK: Int = 5, latLon: DoubleArray? = null): Ranking {
         check(_installed.value) { tr("Species recognition is not installed") }
         releaseJob?.cancel()
@@ -284,7 +284,7 @@ class NatureEngine(
                 val region = try { regionFor(latLon) } catch (e: Exception) { null }
                 val bonus = region?.let { runCatching { app.rucksage.RucksageApp.instance.atlas.locationBonus(it) }.getOrNull() }
                 val r = t.rank(emb, topK, bonus = bonus, plants = plants).copy(region = region?.displayName)
-                Log.i(TAG, "Bestimmung in ${System.currentTimeMillis() - start} ms: ${r.top?.species?.scientific}")
+                Log.i(TAG, "Identified in ${System.currentTimeMillis() - start} ms: ${r.top?.species?.scientific}")
                 r
             }
         } finally {
@@ -292,7 +292,7 @@ class NatureEngine(
         }
     }
 
-    /** Bildvektoren der aktuellen Fotos, damit ein weiteres Foto nicht alle neu berechnet. Nur im worker benutzen. */
+    /** Image vectors of the current photos, so that one more photo does not recompute all. Use only in the worker. */
     private val embeddings = object : LinkedHashMap<String, FloatArray>() {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, FloatArray>?) = size > 8
     }
@@ -307,7 +307,7 @@ class NatureEngine(
         return enc.embed(Preprocess.toTensor(px, w, h))
     }
 
-    /** Weiteres Foto desselben Exemplars zum aktuellen Ergebnis nehmen (höchstens [MAX_PHOTOS]). */
+    /** Add another photo of the same specimen to the current result (at most [MAX_PHOTOS]). */
     fun addPhoto(uri: Uri) {
         val before = _current.value ?: return
         if (before.busy || before.more.size + 1 >= MAX_PHOTOS) return
@@ -330,7 +330,7 @@ class NatureEngine(
         return PhotoQuality.check(px, b.width, b.height).also { b.recycle() }
     }
 
-    /** Letzter Fund für die Startseite: Artname (leer bei «Ich weiss es nicht»), Foto liegt in «nature-images». */
+    /** Last identification for the home screen: species name (empty for «I do not know»), photo in «nature-images». */
     class LastFind(val photo: File, val scientific: String)
 
     private val _last = MutableStateFlow(
@@ -364,7 +364,7 @@ class NatureEngine(
         }
     }
 
-    /** Artenliste und Modell schon laden, wenn der Tab «Natur» geöffnet wird (das erste Foto geht dann schneller). */
+    /** Load the species list and model when the «Nature» tab opens (the first photo is faster then). */
     fun prewarm() {
         if (!_installed.value || encoder != null) return
         scope.launch {
@@ -381,7 +381,7 @@ class NatureEngine(
         }
     }
 
-    /** Modell nach einer Weile ohne Nutzung wieder aus dem Arbeitsspeicher nehmen. */
+    /** Remove the model from memory after a while without use. */
     private fun scheduleRelease() {
         releaseJob?.cancel()
         releaseJob = scope.launch {
@@ -393,13 +393,13 @@ class NatureEngine(
         }
     }
 
-    /** Foto aus Kamera oder Galerie bestimmen und Artikel dazu suchen (für den Tab «Natur»). */
+    /** Identify a photo from the camera or gallery and look for articles (for the «Nature» tab). */
     fun identifyPhoto(uri: Uri, fromCamera: Boolean = false) {
         identifyJob?.cancel()
         identifyJob = scope.launch {
             val dir = File(ctx.filesDir, "nature-images").apply { mkdirs() }
             dir.listFiles()?.forEach { it.delete() }
-            // Aufnahmeort aus dem Foto (falls die Kamera ihn speichert)
+            // Where the photo was taken (if the camera stores it)
             val latLon: DoubleArray? = withContext(Dispatchers.IO) {
                 try {
                     ctx.contentResolver.openInputStream(uri)?.use { input ->

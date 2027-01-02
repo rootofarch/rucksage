@@ -18,7 +18,7 @@ import app.rucksage.core.formatBytes
 import app.rucksage.core.tr
 
 /**
- * Einzige Stelle, die vor einem Download nachfragt: alle Einwände (Speicher, Arbeitsspeicher, mobile Daten)
+ * The only place that asks before a download: all objections (storage, memory, mobile data)
  * stehen zusammen in einem Fenster.
  */
 class DownloadGate internal constructor(private val net: () -> NetState) {
@@ -27,8 +27,8 @@ class DownloadGate internal constructor(private val net: () -> NetState) {
     internal var ask by mutableStateOf<Ask?>(null)
 
     /**
-     * [bytes]: Grösse, 0 oder kleiner = unbekannt. [start] bekommt, ob mobile Daten erlaubt sind;
-     * ohne Erlaubnis wartet der Download auf WLAN.
+     * [bytes]: size, 0 or less = unknown. [start] receives whether mobile data is allowed;
+     * without permission the download waits for Wi-Fi.
      */
     fun request(bytes: Long, problems: List<String> = emptyList(), start: (allowMetered: Boolean) -> Unit) {
         val small = bytes in 1 until NetState.ASK_ABOVE_BYTES

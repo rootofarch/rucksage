@@ -18,19 +18,19 @@ data class Species(
     val english: String,
     val group: String,      // Pflanze, Pilz, Vogel, Insekt …
     val inatId: Long,
-    val danger: String,     // kurzer Warnhinweis, leer wenn keiner bekannt
+    val danger: String,     // short warning, empty if none is known
     val dangerEn: String = "",
-    /** Position in der Artenliste (für die Verbreitung) */
+    /** Position in the species list (for the distribution) */
     val index: Int = -1,
     val turkish: String = "",
-    /** In Nachschlagewerken als essbar geführt (nie zusammen mit einem Warnhinweis). Nur mit Einschränkung anzeigen. */
+    /** Listed as edible in reference works (never together with a warning). Show only with the caveat. */
     val edible: Boolean = false,
-    /** Als ungeniessbar oder heikel geführt */
+    /** Listed as inedible or doubtful */
     val inedible: Boolean = false,
-    /** Allergie und Haut: p Pollen, s Stich, c Kontakt, u Saft und Sonne, h Haare, f Nahrungsmittel */
+    /** Allergy and skin: p pollen, s sting, c contact, u sap and sun, h hairs, f food */
     val allergy: String = "",
 ) {
-    /** Name in der gewählten Sprache, sonst der wissenschaftliche */
+    /** Name in the selected language, otherwise the scientific one */
     val displayName: String
         get() = commonName.ifBlank { scientific }
 
@@ -68,7 +68,7 @@ data class Species(
 
     enum class Severity { NONE, HARMFUL, DEADLY }
 
-    /** Wie ernst der Warnhinweis ist. «highly poisonous» zählt zu den lebensgefährlichen. */
+    /** How serious the warning is. «highly poisonous» counts as life-threatening. */
     val severity: Severity by lazy(LazyThreadSafetyMode.PUBLICATION) {
         val d = dangerEn.ifBlank { danger }.lowercase()
         when {
@@ -80,7 +80,7 @@ data class Species(
 
     val edibleRisk: Boolean get() = group == "Pflanze" || group == "Pilz"
 
-    /** Tier (alles ausser Pflanzen und Pilzen) */
+    /** Animal (everything except plants and fungi) */
     val isAnimal: Boolean get() = !edibleRisk
 
     companion object {
@@ -99,15 +99,15 @@ data class SpeciesHit(val species: Species, val probability: Float, val similari
 data class Ranking(
     val hits: List<SpeciesHit>,
     val bestSimilarity: Float,
-    /** Land, dessen Arten bevorzugt wurden (Anzeige) */
+    /** Country whose species were preferred (for display) */
     val region: String? = null,
-    /** Wahrscheinlichste Gattung und ihre Wahrscheinlichkeit, über alle Arten zusammengezählt */
+    /** Most likely genus and its probability, added up over all species */
     val genus: String = "",
     val genusProbability: Float = 0f,
-    /** Gefährliche Arten, die in Frage kommen – auch solche, die nicht unter den angezeigten Vorschlägen sind */
+    /** Dangerous species that are possible – also those not among the suggestions shown */
     val risks: List<SpeciesHit> = emptyList(),
     val lifeFrom: Float = LIFE_FROM,
-    /** Lite: kennt keine Tiere und würde sonst für ein Tier eine Pflanze nennen */
+    /** Lite: knows no animals and would otherwise name a plant for an animal */
     val plantsOnly: Boolean = false,
 ) {
     val noLife: Boolean get() = bestSimilarity < lifeFrom
@@ -116,8 +116,8 @@ data class Ranking(
     enum class Level { SURE, POSSIBLE, UNKNOWN }
 
     /**
-     * Drei ehrliche Ergebnisse. Messung (benchmark/v3): unter 50 % stimmte die Art nur bei 34 %, die Gattung bei 56 % der Fotos;
-     * ab 95 % stimmte die Art bei 97 %, die Gattung bei 99 %.
+     * Three honest results. Measured (benchmark/v3): below 50 % the species was right in only 34 % of photos, the genus in 56 %;
+     * from 95 % the species was right in 97 %, the genus in 99 %.
      */
     val level: Level
         get() {
@@ -127,7 +127,7 @@ data class Ranking(
 
     val top: SpeciesHit? get() = hits.firstOrNull()
 
-    /** Kein eindeutiges Ergebnis: unscharf, kein Lebewesen oder eine Art, die das Modell nicht kennt. */
+    /** No clear result: blurry, not a living thing, or a species the model does not know. */
     val unclear: Boolean get() = (top?.probability ?: 0f) < UNCLEAR_BELOW
 
     val verdict: String
@@ -141,42 +141,42 @@ data class Ranking(
         const val UNCLEAR_BELOW = 0.25f
         const val SURE_FROM = 0.95f
 
-        /** Darunter ist wahrscheinlich kein Lebewesen zu sehen: 99,5 % der echten Funde liegen darüber (benchmark/9_photo_quality.py) */
+        /** Below this there is probably no living thing in the photo: 99.5 % of real finds are above it (benchmark/9_photo_quality.py) */
         const val LIFE_FROM = 0.69f
         const val POSSIBLE_FROM = 0.5f
 
-        /** Gattung nur nennen, wenn sie selbst wahrscheinlich ist */
+        /** Name the genus only if it is likely itself */
         const val GENUS_FROM = 0.6f
     }
 }
 
-/** Was zu einem Modell gehört und mit ihm gemessen wurde (benchmark/v3): steht in der Artentabelle. */
+/** What belongs to a model and was measured with it (benchmark/v3): stored in the species table. */
 class Tuning(
     val logitScale: Float = SpeciesTable.LOGIT_SCALE,
     val priorWeight: Float = SpeciesTable.PRIOR_WEIGHT,
-    /** Faktor auf den Zuschlag für Arten des Landes */
+    /** Factor on the bonus for species of the country */
     val bonusWeight: Float = 1f,
     /** siehe [Ranking.LIFE_FROM] */
     val lifeFrom: Float = Ranking.LIFE_FROM,
 )
 
 /**
- * Die Artentabelle mit einem Vektor je Art (Arten weltweit, aus iNaturalist). Ein Foto wird mit allen Arten verglichen; häufig beobachtete
- * Arten bekommen dabei einen kleinen Vorsprung, weil man ihnen schlicht öfter begegnet.
+ * The species table with one vector per species (worldwide, from iNaturalist). A photo is compared with all species; species
+ * observed often get a small head start, simply because people meet them more often.
  */
 class SpeciesTable private constructor(
     val size: Int,
     val dim: Int,
     private val scale: FloatArray,
     private val prior: FloatArray,
-    /** int8-Vektoren, eine Zeile pro Art. Auf dem Handy direkt aus der App-Datei eingeblendet (kein Speicher im Java-Heap). */
+    /** int8 vectors, one row per species. On the phone memory-mapped from the file (no Java heap). */
     private val data: java.nio.ByteBuffer,
     val species: List<Species>,
     val tuning: Tuning = Tuning(),
 ) {
     private val plantsOnly = species.none { it.isAnimal }
 
-    /** Wahrscheinlichkeit je Zeile; [sims] bekommt die Ähnlichkeiten */
+    /** Probability per row; [sims] receives the similarities */
     private fun probabilities(embedding: FloatArray, priorWeight: Float, bonus: FloatArray?, sims: FloatArray): DoubleArray {
         require(embedding.size == dim)
         var norm = 0f
@@ -208,10 +208,10 @@ class SpeciesTable private constructor(
     }
 
     /**
-     * [bonus]: Zuschlag je Art der ganzen Artenliste ([Species.index]), z.B. für Arten, die im Land des Fotos vorkommen
+     * [bonus]: bonus per species of the whole list ([Species.index]), e.g. for species that occur in the photo's country
      * (siehe [Atlas.locationBonus]).
-     * [plants]: genauere Tabelle für Pflanzen und Pilze. Diese Tabelle entscheidet dann nur noch, wie wahrscheinlich das Foto
-     * überhaupt eine Pflanze oder einen Pilz zeigt; welche, entscheidet [plants]. So bleiben die Tiere unverändert.
+     * [plants]: more exact table for plants and fungi. This table then only decides how likely the photo
+     * shows a plant or fungus at all; which one is decided by [plants]. So the animals stay unchanged.
      */
     fun rank(embedding: FloatArray, topK: Int = 5, priorWeight: Float = tuning.priorWeight, bonus: FloatArray? = null, plants: SpeciesTable? = null): Ranking {
         val sims = FloatArray(size)
@@ -225,7 +225,7 @@ class SpeciesTable private constructor(
             for (i in q.indices) p[plants.species[i].index] = mass * q[i]
         }
 
-        // die besten heraussuchen: mehr als angezeigt werden, für die Warnungen
+        // pick the best ones: more than are shown, for the warnings
         val depth = maxOf(topK, RISK_DEPTH)
         val idx = IntArray(depth) { -1 }
         for (i in 0 until size) {
@@ -237,7 +237,7 @@ class SpeciesTable private constructor(
             }
         }
         val all = idx.filter { it >= 0 }.map { i -> SpeciesHit(species[i], p[i].toFloat(), sims[i]) }
-        // Gattung: Wahrscheinlichkeiten aller Arten zusammenzählen (vernachlässigbare auslassen)
+        // Genus: add up the probabilities of all species (skip negligible ones)
         val genera = HashMap<String, Double>()
         for (i in 0 until size) if (p[i] > 1e-6) genera.merge(species[i].scientific.substringBefore(' '), p[i], Double::plus)
         val g = genera.maxByOrNull { it.value }
@@ -252,10 +252,10 @@ class SpeciesTable private constructor(
         const val LOGIT_SCALE = 90f
         const val PRIOR_WEIGHT = 0.4f
 
-        /** So viele Kandidaten werden auf Gefahren geprüft */
+        /** How many candidates are checked for danger */
         const val RISK_DEPTH = 20
 
-        /** Ab dieser Wahrscheinlichkeit wird gewarnt. Gewählt und geprüft in benchmark/8_warning_levels.py. */
+        /** Warn from this probability on. Chosen and tested in benchmark/8_warning_levels.py. */
         const val RISK_DEADLY = 0.002f
         const val RISK_HARMFUL = 0.01f
 
@@ -269,15 +269,15 @@ class SpeciesTable private constructor(
             read(ByteBuffer.wrap(emb.readBytes()), tsv)
 
         /**
-         * Version 1: eine Zeile je Art der Artenliste. Version 2: eigene Werte ([Tuning]) und nur ein Teil der Arten,
-         * dann stehen vor den Vektoren ihre Plätze in der Artenliste.
+         * Version 1: one row per species of the list. Version 2: own values ([Tuning]) and only part of the species,
+         * then their places in the species list come before the vectors.
          *
-         * Aus einem Puffer, z.B. der eingeblendeten Datei (FileChannel.map) – die Vektoren werden nicht kopiert. */
+         * From a buffer, e.g. the memory-mapped file (FileChannel.map) – the vectors are not copied. */
         fun read(emb: ByteBuffer, tsv: BufferedReader): SpeciesTable {
             val hb = emb.duplicate().order(ByteOrder.LITTLE_ENDIAN)
             val head = ByteArray(4)
             hb.get(head)
-            require(String(head, Charsets.US_ASCII) == "RKEM") { "Ungültige Artenliste" }
+            require(String(head, Charsets.US_ASCII) == "RKEM") { "Invalid species list" }
             val version = hb.int
             val n = hb.int
             val d = hb.int
@@ -294,15 +294,15 @@ class SpeciesTable private constructor(
             hb.asFloatBuffer().get(prior)
             hb.position(hb.position() + 4 * n)
             val data = hb.slice()
-            require(data.remaining() >= n * d) { "Artenliste ist unvollständig" }
+            require(data.remaining() >= n * d) { "Species list is incomplete" }
 
             val all = readList(tsv)
             val list = place?.map { all[it] } ?: all
-            require(list.size == n) { "Artenliste passt nicht zusammen (${list.size} statt $n)" }
+            require(list.size == n) { "Species list does not match (${list.size} instead of $n)" }
             return SpeciesTable(n, d, scale, prior, data, list, tuning)
         }
 
-        /** Nur die Namensliste (ohne die grossen Bildvektoren), z.B. für die Artenliste eines Landes. */
+        /** Only the list of names (without the large image vectors), e.g. for the species list of a country. */
         fun readList(tsv: BufferedReader): List<Species> {
             val list = ArrayList<Species>(43_000)
             tsv.forEachLine { line ->
@@ -328,7 +328,7 @@ class SpeciesTable private constructor(
     }
 }
 
-/** Namen, unter denen ein Wikipedia-Artikel zur Art stehen kann – zuerst der wissenschaftliche. */
+/** Names under which there may be a Wikipedia article about the species – the scientific one first. */
 fun speciesNames(s: Species, english: Boolean): List<String> =
     if (english) listOfNotNull(
         s.scientific, s.turkish.takeIf { it.isNotBlank() && Lang.current == Language.TR }, s.english.replaceFirstChar { it.uppercase() },

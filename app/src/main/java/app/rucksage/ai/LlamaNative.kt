@@ -2,7 +2,7 @@ package app.rucksage.ai
 
 import android.content.Context
 
-/** Direkte Verbindung zur nativen Bibliothek (llama.cpp). Nur von einem Thread aus benutzen (ausser abort). */
+/** Direct connection to the native library (llama.cpp). Use from one thread only (except abort). */
 object LlamaNative {
     @Volatile
     private var ready = false

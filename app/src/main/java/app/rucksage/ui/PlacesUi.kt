@@ -60,7 +60,7 @@ fun PlaceIcon(kind: PlaceKind, size: Int = 22) {
     Image(bmp, contentDescription = null, modifier = Modifier.size(size.dp))
 }
 
-/** Knopf «Orte» auf der Karte: welche Notfall-Orte angezeigt werden */
+/** «Places» button on the map: which emergency places are shown */
 @Composable
 fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
     val app = RucksageApp.instance
@@ -71,7 +71,7 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
     val status by places.status.collectAsState()
     val files by app.mapLibrary.files.collectAsState()
     val counts = remember(sets) { sets.flatMap { it.places }.groupingBy { it.kind }.eachCount() }
-    // Länder mit Karte, aber noch ohne Notfall-Orte
+    // Countries with a map but without emergency places yet
     val missing = remember(files, sets, status) {
         files.mapNotNull { f -> app.mapLibrary.regions.firstOrNull { it.id == f.id } }
             .filter { r -> sets.none { it.id == r.id } && status[r.id] == null }
@@ -136,7 +136,7 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
     }
 }
 
-/** Angaben zu einem angetippten Ort. Telefonnummern nur als Text – die App ruft nie an. */
+/** Details of a tapped place. Phone numbers as text only – the app never calls. */
 @Composable
 fun PlaceCard(place: Place, myLocation: Location?, onClose: () -> Unit, modifier: Modifier = Modifier) {
     InfoCard(modifier) {
@@ -173,7 +173,7 @@ fun formatDistance(m: Float): String = when {
     else -> "${(m / 1000).toInt()} km"
 }
 
-/** Abschnitt in «Karten verwalten»: Notfall-Orte pro Land laden und löschen */
+/** Section in «Manage maps»: load and delete emergency places per country */
 @Composable
 fun PlacesSection(mapRegions: List<RegionDef>) {
     val app = RucksageApp.instance
@@ -330,7 +330,7 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
     }
 }
 
-/** Land aus der Liste wählen (mit Suche) */
+/** Choose a country from the list (with search) */
 @Composable
 fun CountryPicker(title: String, onPick: (RegionDef) -> Unit, onDismiss: () -> Unit) {
     val regions = RucksageApp.instance.mapLibrary.regions

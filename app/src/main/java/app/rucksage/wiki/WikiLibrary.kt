@@ -1,5 +1,6 @@
 package app.rucksage.wiki
 
+import app.rucksage.core.Lang
 import app.rucksage.core.tr
 
 import android.content.Context
@@ -26,7 +27,7 @@ import java.util.concurrent.Executors
 
 data class LocalBook(
     val file: File,
-    val name: String,          // für URLs, z.B. wikipedia_de_all_mini_2026-10
+    val name: String,          // for URLs, e.g. wikipedia_de_all_mini_2026-10
     val title: String,
     val description: String,
     val language: String,
@@ -44,9 +45,9 @@ data class RagSource(
 )
 
 /**
- * Verwaltet die heruntergeladenen ZIM-Dateien. Die App liest Artikel direkt aus den Dateien ([serve]);
- * der eingebaute Kiwix-Server läuft nur, wenn man die Bibliothek im WLAN für andere Geräte freigibt
- * (wie bei Project NOMAD).
+ * Manages the downloaded ZIM files. The app reads articles directly from the files ([serve]);
+ * the built-in Kiwix server runs only while the library is shared with other devices on the Wi-Fi
+ * (as in Project NOMAD).
  */
 class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "kiwix") }.asCoroutineDispatcher()
@@ -54,14 +55,14 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     private val _books = MutableStateFlow<List<LocalBook>>(emptyList())
     val books = _books.asStateFlow()
 
-    /** Adresse des Kiwix-Servers (nur während der WLAN-Freigabe), z.B. http://192.168.1.20:8090 */
+    /** Address of the Kiwix server (only while sharing on Wi-Fi), e.g. http://192.168.1.20:8090 */
     private val _serverUrl = MutableStateFlow<String?>(null)
     val serverUrl = _serverUrl.asStateFlow()
 
     private val _sharing = MutableStateFlow(false)
     val sharing = _sharing.asStateFlow()
 
-    /** Adressen für andere Geräte im WLAN */
+    /** Addresses for other devices on the Wi-Fi */
     private val _shareUrls = MutableStateFlow<List<String>>(emptyList())
     val shareUrls = _shareUrls.asStateFlow()
 
@@ -73,7 +74,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
 
     private var library: Library? = null
     private var server: Server? = null
-    // Die WebView liest aus mehreren Threads gleichzeitig
+    // The WebView reads from several threads at once
     private val archives = java.util.concurrent.ConcurrentHashMap<String, Archive>()
     private val searchers = java.util.concurrent.ConcurrentHashMap<String, Searcher>()
     private val suggesters = java.util.concurrent.ConcurrentHashMap<String, SuggestionSearcher>()
@@ -107,10 +108,10 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
         _loading.value = true
         if (!kiwixLoaded) {
             try {
-                org.kiwix.libkiwix.JNIKiwix(ctx) // lädt die Kiwix-Bibliotheken
+                org.kiwix.libkiwix.JNIKiwix(ctx) // loads the Kiwix libraries
                 kiwixLoaded = true
             } catch (e: Throwable) {
-                Log.e(TAG, "Kiwix konnte nicht geladen werden", e)
+                Log.e(TAG, "Kiwix could not be loaded", e)
                 _message.value = tr("The Wikipedia feature could not be started.")
                 _loading.value = false
                 return
@@ -120,7 +121,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
         val files = Storage.zimDir(ctx).listFiles { f -> f.isFile && f.name.endsWith(".zim") }
             ?.sortedBy { it.name } ?: emptyList()
 
-        // nicht mehr vorhandene Dateien vergessen
+        // forget files that no longer exist
         val paths = files.map { it.absolutePath }.toSet()
         archives.keys.retainAll(paths)
         searchers.keys.retainAll(paths)
@@ -146,7 +147,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                     sizeBytes = f.length(),
                 )
             } catch (e: Throwable) {
-                Log.w(TAG, "ZIM-Datei kann nicht geöffnet werden: ${f.name}", e)
+                Log.w(TAG, "ZIM file cannot be opened: ${f.name}", e)
                 _message.value = tr("File cannot be opened: ${f.name}")
             }
         }
@@ -184,7 +185,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     private fun startServer() {
         val lib = library ?: return
         val share = _sharing.value
-        // Für das Lesen in der App braucht es keinen Server mehr – nur für die Freigabe im WLAN
+        // Reading inside the app no longer needs a server – only sharing on the Wi-Fi does
         if (_books.value.isEmpty() || !share) {
             _serverUrl.value = null
             return
@@ -197,7 +198,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                     _shareUrls.value = shareAddresses(s, port)
                     return
                 }
-                // Manche Versionen verlangen eine konkrete Adresse: dann die WLAN-Adresse nehmen
+                // Some versions need a concrete address: then take the Wi-Fi address
                 val ip = wifiIp()
                 if (ip != null) {
                     tryStart(lib, ip, port)?.let { s ->
@@ -237,16 +238,16 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
         null
     }
 
-    /** Adresse eines Artikels im eingebauten Server */
+    /** Address of an article in the built-in server */
     fun articleUrl(bookName: String, path: String): String = ZimUrls.article(bookName, path)
 
     /**
-     * Sucht passende Artikel für eine Frage an die KI und liefert kurze Textauszüge.
+     * Looks for matching articles for a question to the AI and returns short excerpts.
      * 1. Artikel, deren Titel genau einem Suchwort entspricht (z.B. «Feuerzeug»), plus [extraTitles]
-     *    (vom Notfall-Handbuch vorgeschlagen) – das trifft meist genau.
-     * 2. Danach die Volltextsuche, aber nur Treffer, deren Titel ein Suchwort enthält.
-     *    So landen keine Artikel wie «Anleitung zum Unglücklichsein» in den Quellen.
-     * Begriffsklärungsseiten werden übersprungen.
+     *    (suggested by the emergency handbook) – this is mostly exact.
+     * 2. Then the full-text search, but only hits whose title contains a search word.
+     *    So articles such as «Anleitung zum Unglücklichsein» do not end up in the sources.
+     * Disambiguation pages are skipped.
      */
     suspend fun searchForRag(
         question: String,
@@ -256,8 +257,8 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     ): List<RagSource> = withContext(io) {
         if (maxArticles <= 0) return@withContext emptyList()
         val books = _books.value.sortedBy { b ->
-            val german = b.language.contains("deu") || b.language.contains("ger")
-            (if (german) 0 else 2) + (if (b.name.startsWith("wikipedia")) 0 else 1)
+            val own = b.language.contains(Lang.catalogLanguage)
+            (if (own) 0 else if (b.language.contains("eng")) 2 else 4) + (if (b.name.startsWith("wikipedia")) 0 else 1)
         }
         if (books.isEmpty()) return@withContext emptyList()
 
@@ -277,12 +278,12 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                 result += RagSource(result.size + 1, entry.title, book.title, articleUrl(book.name, item.path), text)
                 return true
             } catch (e: Throwable) {
-                Log.w(TAG, "Artikel kann nicht gelesen werden", e)
+                Log.w(TAG, "Article cannot be read", e)
                 return false
             }
         }
 
-        // 1. Direkt über den Titel
+        // 1. Directly by title
         val titles = (extraTitles + TextTools.titleCandidates(question)).distinct()
         for (t in titles) {
             if (result.size >= maxArticles) break
@@ -309,7 +310,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                         add(b, e)
                     }
                 } catch (e: Throwable) {
-                    Log.w(TAG, "Suche fehlgeschlagen in ${b.name}", e)
+                    Log.w(TAG, "Search failed in ${b.name}", e)
                 }
             }
         }
@@ -317,7 +318,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     }
 
     // ---------------------------------------------------------------------------------------------
-    // Direktes Lesen für die WebView (ohne Server)
+    // Direct reading for the WebView (without a server)
 
     private fun bookNamed(name: String) = _books.value.firstOrNull { it.name == name }
 
@@ -326,8 +327,8 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     private fun html(status: Int, text: String) = ZimResponse(status, "text/html", "utf-8", text.toByteArray(Charsets.UTF_8))
 
     /**
-     * Beantwortet eine Anfrage der WebView an [ZimUrls.ORIGIN]. Wird aus Threads der WebView aufgerufen.
-     * [dark]: Artikel im dunklen Design zeigen.
+     * Answers a request of the WebView to [ZimUrls.ORIGIN]. Called from the WebView's threads.
+     * [dark]: show articles in the dark theme.
      */
     fun serve(url: String, dark: Boolean): ZimResponse {
         val route = ZimUrls.parse(url) ?: return html(404, ZimPages.notFound(null, null, null, dark))
@@ -370,7 +371,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
         return ZimResponse(200, mime, charset, bytes)
     }
 
-    /** Eintrag über den Pfad. Für beschädigte Suchtabellen gibt es einen Notweg zur Startseite. */
+    /** Entry by path. For damaged search tables there is an emergency way to the main page. */
     private fun lookup(archive: Archive, path: String): org.kiwix.libzim.Entry? {
         try {
             if (archive.hasEntryByPath(path)) return archive.getEntryByPath(path)
@@ -421,7 +422,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                     total = search.estimatedMatches
                     val it = search.getResults(start, PAGE)
                     while (it.hasNext()) {
-                        // Die Angaben beziehen sich auf den Treffer, den next() als Nächstes liefert
+                        // The values belong to the hit that next() will return next
                         val title = it.title
                         val path = it.path
                         val snippet = try { it.snippet } catch (e: Throwable) { "" }
@@ -430,7 +431,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                     }
                 }
             } else {
-                // Ohne Volltextindex: nur Titel
+                // Without a full-text index: titles only
                 suggest(book, archive, q, PAGE).forEach { hits += ZimPages.Hit(it.title, ZimUrls.article(book.name, it.path), "") }
             }
         }
@@ -453,14 +454,14 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
-    /** Titelvorschläge beim Tippen. */
+    /** Title suggestions while typing. */
     suspend fun suggestions(bookName: String, q: String, max: Int = 8): List<TitleHit> = withContext(Dispatchers.IO) {
         val book = bookNamed(bookName) ?: return@withContext emptyList()
         val archive = archiveOf(book) ?: return@withContext emptyList()
         try {
             suggest(book, archive, q, max)
         } catch (e: Throwable) {
-            Log.w(TAG, "Vorschläge", e)
+            Log.w(TAG, "suggestions", e)
             emptyList()
         }
     }
@@ -468,7 +469,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     enum class CheckState { RUNNING, OK, DAMAGED }
 
     private val _checks = MutableStateFlow<Map<String, CheckState>>(emptyMap())
-    /** Ergebnis der Dateiprüfung je Datei (Pfad) */
+    /** Result of the file check per file (path) */
     val checks = _checks.asStateFlow()
 
     fun startCheck(book: LocalBook) {
@@ -482,7 +483,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     }
 
     /**
-     * Prüft die ganze Datei (Prüfsumme und innere Struktur). Dauert bei grossen Dateien einige Minuten.
+     * Checks the whole file (checksum and inner structure). Takes some minutes for large files.
      * true = in Ordnung.
      */
     suspend fun check(book: LocalBook): Boolean = withContext(Dispatchers.IO) {
@@ -494,23 +495,23 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                 archive.dispose()
             }
         } catch (e: Throwable) {
-            Log.w(TAG, "Prüfung ${book.name}", e)
+            Log.w(TAG, "check ${book.name}", e)
             false
         }
     }
 
     /**
-     * Sucht einen Artikel direkt über seinen Namen, z.B. für eine Tier- oder Pflanzenart.
-     * Wikipedia leitet wissenschaftliche Namen meist auf den deutschen Artikel weiter
-     * («Allium ursinum» → «Bär-Lauch»). Deutsche Bibliotheken werden zuerst durchsucht.
+     * Looks for an article directly by name, e.g. for an animal or plant species.
+     * Wikipedia mostly redirects scientific names to the article in its own language
+     * («Allium ursinum» → «Bär-Lauch»). Libraries in the app's language are searched first.
      */
     suspend fun findArticle(names: List<String>, maxChars: Int = 0): RagSource? = withContext(io) {
         val wanted = names.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
         if (wanted.isEmpty()) return@withContext null
         val ordered = _books.value.sortedBy { b ->
-            val german = b.language.contains("deu") || b.language.contains("ger")
+            val own = b.language.contains(Lang.catalogLanguage)
             val wikipedia = b.name.startsWith("wikipedia")
-            (if (german) 0 else 2) + (if (wikipedia) 0 else 1)
+            (if (own) 0 else if (b.language.contains("eng")) 2 else 4) + (if (wikipedia) 0 else 1)
         }
         for (book in ordered) {
             val archive = archives[book.file.absolutePath] ?: continue
@@ -528,7 +529,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                         text = text,
                     )
                 } catch (e: Throwable) {
-                    Log.w(TAG, "Artikel $name nicht lesbar in ${book.name}", e)
+                    Log.w(TAG, "Article $name not readable in ${book.name}", e)
                 }
             }
         }

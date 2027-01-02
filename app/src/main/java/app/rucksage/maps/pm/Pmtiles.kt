@@ -8,8 +8,8 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
 /**
- * Lesen und Schreiben von PMTiles v3 (https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md).
- * Reines Kotlin ohne Android, damit es auch auf dem PC getestet werden kann.
+ * Reading and writing PMTiles v3 (https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md).
+ * Pure Kotlin without Android, so it can also be tested on a PC.
  */
 object Pmtiles {
     const val HEADER_SIZE = 127
@@ -45,13 +45,13 @@ object Pmtiles {
         val centerLatE7: Int,
     )
 
-    /** Ein Verzeichniseintrag. runLength == 0 bedeutet: Verweis auf ein Unterverzeichnis. */
+    /** A directory entry. runLength == 0 means: link to a sub-directory. */
     data class Entry(val tileId: Long, val offset: Long, val length: Int, val runLength: Long)
 
     fun readHeader(b: ByteArray): Header {
         require(b.size >= HEADER_SIZE) { "Header zu kurz" }
         require(String(b, 0, 7, Charsets.US_ASCII) == "PMTiles") { "Keine PMTiles-Datei" }
-        require(b[7].toInt() == 3) { "Nur PMTiles Version 3 wird unterstützt" }
+        require(b[7].toInt() == 3) { "Only PMTiles version 3 is supported" }
         val bb = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN)
         bb.position(8)
         return Header(
@@ -98,7 +98,7 @@ object Pmtiles {
     fun decompress(data: ByteArray, compression: Int): ByteArray = when (compression) {
         COMPRESSION_NONE, 0 -> data
         COMPRESSION_GZIP -> GZIPInputStream(ByteArrayInputStream(data)).use { it.readBytes() }
-        else -> throw IllegalArgumentException("Kompression $compression wird nicht unterstützt")
+        else -> throw IllegalArgumentException("Compression $compression is not supported")
     }
 
     fun gzip(data: ByteArray): ByteArray {
@@ -119,7 +119,7 @@ object Pmtiles {
                 result = result or ((v and 0x7f).toLong() shl shift)
                 if (v and 0x80 == 0) return result
                 shift += 7
-                require(shift < 64) { "Ungültiger Varint" }
+                require(shift < 64) { "Invalid varint" }
             }
         }
     }
@@ -170,7 +170,7 @@ object Pmtiles {
         return out.toByteArray()
     }
 
-    /** Sucht den Eintrag, der die Kachel enthält (oder das passende Unterverzeichnis). */
+    /** Finds the entry that contains the tile (or the matching sub-directory). */
     fun findTile(entries: List<Entry>, tileId: Long): Entry? {
         var lo = 0
         var hi = entries.size - 1
@@ -192,8 +192,8 @@ object Pmtiles {
     }
 
     /**
-     * Baut Wurzel- und Blattverzeichnisse so, dass die Wurzel in die ersten 16 KB passt
-     * (gleiches Verfahren wie go-pmtiles).
+     * Builds root and leaf directories so that the root fits into the first 16 KB
+     * (same method as go-pmtiles).
      */
     fun buildDirectories(entries: List<Entry>): Pair<ByteArray, ByteArray> {
         val rootOnly = gzip(encodeDirectory(entries))
@@ -219,10 +219,10 @@ object Pmtiles {
 
     // ---------- Kachelnummern (Hilbert-Kurve) ----------
 
-    /** Anzahl Kacheln aller Zoomstufen unterhalb von z, also die erste Kachelnummer von z. */
+    /** Number of tiles of all zoom levels below z, so the first tile number of z. */
     fun zoomBase(z: Int): Long = ((1L shl (2 * z)) - 1) / 3
 
-    /** Hilbert-Index innerhalb einer Zoomstufe. */
+    /** Hilbert index within a zoom level. */
     fun hilbert(z: Int, xIn: Long, yIn: Long): Long {
         var x = xIn
         var y = yIn

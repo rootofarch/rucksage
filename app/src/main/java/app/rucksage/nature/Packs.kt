@@ -3,7 +3,7 @@ package app.rucksage.nature
 import android.content.Context
 import org.json.JSONObject
 
-/** Eine herunterladbare Datei der Arterkennung. [sources]: Adresse und Prüfsumme, mehrere = Ausweichquellen. */
+/** One downloadable file of the species recognition. [sources]: address and checksum, several = fallbacks. */
 class PackFile(val name: String, val bytes: Long, val sources: List<Source>) {
     class Source(val url: String, val sha256: String)
 
@@ -11,14 +11,14 @@ class PackFile(val name: String, val bytes: Long, val sources: List<Source>) {
 }
 
 /**
- * Eine der beiden Arterkennungen: Modell und dazu passende Artentabelle.
- * FULL: BioCLIP 2, rund 90 000 Arten. LITE: kleineres Modell, nur Pflanzen und Pilze, für ältere Handys.
+ * One of the two recognitions: model and matching species table.
+ * FULL: BioCLIP 2, about 90,000 species. LITE: smaller model, only plants and fungi, for older phones.
  */
 enum class Pack { FULL, LITE }
 
 /**
- * Was heruntergeladen werden kann. Name, Grösse und Prüfsumme der eigenen Dateien stehen in assets/nature/packs.json
- * (geschrieben von tools/packs.py); sie liegen im Zweig «packs» des Repos, auf einen festen Stand fixiert.
+ * What can be downloaded. Name, size and checksum of our own files are in assets/nature/packs.json
+ * (written by tools/packs.py); they are in the repository's «packs» branch, pinned to one commit.
  */
 class PackList(json: String) {
     private val own: Map<String, PackFile>
@@ -47,11 +47,11 @@ class PackList(json: String) {
     fun model(p: Pack): PackFile = files(p)[0]
     fun table(p: Pack): PackFile = files(p)[1]
 
-    /** Genauere Vektoren für Pflanzen und Pilze, nur beim grossen Modell */
+    /** More exact vectors for plants and fungi, only with the large model */
     fun plants(p: Pack): PackFile? = files(p).getOrNull(2)
     fun bytes(p: Pack): Long = files(p).sumOf { it.bytes }
 
-    /** Beispielfotos: häufige Arten, dann die übrigen */
+    /** Example photos: common species, then the rest */
     val photos: List<PackFile> = listOfNotNull(own["photos"], own["photos-more"])
 
     val all: List<PackFile> = packs.values.flatten() + photos
@@ -60,9 +60,9 @@ class PackList(json: String) {
 
     companion object {
         /**
-         * Int8-Fassungen des Bild-Teils von BioCLIP 2 (MIT-Lizenz) auf Hugging Face.
-         * Auf einen festen Stand fixiert und per Prüfsumme kontrolliert; alle drei wurden gegen
-         * das Originalmodell getestet und liefern praktisch dieselben Ergebnisse.
+         * Int8 versions of the image part of BioCLIP 2 (MIT license) on Hugging Face.
+         * Pinned to one version and verified by checksum; all three were tested against
+         * the original model and give practically the same results.
          */
         val BIOCLIP = PackFile(
             "bioclip2-vision-int8.onnx", 307_500_000L,
@@ -84,11 +84,11 @@ class PackList(json: String) {
 
         fun load(ctx: Context) = PackList(ctx.assets.open("nature/packs.json").bufferedReader().use { it.readText() })
 
-        /** Empfehlung: das grosse Modell braucht beim Erkennen rund 1 GB Arbeitsspeicher und 400 MB Platz. */
+        /** Recommendation: the large model needs about 1 GB of memory and 400 MB of storage. */
         fun recommend(ramBytes: Long, freeBytes: Long): Pack =
             if (ramBytes >= FULL_RAM && (freeBytes < 0 || freeBytes >= FULL_FREE)) Pack.FULL else Pack.LITE
 
-        // «4 GB» melden sich mit 3,5 bis 3,8 GB
+        // «4 GB» phones report 3.5 to 3.8 GB
         const val FULL_RAM = 3_400_000_000L
         const val FULL_FREE = 1_500_000_000L
     }

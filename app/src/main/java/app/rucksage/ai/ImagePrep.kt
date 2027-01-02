@@ -9,7 +9,7 @@ import android.net.Uri
 import java.io.File
 import java.io.FileOutputStream
 
-/** Bereitet Fotos für die KI vor: richtig drehen, verkleinern, als JPEG speichern. */
+/** Prepares photos for the AI: rotate, shrink, save as JPEG. */
 object ImagePrep {
     private const val MAX_SIDE = 896
 
@@ -18,11 +18,11 @@ object ImagePrep {
     fun cameraFile(ctx: Context): File =
         File(File(ctx.cacheDir, "camera").apply { mkdirs() }, "foto_${System.currentTimeMillis()}.jpg")
 
-    /** Liest ein Bild (Kamera oder Galerie) und legt eine verkleinerte Kopie für den Chat ab. */
+    /** Reads an image (camera or gallery) and stores a smaller copy for the chat. */
     fun prepare(ctx: Context, uri: Uri, dir: File = chatDir(ctx)): File? {
         val cr = ctx.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        // Achtung: mit inJustDecodeBounds liefert decodeStream immer null, nur die Masse werden gesetzt
+        // Note: with inJustDecodeBounds decodeStream always returns null, only the size is set
         val opened = cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds); true } ?: false
         if (!opened || bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
@@ -31,7 +31,7 @@ object ImagePrep {
         val opts = BitmapFactory.Options().apply { inSampleSize = sample }
         var bmp = cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } ?: return null
 
-        // Ausrichtung aus den EXIF-Daten übernehmen
+        // Take the orientation from the EXIF data
         val rotation = try {
             cr.openInputStream(uri)?.use { s ->
                 when (ExifInterface(s).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
@@ -62,7 +62,7 @@ object ImagePrep {
         return file
     }
 
-    /** Kleines Vorschaubild für die Anzeige im Chat. */
+    /** Small preview image for the chat. */
     fun thumbnail(path: String, maxPx: Int = 600): Bitmap? = try {
         val b = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, b)

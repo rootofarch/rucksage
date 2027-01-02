@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Fotos von der Kamera-App -->
+    <!-- Photos from the camera app -->
     <cache-path name="camera" path="camera/" />
     <!-- Exported finds, shared only when the user asks for it -->
     <cache-path name="export" path="export/" />

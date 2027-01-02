@@ -53,7 +53,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-/** Suchfeld mit Trefferliste über der Karte */
+/** Search field with a list of hits above the map */
 @Composable
 fun MapSearchPanel(
     center: () -> Pair<Double, Double>,
@@ -119,7 +119,7 @@ fun MapSearchPanel(
                     ))
                 }
                 else -> LazyColumn(Modifier.heightIn(max = 360.dp)) {
-                    // Hausnummer gesucht, aber keine gefunden: gibt es nur in Karten der Detailstufe «Maximal»
+                    // A house number was searched but not found: they are only in maps with the «Maximum» level of detail
                     if (NUMBER.containsMatchIn(query) && hits!!.none { it.type == SearchIndex.Type.ADDRESS }) {
                         item {
                             Hint(tr(

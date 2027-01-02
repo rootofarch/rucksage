@@ -12,7 +12,7 @@ import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
-/** Liest Byte-Bereiche einer entfernten (oder lokalen) Datei. */
+/** Reads byte ranges of a remote (or local) file. */
 interface RangeSource {
     fun read(offset: Long, length: Int): ByteArray
 }
@@ -23,7 +23,7 @@ class HttpRangeSource(private val url: String, private val userAgent: String = "
         var pos = 0
         var failures = 0
         var lastError: Exception? = null
-        // Bricht die Verbindung ab, wird nur der fehlende Rest neu angefragt
+        // If the connection breaks, only the missing rest is requested again
         while (pos < length) {
             try {
                 val conn = URL(url).openConnection() as HttpURLConnection
@@ -33,7 +33,7 @@ class HttpRangeSource(private val url: String, private val userAgent: String = "
                 conn.setRequestProperty("Range", "bytes=${offset + pos}-${offset + length - 1}")
                 try {
                     val code = conn.responseCode
-                    if (code == 404) throw SourceGoneException("Kartenquelle nicht mehr verfügbar")
+                    if (code == 404) throw SourceGoneException("Map source no longer available")
                     if (code != 206) throw IOException("Server antwortet mit $code")
                     conn.inputStream.use { input ->
                         while (pos < length) {
@@ -59,7 +59,7 @@ class HttpRangeSource(private val url: String, private val userAgent: String = "
 
 class SourceGoneException(msg: String) : IOException(msg)
 
-/** Wachsende Arrays für viele Einträge, ohne Millionen kleiner Objekte. */
+/** Growing arrays for many entries, without millions of small objects. */
 class EntryArrays(initial: Int = 1024) {
     var ids = LongArray(initial); private set
     var runs = IntArray(initial); private set
@@ -80,7 +80,7 @@ class EntryArrays(initial: Int = 1024) {
         offs[i] = off
     }
 
-    /** Verzeichnis für die Einträge [from, to) als PMTiles-Bytes (unkomprimiert). */
+    /** Directory for the entries [from, to) as PMTiles bytes (uncompressed). */
     fun encode(from: Int, to: Int): ByteArray {
         val out = ByteArrayOutputStream((to - from) * 4 + 16)
         fun v(value: Long) {
@@ -102,13 +102,13 @@ class EntryArrays(initial: Int = 1024) {
     }
 }
 
-/** Ergebnis der Planung: was heruntergeladen werden muss und wohin es in der neuen Datei kommt. */
+/** Result of planning: what has to be downloaded and where it goes in the new file. */
 class ExtractPlan(
     val source: Pmtiles.Header,
-    val entries: EntryArrays,          // Kacheleinträge mit neuen Offsets (sortiert)
-    val blobSrc: LongArray,            // eindeutige Kacheldaten: Position in der Quelle
+    val entries: EntryArrays,          // Tile entries with new offsets (sorted)
+    val blobSrc: LongArray,            // unique tile data: position in the source
     val blobLen: IntArray,
-    val blobNew: LongArray,            // Position in den neuen Kacheldaten
+    val blobNew: LongArray,            // Position in the new tile data
     val groupStart: IntArray,          // zusammengefasste Downloads: erster Blob
     val groupEnd: IntArray,            // letzter Blob (exklusiv)
     val metadata: ByteArray,
@@ -121,7 +121,7 @@ class ExtractPlan(
     val tileCount: Long get() = (0 until entries.size).sumOf { entries.runs[it].toLong() }
     val requestCount: Int get() = groupStart.size
 
-    /** Bytes, die tatsächlich übertragen werden (inkl. kleiner Lücken zwischen Kacheln). */
+    /** Bytes that are really transferred (including small gaps between tiles). */
     val transferBytes: Long
         get() {
             var t = 0L
@@ -137,7 +137,7 @@ class ExtractPlan(
 }
 
 object Extractor {
-    private const val GAP = 128 * 1024          // Lücken bis 128 KB mitladen statt neue Anfrage
+    private const val GAP = 128 * 1024          // Load gaps of up to 128 KB instead of a new request
     private const val MAX_REQUEST = 8 * 1024 * 1024
     private const val MAX_LEAF_REQUEST = 16 * 1024 * 1024
 
@@ -159,7 +159,7 @@ object Extractor {
         )
     }
 
-    /** Plant den Download für vorberechnete Kachelbereiche. */
+    /** Plans the download for computed tile ranges. */
     fun planRanges(
         src: RangeSource,
         ranges: List<LongArray>,
@@ -177,7 +177,7 @@ object Extractor {
         var dirBytes = h.rootLength
 
         fun overlaps(a: Long, b: Long): Boolean {
-            // gibt es einen Bereich mit start < b und end > a ?
+            // is there a range with start < b and end > a ?
             var lo = 0; var hi = rStart.size - 1; var idx = -1
             while (lo <= hi) {
                 val mid = (lo + hi) ushr 1
@@ -190,7 +190,7 @@ object Extractor {
         fun emit(e: Pmtiles.Entry) {
             val a = e.tileId
             val b = e.tileId + e.runLength
-            // erster Bereich mit end > a
+            // first range with end > a
             var lo = 0; var hi = rStart.size - 1; var first = rStart.size
             while (lo <= hi) {
                 val mid = (lo + hi) ushr 1
@@ -206,7 +206,7 @@ object Extractor {
 
         val root = Pmtiles.decodeDirectory(Pmtiles.decompress(src.read(h.rootOffset, h.rootLength.toInt()), h.internalCompression))
 
-        // Benötigte Blattverzeichnisse bestimmen (in Reihenfolge der Kachelnummern)
+        // Find the leaf directories needed (in the order of tile numbers)
         data class Leaf(val index: Int, val offset: Long, val length: Int)
         val needed = ArrayList<Leaf>()
         for (i in root.indices) {
@@ -216,7 +216,7 @@ object Extractor {
             if (overlaps(e.tileId, end)) needed += Leaf(i, h.leafOffset + e.offset, e.length)
         }
 
-        // Einträge der Reihe nach durchgehen (dadurch bleiben sie sortiert)
+        // Go through the entries in order (this keeps them sorted)
         fun walk(entries: List<Pmtiles.Entry>, spanEnd: Long, depth: Int) {
             for (i in entries.indices) {
                 if (cancel.get()) throw InterruptedException()
@@ -237,8 +237,8 @@ object Extractor {
         val leafData = HashMap<Int, ByteArray>()
         val pool = Executors.newFixedThreadPool(threads)
         try {
-            // Blätter fensterweise parallel laden (benachbarte zusammengefasst), dann der Reihe nach verarbeiten.
-            // So bleibt der Speicherbedarf auch bei grossen Ländern begrenzt.
+            // Load leaves in parallel window by window (neighbours combined), then process them in order.
+            // This limits the memory needed for large countries too.
             var w = 0
             var rootPos = 0
             while (w <= needed.size) {
@@ -274,7 +274,7 @@ object Extractor {
                 }
                 dirBytes += window.sumOf { it.length.toLong() }
 
-                // Wurzeleinträge bis einschliesslich des letzten Blatts dieses Fensters verarbeiten
+                // Process root entries up to and including the last leaf of this window
                 val upTo = if (w + 48 >= needed.size) root.size else window.last().index + 1
                 while (rootPos < upTo) {
                     val i = rootPos++
@@ -294,7 +294,7 @@ object Extractor {
             pool.shutdown()
         }
 
-        // Gleiche Kacheln (z.B. Meer) nur einmal speichern
+        // Store equal tiles (e.g. sea) only once
         val srcSorted = out.offs.copyOf(out.size)
         srcSorted.sort()
         var unique = 0
@@ -341,7 +341,7 @@ object Extractor {
         )
     }
 
-    /** Verzeichnisse der neuen Datei (Wurzel, Blätter). */
+    /** Directories of the new file (root, leaves). */
     private fun directories(e: EntryArrays): Pair<ByteArray, ByteArray> {
         val rootOnly = Pmtiles.gzip(e.encode(0, e.size))
         if (rootOnly.size <= Pmtiles.ROOT_MAX) return rootOnly to ByteArray(0)
@@ -368,8 +368,8 @@ object Extractor {
     }
 
     /**
-     * Lädt die Kacheldaten und schreibt eine fertige PMTiles-Datei nach [part].
-     * Bereits erledigte Teile (aus [progressFile]) werden übersprungen, so lässt sich ein
+     * Loads the tile data and writes a finished PMTiles file to [part].
+     * Parts already done (from [progressFile]) are skipped, so a
      * abgebrochener Download fortsetzen.
      */
     fun download(
@@ -406,7 +406,7 @@ object Extractor {
             centerLatE7 = (((b[1] + b[3]) / 2) * 1e7).toInt(),
         )
 
-        // Fortschritt laden, falls derselbe Plan schon angefangen wurde
+        // Load the progress if the same plan was started before
         val done = java.util.BitSet(plan.groupStart.size)
         if (part.exists() && progressFile.exists()) {
             val lines = progressFile.readLines()

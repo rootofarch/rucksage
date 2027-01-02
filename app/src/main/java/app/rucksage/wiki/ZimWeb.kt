@@ -5,15 +5,15 @@ import java.io.ByteArrayOutputStream
 import java.net.URLEncoder
 
 /**
- * Adressen, unter denen die WebView Artikel direkt aus den ZIM-Dateien bekommt.
+ * Addresses under which the WebView gets articles directly from the ZIM files.
  *
- * Früher lief das Lesen über den eingebauten Kiwix-Server. Auf manchen Handys fand dieser Server die Bücher
- * nicht («Page not found»), obwohl die Datei in Ordnung war. Jetzt fängt die App die Anfragen der WebView ab
- * und liest die Einträge selbst aus der Datei – ohne Netzwerk, ohne Ports. Der Server läuft nur noch, wenn
- * man die Bibliothek im WLAN freigibt.
+ * Reading used to go through the built-in Kiwix server. On some phones this server did not find the books
+ * («Page not found») although the file was fine. Now the app intercepts the WebView's requests
+ * and reads the entries from the file itself – without network, without ports. The server only runs while
+ * the library is shared on the Wi-Fi.
  */
 object ZimUrls {
-    /** Gibt es nicht im Internet; die App beantwortet alle Anfragen an diese Adresse selbst. */
+    /** Does not exist on the internet; the app answers all requests to this address itself. */
     const val ORIGIN = "https://rucksage.zim"
 
     sealed class Route {
@@ -35,7 +35,7 @@ object ZimUrls {
     fun isOurs(url: String?): Boolean = url != null && (url == ORIGIN || url.startsWith("$ORIGIN/"))
 
     /**
-     * Ältere Adressen des Kiwix-Servers (z.B. in gespeicherten KI-Antworten) in die neuen umschreiben.
+     * Rewrite older addresses of the Kiwix server (e.g. in stored AI answers) to the new ones.
      * http://127.0.0.1:8090/content/<buch>/<pfad> → https://rucksage.zim/content/<buch>/<pfad>
      */
     fun normalize(url: String): String {
@@ -49,7 +49,7 @@ object ZimUrls {
         return ORIGIN + rest
     }
 
-    /** Prozent-Kodierung auflösen. Anders als URLDecoder bleibt «+» ein Plus (Artikel «C++»). */
+    /** Resolve percent encoding. Unlike URLDecoder «+» stays a plus (article «C++»). */
     fun pctDecode(s: String): String {
         if ('%' !in s) return s
         val out = ByteArrayOutputStream(s.length)
@@ -100,7 +100,7 @@ object ZimUrls {
         }
     }
 
-    /** Buch, zu dem eine Adresse gehört. */
+    /** Book an address belongs to. */
     fun bookOf(url: String?): String? = when (val r = url?.let { parse(it) }) {
         is Route.Content -> r.book
         is Route.Main -> r.book
@@ -110,10 +110,10 @@ object ZimUrls {
     }
 }
 
-/** Antwort an die WebView */
+/** Answer to the WebView */
 class ZimResponse(val status: Int, val mime: String, val charset: String?, val data: ByteArray)
 
-/** Eigene kleine Seiten: Weiterleitung, Suchergebnisse, «nicht gefunden». */
+/** Small pages of our own: redirect, search results, «not found». */
 object ZimPages {
     data class Hit(val title: String, val url: String, val snippet: String)
 
@@ -121,13 +121,13 @@ object ZimPages {
 
     private fun jsString(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("<", "\\u003c") + "\""
 
-    /** WebResourceResponse kann keine HTTP-Weiterleitung; deshalb eine Seite, die sich sofort ersetzt. */
+    /** WebResourceResponse cannot do an HTTP redirect; hence a page that replaces itself at once. */
     fun redirect(url: String) =
         "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0;url=${esc(url)}\">" +
             "<script>location.replace(${jsString(url)})</script></head><body></body></html>"
 
     private fun page(title: String, dark: Boolean, body: String): String {
-        // Farben wie in der App (Theme.kt)
+        // Colours as in the app (Theme.kt)
         val bg = if (dark) "#151513" else "#f6f3ec"
         val fg = if (dark) "#e6e2d9" else "#1c1b18"
         val muted = if (dark) "#b0ab9f" else "#4a473f"
@@ -183,7 +183,7 @@ a{color:$link;text-decoration:none}
         return page(tr("Search"), dark, sb.toString())
     }
 
-    /** Ausschnitte der Volltextsuche enthalten <b>…</b> um die Suchwörter: nur das erlauben. */
+    /** Excerpts of the full-text search contain <b>…</b> around the search words: allow only that. */
     fun snippetHtml(s: String): String =
         esc(s.replace(Regex("<(?!/?b>)[^>]*>"), "")).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
 
@@ -203,15 +203,15 @@ a{color:$link;text-decoration:none}
     }
 
     /**
-     * Artikel im dunklen Design: Seite umkehren, Bilder zurückdrehen. Funktioniert mit jeder ZIM-Datei,
-     * auch wenn sie selbst kein dunkles Design kennt.
+     * Articles in the dark theme: invert the page, turn images back. Works with every ZIM file,
+     * even if it has no dark theme itself.
      */
     const val DARK_CSS =
         "<style id=\"rucksage-dark\">html{filter:invert(1) hue-rotate(180deg)}html,body{background:#eaeaec!important}" +
             "img,video,picture,svg image,canvas,[style*=\"background-image\"]{filter:invert(1) hue-rotate(180deg)}</style>"
 
     fun injectDark(html: String): String {
-        // Startseite der Wikipedia-Pakete: Fotos auf schwarzem Grund, schon dunkel; umgekehrt würde sie weiss
+        // Main page of the Wikipedia packages: photos on black, already dark; inverted it would become white
         if (html.contains("class=\"page-list-home")) return html
         val i = html.indexOf("</head>", ignoreCase = true)
         return if (i >= 0) html.substring(0, i) + DARK_CSS + html.substring(i) else DARK_CSS + html

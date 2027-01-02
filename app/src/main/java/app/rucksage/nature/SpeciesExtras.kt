@@ -13,14 +13,14 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.zip.GZIPInputStream
 
-/** Beispielfotos (herunterladbare Foto-Pakete) und gefährliche Doppelgänger (similar.tsv) zu den Arten der Artenliste. */
+/** Example photos (downloadable photo packs) and dangerous look-alikes (similar.tsv) for the species of the list. */
 class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File>, private val species: () -> List<Species>) {
     class PhotoRef(val file: File, val offset: Long, val length: Int, val credit: String)
 
     private var loaded: List<File> = emptyList()
     private var index: Map<Int, PhotoRef> = emptyMap()
 
-    /** Verzeichnis aller vorhandenen Pakete; neu gelesen, wenn eines dazukommt oder wegfällt */
+    /** Directory of all packs on the phone; read again when one is added or removed */
     private val photos: Map<Int, PhotoRef>
         @Synchronized get() {
             val now = packs()
@@ -43,7 +43,7 @@ class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File
 
     fun credit(s: Species): String? = photos[s.index]?.credit
 
-    /** Blockierend – nicht im UI-Thread aufrufen */
+    /** Blocking – do not call on the UI thread */
     fun photo(s: Species): Bitmap? {
         cache.get(s.index)?.let { return it }
         val ref = photos[s.index] ?: return null
@@ -59,7 +59,7 @@ class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File
         }
     }
 
-    /** Gefährliche Arten, mit denen [s] verwechselt wird. Blockierend. */
+    /** Dangerous species that [s] is mistaken for. Blocking. */
     fun lookalikes(s: Species): List<Species> {
         val all = species()
         val known = similar[s.index].orEmpty().mapNotNull { all.getOrNull(it) }
@@ -70,7 +70,7 @@ class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File
     companion object {
         const val MAX = 4
 
-        /** Aufbau: «RKPH», Länge des Verzeichnisses (int, little endian), Verzeichnis (gzip: Art, Ort, Länge, Urheber), WebP-Dateien */
+        /** Structure: «RKPH», length of the directory (int, little endian), directory (gzip: species, position, length, author), WebP files */
         fun readIndex(file: File): Map<Int, PhotoRef> {
             val out = HashMap<Int, PhotoRef>()
             RandomAccessFile(file, "r").use { f ->
@@ -98,8 +98,8 @@ class SpeciesExtras(private val ctx: Context, private val packs: () -> List<File
 }
 
 /**
- * Unterscheidungsmerkmale für häufige, gefährliche Verwechslungen. Bewusst wenige Paare: nur solche, für die es
- * übereinstimmende Quellen gibt (Liste in tools/nature/README.md). Keine Anleitung zum Essen.
+ * Distinguishing features for common dangerous mix-ups. Few pairs on purpose: only those where
+ * several sources agree (list in tools/nature/README.md). Not a guide to eating.
  */
 object Distinguish {
     private class Rule(val harmless: List<String>, val dangerous: List<String>, val partners: List<String>, val text: () -> String)
@@ -179,10 +179,10 @@ object Distinguish {
 
     private fun hit(list: List<String>, name: String) = list.any { if (it.endsWith(' ')) name.startsWith(it) else name == it }
 
-    /** Gefährliche Arten, die zu [name] immer gezeigt werden */
+    /** Dangerous species always shown with [name] */
     fun partners(name: String): List<String> = rules.filter { hit(it.harmless, name) }.flatMap { it.partners }
 
-    /** Merkmale für das Paar, in beiden Richtungen; null, wenn keine geprüften vorliegen */
+    /** Features for the pair, in both directions; null if there are no checked ones */
     fun text(a: String, b: String): String? =
         rules.firstOrNull { hit(it.harmless, a) && hit(it.dangerous, b) || hit(it.harmless, b) && hit(it.dangerous, a) }?.text?.invoke()
 }

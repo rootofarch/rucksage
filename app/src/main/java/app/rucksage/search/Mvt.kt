@@ -5,8 +5,8 @@ import kotlin.math.atan
 import kotlin.math.sinh
 
 /**
- * Kleiner Leser für Vektorkacheln (Mapbox Vector Tile, Protobuf). Liest nur die gewünschten Ebenen und
- * entschlüsselt Geometrien erst auf Verlangen.
+ * Small reader for vector tiles (Mapbox Vector Tile, Protobuf). Reads only the wanted layers and
+ * decodes geometries only on demand.
  */
 class MvtLayer(val name: String, val extent: Int, val keys: Array<String>, val values: Array<Any?>, val features: List<MvtFeature>)
 
@@ -23,7 +23,7 @@ class MvtFeature(val type: Int, private val tags: IntArray, private val geometry
         return m
     }
 
-    /** Wert eines Schlüssels, ohne alle Eigenschaften zu entpacken */
+    /** Value of a key, without unpacking all properties */
     fun prop(layer: MvtLayer, key: String): Any? {
         var i = 0
         while (i + 1 < tags.size) {
@@ -33,7 +33,7 @@ class MvtFeature(val type: Int, private val tags: IntArray, private val geometry
         return null
     }
 
-    /** Linienzüge bzw. Punkte in Kachelkoordinaten: Liste von [x0, y0, x1, y1, …] */
+    /** Lines or points in tile coordinates: list of [x0, y0, x1, y1, …] */
     fun paths(): List<IntArray> {
         val out = ArrayList<IntArray>()
         var cur = IntArrayBuilder()
@@ -107,7 +107,7 @@ object Mvt {
     }
 
     private fun layer(r: Pb, wanted: Set<String>): MvtLayer? {
-        // Name zuerst suchen, damit unerwünschte Ebenen nicht entschlüsselt werden
+        // Look for the name first so that unwanted layers are not decoded
         var name: String? = null
         val start = r.pos
         while (r.more()) {
@@ -177,7 +177,7 @@ object Mvt {
         return v
     }
 
-    /** Kachelkoordinaten → Länge/Breite */
+    /** Tile coordinates → longitude/latitude */
     fun lon(z: Int, x: Long, px: Int, extent: Int): Double = (x + px.toDouble() / extent) / (1L shl z) * 360.0 - 180.0
 
     fun lat(z: Int, y: Long, py: Int, extent: Int): Double {
@@ -241,7 +241,7 @@ internal class Pb(val buf: ByteArray, var pos: Int, private val end: Int) {
             0 -> varint()
             1 -> pos += 8
             2 -> {
-                // erst die Länge lesen, dann weiterspringen (pos += varint() würde die alte Position verwenden)
+                // read the length first, then jump (pos += varint() would use the old position)
                 val n = varint().toInt()
                 pos += n
             }

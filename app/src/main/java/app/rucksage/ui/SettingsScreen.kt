@@ -217,7 +217,7 @@ private val LICENSES: List<Pair<String, String>>
         "AndroidX, Jetpack Compose, Kotlin" to "Apache-2.0",
     )
 
-/** Die zwei Ausnahmen vom Offline-Versprechen */
+/** The two exceptions from the offline promise */
 fun onlineException(): String = tr(
     "Exception: online AI and the online map. Both are off until you turn them on yourself.",
 )

@@ -48,7 +48,7 @@ import app.rucksage.core.tr
 import app.rucksage.nature.Pack
 import app.rucksage.nature.PackList
 
-/** Was das Handy hat, für die Empfehlung */
+/** What the phone has, for the recommendation */
 data class DeviceFacts(val ram: Long, val free: Long) {
     val recommended: Pack get() = PackList.recommend(ram, free)
 
@@ -70,7 +70,7 @@ private val Pack.about: String
             "Plants and fungi only, about 38,000 species. Small and fast, better on older phones. Somewhat less accurate.")
     }
 
-/** Auswahl zwischen den Erkennungen; die Empfehlung ist gekennzeichnet, aber nicht bevorzugt dargestellt. */
+/** Choice between the recognitions; the recommendation is marked but not shown more prominently. */
 @Composable
 fun PackChoice(options: List<Pair<Pack, Long>>, selected: Pack, recommended: Pack?, onSelect: (Pack) -> Unit) {
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -102,7 +102,7 @@ private fun spaceProblem(free: Long, need: Long): List<String> = if (free in 0 u
         "Only ${formatBytes(free)} free, ${formatBytes(need)} needed. Try anyway?"),
 ) else emptyList()
 
-/** Laufende Downloads der gewählten Erkennung; false, wenn keine laufen */
+/** Running downloads of the chosen recognition; false if none are running */
 @Composable
 private fun packProgress(): Boolean {
     val app = RucksageApp.instance
@@ -126,7 +126,7 @@ private fun packProgress(): Boolean {
     return true
 }
 
-/** Tab «Natur» ohne Erkennung: auswählen und laden, oder nach einem Update das Fehlende nachladen */
+/** «Nature» tab without recognition: choose and download, or get the missing parts after an update */
 @Composable
 fun PackSetupCard() {
     val app = RucksageApp.instance
@@ -166,7 +166,7 @@ fun PackSetupCard() {
     }
 }
 
-/** Zur anderen Erkennung wechseln; die bisherige bleibt, bis die neue vollständig und geprüft ist. */
+/** Switch to the other recognition; the current one stays until the new one is complete and checked. */
 @Composable
 fun PackSwitch() {
     val app = RucksageApp.instance
@@ -187,7 +187,7 @@ fun PackSwitch() {
     }
 }
 
-/** Beispielfotos zum Vergleichen: freiwillig, getrennt von der Erkennung */
+/** Example photos for comparing: optional, separate from the recognition */
 @Composable
 fun PhotosCard() {
     val app = RucksageApp.instance
@@ -215,7 +215,7 @@ fun PhotosCard() {
     }
 }
 
-/** Einmal nach dem ersten Start */
+/** Once after the first start */
 object Setup {
     private const val KEY = "setup_v1"
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)

@@ -83,7 +83,7 @@ fun DownloadRow(d: DownloadInfo, canRetry: Boolean = true, onCancel: () -> Unit)
     }
 }
 
-/** Fortschrittsbalken ohne den Punkt am Ende und ohne Lücke (Material 3 zeichnet sonst beides) */
+/** Progress bar without the dot at the end and without a gap (Material 3 draws both otherwise) */
 @androidx.compose.runtime.Composable
 fun ProgressBar(progress: () -> Float, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
     androidx.compose.material3.LinearProgressIndicator(

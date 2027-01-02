@@ -1,5 +1,5 @@
-// Rucksage – lokale KI-Engine auf Basis von llama.cpp (MIT-lizenziert).
-// Aufbau angelehnt an das offizielle Beispiel examples/llama.android von llama.cpp.
+// Rucksage – local AI engine based on llama.cpp (MIT license).
+// Structure follows the official example examples/llama.android of llama.cpp.
 #include "engine.h"
 
 #include <algorithm>
@@ -97,7 +97,7 @@ void Engine::set_sampling(float temp, int top_k, float top_p, float min_p, float
     sp.min_p          = min_p;
     sp.penalty_last_n = 64;
     sp.penalty_repeat = repeat_penalty;
-    // DRY bremst wiederholte Satzstücke, ohne häufige Wörter wie "der" oder "und" zu bestrafen
+    // DRY slows down repeated phrases without punishing common words such as "the" or "and"
     sp.dry_multiplier = dry;
     sp.dry_penalty_last_n = 256;
     sampler_ = common_sampler_init(model_, sp);
@@ -123,7 +123,7 @@ void Engine::reset_cache() {
     n_past_ = 0;
 }
 
-// Verarbeitet toks[from..] und hängt sie an den Cache an.
+// Processes toks[from..] and appends them to the cache.
 int Engine::decode_range(const std::vector<int> & toks, int from, bool logits_last) {
     common_batch batch(ctx_);
     const int n = (int) toks.size();
@@ -135,7 +135,7 @@ int Engine::decode_range(const std::vector<int> & toks, int from, bool logits_la
         }
         const int rc = llama_process(ctx_, LLAMA_PROCESS_TYPE_DECODE, batch.get());
         if (rc != 0) {
-            // Zustand ist danach unklar -> Cache verwerfen
+            // The state is unclear after this -> drop the cache
             reset_cache();
             return abort_.load() ? ABORTED : DECODE_ERROR;
         }
@@ -146,7 +146,7 @@ int Engine::decode_range(const std::vector<int> & toks, int from, bool logits_la
 }
 
 std::string Engine::format_chat(const std::vector<Msg> & msgs) const {
-    // Chat mit der Vorlage des Modells formatieren (Jinja), "Denken" ausschalten
+    // Format the chat with the model's template (Jinja), switch "thinking" off
     try {
         common_chat_templates_inputs in;
         for (const auto & m : msgs) {
@@ -195,15 +195,15 @@ int Engine::start_turn(const std::vector<Msg> & msgs, int max_new_tokens) {
         return TOO_LONG;
     }
 
-    // Gemeinsamen Anfang mit dem Cache suchen
+    // Find the beginning shared with the cache
     if (!cache_valid_) reset_cache();
     size_t keep = 0;
     while (keep < cache_.size() && keep < toks.size() && cache_[keep] == toks[keep]) keep++;
-    if (keep >= toks.size()) keep = toks.size() - 1; // letztes Token neu berechnen (für die Logits)
+    if (keep >= toks.size()) keep = toks.size() - 1; // compute the last token again (for the logits)
 
     if (keep < cache_.size()) {
         if (keep == 0 || !llama_memory_seq_rm(llama_get_memory(ctx_), 0, (llama_pos) keep, -1)) {
-            // Manche Modelle (z.B. hybride) können nicht teilweise zurückspulen
+            // Some models (e.g. hybrid ones) cannot rewind partly
             reset_cache();
             keep = 0;
         } else {
@@ -243,7 +243,7 @@ int Engine::start_turn_image(const std::vector<Msg> & msgs_in, const std::string
     abort_.store(false);
     done_ = true;
 
-    // Platzhalter für das Bild in die betreffende Nachricht setzen
+    // Put the placeholder for the image into the right message
     std::vector<Msg> msgs = msgs_in;
     if (image_msg < 0 || image_msg >= (int) msgs.size()) image_msg = (int) msgs.size() - 1;
     msgs[image_msg].content = std::string(mtmd_default_marker()) + "\n" + msgs[image_msg].content;
@@ -276,7 +276,7 @@ int Engine::start_turn_image(const std::vector<Msg> & msgs_in, const std::string
         return TOO_LONG;
     }
 
-    // Mit Bild immer von vorne rechnen
+    // With an image always compute from the start
     reset_cache();
     llama_pos new_n_past = 0;
     rc = mtmd_helper_eval_chunks(mtmd_, ctx_, chunks, 0, 0, n_batch_, true, &new_n_past);
@@ -286,7 +286,7 @@ int Engine::start_turn_image(const std::vector<Msg> & msgs_in, const std::string
         return abort_.load() ? ABORTED : DECODE_ERROR;
     }
     n_past_ = (int) new_n_past;
-    cache_valid_ = false; // Bild-Token stehen nicht in cache_
+    cache_valid_ = false; // Image tokens are not in cache_
 
     begin_generation(max_new_tokens);
     return OK;
@@ -308,7 +308,7 @@ bool Engine::next(std::string & out) {
         return false;
     }
 
-    // Token in den Speicher legen, damit das nächste berechnet werden kann
+    // Store the token so that the next one can be computed
     common_batch batch(ctx_);
     batch.add(tok, (llama_pos) n_past_, 0, true);
     if (llama_process(ctx_, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) {

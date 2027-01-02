@@ -61,7 +61,7 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
     val downloads by app.downloads.active.collectAsState()
     val models = remember(downloads.size, loaded) { app.ai.localModels() }
 
-    // auch neu messen, wenn die App wieder in den Vordergrund kommt
+    // measure again when the app comes back to the foreground
     var resumed by remember { mutableStateOf(0) }
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) { resumed++; onPauseOrDispose {} }
     val free = remember(downloads.size, books.size, mapFiles.size, resumed) { Storage.freeBytes(ctx) }

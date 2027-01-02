@@ -5,7 +5,7 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 
-/** Liest Kacheln aus einer lokalen PMTiles-Datei. Thread-sicher. */
+/** Reads tiles from a local PMTiles file. Thread-safe. */
 class PmtilesFile(val file: File) : AutoCloseable {
     private val raf = RandomAccessFile(file, "r")
     private val channel: FileChannel = raf.channel
@@ -45,7 +45,7 @@ class PmtilesFile(val file: File) : AutoCloseable {
         return d
     }
 
-    /** Liefert die (meist gzip-komprimierten) Rohdaten einer Kachel oder null. */
+    /** Returns the (mostly gzip-compressed) raw data of a tile or null. */
     fun tile(z: Int, x: Long, y: Long): ByteArray? {
         if (z < header.minZoom || z > header.maxZoom) return null
         val id = Pmtiles.zxyToId(z, x, y)
@@ -59,12 +59,12 @@ class PmtilesFile(val file: File) : AutoCloseable {
     }
 
     /**
-     * Alle Kacheln einer Zoomstufe der Reihe nach (für den Suchindex). Wiederholte Kacheln (z.B. Meer) werden
-     * übersprungen, sie enthalten keine Namen.
+     * All tiles of a zoom level in order (for the search index). Repeated tiles (e.g. sea) are
+     * skipped, they contain no names.
      */
     fun forEachTile(z: Int, action: (x: Long, y: Long, data: ByteArray) -> Unit) = walkTiles(z, action)
 
-    /** Anzahl Kacheln einer Zoomstufe (ohne Wiederholungen), für die Fortschrittsanzeige */
+    /** Number of tiles of a zoom level (without repeats), for the progress display */
     fun tileCount(z: Int): Int {
         var n = 0
         walkTiles(z, null) { _, _, _ -> n++ }

@@ -19,8 +19,8 @@ import app.rucksage.RucksageApp
 import app.rucksage.core.formatBytes
 
 /**
- * Hält grosse Karten-Downloads am Laufen, auch wenn die App im Hintergrund ist oder der Bildschirm aus ist.
- * Arbeitet die Warteschlange der Reihe nach ab und zeigt den Fortschritt als Mitteilung.
+ * Keeps large map downloads running, also when the app is in the background or the screen is off.
+ * Works through the queue in order and shows the progress as a notification.
  */
 class MapDownloadService : Service() {
     private val executor = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "map-download") }
@@ -38,7 +38,7 @@ class MapDownloadService : Service() {
             startForeground(NOTIF_ID, n)
         }
         acquireLocks()
-        // Jeder Start hängt einen Durchlauf an. Der Dienst endet erst, wenn der letzte Durchlauf fertig ist.
+        // Every start adds one run. The service ends only when the last run is finished.
         executor.execute {
             drain()
             if (stopSelfResult(startId)) releaseLocks()
@@ -52,7 +52,7 @@ class MapDownloadService : Service() {
         while (true) {
             val job = lib.nextWaiting()
             if (job == null) {
-                // Auf WLAN eine Weile warten und dann weitermachen
+                // Wait a while for Wi-Fi and then continue
                 if (!lib.waitsForWifi() || waited >= 30 * 60_000L) break
                 if (waited == 0L) update(tr("Waiting for Wi-Fi"), null)
                 Thread.sleep(5000)
@@ -68,7 +68,7 @@ class MapDownloadService : Service() {
         }
     }
 
-    /** Android 15+: Datensynchronisation darf nicht unbegrenzt laufen. Dann pausieren. */
+    /** Android 15+: data sync may not run forever. Pause then. */
     override fun onTimeout(startId: Int, fgsType: Int) {
         RucksageApp.instance.mapLibrary.pauseAll()
     }

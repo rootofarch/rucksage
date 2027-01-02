@@ -85,7 +85,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
     val selected = remember { mutableStateListOf<String>() }
     val gate = rememberDownloadGate()
     var toDelete by remember { mutableStateOf<MapFile?>(null) }
-    // Mehrfachauswahl zum Löschen
+    // Multiple selection for deleting
     var selecting by remember { mutableStateOf(false) }
     val marked = remember { androidx.compose.runtime.mutableStateListOf<String>() }
     var deleteMarked by remember { mutableStateOf(false) }
@@ -244,7 +244,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     val v = currentView
                     val area = Area.bbox(v.west, v.south, v.east, v.north)
                     val tiles = TileCover.tileCount(TileCover.cover(area, 0, detail.maxZoom))
-                    // grob: 15 KB pro Kachel bei vollem Detail
+                    // rough: 15 KB per tile at full detail
                     val estMb = (tiles * (if (detail == Detail.MAXIMUM) 25_000L else 14_000L) / 1_000_000L).coerceAtLeast(1)
                     InfoCard {
                         Text(tr("Current map view"), fontWeight = FontWeight.SemiBold)

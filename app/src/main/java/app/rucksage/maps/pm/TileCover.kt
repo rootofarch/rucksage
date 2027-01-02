@@ -7,16 +7,16 @@ import kotlin.math.ln
 import kotlin.math.sinh
 import kotlin.math.tan
 
-/** Ein Gebiet: ein oder mehrere Umrisse (nur Aussenringe, Länge/Breite in Grad). */
+/** An area: one or more outlines (outer rings only, longitude/latitude in degrees). */
 class Area(val polygons: List<DoubleArray>) {
-    // Jeder Umriss als [lon0, lat0, lon1, lat1, ...]
+    // Each outline as [lon0, lat0, lon1, lat1, ...]
 
     val minLon = polygons.minOf { p -> (p.indices step 2).minOf { p[it] } }
     val maxLon = polygons.maxOf { p -> (p.indices step 2).maxOf { p[it] } }
     val minLat = polygons.minOf { p -> (1 until p.size step 2).minOf { p[it] } }
     val maxLat = polygons.maxOf { p -> (1 until p.size step 2).maxOf { p[it] } }
 
-    /** Liegt der Punkt im Gebiet? (gerade-ungerade-Regel über alle Umrisse) */
+    /** Is the point inside the area? (even-odd rule over all outlines) */
     fun contains(lon: Double, lat: Double): Boolean {
         if (lon < minLon || lon > maxLon || lat < minLat || lat > maxLat) return false
         var inside = false
@@ -44,11 +44,11 @@ class Area(val polygons: List<DoubleArray>) {
 }
 
 /**
- * Bestimmt, welche Kacheln ein Gebiet abdecken, als sortierte Bereiche von PMTiles-Kachelnummern.
+ * Finds which tiles cover an area, as sorted ranges of PMTiles tile numbers.
  *
- * Vorgehen: Das Gebiet wird einmal auf einem Raster der Zoomstufe [baseZoom] gezeichnet
- * (Ränder + Innenfläche). Für höhere Zoomstufen gehört jede Kachel dazu, deren "Vorfahre"
- * im Raster liegt – dank der Hilbert-Kurve ist das pro Rasterzelle ein zusammenhängender Bereich.
+ * Method: the area is drawn once on a grid of the zoom level [baseZoom]
+ * (edges + inside). For higher zoom levels every tile belongs to it whose "ancestor"
+ * is in the grid – thanks to the Hilbert curve this is one continuous range per grid cell.
  */
 object TileCover {
 
@@ -64,7 +64,7 @@ object TileCover {
         return Math.toDegrees(atan(sinh(n)))
     }
 
-    /** Rasterzellen (x, y) auf Zoomstufe zb, die das Gebiet berühren. Ergebnis: Hilbert-Indizes, sortiert. */
+    /** Grid cells (x, y) on zoom level zb that touch the area. Result: Hilbert indices, sorted. */
     fun rasterize(area: Area, zb: Int): LongArray {
         val n = 1 shl zb
         val cells = HashSet<Long>()
@@ -77,7 +77,7 @@ object TileCover {
             val xs = DoubleArray(pts) { lonToX(poly[2 * it], zb) }
             val ys = DoubleArray(pts) { latToY(poly[2 * it + 1], zb) }
 
-            // 1) Ränder: jede Kante in Rasterzellen zerlegen
+            // 1) edges: split every edge into grid cells
             for (i in 0 until pts) {
                 val j = (i + 1) % pts
                 val x0 = xs[i]; val y0 = ys[i]; val x1 = xs[j]; val y1 = ys[j]
@@ -88,7 +88,7 @@ object TileCover {
                 }
             }
 
-            // 2) Innenfläche: pro Zeile Schnittpunkte in der Zeilenmitte suchen (gerade/ungerade-Regel)
+            // 2) inside: per row find the crossings in the middle of the row (even-odd rule)
             val yMin = floor(ys.min()).toInt().coerceAtLeast(0)
             val yMax = floor(ys.max()).toInt().coerceAtMost(n - 1)
             val crossings = DoubleArray(pts)
@@ -123,7 +123,7 @@ object TileCover {
     }
 
     /**
-     * Bereiche [start, endExklusiv) von Kachelnummern für die Zoomstufen minZoom..maxZoom.
+     * Ranges [start, endExclusive) of tile numbers for the zoom levels minZoom..maxZoom.
      */
     fun cover(area: Area, minZoom: Int, maxZoom: Int, baseZoom: Int = BASE_ZOOM): List<LongArray> {
         val zb = minOf(baseZoom, maxZoom)
@@ -132,7 +132,7 @@ object TileCover {
 
     const val BASE_ZOOM = 12
 
-    /** Wie [cover], aber für bereits gerasterte Zellen (sortierte Hilbert-Indizes auf Zoomstufe zb). */
+    /** Like [cover], but for cells already on the grid (sorted Hilbert indices on zoom level zb). */
     fun coverCells(base: LongArray, zb: Int, minZoom: Int, maxZoom: Int): List<LongArray> {
         val ranges = ArrayList<LongArray>()
         for (z in minZoom..maxZoom) {
@@ -145,7 +145,7 @@ object TileCover {
                     zr += longArrayOf(s, s + (1L shl shift))
                 }
             } else {
-                // niedrigere Zoomstufe: Elternkacheln der Rasterzellen
+                // lower zoom level: parent tiles of the grid cells
                 val shift = 2 * (zb - z)
                 val zbase = Pmtiles.zoomBase(z)
                 var last = -1L
@@ -162,7 +162,7 @@ object TileCover {
         return merge(ranges)
     }
 
-    /** Ausdehnung (west, süd, ost, nord) von Rasterzellen. */
+    /** Extent (west, south, east, north) of grid cells. */
     fun cellBounds(cells: LongArray, zb: Int): DoubleArray {
         var minX = Long.MAX_VALUE; var maxX = Long.MIN_VALUE; var minY = Long.MAX_VALUE; var maxY = Long.MIN_VALUE
         val base = Pmtiles.zoomBase(zb)
@@ -179,8 +179,8 @@ object TileCover {
     }
 
     /**
-     * Teilt grosse Gebiete in Stücke, damit die Planung auch auf dem Handy in den Arbeitsspeicher passt.
-     * Die Stücke sind entlang der Hilbert-Kurve zusammenhängend, also auch räumlich kompakt.
+     * Splits large areas into pieces so that planning fits into the phone's memory.
+     * The pieces are continuous along the Hilbert curve, so they are compact on the map too.
      */
     fun chunks(area: Area, maxZoom: Int, maxTiles: Long = 2_000_000L): List<LongArray> {
         val zb = minOf(BASE_ZOOM, maxZoom)
@@ -193,7 +193,7 @@ object TileCover {
         return (0 until n).map { i -> cells.copyOfRange(i * step, minOf(cells.size, (i + 1) * step)) }.filter { it.isNotEmpty() }
     }
 
-    /** Sortiert und verschmilzt angrenzende/überlappende Bereiche. */
+    /** Sorts and merges touching or overlapping ranges. */
     fun merge(input: List<LongArray>): List<LongArray> {
         if (input.isEmpty()) return input
         val sorted = input.sortedBy { it[0] }

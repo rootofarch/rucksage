@@ -10,8 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * Einstellungen der App (Design, Schriftgrösse usw.). Compose-Zustand, damit Änderungen sofort sichtbar sind.
- * Die Sprache steht in [Lang].
+ * Settings of the app (theme, font size etc.). Compose state, so changes are visible at once.
+ * The language is in [Lang].
  */
 object AppSettings {
     enum class Theme { SYSTEM, LIGHT, DARK }
@@ -21,19 +21,19 @@ object AppSettings {
     var theme by mutableStateOf(Theme.SYSTEM)
         private set
 
-    /** Zusätzlicher Faktor zur Schriftgrösse des Handys */
+    /** Extra factor on top of the phone's font size */
     var fontScale by mutableFloatStateOf(1f)
         private set
 
-    /** Wikipedia-Artikel im dunklen Design abdunkeln */
+    /** Darken Wikipedia articles in the dark theme */
     var darkArticles by mutableStateOf(true)
         private set
 
-    /** Bildschirm nicht ausschalten, solange die App offen ist (z.B. beim Lesen einer Anleitung) */
+    /** Keep the screen on while the app is open (e.g. while reading instructions) */
     var keepScreenOn by mutableStateOf(false)
         private set
 
-    /** Karte aus dem Internet statt der heruntergeladenen – nur nach Zustimmung */
+    /** Map from the internet instead of the downloaded one – only after consent */
     var onlineMap by mutableStateOf(false)
         private set
 

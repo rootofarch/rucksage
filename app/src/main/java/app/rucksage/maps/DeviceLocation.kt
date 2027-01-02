@@ -11,10 +11,10 @@ import android.util.Log
 import androidx.core.location.LocationManagerCompat
 
 /**
- * Standort direkt vom Handy (GPS und, falls eingeschaltet, Standortdienst des Handys).
- * Früher lieferte die Standort-Engine von MapLibre auf manchen Handys nichts – ohne Fehlermeldung.
- * Hier holen wir den Standort selbst und geben ihn an die Karte weiter.
- * Die App sendet den Standort nirgends hin.
+ * Location directly from the phone (GPS and, if switched on, the phone's location service).
+ * MapLibre's location engine used to deliver nothing on some phones – without an error message.
+ * Here we get the location ourselves and pass it to the map.
+ * The app does not send the location anywhere.
  */
 class DeviceLocation(ctx: Context) {
     private val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -33,7 +33,7 @@ class DeviceLocation(ctx: Context) {
         return wanted.filter { it in all }
     }
 
-    /** Neuester bekannter Standort (kann Minuten alt sein), oder null. */
+    /** Newest known location (can be minutes old), or null. */
     @SuppressLint("MissingPermission")
     fun lastKnown(): Location? {
         val list = (providers() + LocationManager.PASSIVE_PROVIDER).mapNotNull { p ->
@@ -42,14 +42,14 @@ class DeviceLocation(ctx: Context) {
         return list.maxByOrNull { it.time }
     }
 
-    /** Laufende Updates; [onLocation] wird im Haupt-Thread aufgerufen. Nur bessere oder neuere Werte. */
+    /** Continuous updates; [onLocation] is called on the main thread. Only better or newer values. */
     @SuppressLint("MissingPermission")
     fun start(onLocation: (Location) -> Unit) {
         stop()
         var best: Location? = null
         val l = LocationListener { loc ->
             val b = best
-            // Ungenauere Netzwerk-Werte nicht über einen frischen GPS-Wert legen
+            // Do not put less accurate network values over a fresh GPS value
             val take = b == null || loc.time - b.time > 10_000 || loc.accuracy <= b.accuracy + 5
             if (take) {
                 best = loc
@@ -61,7 +61,7 @@ class DeviceLocation(ctx: Context) {
             try {
                 lm.requestLocationUpdates(p, 2000L, 0f, l, Looper.getMainLooper())
             } catch (e: Exception) {
-                Log.w("DeviceLocation", "Anbieter $p", e)
+                Log.w("DeviceLocation", "provider $p", e)
             }
         }
     }

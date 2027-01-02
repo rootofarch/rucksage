@@ -11,7 +11,7 @@ for lang in sys.argv[1:]:
         i, _, t = l.partition("|")
         got[int(i)] = t.replace("\\n", "\n")
     problems = []
-    # "unused": Text kommt in der App nicht mehr vor (Nummern bleiben); "only": nur in dieser Sprache nötig
+    # "unused": the text no longer appears in the app (numbers stay); "only": needed only in this language
     need = [i for i, r in enumerate(s) if not r.get("unused") and r.get("only", lang) == lang and not (lang == "de" and r.get("data"))]
     missing = [i for i in need if i not in got]
     if missing: problems.append(f"fehlt: {missing[:20]}")
@@ -21,7 +21,7 @@ for lang in sys.argv[1:]:
     for i, r in enumerate(s):
         if i not in got or i not in need: continue
         en, t = r["en"], got[i]
-        # Leerzeichen am Rand wie im englischen Text (gehen beim Schreiben der Dateien leicht verloren)
+        # Spaces at the edges as in the English text (they get lost easily when writing the files)
         t = t.strip(" ")
         if en.startswith(" "): t = " " + t
         if en.endswith(" "): t = t + " "

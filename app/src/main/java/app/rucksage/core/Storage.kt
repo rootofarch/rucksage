@@ -5,7 +5,7 @@ import android.os.StatFs
 import java.io.File
 import java.util.Locale
 
-/** Ordner für Inhalte. Alles liegt im App-Speicher, damit keine Speicher-Berechtigung nötig ist. */
+/** Folders for content. Everything is in the app's storage, so no storage permission is needed. */
 object Storage {
     fun zimDir(ctx: Context): File = dir(ctx, "zim")
     fun modelDir(ctx: Context): File = dir(ctx, "models")

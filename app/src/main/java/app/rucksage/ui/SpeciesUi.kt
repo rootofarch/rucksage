@@ -57,7 +57,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Gruppen für die Artenliste eines Landes */
+/** Groups for the species list of a country */
 enum class SpeciesFilter(private val en: String, val test: (Species) -> Boolean) {
     ALL("All", { true }),
     PLANTS("Plants", { it.group == "Pflanze" }),
@@ -72,14 +72,14 @@ enum class SpeciesFilter(private val en: String, val test: (Species) -> Boolean)
 
     val label: String get() = tr(en)
 
-    /** Gruppe mit Pflanzen bzw. Pilzen (Kurzfilter giftig) oder mit Tieren (gefährlich) */
+    /** Group with plants or fungi (quick filter poisonous) or with animals (dangerous) */
     val hasPlants: Boolean get() = this == ALL || this == PLANTS || this == FUNGI
     val hasAnimals: Boolean get() = this != PLANTS && this != FUNGI
 }
 
 /**
- * Kurzfilter: bei Pflanzen und Pilzen giftig, bei Tieren gefährlich. Bewusst kein Filter «essbar» oder «ungefährlich»:
- * Ein fehlender Warnhinweis heisst nur, dass die App nichts weiss.
+ * Quick filter: poisonous for plants and fungi, dangerous for animals. No filter «edible» or «harmless» on purpose:
+ * a missing warning only means that the app knows nothing.
  */
 enum class SpeciesQuick(private val en: String, val forPlants: Boolean, val test: (Species) -> Boolean) {
     POISONOUS("Poisonous", true, { !it.isAnimal && it.danger.isNotBlank() }),
@@ -89,7 +89,7 @@ enum class SpeciesQuick(private val en: String, val forPlants: Boolean, val test
 
     fun availableFor(g: SpeciesFilter) = if (forPlants) g.hasPlants else g.hasAnimals
 
-    /** Hinweis über der Liste: was der Filter bedeutet und was nicht */
+    /** Note above the list: what the filter means and what not */
     val note: String
         get() = when (this) {
             POISONOUS, DANGEROUS -> tr(
@@ -98,7 +98,7 @@ enum class SpeciesQuick(private val en: String, val forPlants: Boolean, val test
         }
 }
 
-/** «Was lebt hier?»: Arten eines Landes, häufigste zuerst */
+/** «What lives here?»: species of a country, most common first */
 @Composable
 fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
     val app = RucksageApp.instance
@@ -141,7 +141,7 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                             }, label = { Text(f.label) })
                         }
                     }
-                    // Kurzfilter passend zur Gruppe
+                    // Quick filters that fit the group
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(SpeciesQuick.entries.filter { it.availableFor(filter) }) { k ->
                             FilterChip(
@@ -225,8 +225,8 @@ private fun SpeciesRow(s: Species, onClick: () -> Unit) {
 }
 
 /**
- * Eine Art mit Verbindungen: Verbreitung auf der Karte, Artikel in der Bibliothek, Frage an die KI.
- * [onLeave]: wird aufgerufen, wenn man zu einem anderen Bereich wechselt (z.B. um die Liste zu schliessen).
+ * A species with links: distribution on the map, article in the library, question to the AI.
+ * [onLeave]: called when switching to another section (e.g. to close the list).
  */
 @Composable
 fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {}) {

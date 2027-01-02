@@ -6,13 +6,13 @@ import app.rucksage.core.tr
 import app.rucksage.core.tr
 
 /**
- * Handverlesene Nachschlagewerke aus dem Kiwix-Katalog, nach Thema geordnet.
- * Die Dateien werden zur Laufzeit über ihren Namen im Katalog gesucht, damit immer
- * die neueste Ausgabe geladen wird.
+ * Hand-picked reference works from the Kiwix catalogue, sorted by subject.
+ * The files are looked up in the catalogue by name at run time, so that
+ * the newest edition is always loaded.
  */
 data class Recommended(
-    val name: String,                 // Name im Kiwix-Katalog
-    val flavours: List<String>,       // bevorzugte Varianten, die erste vorhandene wird genommen
+    val name: String,                 // Name in the Kiwix catalogue
+    val flavours: List<String>,       // preferred variants, the first available one is taken
     val title: String,
     val description: String,
     val english: Boolean = false,
@@ -21,17 +21,17 @@ data class Recommended(
 data class RecommendedGroup(val title: String, val items: List<Recommended>)
 
 object Recommendations {
-    /** Empfehlungen in der gewählten App-Sprache */
+    /** Recommendations in the selected app language */
     val groups: List<RecommendedGroup>
         get() = when (Lang.current) {
             Language.DE -> germanGroups()
             Language.EN -> englishGroups()
-            // Englische Werke als «English» kennzeichnen
+            // Mark English works as «English»
             else -> listOf(ownLanguageGroup(Lang.current)) +
                 englishGroups().map { g -> g.copy(items = g.items.map { it.copy(english = true) }) }
         }
 
-    /** Werke in der gewählten Sprache (weitere Sprachen), vor der englischen Liste */
+    /** Works in the selected language (other languages), before the English list */
     private fun ownLanguageGroup(l: Language): RecommendedGroup {
         val c = l.code
         val items = mutableListOf<Recommended>()
@@ -48,7 +48,7 @@ object Recommendations {
         return RecommendedGroup(l.nativeName, items)
     }
 
-    // Englische Werke, die es nur auf Englisch gibt – in beiden Listen
+    // English works that only exist in English – in both lists
     private fun medicineEn() = listOf(
         Recommended("irp.fas.org_en_military-medicine", listOf(""), "Military Medicine",
             tr(
@@ -182,7 +182,7 @@ object Recommendations {
         ),
     )
 
-    /** "wikipedia_de_all_mini_2026-10.zim" -> "wikipedia_de_all_mini" (ohne Datum) */
+    /** "wikipedia_de_all_mini_2026-10.zim" -> "wikipedia_de_all_mini" (without the date) */
     fun baseOf(fileName: String): String =
         fileName.removeSuffix(".zim").replace(Regex("_\\d{4}-\\d{2}[a-z]?$"), "")
 }

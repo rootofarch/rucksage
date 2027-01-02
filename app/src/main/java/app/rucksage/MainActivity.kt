@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val dark = AppSettings.isDark()
-            // Statusleiste passend zum gewählten Design (auch wenn es vom Handy abweicht)
+            // Status bar that fits the chosen theme (even if it differs from the phone's)
             LaunchedEffect(dark) {
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         val app = application as RucksageApp
-        // alte Downloads übernehmen, wartende fortsetzen (Dienst darf nur aus dem Vordergrund starten)
+        // take over old downloads, resume waiting ones (the service may only start from the foreground)
         app.downloads.resume()
     }
 }

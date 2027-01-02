@@ -16,18 +16,18 @@ import java.text.Normalizer
 import kotlin.math.cos
 import kotlin.math.sqrt
 
-/** Ein Treffer der Suche */
+/** One search hit */
 data class SearchHit(
     val type: SearchIndex.Type,
     val name: String,
     val context: String,
     val lat: Double,
     val lon: Double,
-    /** bei Notfall-Orten die Art (für das Symbol) */
+    /** for emergency places the kind (for the symbol) */
     val placeKind: PlaceKind? = null,
     val kind: String = "",
 ) {
-    /** Passende Zoomstufe zum Hinfliegen */
+    /** Zoom level that fits when flying there */
     val zoom: Double
         get() = when (type) {
             SearchIndex.Type.PLACE -> when (kind) {
@@ -39,10 +39,10 @@ data class SearchHit(
 }
 
 /**
- * Offline-Suche nach Orten, Strassen, Adressen und Geschäften/Einrichtungen. Der Index wird aus den
- * heruntergeladenen Kartendateien gebaut (Vektorkacheln der höchsten Zoomstufe) und in SQLite (FTS4)
- * gespeichert. Hausnummern stehen in den Karten ohne Strassennamen; sie werden der nächsten Strasse
- * in derselben Kachel zugeordnet. Notfall-Orte werden direkt aus den geladenen Ländern durchsucht.
+ * Offline search for places, streets, addresses and shops/facilities. The index is built from the
+ * downloaded map files (vector tiles of the highest zoom level) and stored in
+ * SQLite (FTS4). House numbers have no street name in the maps; they are assigned to the nearest street
+ * in the same tile. Emergency places are searched directly in the loaded countries.
  */
 class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) {
     enum class Type { PLACE, STREET, ADDRESS, POI, EMERGENCY }
@@ -67,7 +67,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            // Index wird ohnehin aus den Karten neu gebaut
+            // The index is rebuilt from the maps anyway
             for (t in listOf("meta", "entry", "entry_fts", "addr")) db.execSQL("DROP TABLE IF EXISTS $t")
             onCreate(db)
         }
@@ -78,7 +78,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
     @Volatile
     private var cancelled = false
 
-    /** Index an die vorhandenen Karten anpassen: Neue bauen, gelöschte entfernen. Läuft lange, im Hintergrund aufrufen. */
+    /** Bring the index in line with the maps: build new ones, remove deleted ones. Takes long, call in the background. */
     @Synchronized
     fun update(maps: List<MapFile>, focus: () -> Pair<Double, Double>? = { null }) {
         cancelled = false
@@ -86,7 +86,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         val have = HashMap<String, String>()
         db.rawQuery("SELECT region, sig FROM meta", null).use { c -> while (c.moveToNext()) have[c.getString(0)] = c.getString(1) }
         for ((id, sig) in have) if (wanted[id]?.let { signature(it) } != sig) remove(id)
-        // Ausdehnung jeder Karte (aus dem Dateikopf), damit die Karte rund um die Kartenmitte zuerst drankommt
+        // Extent of every map (from the file header), so that the map around the current centre comes first
         val bounds = maps.associate { m ->
             m.id to try {
                 m.files.map { f -> PmtilesFile(f).use { doubleArrayOf(it.west, it.south, it.east, it.north) } }
@@ -120,7 +120,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         _state.value = State.Idle
     }
 
-    /** Wie viele Karten fertig im Index sind */
+    /** How many maps are completely in the index */
     fun indexedCount(): Int = db.rawQuery("SELECT COUNT(*) FROM meta", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
 
     fun cancel() {
@@ -153,7 +153,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         try {
             remove(m.id)
             val d = db
-            // Schritt 1: Ortschaften (für «Strasse, Ort») aus einer mittleren Zoomstufe
+            // Step 1: places (for «street, place») from a medium zoom level
             val localities = HashMap<Long, MutableList<Locality>>()
             val placeSeen = HashSet<String>()
             val placeRows = ArrayList<ContentValues>()
@@ -180,7 +180,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                     }
                 }
             }
-            // Ort für «Strasse, Ort»: nächste Stadt bzw. nächstes Dorf, Weiler und Flurnamen nur wenn nichts anderes da ist
+            // Place for «street, place»: nearest town or village; hamlets and field names only if there is nothing else
             fun nearest(lat: Double, lon: Double): String {
                 var best: Locality? = null
                 var bestD = Double.MAX_VALUE
@@ -210,7 +210,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                 d.endTransaction()
             }
 
-            // Schritt 2: Strassen, Hausnummern, Geschäfte und Einrichtungen aus der höchsten Zoomstufe
+            // Step 2: streets, house numbers, shops and facilities from the highest zoom level
             val roads = HashMap<String, Long>()
             val poiSeen = HashSet<String>()
             val total = files.sumOf { it.tileCount(minOf(it.header.maxZoom, 15)) }.coerceAtLeast(1)
@@ -255,7 +255,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         addrStmt: android.database.sqlite.SQLiteStatement, nearest: (Double, Double) -> String,
     ) {
         val layers = Mvt.decode(data, setOf("roads", "pois", "buildings"))
-        // Strassen mit Namen; pro Strasse und Ortschaft ein Eintrag
+        // Named streets; one entry per street and place
         class Road(val id: Long, val path: IntArray)
         val tileRoads = ArrayList<Road>()
         layers["roads"]?.let { layer ->
@@ -274,7 +274,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                 }
                 paths.forEach { tileRoads += Road(id, it) }
             }
-            // Hausnummern der nächsten Strasse zuordnen
+            // Assign house numbers to the nearest street
             layers["buildings"]?.let { b ->
                 for (f in b.features) {
                     if (f.type != MvtFeature.POINT) continue
@@ -299,7 +299,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                 }
             }
         }
-        // Geschäfte, Bahnhöfe, Gipfel, Einrichtungen …
+        // Shops, stations, peaks, facilities …
         layers["pois"]?.let { layer ->
             for (f in layer.features) {
                 if (f.type != MvtFeature.POINT) continue
@@ -333,8 +333,8 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
     fun search(query: String, lat: Double, lon: Double, emergency: List<PlaceSet> = emptyList(), limit: Int = 40): List<SearchHit> {
         val toks = norm(query).split(' ').filter { it.isNotEmpty() }
         if (toks.isEmpty()) return emptyList()
-        // Hausnummer = erste Zahl direkt nach einem Wort («Hauptstrasse 5, 4242 Laufen» → 5); weitere Zahlen
-        // (Postleitzahlen) werden ignoriert, weil die Karten keine enthalten
+        // House number = first number right after a word («Hauptstrasse 5, 4242 Laufen» → 5); further numbers
+        // (postcodes) are ignored because the maps contain none
         fun numeric(t: String) = t[0].isDigit() && DIGITS.matches(t)
         var number: String? = null
         for (i in 1 until toks.size) if (numeric(toks[i]) && toks[i].length <= 5 && !numeric(toks[i - 1])) { number = toks[i]; break }
@@ -358,7 +358,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
                     hits += SearchHit(type, name, context, c.getDouble(5), c.getDouble(6), kind = c.getString(4) ?: "") to quality(name, words)
                 }
             }
-            // Hausnummer bei allen gleichnamigen Strassen suchen (eine Strasse kann durch mehrere Orte führen)
+            // Look for the house number in all streets of the same name (a street can run through several places)
             if (number != null) {
                 for (name in streets.take(12)) {
                     db.rawQuery(
@@ -379,7 +379,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         } catch (e: Exception) {
             Log.w(TAG, "Suche", e)
         }
-        // Notfall-Orte aus den geladenen Ländern
+        // Emergency places from the loaded countries
         var found = 0
         for (s in emergency) {
             val texts = emergencyTexts(s)
@@ -407,8 +407,8 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
             .take(limit)
     }
 
-    // Suchwörter der Notfall-Orte, einmal pro geladenem Land und Sprache berechnet
-    // (Schlüssel aus Land, Stand und Sprache; der Inhalt eines Landes ändert sich nur mit dem Stand)
+    // Search words of the emergency places, computed once per loaded country and language
+    // (key made of country, date and language; the content of a country changes only with the date)
     private val emergencyCache = HashMap<String, Array<Array<String>>>()
 
     private fun emergencyTexts(s: PlaceSet): Array<Array<String>> = synchronized(emergencyCache) {
@@ -433,7 +433,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         Type.POI -> 3
     }
 
-    /** 3 = Name stimmt genau, 2 = beginnt mit der Suche, 1 = sonst */
+    /** 3 = name matches exactly, 2 = starts with the search, 1 = otherwise */
     private fun quality(name: String, words: List<String>): Int {
         val n = norm(name)
         val q = words.joinToString(" ")
@@ -451,7 +451,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
         private val MARKS = Regex("\\p{M}+")
         private val NON_WORD = Regex("[^\\p{L}\\p{N}]+")
 
-        /** Kleinbuchstaben, ohne Akzente, ß → ss, nur Buchstaben/Ziffern */
+        /** Lower case, without accents, ß → ss, only letters/digits */
         fun norm(s: String): String {
             val lower = s.lowercase().replace("ß", "ss").replace("ı", "i") // Turkish dotless i: «Iğdır» = «igdir»
             val plain = MARKS.replace(Normalizer.normalize(lower, Normalizer.Form.NFD), "")
@@ -473,7 +473,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
             return sqrt(dx * dx + dy * dy)
         }
 
-        /** Quadrat des kürzesten Abstands eines Punkts zu einem Linienzug */
+        /** Square of the shortest distance of a point to a line */
         private fun segDist2(px: Double, py: Double, path: IntArray): Double {
             var best = Double.MAX_VALUE
             if (path.size == 2) {
@@ -495,7 +495,7 @@ class SearchIndex(ctx: Context, dbFile: File = File(ctx.filesDir, "search.db")) 
             return best
         }
 
-        /** Suchbegriffe zur Art (englisch aus den Karten, dazu deutsch), damit «Apotheke» auch Geschäfte findet */
+        /** Search words for the kind (English from the maps, plus German), so that «Apotheke» finds shops too */
         private fun kindWords(kind: String?): String = when (kind) {
             null, "" -> ""
             "pharmacy" -> "pharmacy apotheke"

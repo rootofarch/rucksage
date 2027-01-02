@@ -44,9 +44,9 @@ data class ChatMessage(
     val sources: List<RagSource> = emptyList(),
     val pending: Boolean = false,
     val note: String? = null,
-    val image: String? = null,        // Pfad zum Foto (bei Nutzer-Nachrichten)
-    val aboutImage: Boolean = false,  // Antwort bezieht sich auf ein Foto
-    val species: List<SpeciesHit> = emptyList(), // Ergebnis der Arterkennung zum Foto
+    val image: String? = null,        // Path of the photo (user messages)
+    val aboutImage: Boolean = false,  // The answer is about a photo
+    val species: List<SpeciesHit> = emptyList(), // Result of the species recognition for the photo
     val speciesUnclear: Boolean = false,
     /** Title of the handbook chapter shown instead of an AI answer */
     val card: String? = null,
@@ -54,12 +54,12 @@ data class ChatMessage(
     val fixed: Boolean = false,
 )
 
-/** Quellen aus dem Notfall-Handbuch haben diese «Adresse»; der Chat zeigt den Text dann direkt an. */
+/** Sources from the emergency handbook have this «address»; the chat then shows the text itself. */
 const val GUIDE_URL_PREFIX = "notfall:"
 const val ATLAS_SPECIES_PREFIX = "atlas:"
 const val ATLAS_REGION_PREFIX = "atlas-region:"
 
-/** Steuert das lokale Sprachmodell und den Chat. */
+/** Controls the local language model and the chat. */
 class AiEngine(
     private val ctx: Context,
     private val scope: CoroutineScope,
@@ -73,10 +73,10 @@ class AiEngine(
     private val _loadedModel = MutableStateFlow<File?>(null)
     val loadedModel = _loadedModel.asStateFlow()
 
-    /** Freiwillige Online-KI, standardmässig aus */
+    /** Optional online AI, off by default */
     val online = OnlineAi(ctx)
 
-    /** Kann gerade gefragt werden: Modell auf dem Handy gestartet oder Online-KI eingeschaltet */
+    /** Can be asked right now: a model is running on the phone or online AI is switched on */
     val ready = combine(_loadedModel, online.enabled) { m, on -> m != null || on }
         .stateIn(scope, SharingStarted.Eagerly, online.enabled.value)
 
@@ -95,7 +95,7 @@ class AiEngine(
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
 
-    /** Bilderkennung für das geladene Modell bereit? */
+    /** Is image recognition ready for the loaded model? */
     private val _vision = MutableStateFlow(false)
     val vision = _vision.asStateFlow()
 
@@ -105,7 +105,7 @@ class AiEngine(
 
     private val guideCache = HashMap<String, List<GuideEntry>>()
 
-    /** Kapitel des eingebauten Notfall-Handbuchs in der gewählten Sprache (sonst Englisch). */
+    /** Chapters of the built-in emergency handbook in the selected language (otherwise English). */
     fun guide(language: Language = Lang.current): List<GuideEntry> = guideCache[language.guideFile] ?: try {
         val file = "notfall/" + language.guideFile
         EmergencyGuide.parse(ctx.assets.open(file).bufferedReader().readText()).also { guideCache[language.guideFile] = it }
@@ -168,13 +168,13 @@ class AiEngine(
         }
     }
 
-    /** Datei für die Bilderkennung zum aktuellen Modell (falls vorhanden). */
+    /** Image recognition file of the current model (if there is one). */
     fun visionFileFor(model: File?): File? {
         val info = Models.byFile(model?.name ?: return null) ?: return null
         return info.visionFile?.let { File(Storage.modelDir(ctx), it) }
     }
 
-    /** Lädt die Bilderkennung, wenn die Zusatzdatei vorhanden ist (auch nachträglich nach dem Download). */
+    /** Loads image recognition if the extra file is there (also after a later download). */
     suspend fun loadVisionIfAvailable() {
         val f = visionFileFor(_loadedModel.value) ?: return
         if (!f.exists() || _vision.value) return
@@ -238,7 +238,7 @@ class AiEngine(
         job?.cancel()
     }
 
-    /** Frage an Gemini, mit denselben Anweisungen, Auszügen und Sicherheitsregeln wie beim Modell auf dem Handy. */
+    /** Asks Gemini, with the same instructions, excerpts and safety rules as the model on the phone. */
     private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, answerId: Long) {
         _status.value = tr("Asking Gemini (online) …")
         val window = PromptBuilder.cleanHistory(history).takeLast(ONLINE_HISTORY)
@@ -253,7 +253,7 @@ class AiEngine(
                     updateMsg(answerId) { it.copy(text = shown) }
                 }
             } catch (e: java.io.IOException) {
-                // abgebrochen oder Verbindung verloren: bisherigen Text behalten
+                // stopped or connection lost: keep the text so far
                 if (isActive) updateMsg(answerId) { it.copy(note = tr("Error: ${e.message}")) }
             }
         }
@@ -264,7 +264,7 @@ class AiEngine(
         _messages.update { list -> list.map { if (it.id == id) f(it) else it } }
     }
 
-    /** Fotos gehen an die KI, wenn sie Bilder sehen kann oder die Arterkennung installiert ist. */
+    /** Photos go to the AI if it can see images or species recognition is installed. */
     fun canTakePhotos(): Boolean = _vision.value || online.enabled.value || nature.installed.value
 
     fun send(question: String, image: File? = null, knownRanking: Ranking? = null, aboutSpecies: Species? = null) {
@@ -293,11 +293,11 @@ class AiEngine(
                     updateMsg(answer.id) { it.copy(text = plan.chapter.text, card = plan.chapter.title, fixed = true) }
                     return@launch
                 }
-                // Arterkennung: spezialisiertes Modell, viel treffsicherer als das Sprachmodell
+                // Species recognition: a specialised model, far more accurate than the language model
                 if (image != null && nature.installed.value) {
                     _status.value = tr("Identifying the species …")
                     val ranking = knownRanking ?: runCatching { nature.identify(image) }
-                        .onFailure { Log.w(TAG, "Arterkennung", it) }.getOrNull()
+                        .onFailure { Log.w(TAG, "species recognition", it) }.getOrNull()
                     if (ranking != null) {
                         userMsg = userMsg.copy(species = ranking.hits, speciesUnclear = ranking.unclear)
                         val updated = userMsg
@@ -310,7 +310,7 @@ class AiEngine(
                                 updateMsg(answer.id) { a -> a.copy(sources = sources) }
                             }
                         }
-                        // Wo die Art vorkommt (Verbreitungsdaten, offline)
+                        // Where the species occurs (distribution data, offline)
                         if (!ranking.unclear && top != null) {
                             atlasSpeciesSource(top.species, sources.size + 1)?.let {
                                 sources = sources + it
@@ -326,12 +326,12 @@ class AiEngine(
                     return@launch
                 }
                 if (image == null) {
-                    // Eingebautes Notfall-Handbuch zuerst (geprüfte Texte, auch ohne Wikipedia)
+                    // Built-in emergency handbook first (checked texts, also without Wikipedia)
                     val guideHits = EmergencyGuide.match(guide(), q)
                     sources = guideHits.mapIndexed { i, g ->
                         RagSource(i + 1, g.title, PromptBuilder.guideBook(), GUIDE_URL_PREFIX + g.title, g.text)
                     }
-                    // Frage zu einer bestimmten Art (aus der Artenliste) oder zu Arten in einem Land
+                    // Question about one species (from the species list) or about species in a country
                     val species = (plan as AnswerPlan.Search).species
                     if (species != null) {
                         if (_useWiki.value && wiki.books.value.isNotEmpty()) {
@@ -375,7 +375,7 @@ class AiEngine(
                     val msgs = PromptBuilder.build(window, userMsg, sources, chars, imageInChat, _vision.value)
                     val roles = msgs.map { it.first.toByteArray(Charsets.UTF_8) }.toTypedArray()
                     val contents = msgs.map { it.second.toByteArray(Charsets.UTF_8) }.toTypedArray()
-                    // Das neueste Foto im Gespräch mitschicken (für Rückfragen dazu)
+                    // Send the newest photo of the conversation (for follow-up questions about it)
                     val all = window + userMsg
                     val imgIdx = all.indexOfLast { it.image != null }
                     val imgPath = if (imgIdx >= 0) all[imgIdx].image else null
@@ -414,7 +414,7 @@ class AiEngine(
                     while (isActive) {
                         val piece = LlamaNative.nextPiece() ?: break
                         raw.append(String(piece, Charsets.UTF_8))
-                        // Kleine Modelle beginnen manchmal, die Auszüge abzuschreiben: dann aufhören
+                        // Small models sometimes start copying the excerpts: stop then
                         val cut = findStop(raw, stops)
                         if (cut >= 0) {
                             raw.setLength(cut)
@@ -430,7 +430,7 @@ class AiEngine(
                 }
                 updateMsg(answer.id) { it.copy(text = EatingGuard.clean(TextTools.stripThinking(raw.toString()).trim())) }
             } catch (e: CancellationException) {
-                // vom Benutzer gestoppt
+                // stopped by the user
             } catch (e: Throwable) {
                 Log.e(TAG, "send", e)
                 updateMsg(answer.id) { it.copy(note = tr("Error: ${e.message}")) }
@@ -445,7 +445,7 @@ class AiEngine(
         }
     }
 
-    /** Steckbrief und Verbreitung einer Art als Quelle für die KI */
+    /** Profile and distribution of a species as a source for the AI */
     private fun atlasSpeciesSource(s: Species, index: Int): RagSource? = try {
         val atlas = app.rucksage.RucksageApp.instance.atlas
         val text = buildString {
@@ -457,11 +457,11 @@ class AiEngine(
         }
         RagSource(index, tr("Distribution: ") + s.displayName, ATLAS_BOOK, ATLAS_SPECIES_PREFIX + s.scientific, text)
     } catch (e: Exception) {
-        Log.w(TAG, "Verbreitung", e)
+        Log.w(TAG, "distribution", e)
         null
     }
 
-    /** «Welche giftigen Pflanzen gibt es in …?» → Artenliste des Landes */
+    /** «Which poisonous plants are there in …?» → species list of the country */
     private fun atlasRegionSource(q: String, index: Int): RagSource? = try {
         val rk = app.rucksage.RucksageApp.instance
         val regions = rk.mapLibrary.regions
@@ -488,7 +488,7 @@ class AiEngine(
             }
         }
     } catch (e: Exception) {
-        Log.w(TAG, "Artenliste", e)
+        Log.w(TAG, "species list", e)
         null
     }
 

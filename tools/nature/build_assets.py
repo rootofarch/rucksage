@@ -12,7 +12,7 @@ import numpy as np
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/rucksage/app/src/main/assets/nature"
 
-# Bekannte giftige oder gefährliche Arten Mitteleuropas (kurze Hinweise für die App)
+# Known poisonous or dangerous species of Central Europe (short notes for the app)
 DANGER = {
     # Pilze
     "Amanita phalloides": "tödlich giftig",

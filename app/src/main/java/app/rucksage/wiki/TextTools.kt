@@ -1,6 +1,6 @@
 package app.rucksage.wiki
 
-/** Hilfsfunktionen, um Wikipedia-Artikel für die KI aufzubereiten. Reines Kotlin, ohne Android. */
+/** Helpers that prepare Wikipedia articles for the AI. Pure Kotlin, without Android. */
 object TextTools {
 
     private val dropBlocks = listOf("head", "script", "style", "table", "figure", "sup", "math", "noscript", "nav", "footer")
@@ -13,10 +13,10 @@ object TextTools {
     private val manyNewlines = Regex("\\n\\s*\\n+")
     private val refMarks = Regex("\\[(\\d+|Anm\\.? \\d+|note \\d+|citation needed|Bearbeiten|edit)]", RegexOption.IGNORE_CASE)
 
-    /** Wandelt HTML in schlichten Text um und kürzt ihn auf ungefähr [maxChars] Zeichen. */
+    /** Turns HTML into plain text and cuts it to about [maxChars] characters. */
     fun htmlToText(html: String, maxChars: Int): String {
         var s = html
-        // Nur den Inhaltsbereich verwenden, falls vorhanden
+        // Use only the content area if there is one
         val bodyStart = s.indexOf("<body", ignoreCase = true)
         if (bodyStart >= 0) s = s.substring(bodyStart)
         s = comments.replace(s, " ")
@@ -27,7 +27,7 @@ object TextTools {
         s = KiwixCatalog.unescape(s)
         s = refMarks.replace(s, "")
         s = spaces.replace(s, " ")
-        // Kurze Zeilen ohne Satzzeichen sind meist Infobox-Beschriftungen, Menüs o.ä.
+        // Short lines without punctuation are mostly infobox labels, menus etc.
         s = s.lines().map { it.trim() }.filter { isProse(it) }.joinToString("\n")
         s = manyNewlines.replace(s, "\n").trim()
         return truncate(s, maxChars)
@@ -40,7 +40,7 @@ object TextTools {
         return words >= 8 || (words >= 3 && endsLikeSentence)
     }
 
-    /** Kürzt an einer Satzgrenze. */
+    /** Cuts at the end of a sentence. */
     fun truncate(text: String, maxChars: Int): String {
         if (text.length <= maxChars) return text
         val cut = text.substring(0, maxChars)
@@ -59,7 +59,7 @@ object TextTools {
         "um", "durch", "gegen", "ohne", "bis", "als", "auch", "noch", "nur", "so", "sehr", "mehr", "nicht", "kein", "keine",
         "dass", "wenn", "ob", "denn", "doch", "mal", "gibt", "gib", "erkläre", "erklär", "erzähl", "erzähle", "sag", "sage", "bitte",
         "ungefähr", "etwa", "genau", "eigentlich", "heute", "jetzt", "hier", "dort", "da", "dann", "diese", "dieser", "dieses",
-        // Gesprächswörter, die in Fragen an die KI vorkommen, aber nichts über das Thema sagen
+        // Conversation words that appear in questions to the AI but say nothing about the subject
         "kannst", "könntest", "könnte", "hilf", "helfen", "hilfst", "habe", "hast", "hätte", "habt", "geben", "gibst", "gebe",
         "machen", "mache", "machst", "macht", "mach", "brauche", "brauchst", "brauchen", "möchte", "möchtest", "will", "willst",
         "wollen", "sonstiges", "sonst", "etwas", "irgendwie", "irgendwas", "anleitung", "anleitungen", "tipps", "tipp",
@@ -76,7 +76,7 @@ object TextTools {
         "something", "anything", "possible", "good", "right", "doing", "done", "without", "kind", "sort", "thing", "things",
     )
 
-    /** Zieht die wichtigsten Suchbegriffe aus einer Frage. */
+    /** Extracts the most important search words from a question. */
     fun keywords(question: String, max: Int = 6): List<String> {
         val words = question.split(Regex("[^\\p{L}\\p{N}-]+"))
             .map { it.trim('-') }
@@ -91,17 +91,17 @@ object TextTools {
         return result.take(max)
     }
 
-    /** Mögliche Artikeltitel aus der Frage, z.B. «feuerzeug» → «Feuerzeug». */
+    /** Possible article titles from the question, e.g. «feuerzeug» → «Feuerzeug». */
     fun titleCandidates(question: String): List<String> =
         keywords(question).filter { it.length >= 5 }.map { w -> w.replaceFirstChar { it.uppercase() } }
 
-    /** Passt ein Treffer der Volltextsuche zur Frage? Der Titel muss eines der Suchwörter enthalten. */
+    /** Does a full-text hit fit the question? The title must contain one of the search words. */
     fun titleMatches(title: String, question: String): Boolean {
         val t = title.lowercase()
         return keywords(question).any { it.length >= 4 && t.contains(it.lowercase()) }
     }
 
-    /** Begriffsklärungsseiten («Unterkühlung bezeichnet: …») helfen der KI nicht. */
+    /** Disambiguation pages («Unterkühlung bezeichnet: …») do not help the AI. */
     fun isDisambiguation(html: String): Boolean {
         val body = html.indexOf("<body", ignoreCase = true).let { if (it < 0) 0 else it }
         val head = html.substring(body, minOf(html.length, body + 4000))
@@ -110,18 +110,18 @@ object TextTools {
 
     private val disambiguation = Regex("\\b(bezeichnet|steht für|may refer to|refers to)\\s*(</[a-z]+>\\s*)?:")
 
-    /** Suchanfragen von genau bis grob, für den Fall, dass die genaue nichts findet. */
+    /** Search queries from exact to rough, in case the exact one finds nothing. */
     fun queryVariants(question: String): List<String> {
         val kw = keywords(question)
         if (kw.isEmpty()) return listOf(question.trim()).filter { it.isNotEmpty() }
         val variants = LinkedHashSet<String>()
         variants += kw.joinToString(" ")
-        // Eigennamen (gross geschrieben) zuerst, sonst die längsten Wörter
+        // Proper names (capitalised) first, otherwise the longest words
         val important = kw.sortedWith(compareByDescending<String> { it.first().isUpperCase() }.thenByDescending { it.length })
         if (kw.size > 2) variants += important.take(2).joinToString(" ")
         variants += important.first()
-        // Die Suche verknüpft alle Wörter mit UND. Zusammengesetzte Wörter (z.B. "Bienenstich")
-        // findet man oft nur über den Wortanfang: "Bienen*"
+        // The search joins all words with AND. Compound words (e.g. "Bienenstich")
+        // are often found only through the start of the word: "Bienen*"
         for (w in important.take(2)) {
             if (w.length >= 8 && w.none { it.isDigit() }) {
                 variants += w.take(maxOf(5, (w.length * 0.55).toInt())) + "*"
@@ -130,7 +130,7 @@ object TextTools {
         return variants.toList()
     }
 
-    /** Entfernt "Denk"-Abschnitte, falls ein Modell sie trotzdem ausgibt. */
+    /** Removes "thinking" sections in case a model prints them anyway. */
     fun stripThinking(raw: String): String {
         var s = raw
         while (true) {

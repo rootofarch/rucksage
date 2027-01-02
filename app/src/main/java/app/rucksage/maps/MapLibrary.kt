@@ -36,9 +36,9 @@ data class MapFile(
 
 enum class JobState { WAITING, PLANNING, DOWNLOADING, WAIT_WIFI, PAUSED, FAILED }
 
-/** Ein Auftrag in der Download-Warteschlange. */
+/** One job in the download queue. */
 data class MapJob(
-    val id: String,               // Dateiname ohne Endung, z.B. CHE-14
+    val id: String,               // File name without extension, e.g. CHE-14
     val name: String,
     val detailLabel: String,
     val maxZoom: Int,
@@ -51,7 +51,7 @@ data class MapJob(
     val build: String? = null,
     val part: Int = 0,
     val parts: Int = 1,
-    /** Ausdrücklich erlaubt: auch über mobile Daten laden */
+    /** Explicitly allowed: load over mobile data too */
     val allowMetered: Boolean = false,
 ) {
     val progress: Float get() = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
@@ -77,8 +77,8 @@ data class MapJob(
 }
 
 /**
- * Verwaltet die Offline-Karten: vorhandene Dateien, Warteschlange und den eigentlichen Download.
- * Die Downloads selbst laufen im [MapDownloadService], damit sie auch im Hintergrund weiterlaufen.
+ * Manages the offline maps: existing files, the queue and the download itself.
+ * The downloads run in [MapDownloadService] so that they continue in the background.
  */
 class MapLibrary(private val ctx: Context) {
     val server = MapTileServer { name ->
@@ -97,7 +97,7 @@ class MapLibrary(private val ctx: Context) {
     private val _jobs = MutableStateFlow<List<MapJob>>(emptyList())
     val jobs = _jobs.asStateFlow()
 
-    /** Wird erhöht, wenn sich die Kartendaten ändern (Karte neu laden). */
+    /** Increased when the map data changes (reload the map). */
     private val _version = MutableStateFlow(0)
     val version = _version.asStateFlow()
 
@@ -117,14 +117,14 @@ class MapLibrary(private val ctx: Context) {
 
     fun init() {
         server.start()
-        // offene Aufträge von früher wiederherstellen
+        // restore open jobs from before
         val saved = prefs.getString("jobs", null)
         if (saved != null) {
             try {
                 val a = JSONArray(saved)
                 _jobs.value = List(a.length()) { MapJob.fromJson(a.getJSONObject(it)) }
             } catch (e: Exception) {
-                Log.w(TAG, "Aufträge", e)
+                Log.w(TAG, "jobs", e)
             }
         }
         reloadFiles()
@@ -139,7 +139,7 @@ class MapLibrary(private val ctx: Context) {
     @Synchronized
     fun reloadFiles() {
         val opened = mutableListOf<PmtilesFile>()
-        // Teile grosser Länder (NAME~1, NAME~2 …) gehören zusammen
+        // Parts of large countries (NAME~1, NAME~2 …) belong together
         val groups = LinkedHashMap<String, MutableList<Pair<File, PmtilesFile>>>()
         dir.listFiles { f -> f.name.endsWith(".pmtiles") }?.sortedBy { it.name }?.forEach { f ->
             try {
@@ -172,7 +172,7 @@ class MapLibrary(private val ctx: Context) {
 
     fun delete(file: MapFile) = deleteAll(listOf(file))
 
-    /** Mehrere Karten löschen, danach nur einmal neu einlesen */
+    /** Delete several maps and read the folder only once afterwards */
     fun deleteAll(list: List<MapFile>) {
         for (file in list) for (f in file.files) {
             f.delete()
@@ -222,7 +222,7 @@ class MapLibrary(private val ctx: Context) {
         _jobs.update { l -> l.filter { it.id != job.id } }
         saveJobs()
         Thread {
-            // kurz warten, bis der laufende Download die Dateien freigibt
+            // wait briefly until the running download releases the files
             Thread.sleep(1500)
             dir.listFiles { f ->
                 val n = f.name
@@ -236,12 +236,12 @@ class MapLibrary(private val ctx: Context) {
         try {
             ContextCompat.startForegroundService(ctx, Intent(ctx, MapDownloadService::class.java))
         } catch (e: Exception) {
-            // z.B. App im Hintergrund: «Fortsetzen» oder nächster Netzwechsel bei offener App
-            Log.w(TAG, "Karten-Dienst konnte nicht starten", e)
+            // e.g. app in the background: «Resume» or the next network change with the app open
+            Log.w(TAG, "Map service could not start", e)
         }
     }
 
-    /** Nächster Auftrag, der mit der jetzigen Verbindung laufen darf. Die übrigen warten auf WLAN. */
+    /** Next job that may run on the current connection. The others wait for Wi-Fi. */
     fun nextWaiting(): MapJob? {
         val net = NetState.now(ctx)
         _jobs.update { l ->
@@ -258,7 +258,7 @@ class MapLibrary(private val ctx: Context) {
 
     fun waitsForWifi(): Boolean = _jobs.value.any { it.state == JobState.WAIT_WIFI }
 
-    /** Verbindung hat gewechselt: auf mobilen Daten sofort anhalten, im WLAN weitermachen. */
+    /** The connection has changed: stop at once on mobile data, continue on Wi-Fi. */
     fun onNetworkChanged(net: NetState) {
         val running = _jobs.value.firstOrNull { it.state == JobState.PLANNING || it.state == JobState.DOWNLOADING }
         if (running != null && !net.allows(running.allowMetered)) {
@@ -269,7 +269,7 @@ class MapLibrary(private val ctx: Context) {
         }
     }
 
-    /** Auftrag, der wegen mobiler Daten angehalten wurde (nicht von Hand pausiert) */
+    /** Job paused because of mobile data (not paused by hand) */
     @Volatile
     private var stoppedForWifi: String? = null
 
@@ -277,7 +277,7 @@ class MapLibrary(private val ctx: Context) {
         _jobs.update { l -> l.map { if (it.id == id) f(it) else it } }
     }
 
-    /** Neueste Version der Weltkarte von Protomaps (wird täglich neu gebaut). */
+    /** Newest version of Protomaps' world map (rebuilt every day). */
     private fun latestBuild(): String {
         try {
             val c = URL("https://build-metadata.protomaps.dev/builds.json").openConnection() as HttpURLConnection
@@ -298,7 +298,7 @@ class MapLibrary(private val ctx: Context) {
         return sizes.build.ifBlank { throw IllegalStateException(tr("Map source not reachable")) }
     }
 
-    /** Führt einen Auftrag aus (im Hintergrund-Thread des Dienstes). */
+    /** Runs a job (in the service's background thread). */
     fun run(job: MapJob, onProgress: (MapJob) -> Unit): Boolean {
         val c = AtomicBoolean(false)
         cancel = c
@@ -316,7 +316,7 @@ class MapLibrary(private val ctx: Context) {
             for ((k, cells) in pieces.withIndex()) {
                 val pieceId = if (pieces.size == 1) job.id else "${job.id}~${k + 1}"
                 val target = File(dir, "$pieceId.pmtiles")
-                if (target.exists()) continue // Teil schon fertig
+                if (target.exists()) continue // Part already finished
                 updateJob(job.id) { it.copy(part = k + 1, parts = pieces.size, state = JobState.PLANNING, done = 0, total = 0) }
                 val part = File(dir, "$pieceId.pmtiles.part")
                 val progress = File(dir, "$pieceId.progress")
@@ -346,7 +346,7 @@ class MapLibrary(private val ctx: Context) {
                         }
                         break
                     } catch (e: SourceGoneException) {
-                        // Diese Version gibt es nicht mehr: mit der neuesten von vorne beginnen
+                        // This version no longer exists: start again with the newest one
                         if (attempt++ > 0) throw e
                         dir.listFiles { f -> f.name.startsWith(job.id) && (f.name.endsWith(".part") || f.name.endsWith(".progress") || f.name.contains("~")) }
                             ?.forEach { it.delete() }

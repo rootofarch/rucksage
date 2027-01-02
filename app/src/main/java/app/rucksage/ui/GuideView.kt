@@ -54,8 +54,8 @@ import app.rucksage.core.tr
 import kotlinx.coroutines.launch
 
 /**
- * Gliedert ein Kapitel des Notfall-Handbuchs für die Anzeige. Das Format der Textdatei bleibt einfach
- * (die KI bekommt denselben Text): Absätze, «Überschrift: Text», nummerierte Schritte «1. …» und Punkte «- …».
+ * Structures a chapter of the emergency handbook for display. The format of the text file stays simple
+ * (the AI gets the same text): paragraphs, «Heading: text», numbered steps «1. …» and points «- …».
  */
 object GuideFormat {
     enum class Kind { NORMAL, SAFETY, DONT }
@@ -73,11 +73,11 @@ object GuideFormat {
     private val step = Regex("^(\\d{1,2})\\.\\s+(.+)$")
     private val bullet = Regex("^[-•]\\s+(.+)$")
 
-    /** «Label: Text» mit kurzem Label ohne Satzende davor */
+    /** «Label: text» with a short label without the end of a sentence before it */
     private fun splitLabel(s: String): Pair<String?, String> {
         val m = headingWithText.find(s) ?: return null to s
         val label = m.groupValues[1]
-        // Klammern zählen nicht: «Schock (blass, kalter Schweiss, schneller Puls)» ist ein Label
+        // Brackets do not count: «Shock (pale, cold sweat, fast pulse)» is a label
         val core = label.replace(Regex("\\([^)]*\\)"), "").trim()
         if (core.isEmpty() || core.length > 45 || label.length > 70) return null to s
         if (core.contains(". ") || core.endsWith(".") || core.contains("z.B") || core.contains("e.g")) return null to s
@@ -113,10 +113,10 @@ object GuideFormat {
             val parsed = body.map { l ->
                 step.find(l)?.let { m ->
                     val t = m.groupValues[2]
-                    // «3. Helfen:» – nur eine Überschrift für die folgenden Punkte
+                    // «3. Help:» – only a heading for the following points
                     if (t.endsWith(":") && t.length <= 40) return@map Line(LineType.STEP, "", t.dropLast(1), m.groupValues[1].toInt())
                     val (label, rest) = splitLabel(t)
-                    // Der Text steht unter der Überschrift, also gross beginnen
+                    // The text is below the heading, so start with a capital letter
                     return@map Line(LineType.STEP, if (label != null) rest.replaceFirstChar { it.uppercase() } else rest, label, m.groupValues[1].toInt())
                 }
                 bullet.find(l)?.let { m ->
@@ -132,7 +132,7 @@ object GuideFormat {
 
     // Notrufnummern hervorheben
     private val numbers = Regex("(?<![\\d+])(112|114|144|1414|140|145|19240|030 19240|\\+43 1 406 43 43)(?![\\d])")
-    // Kurze Stichwörter am Satzanfang, z.B. «Zunder:», «Anzündholz:»
+    // Short key words at the start of a sentence, e.g. «Tinder:», «Kindling:»
     private val inlineLabel = Regex("(?:^|(?<=[.!?] ))([A-ZÄÖÜÇĞİŞ][\\p{L}-]{2,20}):")
 
     fun styled(text: String, highlight: Color): AnnotatedString = buildAnnotatedString {
@@ -146,14 +146,14 @@ object GuideFormat {
     }
 }
 
-/** Ein Kapitel des Notfall-Handbuchs, bildschirmfüllend und gut lesbar. */
+/** A chapter of the emergency handbook, full screen and easy to read. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GuideDialog(title: String, text: String, wikiTitles: List<String> = emptyList(), onClose: () -> Unit) {
     val app = RucksageApp.instance
     val scope = rememberCoroutineScope()
     val sections = androidx.compose.runtime.remember(text) { GuideFormat.parse(text) }
-    // nur Artikel anbieten, die in der Bibliothek auch wirklich vorhanden sind
+    // offer only articles that really are in the library
     val articles by produceState(emptyList<String>(), wikiTitles) {
         value = if (app.wiki.books.value.isEmpty()) emptyList()
         else wikiTitles.mapNotNull { t -> app.wiki.findArticle(listOf(t))?.let { t to it.url } }.distinctBy { it.second }.take(3).map { it.first }
@@ -194,7 +194,7 @@ fun GuideDialog(title: String, text: String, wikiTitles: List<String> = emptyLis
     }
 }
 
-/** Inhalt eines Kapitels (auch für Tests ohne Dialog) */
+/** Content of a chapter (also for tests without a dialog) */
 @Composable
 fun GuideBody(sections: List<GuideFormat.Section>, modifier: Modifier = Modifier, footer: @Composable () -> Unit = {}) {
     SelectionContainer(modifier) {
@@ -279,7 +279,7 @@ internal fun GuideSection(s: GuideFormat.Section) {
     }
 }
 
-/** Alle Kapitel des Notfall-Handbuchs, direkt von der Startseite erreichbar */
+/** All chapters of the emergency handbook, directly from the home screen */
 @Composable
 fun HandbookDialog(onClose: () -> Unit) {
     val chapters = androidx.compose.runtime.remember(app.rucksage.core.Lang.current) { RucksageApp.instance.ai.guide() }

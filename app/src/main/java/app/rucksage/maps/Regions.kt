@@ -6,7 +6,7 @@ import app.rucksage.maps.pm.Area
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Ein Land bzw. Gebiet aus der mitgelieferten Liste (Umrisse von Natural Earth, gemeinfrei). */
+/** A country or territory from the built-in list (outlines by Natural Earth, public domain). */
 data class RegionDef(
     val id: String,
     val iso: String,
@@ -15,7 +15,7 @@ data class RegionDef(
     val population: Long,
     val area: Area,
 ) {
-    /** Ungefährer Abstand in Grad von einem Punkt (0 = im Land) */
+    /** Rough distance in degrees from a point (0 = inside the country) */
     fun distanceTo(lat: Double, lon: Double): Double {
         if (area.contains(lon, lat)) return 0.0
         val dx = maxOf(area.minLon - lon, 0.0, lon - area.maxLon)
@@ -23,7 +23,7 @@ data class RegionDef(
         return Math.sqrt(dx * dx + dy * dy) + 0.001
     }
 
-    /** Name in der gewählten Sprache (Ländernamen der anderen Sprachen liefert Android selbst, über den ISO-Code). */
+    /** Name in the selected language (Android itself delivers country names of the other languages through the ISO code). */
     val displayName: String
         get() {
             val lang = app.rucksage.core.Lang.code
@@ -33,7 +33,7 @@ data class RegionDef(
         }
 }
 
-/** Detailstufen der Offline-Karten. */
+/** Levels of detail of the offline maps. */
 enum class Detail(val maxZoom: Int, private val title: String, private val text: String) {
     OVERVIEW(10, "Overview", "Places, main and minor roads, lakes and forests"),
     DETAILED(14, "Detailed", "All roads and paths, important buildings and places"),
@@ -44,7 +44,7 @@ enum class Detail(val maxZoom: Int, private val title: String, private val text:
     val description: String get() = tr(text)
 }
 
-/** Kontinente: intern mit deutschem Namen, angezeigt in der gewählten Sprache. */
+/** Continents: German names in the data, shown in the selected language. */
 fun continentLabel(c: String): String = tr(when (c) {
     "Europa" -> "Europe"
     "Asien" -> "Asia"
@@ -57,7 +57,7 @@ fun continentLabel(c: String): String = tr(when (c) {
     else -> c
 })
 
-/** Geschätzte Grössen (in MB) pro Land und Detailstufe, vorab berechnet. */
+/** Estimated sizes (in MB) per country and level of detail, computed beforehand. */
 class SizeTable(private val sizes: Map<String, IntArray>, val worldOverview: Map<Int, Int>, val build: String) {
     fun megabytes(id: String, detail: Detail): Int? = sizes[id]?.get(detail.ordinal)
 

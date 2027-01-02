@@ -80,7 +80,7 @@ import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
-/** Sichtbarer Kartenausschnitt (west, süd, ost, nord) für "Aktueller Ausschnitt". */
+/** Visible part of the map (west, south, east, north) for «Current view». */
 data class ViewBounds(val west: Double, val south: Double, val east: Double, val north: Double, val zoom: Double)
 
 @Composable
@@ -112,7 +112,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     var style by remember { mutableStateOf<Style?>(null) }
     val mapView = rememberMapViewWithLifecycle()
 
-    // Notfall-Orte und Verbreitung
+    // Emergency places and distribution
     val app = RucksageApp.instance
     val placeSets by app.places.sets.collectAsState()
     val visibleKinds by app.places.visible.collectAsState()
@@ -135,7 +135,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         mapView.getMapAsync { m ->
             map = m
             m.uiSettings.isCompassEnabled = true
-            // unter die Knopfreihe, sonst verdeckt «Was lebt hier?» den Kompass
+            // below the row of buttons, otherwise «What lives here?» covers the compass
             val dp = ctx.resources.displayMetrics.density
             m.uiSettings.setCompassMargins(0, (68 * dp).toInt(), (12 * dp).toInt(), 0)
             m.uiSettings.isAttributionEnabled = true
@@ -169,7 +169,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         }
     }
 
-    // Stil (neu) laden, wenn Karten dazukommen oder wegfallen
+    // (Re)load the style when maps are added or removed
     val labels = Lang.current.mapLabels
     val net by app.net.collectAsState()
     val online = AppSettings.onlineMap && net.online
@@ -180,7 +180,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         m.setStyle(Style.Builder().fromUri(url)) { s -> style = s }
     }
 
-    // Notfall-Orte einzeichnen (nach jedem neuen Stil)
+    // Draw the emergency places (after every new style)
     val placesVersion by app.places.version.collectAsState()
     LaunchedEffect(style, placesVersion) {
         val s = style ?: return@LaunchedEffect
@@ -188,7 +188,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         try {
             MapLayers.showPlaces(s, "${lib.server.baseUrl}/places.geojson?v=$placesVersion", visibleKinds, dark)
         } catch (e: Exception) {
-            android.util.Log.w("MapScreen", "Orte", e)
+            android.util.Log.w("MapScreen", "places", e)
         }
     }
     LaunchedEffect(style, visibleKinds) {
@@ -215,7 +215,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         selectedFind = id
         m.cameraPosition = CameraPosition.Builder().target(LatLng(p.lat, p.lon)).zoom(maxOf(m.cameraPosition.zoom, 14.0)).build()
     }
-    // Stecknadel des Suchtreffers
+    // Pin of the search hit
     LaunchedEffect(style, pin) {
         val s = style ?: return@LaunchedEffect
         if (!s.isFullyLoaded) return@LaunchedEffect
@@ -223,10 +223,10 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         try {
             if (p != null) MapLayers.showPin(s, p.lat, p.lon) else MapLayers.hidePin(s)
         } catch (e: Exception) {
-            android.util.Log.w("MapScreen", "Stecknadel", e)
+            android.util.Log.w("MapScreen", "pin", e)
         }
     }
-    // Verbreitung einer Art einfärben und Karte darauf ausrichten
+    // Colour the distribution of a species and move the map to it
     var fittedFocus by remember { mutableStateOf<MapFocus?>(null) }
     LaunchedEffect(style, focus) {
         val s = style ?: return@LaunchedEffect
@@ -249,7 +249,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                 val b = org.maplibre.android.geometry.LatLngBounds.from(north, east, south, west)
                 m.animateCamera(CameraUpdateFactory.newLatLngBounds(b, (48 * ctx.resources.displayMetrics.density).toInt()))
             } catch (e: Exception) {
-                android.util.Log.w("MapScreen", "Ausschnitt", e)
+                android.util.Log.w("MapScreen", "view", e)
             }
         }
     }
@@ -292,7 +292,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                 if (lc.isLocationComponentActivated) lc.forceLocationUpdate(loc)
                 lastLoc = loc
             } catch (e: Exception) {
-                android.util.Log.w("MapScreen", "Standort", e)
+                android.util.Log.w("MapScreen", "location", e)
             }
             if (!gotFix) {
                 gotFix = true
@@ -304,7 +304,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         }
     }
 
-    // Kein Signal nach einer Weile: Hinweis
+    // No signal after a while: hint
     LaunchedEffect(locStatus, gotFix) {
         if (wantLocation && !gotFix && locStatus != null) {
             kotlinx.coroutines.delay(25_000)
@@ -313,7 +313,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             )
         }
     }
-    // Nur messen, solange die Karte zu sehen ist (Akku)
+    // Measure only while the map is visible (battery)
     LaunchedEffect(active, style) {
         if (!active) device.stop() else if (wantLocation && !device.running && style != null) startLocation()
     }
@@ -327,7 +327,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
     Box(Modifier.fillMaxSize()) {
         AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize())
 
-        // Knöpfe oben links: Notfall-Orte, «Was lebt hier?»
+        // Buttons at the top left: emergency places, «What lives here?»
         Column(Modifier.align(Alignment.TopStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 androidx.compose.material3.FilledTonalIconButton(onClick = { searchOpen = true }) {
@@ -419,7 +419,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             InfoCard(Modifier.align(Alignment.TopCenter).padding(start = 12.dp, end = 12.dp, top = if (focus != null) 150.dp else 64.dp)) {
                 Text(
                     (if (running.state == JobState.PLANNING) tr("${running.name}: preparing …") else tr("Loading ${running.name}")) +
-                        if (running.parts > 1) " (Teil ${running.part}/${running.parts})" else "",
+                        if (running.parts > 1) tr(" (part ${running.part}/${running.parts})") else "",
                     fontWeight = FontWeight.SemiBold,
                 )
                 if (running.total > 0) {
@@ -524,7 +524,7 @@ private fun hasLocationPermission(ctx: Context) =
     ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-/** Standort-Punkt der Karte einschalten. Die Positionen kommen von [DeviceLocation], nicht von MapLibre. */
+/** Switch on the map's location dot. The positions come from [DeviceLocation], not from MapLibre. */
 @SuppressLint("MissingPermission")
 private fun activateLocation(ctx: Context, map: MapLibreMap, style: Style): org.maplibre.android.location.LocationComponent? = try {
     val lc = map.locationComponent
@@ -537,7 +537,7 @@ private fun activateLocation(ctx: Context, map: MapLibreMap, style: Style): org.
     lc.renderMode = RenderMode.COMPASS
     lc
 } catch (e: Exception) {
-    android.util.Log.w("MapScreen", "Standort", e)
+    android.util.Log.w("MapScreen", "location", e)
     null
 }
 
@@ -559,7 +559,7 @@ private fun saveCamera(ctx: Context, c: CameraPosition) {
         .apply()
 }
 
-/** Ab Android 13 braucht die Fortschrittsanzeige eine Erlaubnis für Mitteilungen. */
+/** From Android 13 on the progress display needs permission for notifications. */
 fun needsNotificationPermission(ctx: Context): Boolean =
     Build.VERSION.SDK_INT >= 33 &&
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

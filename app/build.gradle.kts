@@ -16,8 +16,8 @@ android {
         versionCode = 4
         versionName = "0.4.0"
 
-        // Fertige Notfall-Orte pro Land (GitHub-Release «places», siehe tools/places/README.md).
-        // Leer = nur die öffentlichen Overpass-Server. Setzen mit -PplacesUrl=… oder in gradle.properties.
+        // Prepared emergency places per country (GitHub release «places», see tools/places/README.md).
+        // Empty = only the public Overpass servers. Set with -PplacesUrl=… or in gradle.properties.
         val placesUrl = (project.findProperty("placesUrl") as String?)?.trimEnd('/') ?: ""
         buildConfigField("String", "PLACES_URL", "\"$placesUrl\"")
 
@@ -60,7 +60,7 @@ android {
 
     buildTypes {
         release {
-            // R8 macht Compose spürbar schneller (entfernt Debug-Pfade, optimiert den Code)
+            // R8 makes Compose noticeably faster (removes debug paths, optimises the code)
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -88,13 +88,13 @@ android {
     }
 
     testOptions {
-        // Robolectric-Tests brauchen Manifest und Assets (Artenliste)
+        // Robolectric tests need the manifest and assets (species list)
         unitTests.isIncludeAndroidResources = true
     }
 
     packaging {
         jniLibs {
-            // Die Backends von llama.cpp werden zur Laufzeit aus dem Bibliotheksordner geladen
+            // The llama.cpp backends are loaded at run time from the library folder
             useLegacyPackaging = true
             pickFirsts += listOf("**/libc++_shared.so")
         }
@@ -132,17 +132,17 @@ dependencies {
     implementation("org.kiwix:libkiwix:2.7.0")
     // Karten
     implementation("org.maplibre.gl:android-sdk:13.8.0")
-    // Arterkennung (BioCLIP 2 als ONNX-Modell) – MIT
+    // Species recognition (BioCLIP 2 as an ONNX model) – MIT
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
-    // In den JVM-Tests läuft die Desktop-Fassung von ONNX Runtime (gleiche Schnittstelle)
+    // JVM tests use the desktop build of ONNX Runtime (same interface)
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
-    // Android-Code (Bilder dekodieren usw.) in JVM-Tests ausführen
+    // Run Android code (decoding images etc.) in JVM tests
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.7.0")
-    // Bildschirmfotos der Oberfläche in Tests (Robolectric)
+    // Screenshots of the interface in tests (Robolectric)
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

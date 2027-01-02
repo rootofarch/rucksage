@@ -13,10 +13,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Lädt eine grosse Datei in Stücken über mehrere Verbindungen gleichzeitig, auf Wunsch von mehreren
- * Spiegelservern. Schnelle Server bekommen mehr Arbeit, fehlerhafte werden eine Weile gemieden.
- * Mit Prüfsummen (Kiwix-Metalink) wird jedes 4-MB-Stück einzeln geprüft. Der Stand wird laufend
- * gespeichert, ein Abbruch kostet also höchstens die Stücke, die gerade unterwegs waren.
+ * Loads a large file in pieces over several connections at once, if wanted from several
+ * mirrors. Fast servers get more work, faulty ones are avoided for a while.
+ * With checksums (Kiwix Metalink) every 4 MB piece is checked on its own. The state is saved
+ * all the time, so an interruption costs at most the pieces that were on their way.
  */
 class SegmentedDownload(
     sources: List<String>,
@@ -40,7 +40,7 @@ class SegmentedDownload(
     )
 
     private class Source(val url: String) {
-        var speed = 0.0        // Bytes pro Sekunde und Verbindung (gleitender Mittelwert)
+        var speed = 0.0        // Bytes per second and connection (moving average)
         var active = 0
         var errors = 0
         var disabledUntil = 0L
@@ -51,7 +51,7 @@ class SegmentedDownload(
     private val maxPerSource = if (this.sources.size > 1) 4 else this.connections
     private val lock = Object()
     private val done = BitSet(pieceCount)
-    private val claimed = BitSet(pieceCount)   // erledigt oder gerade unterwegs
+    private val claimed = BitSet(pieceCount)   // done or on the way
     private val doneBytes = AtomicLong()
     private val stop = AtomicBoolean(false)
     @Volatile private var lastPieceAt = 0L
@@ -65,9 +65,9 @@ class SegmentedDownload(
         if (i == pieceCount - 1) (size - i.toLong() * pieceLength).toInt() else pieceLength
 
     /**
-     * Lädt alles, was noch fehlt. [adoptUpTo]: so viele Bytes am Anfang der Datei stammen von einem
-     * früheren Download (z.B. vom Android-DownloadManager) und werden geprüft und übernommen.
-     * Gibt true zurück, wenn die Datei vollständig ist, false bei Abbruch über [cancel].
+     * Loads everything that is still missing. [adoptUpTo]: this many bytes at the start of the file come from an
+     * earlier download (e.g. Android's DownloadManager) and are checked and taken over.
+     * Returns true if the file is complete, false if stopped with [cancel].
      */
     fun run(cancel: AtomicBoolean, adoptUpTo: Long = 0, onProgress: (Progress) -> Unit = {}): Boolean {
         val hadState = loadState()
@@ -141,7 +141,7 @@ class SegmentedDownload(
             } catch (e: Exception) {
                 synchronized(lock) {
                     src.errors++
-                    // nach wiederholten Fehlern den Server eine Weile meiden
+                    // avoid the server for a while after repeated errors
                     if (src.errors >= 3) src.disabledUntil = System.currentTimeMillis() + 60_000L * minOf(src.errors - 2, 5)
                 }
                 if (!stop.get()) Thread.sleep(minOf(10_000L, 500L * src.errors))
@@ -165,7 +165,7 @@ class SegmentedDownload(
         for (i in from..to) if (!done[i]) claimed.clear(i)
     }
 
-    /** Server mit dem besten Tempo pro Verbindung, gemessen an seiner aktuellen Auslastung. */
+    /** Server with the best speed per connection, given its current load. */
     private fun pickSource(): Source? = synchronized(lock) {
         val now = System.currentTimeMillis()
         val s = sources.filter { it.disabledUntil <= now && it.active < maxPerSource }
@@ -214,7 +214,7 @@ class SegmentedDownload(
             }
             ok = true
         } finally {
-            // Bei Erfolg bleibt die Verbindung für die nächste Anfrage offen (keep-alive)
+            // On success the connection stays open for the next request (keep-alive)
             if (!ok) conn.disconnect()
         }
     }
@@ -234,7 +234,7 @@ class SegmentedDownload(
         return conn
     }
 
-    /** Alle Server kurz anfragen und nach Tempo ordnen; nicht erreichbare werden vorerst gemieden. */
+    /** Ask all servers briefly and sort them by speed; unreachable ones are avoided for now. */
     private fun probe() {
         val first = synchronized(lock) { done.nextClearBit(0) }
         val start = first.toLong() * pieceLength
@@ -261,11 +261,11 @@ class SegmentedDownload(
         }
     }
 
-    /** Daten eines früheren Downloads prüfen und übernehmen. */
+    /** Check data of an earlier download and take it over. */
     private fun adopt(ch: FileChannel, upTo: Long, cancel: AtomicBoolean, onProgress: (Progress) -> Unit) {
         val limit = minOf(upTo, size)
         var count = if (limit >= size) pieceCount else (limit / pieceLength).toInt()
-        // Ohne Prüfsummen ein Stück Sicherheitsabstand lassen
+        // Without checksums keep a safety margin
         if (pieceSha1.isEmpty() && limit < size) count = maxOf(0, count - 1)
         val bb = ByteBuffer.allocate(pieceLength)
         val sha1 = if (pieceSha1.isNotEmpty()) MessageDigest.getInstance("SHA-1") else null
@@ -347,11 +347,11 @@ class SegmentedDownload(
     companion object {
         const val USER_AGENT = "Rucksage-Android/0.1"
         const val DEFAULT_PIECE = 4 * 1024 * 1024
-        private const val BATCH = 4                 // Stücke pro Anfrage (16 MB)
+        private const val BATCH = 4                 // Pieces per request (16 MB)
         private const val PROBE_BYTES = 512 * 1024L
         private const val STALL_MS = 120_000L
 
-        /** Grösse einer Datei über eine Teilanfrage (funktioniert auch hinter Weiterleitungen). */
+        /** Size of a file through a range request (also works behind redirects). */
         fun probeSize(url: String, userAgent: String = USER_AGENT): Long {
             val c = URL(url).openConnection() as HttpURLConnection
             c.connectTimeout = 15_000

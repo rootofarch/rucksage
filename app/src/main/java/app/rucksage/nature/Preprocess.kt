@@ -6,9 +6,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Bereitet ein Foto für das Erkennungsmodell vor: quadratischer Ausschnitt aus der Bildmitte,
- * auf 224 × 224 Pixel verkleinert (Mittelwert der überdeckten Fläche, damit nichts flimmert)
- * und mit den Werten aus dem CLIP-Training normalisiert. Ergebnis: [1, 3, 224, 224] (NCHW).
+ * Prepares a photo for the recognition model: square crop from the centre of the image,
+ * shrunk to 224 × 224 pixels (mean of the covered area, so nothing flickers)
+ * and normalised with the values from CLIP training. Result: [1, 3, 224, 224] (NCHW).
  */
 object Preprocess {
     const val SIZE = 224
@@ -35,7 +35,7 @@ object Preprocess {
                 start[i] = j0
                 weights[i] = FloatArray(w.size) { (w[it] / tot).toFloat() }
             } else {
-                // Vergrössern (nur bei sehr kleinen Bildern): bilinear
+                // Enlarge (only very small images): bilinear
                 val c = (i + 0.5) * s - 0.5
                 val j0 = floor(c).toInt()
                 val t = (c - j0).toFloat()
@@ -49,7 +49,7 @@ object Preprocess {
         return Taps(start, weights as Array<FloatArray>)
     }
 
-    /** [argb]: Pixel wie bei Bitmap.getPixels (0xAARRGGBB), Zeile für Zeile. */
+    /** [argb]: pixels as in Bitmap.getPixels (0xAARRGGBB), row by row. */
     fun toTensor(argb: IntArray, width: Int, height: Int): FloatArray {
         require(argb.size >= width * height && width > 0 && height > 0)
         val side = min(width, height)
@@ -57,7 +57,7 @@ object Preprocess {
         val y0 = (height - side) / 2
         val t = taps(side, SIZE)
 
-        // 1. waagrecht: jede Zeile des Ausschnitts auf SIZE Spalten bringen
+        // 1. horizontally: bring every row of the crop to SIZE columns
         val tmp = FloatArray(side * SIZE * 3)
         for (y in 0 until side) {
             val row = (y0 + y) * width + x0
@@ -81,7 +81,7 @@ object Preprocess {
             }
         }
 
-        // 2. senkrecht und normalisieren
+        // 2. vertically, and normalise
         val plane = SIZE * SIZE
         val out = FloatArray(3 * plane)
         for (i in 0 until SIZE) {

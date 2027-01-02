@@ -9,8 +9,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 
 /**
- * Wandelt das einfache Markdown der KI-Antworten (fett, kursiv, Listen, Überschriften)
- * in formatierten Text um, damit keine Sternchen und Rauten herumstehen.
+ * Turns the simple Markdown of the AI answers (bold, italic, lists, headings)
+ * into formatted text so that no asterisks and hashes are left over.
  */
 object Markdown {
     private val latex = listOf(
@@ -52,7 +52,7 @@ object Markdown {
         }
     }
 
-    /** Fett (**…**), kursiv (*…*) und Code (`…`) innerhalb einer Zeile. */
+    /** Bold (**…**), italic (*…*) and code (`…`) within a line. */
     private fun AnnotatedString.Builder.inline(text: String) {
         var i = 0
         while (i < text.length) {
@@ -64,7 +64,7 @@ object Markdown {
                         withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { inline(text.substring(i + 2, end)) }
                         i = end + 2
                     } else {
-                        i += 2 // einzelnes ** ohne Gegenstück weglassen
+                        i += 2 // leave out a single ** without a partner
                     }
                 }
                 text[i] == '*' && i + 1 < text.length && text[i + 1] != ' ' -> {

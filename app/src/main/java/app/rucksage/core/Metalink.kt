@@ -4,8 +4,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Metalink-Datei (.meta4) von Kiwix: Grösse, Prüfsummen für jedes 4-MB-Stück und eine Liste von Spiegelservern.
- * Damit lässt sich eine Datei gleichzeitig von mehreren Servern laden und jedes Stück einzeln prüfen.
+ * Metalink file (.meta4) from Kiwix: size, checksums for every 4 MB piece and a list of mirrors.
+ * With it a file can be loaded from several servers at once and every piece checked on its own.
  */
 class Metalink(
     val size: Long,
@@ -19,7 +19,7 @@ class Metalink(
         private val SHA256 = Regex("<hash type=\"sha-256\">([0-9a-fA-F]{64})</hash>")
         private val PIECES = Regex("<pieces length=\"(\\d+)\" type=\"sha-1\">(.*?)</pieces>", RegexOption.DOT_MATCHES_ALL)
         private val HASH = Regex("<hash>([0-9a-fA-F]{40})</hash>")
-        // Nur Spiegel (mit location/priority), nicht die Adresse des Herausgebers
+        // Only mirrors (with location/priority), not the publisher's address
         private val URL_TAG = Regex("<url\\s[^>]*>(https?://[^<]+)</url>")
 
         fun parse(xml: String): Metalink? {

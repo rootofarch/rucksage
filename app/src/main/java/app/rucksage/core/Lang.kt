@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import org.json.JSONObject
 import java.util.Locale
 
-/** Sprachen der App. [catalog]: Sprache im Kiwix-Katalog, [mapLabels]: Sprache der Ortsnamen auf der Karte. */
+/** Languages of the app. [catalog]: language in the Kiwix catalogue, [mapLabels]: language of place names on the map. */
 enum class Language(
     val code: String,
     val nativeName: String,
@@ -30,7 +30,7 @@ enum class Language(
     TR("tr", "Türkçe", "tur", "tr"),
     ;
 
-    /** Notfall-Handbuch in assets/notfall/: wo es keine eigene Fassung gibt, die englische */
+    /** Emergency handbook in assets/notfall/: the English one where there is no own version */
     val guideFile: String
         get() = when (this) {
             DE -> "handbuch.txt"
@@ -63,13 +63,13 @@ object Lang {
     val current: Language
         get() = choice.language ?: (Language.of(Locale.getDefault().language) ?: Language.EN)
 
-    /** Nicht Deutsch: Inhalte, die es nur deutsch und englisch gibt (KI-Anweisungen, Artnamen), auf Englisch */
+    /** Not German: content that only exists in German and English (species warnings, article search) in English */
     val english: Boolean get() = current != Language.DE
 
-    /** ISO-639-3 für den Kiwix-Katalog */
+    /** ISO 639-3 for the Kiwix catalogue */
     val catalogLanguage: String get() = current.catalog
 
-    /** ISO-639-1, z.B. für die Kiwix-Suche */
+    /** ISO 639-1, e.g. for the Kiwix search */
     val code: String get() = current.code
 
     fun init(ctx: Context) {
@@ -86,8 +86,8 @@ object Lang {
 }
 
 /**
- * Übersetzungen für die weiteren Sprachen. Schlüssel ist der englische Text als Vorlage mit {0}, {1} …
- * für eingesetzte Werte (z.B. «{0} articles»). Fehlt eine Übersetzung, bleibt der englische Text.
+ * Translation tables. The key is the English text as a template with {0}, {1} …
+ * for inserted values (e.g. «{0} articles»). Without a translation the English text stays.
  */
 object I18n {
     private class Pattern(val regex: Regex, val translated: String, val hint: String, val literal: Int)
@@ -100,7 +100,7 @@ object I18n {
     }
     private var cacheLang = ""
 
-    /** Für Tests: Tabelle direkt setzen */
+    /** For tests: set a table directly */
     fun load(code: String, json: String) {
         synchronized(this) { tables[code] = parse(json) }
     }
@@ -115,7 +115,7 @@ object I18n {
                 exact[unescape(k)] = unescape(v)
                 continue
             }
-            // Vorlage in einen regulären Ausdruck verwandeln: Text wörtlich, {n} als Gruppe
+            // Turn the template into a regular expression: text literally, {n} as a group
             val sb = StringBuilder("^")
             var longest = ""
             var literal = 0
@@ -131,7 +131,7 @@ object I18n {
             sb.append("$")
             patterns += Pattern(Regex(sb.toString(), RegexOption.DOT_MATCHES_ALL), v, longest, literal)
         }
-        // genauere Vorlagen zuerst: längster fester Textteil, dann am meisten festen Text
+        // more specific templates first: longest fixed part, then most fixed text
         patterns.sortWith(compareByDescending<Pattern> { it.hint.length }.thenByDescending { it.literal })
         return Table(exact, patterns)
     }
@@ -146,7 +146,7 @@ object I18n {
                 tables[code] = t
                 t
             } catch (e: Exception) {
-                Log.w("I18n", "Keine Übersetzung für $code", e)
+                Log.w("I18n", "No translation for $code", e)
                 null
             }
         }

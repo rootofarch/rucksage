@@ -137,7 +137,7 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
     val gate = rememberDownloadGate()
     var toDelete by remember { mutableStateOf<File?>(null) }
 
-    // Nur zum Chat wechseln, wenn hier ein (anderes) Modell gestartet wurde
+    // Switch to the chat only if a (different) model was started here
     val initiallyLoaded = remember { loaded }
     LaunchedEffect(loaded) { if (loaded != null && loaded != initiallyLoaded) onLoaded() }
 
@@ -344,8 +344,8 @@ private fun ChatView(onManageModels: () -> Unit) {
         if (ok && u != null) usePhoto(u)
     }
 
-    // Mitlaufen, solange man unten ist. Wer während des Schreibens hochscrollt, bleibt dort,
-    // bis er wieder ganz nach unten scrollt (oder auf «↓» tippt).
+    // Follow along while at the bottom. Whoever scrolls up during writing stays there
+    // until they scroll all the way down again (or tap «↓»).
     var follow by remember { mutableStateOf(true) }
     val atBottom by remember { derivedStateOf { !listState.canScrollForward } }
     LaunchedEffect(listState) {
@@ -357,7 +357,7 @@ private fun ChatView(onManageModels: () -> Unit) {
         }
     }
     LaunchedEffect(atBottom) { if (atBottom) follow = true }
-    // Neue Nachricht: immer nach unten
+    // New message: always to the bottom
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) {
             follow = true
@@ -529,7 +529,7 @@ private fun MessageBubble(m: ChatMessage) {
     val app = RucksageApp.instance
     val mine = m.role == Role.USER
     var guideOpen by remember { mutableStateOf<RagSource?>(null) }
-    // Quelle aus den Verbreitungsdaten: Art oder Artenliste eines Landes öffnen
+    // Source from the distribution data: open the species or the species list of a country
     var atlasOpen by remember { mutableStateOf<String?>(null) }
     atlasOpen?.let { u ->
         if (u.startsWith(ATLAS_REGION_PREFIX)) {

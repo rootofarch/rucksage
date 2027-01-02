@@ -1,5 +1,5 @@
-// JNI-Brücke zwischen Kotlin (app.rucksage.ai.LlamaNative) und der Engine.
-// Texte werden als UTF-8-Bytes übergeben, damit auch Emojis korrekt ankommen.
+// JNI bridge between Kotlin (app.rucksage.ai.LlamaNative) and the engine.
+// Texts are passed as UTF-8 bytes so that emojis arrive correctly too.
 #include <jni.h>
 #include <android/log.h>
 #include <string>
@@ -110,7 +110,7 @@ Java_app_rucksage_ai_LlamaNative_abort(JNIEnv *, jobject) {
 JNIEXPORT jstring JNICALL
 Java_app_rucksage_ai_LlamaNative_info(JNIEnv * env, jobject) {
     std::string s = g_engine.info();
-    // nur ASCII sicher übergeben
+    // only ASCII can be passed safely
     for (auto & ch : s) if ((unsigned char) ch > 127) ch = '?';
     return env->NewStringUTF(s.c_str());
 }

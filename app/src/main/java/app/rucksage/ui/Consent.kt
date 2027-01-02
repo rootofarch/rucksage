@@ -44,7 +44,7 @@ import app.rucksage.core.Language
 import java.util.Locale
 import app.rucksage.core.tr
 
-/** Hinweis und Einverständnis: wird beim ersten Start angezeigt und muss bestätigt werden. */
+/** Notice and consent: shown on the first start and must be confirmed. */
 object Consent {
     private const val KEY = "consent_v1"
 
@@ -78,7 +78,7 @@ object Consent {
         )
 }
 
-/** Auswahl der Sprache als Aufklappliste: «Automatisch» (Handysprache) und alle Sprachen der App. */
+/** Language choice as a drop-down list: «Automatic» (phone language) and all languages of the app. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LanguagePicker(modifier: Modifier = Modifier) {
@@ -112,7 +112,7 @@ fun LanguagePicker(modifier: Modifier = Modifier) {
     }
 }
 
-/** Ganzer Bildschirm beim ersten Start: ohne Zustimmung geht es nicht weiter. */
+/** Full screen on the first start: it does not go on without consent. */
 @Composable
 fun ConsentScreen(onAccept: () -> Unit) {
     var checked by rememberSaveable { mutableStateOf(false) }

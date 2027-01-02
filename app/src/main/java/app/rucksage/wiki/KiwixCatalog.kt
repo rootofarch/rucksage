@@ -19,7 +19,7 @@ data class CatalogEntry(
     val downloadUrl: String,
     val hasFulltextIndex: Boolean,
 ) {
-    /** Dateiname, unter dem die ZIM-Datei gespeichert wird, z.B. wikipedia_de_all_mini_2026-10.zim */
+    /** File name under which the ZIM file is stored, e.g. wikipedia_de_all_mini_2026-10.zim */
     val fileName: String get() = downloadUrl.substringAfterLast('/')
 
     val flavourText: String
@@ -34,7 +34,7 @@ data class CatalogEntry(
 
 data class CatalogPage(val entries: List<CatalogEntry>, val total: Int)
 
-/** Liest den offiziellen Kiwix-Katalog (OPDS-Format). */
+/** Reads the official Kiwix catalogue (OPDS format). */
 object KiwixCatalog {
     private const val BASE = "https://opds.library.kiwix.org/catalog/v2/entries"
     private const val BASE_OLD = "https://library.kiwix.org/catalog/v2/entries"
@@ -52,12 +52,12 @@ object KiwixCatalog {
         return try {
             fetchUrl(buildUrl(query, lang, category, start, count, name))
         } catch (e: Exception) {
-            // Falls die neue Adresse nicht geht, die alte versuchen
+            // If the new address does not work, try the old one
             fetchUrl(buildUrl(query, lang, category, start, count, name, BASE_OLD))
         }
     }
 
-    /** Alle Varianten eines Werks (z.B. wikipedia_de_medicine: nopic, maxi). */
+    /** All variants of a work (e.g. wikipedia_de_medicine: nopic, maxi). */
     fun fetchByName(name: String): List<CatalogEntry> = fetch("", null, null, 0, 20, name).entries
 
     private fun fetchUrl(url: String): CatalogPage {

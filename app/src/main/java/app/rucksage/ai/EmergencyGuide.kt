@@ -1,18 +1,18 @@
 package app.rucksage.ai
 
-/** Ein Kapitel des eingebauten Notfall-Handbuchs. */
+/** One chapter of the built-in emergency handbook. */
 data class GuideEntry(
     val title: String,
     val keywords: List<String>,
     val text: String,
-    /** Passende Wikipedia-Artikel als Ergänzung */
+    /** Matching Wikipedia articles as an addition */
     val wikiTitles: List<String> = emptyList(),
 )
 
 /**
- * Eingebautes Notfall-Handbuch (assets/notfall/, deutsch, englisch und türkisch): kurze, geprüfte Texte zu Feuer, Wasser,
- * Notruf, Erster Hilfe usw. Die KI bekommt das passende Kapitel als Quelle, damit sie bei diesen Themen
- * nicht raten muss – auch ohne Wikipedia. Reines Kotlin.
+ * Built-in emergency handbook (assets/notfall/, German, English and Turkish): short, checked texts about fire, water,
+ * emergency calls, first aid etc. The AI gets the matching chapter as a source, so it does not have to guess
+ * on these subjects – also without Wikipedia. Pure Kotlin.
  */
 object EmergencyGuide {
     fun parse(src: String): List<GuideEntry> {
@@ -44,13 +44,13 @@ object EmergencyGuide {
         return out
     }
 
-    /** Kleinschreibung; türkische i-Formen vereinheitlicht («Isırdı», «İlk»), sonst passen die Stichwörter nicht */
+    /** Lower case; Turkish forms of i made equal («Isırdı», «İlk»), otherwise the keywords do not match */
     internal fun fold(s: String): String = s.lowercase().replace("i\u0307", "i").replace('ı', 'i')
 
     private fun words(text: String): List<String> =
         fold(text).split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
 
-    /** Punkte, wie gut ein Kapitel zur Frage passt (0 = gar nicht). */
+    /** Points for how well a chapter fits the question (0 = not at all). */
     fun score(entry: GuideEntry, question: String): Int {
         val ws = words(question)
         val q = fold(question)
@@ -59,7 +59,7 @@ object EmergencyGuide {
             score += when {
                 k.contains(' ') -> if (q.contains(k)) 3 else 0
                 ws.any { it == k } -> 3
-                // zusammengesetzte Wörter: «Feuermachen», «Bachwasser»
+                // compound words: «Feuermachen», «Bachwasser»
                 k.length >= 4 && ws.any { it.length > k.length && (it.startsWith(k) || it.endsWith(k)) } -> 2
                 else -> 0
             }

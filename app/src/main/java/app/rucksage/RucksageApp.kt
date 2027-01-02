@@ -31,33 +31,33 @@ class RucksageApp : Application() {
     lateinit var nature: NatureEngine
         private set
 
-    /** Offline-Suche nach Orten, Strassen, Adressen */
+    /** Offline search for places, streets and addresses */
     lateinit var search: app.rucksage.search.SearchIndex
         private set
 
-    /** Artenliste und Verbreitung (bei Bedarf geladen) */
+    /** Species list and distribution (loaded when needed) */
     val atlas by lazy { app.rucksage.nature.Atlas(this) { mapLibrary.regions } }
 
     /** Jetzige Verbindung */
     val net = kotlinx.coroutines.flow.MutableStateFlow(app.rucksage.core.NetState(online = false, metered = false))
 
-    /** Beispielfotos und Doppelgänger */
+    /** Example photos and look-alikes */
     val speciesExtras by lazy { app.rucksage.nature.SpeciesExtras(this, { nature.photos.value.map { nature.photoFile(it) } }) { atlas.species } }
 
-    /** Mitte der Karte bzw. Standort (Breite, Länge): Reihenfolge beim Laden von Notfall-Orten und Suchindex */
+    /** Centre of the map or location (latitude, longitude): order for loading emergency places and the search index */
     @Volatile
     var viewCenter: Pair<Double, Double>? = null
 
-    /** Auf der Karte hervorheben, z.B. die Verbreitung einer Art */
+    /** Highlight on the map, e.g. the distribution of a species */
     val mapFocus = kotlinx.coroutines.flow.MutableStateFlow<MapFocus?>(null)
 
-    /** Auf der Startseite «Foto aufnehmen» getippt: der Tab «Natur» öffnet die Kamera */
+    /** «Take photo» was tapped on the home screen: the «Nature» tab opens the camera */
     val takePhoto = kotlinx.coroutines.flow.MutableStateFlow<PhotoSource?>(null)
 
-    /** Wechsel zu einem Tab anfordern (z.B. "WIKI"). */
+    /** Ask to switch to a tab (e.g. "WIKI"). */
     val openTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
-    /** Wird gesetzt, wenn ein Artikel aus dem KI-Chat geöffnet werden soll. */
+    /** Set when an article from the AI chat should be opened. */
     val pendingArticle = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     lateinit var finds: app.rucksage.finds.FindRecorder
@@ -73,7 +73,7 @@ class RucksageApp : Application() {
         app.rucksage.core.AppSettings.init(this)
 
         MapLibre.getInstance(this)
-        // Die Karte kommt vom lokalen Server: MapLibre soll auch ohne Internet Anfragen stellen
+        // The map comes from the local server: MapLibre should send requests without internet too
         MapLibre.setConnected(true)
         downloads = Downloads(this, scope)
         wiki = WikiLibrary(this, scope)
@@ -83,7 +83,7 @@ class RucksageApp : Application() {
         finds = app.rucksage.finds.FindRecorder(this, scope, app.rucksage.finds.FindStore(java.io.File(filesDir, "finds")))
         places = app.rucksage.places.PlacesLibrary(this, scope)
         places.init()
-        // Wechsel von WLAN auf mobile Daten: laufende Downloads anhalten, nicht ungefragt weiterladen
+        // Switch from Wi-Fi to mobile data: pause running downloads, do not continue without asking
         app.rucksage.core.NetState.watch(this) { net ->
             this.net.value = net
             downloads.onNetworkChanged(net)
@@ -92,11 +92,11 @@ class RucksageApp : Application() {
         mapLibrary.server.placesFile = places.geoJsonFile
         search = app.rucksage.search.SearchIndex(this)
 
-        // Schweres im Hintergrund, damit die App sofort startet
-        wiki.reload() // lädt zuerst die Kiwix-Bibliotheken (~50 MB) im eigenen Thread
+        // Heavy work in the background so the app starts at once
+        wiki.reload() // first loads the Kiwix libraries (~50 MB) in its own thread
         mapLibrary.server.start()
         scope.launch(kotlinx.coroutines.Dispatchers.IO) { mapLibrary.init() }
-        // Suchindex nachführen, wenn Karten dazukommen oder wegfallen (eigener Hintergrund-Thread)
+        // Update the search index when maps are added or removed (own background thread)
         scope.launch(searchDispatcher) {
             mapLibrary.files.collectLatest { files ->
                 kotlinx.coroutines.delay(3000)
@@ -115,7 +115,7 @@ class RucksageApp : Application() {
                 }
                 if (info.kind == DownloadKind.MODEL) nature.onDownloaded(info.fileName)
                 if (info.kind == DownloadKind.ZIM) {
-                    // ältere Ausgabe desselben Werks ersetzen
+                    // replace an older edition of the same book
                     val base = app.rucksage.wiki.Recommendations.baseOf(info.fileName)
                     app.rucksage.core.Storage.zimDir(this@RucksageApp).listFiles { f ->
                         f.name.endsWith(".zim") && f.name != info.fileName &&
@@ -134,12 +134,12 @@ class RucksageApp : Application() {
         lateinit var instance: RucksageApp
             private set
 
-        /** null in Tests ohne App */
+        /** null in tests without the app */
         val instanceOrNull: RucksageApp? get() = if (::instance.isInitialized) instance else null
     }
 }
 
 enum class PhotoSource { CAMERA, GALLERY }
 
-/** Länder, die auf der Karte eingefärbt werden (Verbreitung einer Art) */
+/** Countries coloured on the map (distribution of a species) */
 data class MapFocus(val title: String, val subtitle: String, val regionIds: List<String>)

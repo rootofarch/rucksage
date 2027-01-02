@@ -1,8 +1,8 @@
 package app.rucksage.nature
 
 /**
- * Erkennt Fragen wie «Welche giftigen Pflanzen gibt es in der Schweiz?» oder «Which snakes live in Italy?».
- * Dann bekommt die KI die passende Artenliste des Landes als Quelle.
+ * Recognises questions such as «Welche giftigen Pflanzen gibt es in der Schweiz?» or «Which snakes live in Italy?».
+ * The AI then gets the species list of that country as a source.
  */
 object AtlasQuestion {
     enum class Topic { DANGER, PLANTS, FUNGI, SNAKES, SPIDERS, BIRDS, INSECTS, MAMMALS, SEA, ANIMALS, ANY }
@@ -24,8 +24,8 @@ object AtlasQuestion {
     ).map { (p, t) -> Regex("\\b($p)\\b", RegexOption.IGNORE_CASE) to t }
 
     /**
-     * [regions]: Region-ID mit allen Namen (deutsch, englisch). Gibt null zurück, wenn kein Land
-     * oder kein Natur-Thema in der Frage steht.
+     * [regions]: region ID with all names (German, English). Returns null if the question has no country
+     * or no nature topic.
      */
     fun match(question: String, regions: List<Pair<String, List<String>>>): Match? {
         val topics = words.filter { it.first.containsMatchIn(question) }.map { it.second }.toSet()
@@ -40,7 +40,7 @@ object AtlasQuestion {
                 if (i < 0) continue
                 val before = if (i == 0) ' ' else q[i - 1]
                 val after = q.getOrElse(i + ln.length) { ' ' }
-                // ganzes Wort (auch «Schweizer», «Italiens» zulassen)
+                // whole word (also allow «Schweizer», «Italiens»)
                 if (before.isLetter()) continue
                 if (after.isLetter() && !(q.substring(i + ln.length).startsWith("s") || q.substring(i + ln.length).startsWith("er") || q.substring(i + ln.length).startsWith("n"))) continue
                 if (best == null || n.length > best.second.length) best = id to n
@@ -50,7 +50,7 @@ object AtlasQuestion {
         return Match(b.first, b.second, topics - Topic.ANY)
     }
 
-    /** Passt eine Art zu den Themen der Frage? */
+    /** Does a species fit the topics of the question? */
     fun fits(s: Species, topics: Set<Topic>): Boolean {
         val groups = topics - Topic.DANGER
         val groupOk = groups.isEmpty() || groups.any { t ->

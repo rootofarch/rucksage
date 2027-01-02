@@ -15,18 +15,18 @@ import java.net.URLDecoder
 import java.util.concurrent.Executors
 
 /**
- * Kleiner Webserver nur für dieses Handy (127.0.0.1). Er liefert der Karte den Stil,
- * die Schriften, die Symbole und die Kacheln aus allen heruntergeladenen Kartendateien.
+ * Small web server for this phone only (127.0.0.1). It gives the map its style,
+ * the fonts, the symbols and the tiles from all downloaded map files.
  *
- * Kartendateien mit unterschiedlicher Detailstufe kommen in getrennte Quellen. Jede Kachel wird
- * nur von der detailliertesten Quelle geliefert, die sie hat. So zeigt die Karte beim
- * Hineinzoomen auch dort etwas an, wo nur weniger detaillierte Daten vorhanden sind.
+ * Map files with different levels of detail go into separate sources. Each tile is
+ * delivered only by the most detailed source that has it. So the map also shows something
+ * when zooming in where only less detailed data exists.
  */
 class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
     private val pool = Executors.newFixedThreadPool(6) { r -> Thread(r, "tiles").apply { isDaemon = true } }
     private var socket: ServerSocket? = null
 
-    /** Dateien je Detailstufe (maximaler Zoom), detaillierteste zuerst. */
+    /** Files per level of detail (maximum zoom), most detailed first. */
     @Volatile
     private var classes: List<Pair<Int, List<PmtilesFile>>> = emptyList()
 
@@ -54,7 +54,7 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
         }, "tile-server").apply { isDaemon = true }.start()
     }
 
-    /** Neue Liste von Kartendateien übernehmen (alte werden geschlossen). */
+    /** Take over a new list of map files (old ones are closed). */
     @Synchronized
     fun setFiles(files: List<PmtilesFile>) {
         val old = classes
@@ -67,11 +67,11 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
 
     fun hasMaps(): Boolean = classes.isNotEmpty()
 
-    /** Kartenstil mit einer Quelle pro Detailstufe; Ortsnamen in der gewählten Sprache. */
+    /** Map style with one source per level of detail; place names in the selected language. */
     fun styleJson(dark: Boolean, lang: String = "de"): String {
         val raw = (asset("maps/style-${if (dark) "dark" else "light"}.json") ?: ByteArray(0)).toString(Charsets.UTF_8)
             .replace("{{BASE}}", baseUrl)
-            // Der Stil ist mit lang "de" erzeugt; für andere Sprachen unterscheidet er sich nur in diesem Feld
+            // The style was generated with lang "de"; for other languages it differs only in this field
             .let { if (lang != "de" && lang.matches(Regex("[a-z]{2}"))) it.replace("\"name:de\"", "\"name:$lang\"") else it }
         val style = JSONObject(raw)
         val template = style.getJSONObject("sources").getJSONObject("protomaps")
@@ -148,7 +148,7 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
                     val bytes = asset("maps/fonts/$s/$range")
                     if (bytes != null) { body = bytes; break }
                 }
-                // Fehlende Bereiche (z.B. chinesische Schrift) als leere Glyphenliste
+                // Missing ranges (e.g. Chinese script) as an empty list of glyphs
                 respond(out, 200, "application/x-protobuf", body)
             }
             path.startsWith("/sprites/") -> {
@@ -194,7 +194,7 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
         return null
     }
 
-    /** Kachel nur liefern, wenn keine detailliertere Quelle sie hat. */
+    /** Deliver a tile only if no more detailed source has it. */
     private fun tile(cls: Int, z: Int, x: Long, y: Long): ByteArray? {
         val all = classes
         for ((mz, files) in all) {
@@ -237,7 +237,7 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
         }
     }
 
-    /** Notfall-Orte als GeoJSON-Datei (von [app.rucksage.places.PlacesLibrary] geschrieben) */
+    /** Emergency places as a GeoJSON file (written by [app.rucksage.places.PlacesLibrary]) */
     @Volatile
     var placesFile: java.io.File? = null
 
@@ -264,14 +264,14 @@ class MapTileServer(private val loadAsset: (String) -> ByteArray?) {
         try {
             android.util.Log.d("MapTileServer", msg)
         } catch (_: Throwable) {
-            // ausserhalb von Android (Tests)
+            // outside Android (tests)
         }
     }
 
     companion object {
         const val EMPTY_GEOJSON = "{\"type\":\"FeatureCollection\",\"features\":[]}"
 
-        /** Kartenstil mit Ortsnamen in einer anderen Sprache, z.B. /fr/style-dark.json */
+        /** Map style with place names in another language, e.g. /fr/style-dark.json */
         private val STYLE_PATH = Regex("^/([a-z]{2})/style-(light|dark)\\.json$")
     }
 }

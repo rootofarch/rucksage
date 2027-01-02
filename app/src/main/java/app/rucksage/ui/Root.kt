@@ -49,7 +49,7 @@ enum class Tab(private val en: String, val icon: ImageVector) {
     val label: String get() = tr(en)
 }
 
-/** Ob der Tab, in dem eine Ansicht liegt, gerade sichtbar ist (z.B. für die Zurück-Taste). */
+/** Whether the tab that contains a view is visible right now (e.g. for the back button). */
 val LocalTabActive = compositionLocalOf { true }
 
 @Composable
@@ -58,7 +58,7 @@ fun RucksageRoot() {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var consented by remember { androidx.compose.runtime.mutableStateOf(Consent.accepted(ctx)) }
     if (!consented) {
-        // Beim ersten Start: Hinweis lesen und zustimmen
+        // On the first start: read the notice and agree
         ConsentScreen {
             Consent.accept(ctx)
             consented = true
@@ -67,7 +67,7 @@ fun RucksageRoot() {
     }
     var setup by remember { androidx.compose.runtime.mutableStateOf(!Setup.done(ctx)) }
     if (setup) {
-        // schon eingerichtet (Update): nicht fragen
+        // already set up (update): do not ask
         if (app.nature.wanted.value != null || app.nature.installed.value) {
             Setup.finish(ctx)
             setup = false
@@ -84,11 +84,11 @@ fun RucksageRoot() {
     val pendingArticle by app.pendingArticle.collectAsState()
     val openTab by app.openTab.collectAsState()
 
-    // Besuchte Tabs bleiben erhalten, damit Karte und Wikipedia nicht jedes Mal neu laden
+    // Visited tabs are kept so that the map and Wikipedia do not reload every time
     val visited = remember { mutableStateListOf(tab) }
     if (tab !in visited) visited += tab
 
-    // Ein Klick auf eine Quelle im KI-Chat öffnet den Artikel im Tab "Wissen"
+    // A tap on a source in the AI chat opens the article in the «Library» tab
     LaunchedEffect(pendingArticle) {
         if (pendingArticle != null) tabIndex = Tab.WIKI.ordinal
     }
@@ -103,7 +103,7 @@ fun RucksageRoot() {
         }
     }
 
-    // Bei offener Tastatur die Leiste unten ausblenden, damit mehr Platz bleibt
+    // Hide the bar at the bottom while the keyboard is open, for more space
     val keyboard = WindowInsets.isImeVisible
 
     Scaffold(
@@ -122,8 +122,8 @@ fun RucksageRoot() {
             }
         },
     ) { padding ->
-        // consumeWindowInsets: der untere Rand ist schon berücksichtigt, die Tastatur
-        // schiebt den Inhalt deshalb nur um den Rest nach oben (kein doppelter Abstand)
+        // consumeWindowInsets: the bottom edge is already accounted for, so the keyboard
+        // only pushes the content up by the rest (no double gap)
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             for (t in Tab.entries) {
                 if (t !in visited) continue

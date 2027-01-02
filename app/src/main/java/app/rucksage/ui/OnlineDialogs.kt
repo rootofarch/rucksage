@@ -30,7 +30,7 @@ import app.rucksage.core.tr
 @Composable
 private fun Points(vararg texts: String) = texts.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
 
-/** Zustimmung zur Online-KI: sagt genau, was das Handy verlässt, bevor etwas eingeschaltet wird. */
+/** Consent to online AI: says exactly what leaves the phone before anything is switched on. */
 @Composable
 fun OnlineAiDialog(onClose: () -> Unit) {
     val online = RucksageApp.instance.ai.online
@@ -78,7 +78,7 @@ fun OnlineAiDialog(onClose: () -> Unit) {
     )
 }
 
-/** Zustimmung zur Online-Karte */
+/** Consent to the online map */
 @Composable
 fun OnlineMapDialog(onClose: () -> Unit) {
     AlertDialog(

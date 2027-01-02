@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-/** Blatt-Symbol für den Tab «Natur» (Form wie Material «Eco», Apache-2.0). */
+/** Leaf symbol for the «Nature» tab (shape like Material «Eco», Apache-2.0). */
 val LeafIcon: ImageVector by lazy {
     ImageVector.Builder(
         name = "Leaf",
@@ -24,7 +24,7 @@ val LeafIcon: ImageVector by lazy {
     ).build()
 }
 
-/** Linien-Symbole im gleichen Stil wie das Logo */
+/** Line symbols in the same style as the logo */
 private fun line(name: String, path: String): ImageVector =
     ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).addPath(
         pathData = addPathNodes(path),

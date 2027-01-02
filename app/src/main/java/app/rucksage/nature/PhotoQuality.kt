@@ -3,23 +3,23 @@ package app.rucksage.nature
 import kotlin.math.max
 import kotlin.math.min
 
-/** Erkennbare Mängel eines Fotos. Grenzen gemessen mit benchmark/9_photo_quality.py. */
+/** Flaws of a photo that can be detected. Limits measured with benchmark/9_photo_quality.py. */
 enum class PhotoQuality {
     BLURRY, DARK;
 
     companion object {
-        /** Seitenlänge, auf die der mittlere Ausschnitt verkleinert wird */
+        /** Side length to which the centre crop is shrunk */
         const val SIDE = 224
         const val BLUR_BELOW = 60.0
         const val DARK_BELOW = 30.0
 
-        /** [px]: ARGB des ganzen Fotos */
+        /** [px]: ARGB of the whole photo */
         fun check(px: IntArray, w: Int, h: Int): PhotoQuality? {
             val (sharp, light) = measure(px, w, h)
             return if (light < DARK_BELOW) DARK else if (sharp < BLUR_BELOW) BLURRY else null
         }
 
-        /** Schärfe (Varianz des Laplace-Filters) und Helligkeit (0–255) im mittleren Quadrat */
+        /** Sharpness (variance of the Laplace filter) and brightness (0–255) in the centre square */
         fun measure(px: IntArray, w: Int, h: Int): Pair<Double, Double> {
             val q = min(w, h)
             val x0 = (w - q) / 2
@@ -27,7 +27,7 @@ enum class PhotoQuality {
             val n = min(SIDE, q)
             val g = DoubleArray(n * n)
             for (y in 0 until n) for (x in 0 until n) {
-                // Flächenmittel wie PIL.Image.BOX
+                // Area mean like PIL.Image.BOX
                 val ya = y0 + y * q / n
                 val yb = max(ya + 1, y0 + (y + 1) * q / n)
                 val xa = x0 + x * q / n

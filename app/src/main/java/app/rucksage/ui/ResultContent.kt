@@ -38,7 +38,7 @@ import app.rucksage.nature.SpeciesHit
 
 private fun photosText(n: Int) = if (n == 1) tr("1 photo") else tr("$n photos")
 
-/** Kopf des Ergebnisses: sicher und wahrscheinlich nennen die Art, «Ich weiss es nicht» höchstens die Gattung. */
+/** Head of the result: sure and likely name the species, «I do not know» at most the genus. */
 @Composable
 fun ResultHeader(r: Ranking, photos: Int, name: (SpeciesHit) -> String) {
     val top = r.top
@@ -77,8 +77,8 @@ fun ResultHeader(r: Ranking, photos: Int, name: (SpeciesHit) -> String) {
 }
 
 /**
- * Warnung in zwei Stufen: dunkelrot für lebensgefährliche Arten, hell für andere. Betrifft sie nicht den ersten
- * Vorschlag, steht das dabei. Erscheint auch bei unklarem Ergebnis.
+ * Warning in two levels: dark red for life-threatening species, light for others. If it is not about the first
+ * suggestion it says so. Appears with an unclear result too.
  */
 @Composable
 fun DangerBanner(r: Ranking, name: (SpeciesHit) -> String) {
@@ -117,7 +117,7 @@ fun DangerBanner(r: Ranking, name: (SpeciesHit) -> String) {
     }
 }
 
-/** Ansichten, die bei dieser Gruppe am meisten helfen. Die erste ist das schon gemachte Foto. */
+/** Views that help most for this group. The first is the photo already taken. */
 fun viewsFor(s: Species?): List<String> = when {
     s?.group == "Pilz" -> listOf(tr("First photo"), tr("Underside of the cap"), tr("Whole stem"), tr("Base of the stem"))
     s == null || s.group == "Pflanze" -> listOf(tr("First photo"), tr("Leaf from close up"), tr("Flower or fruit"), tr("Whole plant"))
@@ -125,7 +125,7 @@ fun viewsFor(s: Species?): List<String> = when {
 }
 
 /**
- * Freiwillig: weitere Ansichten desselben Exemplars. Ein Foto reicht immer für ein Ergebnis; zugeklappt ist es nur eine Zeile.
+ * Optional: more views of the same specimen. One photo is always enough for a result; folded it is only one line.
  */
 @Composable
 fun MorePhotos(s: Species?, photos: List<ImageBitmap?>, open: Boolean, onToggle: () -> Unit, onCamera: () -> Unit, onGallery: () -> Unit) {

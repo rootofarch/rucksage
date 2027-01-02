@@ -16,7 +16,7 @@ import app.rucksage.core.Language
 private fun font(res: Int, w: Int, style: FontStyle = FontStyle.Normal) =
     Font(res, FontWeight(w), style, variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 
-/** Text, nur lateinische Schrift */
+/** Text, Latin script only */
 val Figtree = FontFamily(
     font(R.font.figtree, 400), font(R.font.figtree, 500), font(R.font.figtree, 600), font(R.font.figtree, 700),
     font(R.font.figtree_italic, 400, FontStyle.Italic), font(R.font.figtree_italic, 600, FontStyle.Italic),
@@ -27,7 +27,7 @@ val Bricolage = FontFamily(font(R.font.bricolage_grotesque, 600), font(R.font.br
 
 private val LatinTypography by lazy { typography(Bricolage, Figtree) }
 
-/** Arabisch, Bengalisch, Chinesisch, Hindi, Russisch: ganz in der Systemschrift, sonst mischen sich zwei Schriften in einem Wort */
+/** Arabic, Bengali, Chinese, Hindi, Russian: entirely in the system font, otherwise two fonts mix within a word */
 private val SystemTypography by lazy { typography(FontFamily.Default, FontFamily.Default) }
 
 fun typographyFor(l: Language): Typography = when (l) {

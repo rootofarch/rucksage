@@ -113,7 +113,7 @@ import app.rucksage.core.AppSettings
 
 private enum class WikiMode { READ, LIBRARY, CATALOG }
 
-/** Zuletzt angezeigte Seite, damit sie beim Tab-Wechsel erhalten bleibt. */
+/** Last page shown, so that it is kept when switching tabs. */
 private var lastWikiUrl: String? = null
 
 @Composable
@@ -189,13 +189,13 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
     var focused by remember { mutableStateOf(false) }
     var suggestions by remember { mutableStateOf<List<WikiLibrary.TitleHit>>(emptyList()) }
     var menu by remember { mutableStateOf(false) }
-    // Für die WebView-Threads (ausserhalb von Compose)
+    // For the WebView threads (outside Compose)
     val darkNow = remember { java.util.concurrent.atomic.AtomicBoolean(darkArticles) }
     darkNow.set(darkArticles)
 
     val webView = remember {
         WebView(ctx).apply {
-            // Ohne feste Grösse rechnet die WebView mit Höhe 0: Seiten mit «height: 100%» (Startseite von Wikipedia) bleiben leer
+            // Without a fixed size the WebView assumes height 0: pages with «height: 100%» (Wikipedia's main page) stay empty
             layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -214,7 +214,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                         )
                     }
                     if (u.startsWith("data:") || u.startsWith("blob:")) return null
-                    // Alles bleibt auf dem Gerät: keine Bilder, Schriften oder Skripte aus dem Internet nachladen
+                    // Everything stays on the device: do not load images, fonts or scripts from the internet
                     return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
                 }
 
@@ -228,7 +228,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                         return true
                     }
                     if (!request.hasGesture()) return true
-                    // Externe Links (nur wenn man selbst darauf tippt) im Browser öffnen
+                    // Open external links (only when tapped) in the browser
                     return try {
                         ctx.startActivity(Intent(Intent.ACTION_VIEW, url))
                         true
@@ -269,7 +269,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
         if (openUrl != null) onOpened()
     }
 
-    // Design oder Schriftgrösse geändert: Seite neu laden (nicht beim ersten Anzeigen)
+    // Theme or font size changed: reload the page (not when shown for the first time)
     val look = darkArticles to textZoom
     var appliedLook by remember { mutableStateOf(look) }
     LaunchedEffect(look) {
@@ -280,7 +280,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
         if (ZimUrls.isOurs(webView.url)) webView.reload()
     }
 
-    // Vorschläge beim Tippen
+    // Suggestions while typing
     LaunchedEffect(query, currentBook, focused) {
         val book = currentBook
         val q = query.trim()
@@ -345,7 +345,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                 }
             }
         }
-        // clipToBounds: sonst malt die WebView manchmal über Suchfeld und Statusleiste
+        // clipToBounds: otherwise the WebView sometimes paints over the search field and status bar
         Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()) {
             AndroidView(factory = { webView }, modifier = Modifier.fillMaxSize())
             if (focused && query.trim().length >= 2 && currentBook != null) {
@@ -551,7 +551,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
         Storage.zimDir(ctx).listFiles { f -> f.name.endsWith(".zim") }?.map { it.name } ?: emptyList()
     }
 
-    // Empfohlene Werke im Katalog nachschlagen (neueste Ausgabe)
+    // Look up recommended works in the catalogue (newest edition)
     val recLang = Lang.code
     LaunchedEffect(recKey, recLang) {
         recBusy = true
@@ -598,7 +598,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
     ) { }
 
     fun startDownload(e: CatalogEntry, allowMetered: Boolean) {
-        // Damit Fortschritt und Tempo in der Mitteilung sichtbar sind
+        // So that progress and speed are visible in the notification
         if (needsNotificationPermission(ctx)) notifLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         app.downloads.start(e.downloadUrl, DownloadKind.ZIM, e.fileName, listOf(e.title, e.flavourText).filter { it.isNotBlank() }.joinToString(" – "), allowMetered)
     }
@@ -753,7 +753,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
 private fun fmtNum(n: Long): String = NumberFormat.getIntegerInstance(Locale.getDefault()).format(n)
 
 
-/** Eingebautes Notfall-Handbuch: immer da, auch ohne Download und ohne KI. */
+/** Built-in emergency handbook: always there, also without a download and without AI. */
 @Composable
 private fun GuideCard() {
     val app = RucksageApp.instance

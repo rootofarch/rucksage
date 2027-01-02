@@ -5,13 +5,13 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 
-/** Verbindung, soweit sie Downloads betrifft. [metered]: mobile Daten, Hotspot oder WLAN mit Datenlimit. */
+/** Connection as far as downloads are concerned. [metered]: mobile data, hotspot or Wi-Fi with a data limit. */
 data class NetState(val online: Boolean, val metered: Boolean) {
-    /** Darf ein Download jetzt laufen? [allowMetered]: von der Person ausdrücklich erlaubt */
+    /** May a download run now? [allowMetered]: explicitly allowed by the person */
     fun allows(allowMetered: Boolean): Boolean = !metered || allowMetered
 
     companion object {
-        /** Kleinere Downloads starten ohne Rückfrage */
+        /** Smaller downloads start without asking */
         const val ASK_ABOVE_BYTES = 10_000_000L
 
         fun of(caps: NetworkCapabilities?): NetState {
@@ -26,7 +26,7 @@ data class NetState(val online: Boolean, val metered: Boolean) {
             NetState(online = true, metered = false)
         }
 
-        /** Meldet jeden Wechsel der Verbindung, z.B. von WLAN auf mobile Daten */
+        /** Reports every change of the connection, e.g. from Wi-Fi to mobile data */
         fun watch(ctx: Context, onChange: (NetState) -> Unit) {
             try {
                 ctx.getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {

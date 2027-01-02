@@ -18,8 +18,8 @@ import app.rucksage.R
 import app.rucksage.RucksageApp
 
 /**
- * Hält Wikipedia- und Modell-Downloads am Laufen, auch im Hintergrund und bei ausgeschaltetem Bildschirm.
- * Arbeitet die Warteschlange der Reihe nach ab und zeigt Fortschritt und Tempo als Mitteilung.
+ * Keeps Wikipedia and model downloads running, also in the background and with the screen off.
+ * Works through the queue in order and shows progress and speed as a notification.
  */
 class FileDownloadService : Service() {
     private val executor = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "file-download") }
@@ -67,7 +67,7 @@ class FileDownloadService : Service() {
                 }
                 continue
             }
-            // Ohne Internet eine Weile warten und dann weitermachen
+            // Without internet wait a while and then continue
             if (dl.hasJobsWaitingForNetwork() && waitedForNetwork < 30 * 60_000L) {
                 update("Downloads", if (dl.waitsForWifi()) tr("Waiting for Wi-Fi") else tr("Waiting for internet …"), null)
                 Thread.sleep(5000)
@@ -78,7 +78,7 @@ class FileDownloadService : Service() {
         }
     }
 
-    /** Android 15+: Datensynchronisation darf nicht unbegrenzt laufen. Dann anhalten. */
+    /** Android 15+: data sync may not run forever. Pause then. */
     override fun onTimeout(startId: Int, fgsType: Int) {
         RucksageApp.instance.downloads.pauseAll()
     }

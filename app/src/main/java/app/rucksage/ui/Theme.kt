@@ -73,7 +73,7 @@ private val DarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDBCF),
 )
 
-/** Grün der grossen Karte auf der Startseite und Rot für tödliche Arten: in hell und dunkel gleich */
+/** Green of the large card on the home screen and red for deadly species: the same in light and dark */
 val HeroGreen = Forest
 val HeroButton = Color(0xFFEAE3C8)
 val HeroOnButton = Color(0xFF1F3326)
@@ -92,15 +92,15 @@ fun RucksageTheme(content: @Composable () -> Unit) {
 }
 
 /**
- * Schriftgrösse aus den Einstellungen zusätzlich zur Einstellung des Handys, dazu die Schreibrichtung der App-Sprache. Dialoge bekommen von Android
- * wieder die normale Dichte, deshalb rufen sie das selbst nochmals auf (absolut berechnet, nicht doppelt).
+ * Font size from the settings on top of the phone's setting, plus the writing direction of the app language. Android gives dialogs
+ * the normal density again, so they call this themselves once more (computed absolutely, not twice).
  */
 @Composable
 fun AppDensity(content: @Composable () -> Unit) {
     val ctx = LocalContext.current
     val cfg = LocalConfiguration.current
     val density = Density(ctx.resources.displayMetrics.density, cfg.fontScale * AppSettings.fontScale)
-    // Schreibrichtung nach der App-Sprache (Arabisch von rechts nach links), unabhängig von der Handysprache
+    // Writing direction by app language (Arabic right to left), independent of the phone's language
     val direction = if (Lang.current.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalDensity provides density, LocalLayoutDirection provides direction, content = content)
 }

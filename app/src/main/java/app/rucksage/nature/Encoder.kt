@@ -5,7 +5,7 @@ import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import java.nio.FloatBuffer
 
-/** Bildmodell (ONNX, int8): rechnet aus einem Foto einen Vektor, 768 Zahlen bei BioCLIP 2, 384 bei Lite. */
+/** Image model (ONNX, int8): turns a photo into a vector, 768 numbers with BioCLIP 2, 384 with Lite. */
 class Encoder(modelPath: String, threads: Int) : AutoCloseable {
     private val env = OrtEnvironment.getEnvironment()
     private val session: OrtSession

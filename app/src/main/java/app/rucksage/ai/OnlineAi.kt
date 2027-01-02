@@ -21,8 +21,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Freiwillige Online-KI (Google Gemini) mit dem eigenen Schlüssel der Person. Standardmässig aus.
- * Nur der Chat geht dann ins Internet, und nur nach ausdrücklicher Zustimmung ([app.rucksage.ui.OnlineAiDialog]).
+ * Optional online AI (Google Gemini) with the person's own key. Off by default.
+ * Only the chat then goes to the internet, and only after explicit consent ([app.rucksage.ui.OnlineAiDialog]).
  */
 class OnlineAi(private val ctx: Context) {
     private val prefs = ctx.getSharedPreferences("online-ai", Context.MODE_PRIVATE)
@@ -32,16 +32,16 @@ class OnlineAi(private val ctx: Context) {
 
     val hasKey: Boolean get() = prefs.contains("key")
 
-    /** Eingeschaltet und gerade erreichbar */
+    /** Switched on and reachable right now */
     fun usable(): Boolean = _enabled.value && NetState.now(ctx).online
 
-    /** [key]: neuer Schlüssel, leer = den gespeicherten behalten. false = Schlüssel konnte nicht gespeichert werden */
+    /** [key]: new key, empty = keep the stored one. false = the key could not be stored */
     fun enable(key: String): Boolean {
         val k = key.trim()
         try {
             if (k.isNotEmpty()) prefs.edit().putString("key", encrypt(k)).apply()
         } catch (e: Exception) {
-            Log.w(TAG, "Schlüssel speichern", e)
+            Log.w(TAG, "store key", e)
             return false
         }
         if (!hasKey) return false
@@ -63,7 +63,7 @@ class OnlineAi(private val ctx: Context) {
         Thread { runCatching { c.disconnect() } }.start()
     }
 
-    /** Antwort laufend holen (blockierend). [messages]: Rollen system, user, assistant. [jpeg]: Foto zur letzten Frage. */
+    /** Fetch the answer as a stream (blocking). [messages]: roles system, user, assistant. [jpeg]: photo for the last question. */
     fun stream(messages: List<Pair<String, String>>, jpeg: ByteArray?, onText: (String) -> Unit) {
         val key = decrypt(prefs.getString("key", null) ?: throw IOException(tr("No key saved")))
         val c = URL("$BASE/$MODEL:streamGenerateContent?alt=sse").openConnection() as HttpURLConnection
@@ -92,7 +92,7 @@ class OnlineAi(private val ctx: Context) {
         else -> "Gemini: HTTP $code"
     }
 
-    // ---------- Schlüssel verschlüsselt ablegen (Android Keystore) ----------
+    // ---------- store the key encrypted (Android Keystore) ----------
 
     private fun secret(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -121,7 +121,7 @@ class OnlineAi(private val ctx: Context) {
         private const val ALIAS = "rucksage-online-ai"
         private const val BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
-        /** Alias von Google für das jeweils aktuelle Flash-Modell */
+        /** Google's alias for the current Flash model */
         const val MODEL = "gemini-flash-latest"
         const val KEY_URL = "https://aistudio.google.com/apikey"
 
@@ -142,7 +142,7 @@ class OnlineAi(private val ctx: Context) {
                 .put("contents", contents)
         }
 
-        /** Text aus einem Stück der laufenden Antwort; Gedankengänge des Modells werden weggelassen */
+        /** Text from one piece of the streamed answer; the model's thoughts are left out */
         fun textOf(json: String): String? = try {
             val parts = JSONObject(json).optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts")
             if (parts == null) null

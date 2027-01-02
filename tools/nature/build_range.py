@@ -5,7 +5,7 @@ ROOT = os.environ.get("ASSETS", os.path.join(os.path.dirname(os.path.abspath(__f
 regions = json.load(open(f"{ROOT}/maps/regions.json"))
 rows = [l.rstrip("\n").split("\t") for l in open(f"{ROOT}/nature/species.tsv", encoding="utf-8")]
 keys = json.load(open(os.environ.get("GBIF_KEYS", "gbif_world.json")))
-key_to_idx = collections.defaultdict(list)   # mehrere Namen können zur gleichen GBIF-Art gehören
+key_to_idx = collections.defaultdict(list)   # several names can belong to the same GBIF species
 for i, r in enumerate(rows):
     k = keys.get(r[0], [None])[0]
     if k: key_to_idx[int(k)].append(i)

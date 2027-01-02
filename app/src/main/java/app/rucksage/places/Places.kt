@@ -22,7 +22,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
-/** Arten von Notfall-Orten auf der Karte. [code] steht in den Kartendaten. */
+/** Kinds of emergency places on the map. [code] is in the map data. */
 enum class PlaceKind(val code: String, val minZoom: Float, val color: Int, private val en: String) {
     HOSPITAL("h", 6f, 0xFFD32F2F.toInt(), "Hospital"),
     HELP("n", 8f, 0xFF1565C0.toInt(), "Emergency meeting point"),
@@ -39,7 +39,7 @@ enum class PlaceKind(val code: String, val minZoom: Float, val color: Int, priva
     companion object {
         fun of(code: String) = entries.firstOrNull { it.code == code }
 
-        /** Ab 0.10.0 geladen; ältere gespeicherte Länder haben sie noch nicht */
+        /** Loaded since Rucksack 0.10.0; countries stored earlier do not have them yet */
         val SINCE_V2 = setOf(DOCTOR, AED, RESCUE)
     }
 }
@@ -49,29 +49,29 @@ data class Place(
     val lat: Double,
     val lon: Double,
     val name: String,
-    /** Adresse, Öffnungszeiten usw., eine Angabe pro Zeile (als ein Text, spart Speicher bei vielen Orten) */
+    /** Address, opening hours etc., one per line (as one text, saves memory with many places) */
     val info: String,
 ) {
     val details: List<String> get() = if (info.isEmpty()) emptyList() else info.split('\n')
 }
 
-/** Ein geladenes Land. [format] 1 = vor 0.10.0 (ohne Arztpraxen, Defibrillatoren, Rettung) */
+/** A loaded country. [format] 1 = before Rucksack 0.10.0 (without doctors, defibrillators, rescue) */
 data class PlaceSet(
     val id: String,
     val name: String,
     val date: Long,
     val places: List<Place>,
     val format: Int = PlaceParser.FORMAT,
-    /** Nur teilweise geladen (einzelne Gebiete scheiterten, weil die Server überlastet waren) */
+    /** Loaded only partly (some areas failed because the servers were overloaded) */
     val partial: Boolean = false,
 )
 
 /**
- * Notfall-Orte aus OpenStreetMap: Spitäler, Apotheken, Drogerien, Schutzräume, Bunker, Notfalltreffpunkte.
- * Pro Land einmal über die Overpass-API geladen (nur auf Wunsch, wie die Karten) und dann offline gespeichert.
+ * Emergency places from OpenStreetMap: hospitals, pharmacies, drugstores, shelters, bunkers, meeting points.
+ * Loaded once per country through the Overpass API (only on request, like the maps) and then stored offline.
  */
 object PlaceParser {
-    /** Version des Speicherformats bzw. der geladenen Arten */
+    /** Version of the storage format and of the kinds loaded */
     const val FORMAT = 2
 
     private val SHELTER_BUNKERS = setOf("bomb_shelter", "air_raid_shelter", "nuclear")
@@ -92,7 +92,7 @@ object PlaceParser {
         else -> null
     }
 
-    /** Angaben für die Infokarte. Telefonnummern stehen nur als Text da – die App ruft nie selbst an. */
+    /** Details for the info card. Phone numbers are only text – the app never calls by itself. */
     fun details(kind: PlaceKind, t: Map<String, String>): List<String> {
         val out = mutableListOf<String>()
         fun a(k: String) = t["addr:$k"] ?: t["contact:$k"]
@@ -135,19 +135,19 @@ object PlaceParser {
 
     fun nameOf(kind: PlaceKind, t: Map<String, String>): String =
         (t["name:${app.rucksage.core.Lang.code}"] ?: t["name"] ?: t["short_name"]
-            // bei Defibrillatoren steht in der Beschreibung meist die Verfügbarkeit, kein Name
+            // for defibrillators the description mostly says when they are available, not a name
             ?: t["description"]?.takeIf { it.length < 60 && kind != PlaceKind.AED } ?: "").trim()
 
-    /** Liest die Antwort der Overpass-API (JSON) Element für Element, ohne alles im Speicher zu halten. */
+    /** Reads the answer of the Overpass API (JSON) element by element, without keeping everything in memory. */
     fun parseOverpass(input: InputStream, onElement: (Place) -> Unit) = parseOverpass(input) { _, p -> onElement(p) }
 
-    /** Wie oben, mit OSM-Schlüssel (z.B. «way/123») zum Entfernen doppelter Treffer aus mehreren Teilen. */
+    /** As above, with the OSM key (e.g. «way/123») to remove duplicates from several parts. */
     fun parseOverpass(input: InputStream, onElement: (String, Place) -> Unit) {
         JsonReader(InputStreamReader(input, Charsets.UTF_8)).use { r ->
             r.beginObject()
             while (r.hasNext()) {
                 val key = r.nextName()
-                // Abbruch auf dem Server (Zeit/Speicher) steht als «remark» im JSON – dann fehlen Orte
+                // An abort on the server (time/memory) is a «remark» in the JSON – places are then missing
                 if (key == "remark") {
                     val remark = r.nextString()
                     if (remark.contains("error", ignoreCase = true)) throw java.io.IOException("Overpass: " + remark.take(120))
@@ -203,16 +203,16 @@ object PlaceParser {
     }
 
     /**
-     * Grössere Länder in Teile zerlegen, sonst bricht der Server ab: mittelgrosse (Deutschland, Frankreich …)
+     * Split larger countries into parts, otherwise the server aborts: medium ones (Germany, France …)
      * in 5°-Felder, sehr grosse (USA, Russland, Brasilien …) in 10°-Felder.
-     * Nur Teile, die das Land berühren. Kleine Länder: eine einzige Abfrage (null).
+     * Only parts that touch the country. Small countries: a single query (null).
      */
     fun tiles(r: RegionDef): List<DoubleArray>? {
         val a = r.area
         val w = a.maxLon - a.minLon
         val h = a.maxLat - a.minLat
         if (w * h <= 4.0) return null
-        // klein (Schweiz, Österreich): 1°, mittel (Deutschland, Frankreich): 2°, gross: 4°; scheitert ein Feld, wird es geteilt
+        // small (Switzerland, Austria): 1°, medium (Germany, France): 2°, large: 4°; if a square fails it is split
         val step = when {
             w * h <= 30.0 -> 1.0
             w * h <= 600.0 -> 2.0
@@ -238,8 +238,8 @@ object PlaceParser {
     }
 
     /**
-     * Abfrage für ein Rechteck [süd, west, nord, ost]. Nur Rechtecke (kein «area»): das ist für die oft überlasteten
-     * öffentlichen Server deutlich leichter; Orte ausserhalb des Landes werden danach in der App aussortiert.
+     * Query for a rectangle [south, west, north, east]. Only rectangles (no «area»): much easier for the often
+     * overloaded public servers; places outside the country are sorted out in the app afterwards.
      */
     fun query(r: RegionDef, tile: DoubleArray? = null, timeout: Int = 120): String {
         val a = r.area
@@ -258,7 +258,7 @@ object PlaceParser {
         return "[out:json][timeout:$timeout];(" + filters.joinToString("") { "$it$box;" } + ");out center tags;"
     }
 
-    /** Liegt der Ort im Land? Mit etwa 3 km Spielraum, weil die Landesgrenzen vereinfacht sind. */
+    /** Is the place in the country? With about 3 km of tolerance because the borders are simplified. */
     fun inRegion(r: RegionDef, lat: Double, lon: Double): Boolean {
         val a = r.area
         if (a.contains(lon, lat)) return true
@@ -278,7 +278,7 @@ object PlaceParser {
         return sb.append('"').toString()
     }
 
-    /** Alle Orte als GeoJSON für die Karte (Name, Art, Schlüssel zum Nachschlagen) */
+    /** All places as GeoJSON for the map (name, kind, key for looking them up) */
     fun writeGeoJson(sets: List<PlaceSet>, out: java.io.Writer) {
         out.write("{\"type\":\"FeatureCollection\",\"features\":[")
         var first = true
@@ -315,7 +315,7 @@ object PlaceParser {
         for (i in 0 until arr.length()) {
             val a = arr.getJSONArray(i)
             val kind = PlaceKind.of(a.getString(0)) ?: continue
-            // Format 0.7.0: Liste; danach: ein Text
+            // Format 0.7.0: list; later: one text
             val info = a.optJSONArray(4)?.let { d -> List(d.length()) { d.getString(it) }.joinToString("\n") } ?: a.optString(4)
             list += Place(kind, a.getDouble(1), a.getDouble(2), a.getString(3), info)
         }
@@ -326,7 +326,7 @@ object PlaceParser {
 class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope) {
     private val dir: File get() = File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "places").apply { mkdirs() }
 
-    /** GeoJSON für die Karte, wird vom lokalen Kartenserver ausgeliefert */
+    /** GeoJSON for the map, delivered by the local map server */
     val geoJsonFile: File get() = File(dir, "all.geojson")
 
     private val _sets = MutableStateFlow<List<PlaceSet>>(emptyList())
@@ -338,26 +338,26 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
         data class Failed(val message: String) : Status()
     }
 
-    /** Wartende, laufende oder fehlgeschlagene Downloads je Region-ID */
+    /** Waiting, running or failed downloads per region ID */
     private val _status = MutableStateFlow<Map<String, Status>>(emptyMap())
     val status = _status.asStateFlow()
 
-    /** Wird erhöht, wenn sich die Orte ändern (Karte neu zeichnen) */
+    /** Increased when the places change (redraw the map) */
     private val _version = MutableStateFlow(0)
     val version = _version.asStateFlow()
 
     private val prefs = ctx.getSharedPreferences("map", Context.MODE_PRIVATE)
 
-    /** Welche Arten von Orten auf der Karte zu sehen sind */
+    /** Which kinds of places are visible on the map */
     private val _visible = MutableStateFlow(loadVisible())
     val visible = _visible.asStateFlow()
 
     private fun loadVisible(): Set<PlaceKind> {
-        // Ab 0.11.0 alle Arten sichtbar (auch Bunker); frühere Auswahl wird einmal zurückgesetzt
+        // Since Rucksack 0.11.0 all kinds are visible (also bunkers); an earlier choice is reset once
         val default = PlaceKind.entries.toSet()
         val saved = prefs.getString("placeKinds2", null) ?: return default
         val codes = saved.split(',')
-        // Arten, die es bei der letzten Auswahl noch nicht gab, sind sichtbar
+        // Kinds that did not exist at the last choice are visible
         val known = prefs.getString("placeKindsKnown2", null)?.split(',') ?: PlaceKind.entries.map { it.code }
         return PlaceKind.entries.filter { it.code in codes || (it.code !in known && it in default) }.toSet()
     }
@@ -370,7 +370,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
             .apply()
     }
 
-    // Warteschlange: immer nur eine Anfrage an die Overpass-Server (die öffentlichen Server erlauben wenige gleichzeitig)
+    // Queue: always only one request to the Overpass servers (the public servers allow few at a time)
     private val queue = ArrayDeque<RegionDef>()
     private var worker: Job? = null
 
@@ -395,13 +395,13 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
 
     val totalPlaces: Int get() = _sets.value.sumOf { it.places.size }
 
-    /** Land in die Warteschlange stellen */
+    /** Put a country into the queue */
     fun download(r: RegionDef, allowMetered: Boolean = false) = downloadAll(listOf(r), allowMetered)
 
-    /** Ohne [allowMetered] warten die Länder auf WLAN */
+    /** Without [allowMetered] the countries wait for Wi-Fi */
     fun downloadAll(regions: List<RegionDef>, allowMetered: Boolean = false) {
         allowMobile = allowMetered
-        // nächstgelegene Länder zuerst (Kartenmitte bzw. Standort)
+        // nearest countries first (centre of the map or location)
         val c = app.rucksage.RucksageApp.instanceOrNull?.viewCenter
         val ordered = if (c == null) regions else regions.sortedBy { it.distanceTo(c.first, c.second) }
         synchronized(queue) {
@@ -414,7 +414,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
         }
     }
 
-    /** Wartende Downloads abbrechen (der laufende wird fertig geladen) */
+    /** Cancel waiting downloads (the running one is finished) */
     fun cancelWaiting() {
         synchronized(queue) {
             queue.forEach { r -> _status.update { it - r.id } }
@@ -474,8 +474,8 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     }
 
     /**
-     * Fertig vorbereitete Datei für das ganze Land holen (eine kleine Datei pro Land, monatlich aus
-     * OpenStreetMap erstellt). Schont die Overpass-Server und ist viel schneller. false = nicht vorhanden.
+     * Get the prepared file for the whole country (one small file per country, built monthly from
+     * OpenStreetMap). Spares the Overpass servers and is much faster. false = not available.
      */
     private fun fetchPrepared(r: RegionDef): Boolean =
         placesUrl.split(',').map { it.trim().trimEnd('/') }.filter { it.isNotEmpty() }.any { fetchPrepared(r, it) }
@@ -490,7 +490,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
             c.instanceFollowRedirects = true
             c.setRequestProperty("User-Agent", USER_AGENT)
             if (c.responseCode != 200) {
-                Log.i(TAG, "Keine fertige Datei für ${r.iso}: HTTP ${c.responseCode}")
+                Log.i(TAG, "No prepared file for ${r.iso}: HTTP ${c.responseCode}")
                 c.disconnect()
                 return false
             }
@@ -513,12 +513,12 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
     @Volatile
     private var lastError: String? = null
 
-    /** Server, die in diesem Durchgang grundsätzlich ablehnen (z.B. HTTP 403/406) */
+    /** Servers that refuse in general in this run (e.g. HTTP 403/406) */
     private val badServers = java.util.Collections.synchronizedSet(HashSet<String>())
 
     /**
-     * Ein Gebiet laden. Scheitert es auf allen Servern (überlastet, Zeitüberschreitung), wird es in vier
-     * kleinere Gebiete geteilt (bis etwa 0,25°). Ergebnis: geladene Bytes, oder -1 wenn etwas fehlt.
+     * Load one area. If it fails on all servers (overloaded, timeout) it is split into four
+     * smaller areas (down to about 0.25°). Result: bytes loaded, or -1 if something is missing.
      */
     private fun fetchArea(r: RegionDef, box: DoubleArray, depth: Int, seed: Int, onBytes: (Long) -> Unit, onPlace: (String, Place) -> Unit): Long {
         val res = fetchPart(r, box, seed, onBytes, onPlace)
@@ -540,7 +540,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
         return if (ok) total else -1
     }
 
-    /** Ein Rechteck bei einem der Server holen; die Server wechseln sich ab, damit keiner allein die Last trägt. */
+    /** Get a rectangle from one of the servers; the servers take turns so that none carries the load alone. */
     private fun fetchPart(r: RegionDef, box: DoubleArray, seed: Int, onBytes: (Long) -> Unit, onPlace: (String, Place) -> Unit): Long {
         val body = "data=" + URLEncoder.encode(PlaceParser.query(r, box), "UTF-8")
         val order = SERVERS.indices.map { SERVERS[(it + seed) % SERVERS.size] }.filter { it !in badServers }
@@ -559,7 +559,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
                     c.outputStream.use { it.write(body.toByteArray()) }
                     val code = c.responseCode
                     if (code == 429) {
-                        // zu viele Anfragen: kurz warten, dann nochmals
+                        // too many requests: wait briefly, then try again
                         lastError = "HTTP 429"
                         c.disconnect()
                         Thread.sleep(20_000)
@@ -569,7 +569,7 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
                         lastError = "HTTP $code"
                         if (code == 403 || code == 406) badServers += server
                         c.disconnect()
-                        break // nächster Server
+                        break // next server
                     }
                     val counting = CountingStream(c.inputStream, onBytes)
                     val got = HashMap<String, Place>()
@@ -582,14 +582,14 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
                 } catch (e: Exception) {
                     Log.w(TAG, "Orte $server", e)
                     lastError = e.message?.take(80) ?: e.javaClass.simpleName
-                    break // nächster Server
+                    break // next server
                 }
             }
         }
         return -1
     }
 
-    /** GeoJSON-Datei für die Karte neu schreiben */
+    /** Write the GeoJSON file for the map again */
     private fun writeMapFile() {
         try {
             val tmp = File(dir, "all.tmp")
@@ -630,9 +630,9 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
 
     companion object {
         private const val TAG = "Places"
-        // Öffentliche Overpass-Server; bei Überlastung der nächste
+        // Public Overpass servers; the next one if overloaded
         private const val USER_AGENT = "Rucksage-Android/0.1 (offline emergency app)"
-        /** Adresse der fertigen Länderdateien (leer = keine); für Tests änderbar */
+        /** Address of the prepared country files (empty = none); can be changed for tests */
         @Volatile
         internal var placesUrl: String = app.rucksage.BuildConfig.PLACES_URL
         private val SERVERS = listOf(

@@ -1,6 +1,6 @@
 package app.rucksage.ai
 
-/** Empfohlene KI-Modelle (GGUF, Apache-2.0, frei herunterladbar ohne Konto). */
+/** Recommended AI models (GGUF, Apache-2.0, free to download without an account). */
 data class ModelInfo(
     val id: String,
     val name: String,
@@ -9,7 +9,7 @@ data class ModelInfo(
     val fileName: String,
     val sizeBytes: Long,
     val minRamGb: Int,
-    // Zusatzdatei für Bilderkennung (optional)
+    // Extra file for image recognition (optional)
     val visionUrl: String? = null,
     val visionFile: String? = null,
     val visionBytes: Long = 0,
@@ -62,6 +62,6 @@ object Models {
 
     fun byFile(fileName: String) = recommended.firstOrNull { it.fileName == fileName }
 
-    /** Welches Modell für dieses Handy empfohlen wird. */
+    /** Which model is recommended for this phone. */
     fun recommendedId(ramGb: Double): String = if (ramGb + 0.5 >= 8) "gemma4-e2b" else "qwen35-2b"
 }

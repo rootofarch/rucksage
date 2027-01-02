@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.sp
 import app.rucksage.core.tr
 import app.rucksage.nature.Species
 
-/** Alles, was die Startseite zeigt – ohne Zugriff auf die App, damit man sie in Tests zeichnen kann. */
+/** Everything the home screen shows – without access to the app, so that tests can draw it. */
 class HomeState(
     val recognition: Boolean,
     val maps: Int,
@@ -76,7 +76,7 @@ fun HomeContent(s: HomeState, a: HomeActions) {
             IconButton(onClick = a.settings) { Icon(Icons.Filled.Settings, contentDescription = tr("Settings")) }
         }
 
-        // Der Kern der App: fotografieren und wissen, was es ist
+        // The core of the app: take a photo and know what it is
         Column(
             Modifier.fillMaxWidth().background(HeroGreen, RoundedCornerShape(26.dp)).padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -169,7 +169,7 @@ private fun Tile(icon: ImageVector, title: String, text: String, onClick: () -> 
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-        // lange Wörter wie «Справочник» verkleinern statt mitten im Wort umbrechen
+        // shrink long words such as «Справочник» instead of breaking them in the middle
         val style = MaterialTheme.typography.titleMedium
         BasicText(
             title,

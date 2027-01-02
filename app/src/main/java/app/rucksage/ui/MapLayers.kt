@@ -32,7 +32,7 @@ import org.maplibre.geojson.FeatureCollection
 import org.maplibre.geojson.MultiPolygon
 import org.maplibre.geojson.Point
 
-/** Eigene Ebenen auf der Karte: Notfall-Orte und die Verbreitung einer Art. */
+/** Own layers on the map: saved finds, emergency places and the distribution of a species. */
 object MapLayers {
     private const val PLACES = "rk-places"
     private const val PIN = "rk-pin"
@@ -108,11 +108,11 @@ object MapLayers {
     private fun iconId(k: PlaceKind) = "rk-icon-${k.code}"
     val placeLayerIds: Array<String> get() = PlaceKind.entries.map { layerId(it) }.toTypedArray()
 
-    /** Symbol für eine Art von Ort: farbiger Kreis mit Zeichen. */
+    /** Symbol for a kind of place: coloured circle with a sign. */
     /**
-     * Symbol für die Karte. MapLibre rechnet die Grösse aus der Pixeldichte der Bitmap um; ohne feste Dichte
-     * nimmt Android die des Bildschirms (beim S21 Ultra 3.5) und die Symbole werden winzig. Darum 120 px bei
-     * Dichte 3 = 40 dp bei Symbolgrösse 1.
+     * Symbol for the map. MapLibre converts the size using the bitmap's pixel density; without a fixed density
+     * Android uses the screen's (3.5 on the S21 Ultra) and the symbols become tiny. So 120 px at
+     * density 3 = 40 dp at symbol size 1.
      */
     fun mapIcon(k: PlaceKind): Bitmap = icon(k, 120).also { it.density = DisplayMetrics.DENSITY_DEFAULT * 3 }
 
@@ -121,7 +121,7 @@ object MapLayers {
         val c = Canvas(bmp)
         val r = size / 2f
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        // dunkler Rand, damit das Symbol auch auf hellen Flächen auffällt
+        // dark edge so that the symbol stands out on light areas too
         p.color = 0x66000000
         c.drawCircle(r, r, r, p)
         p.color = Color.WHITE
@@ -138,7 +138,7 @@ object MapLayers {
                 c.drawRect(r - l, r - w, r + l, r + w, p)
             }
             PlaceKind.SHELTER -> {
-                // Internationales Zeichen des Zivilschutzes: blaues Dreieck auf Orange
+                // International sign of civil defence: blue triangle on orange
                 p.color = 0xFF1A3D8F.toInt()
                 val path = Path()
                 val h = size * 0.30f
@@ -149,7 +149,7 @@ object MapLayers {
                 c.drawPath(path, p)
             }
             PlaceKind.AED -> {
-                // Herz mit Blitz (wie das AED-Schild)
+                // Heart with a bolt (like the AED sign)
                 val path = Path()
                 val h = size * 0.30f
                 path.moveTo(r, r + h)
@@ -169,7 +169,7 @@ object MapLayers {
                 c.drawPath(bolt, p)
             }
             PlaceKind.RESCUE -> {
-                // Sechsarmiger Stern wie beim Rettungsdienst
+                // Six-armed star as used by ambulance services
                 val w = size * 0.085f
                 val l = size * 0.29f
                 for (a in 0 until 3) {
@@ -208,23 +208,23 @@ object MapLayers {
 
     /**
      * Orte einzeichnen bzw. aktualisieren. Nach jedem neuen Kartenstil nochmals aufrufen.
-     * Die Orte kommen als GeoJSON vom lokalen Kartenserver; MapLibre liest sie selbst ein
-     * (auch Hunderttausende Punkte, ohne den Speicher der App zu belasten).
+     * The places come as GeoJSON from the local map server; MapLibre reads them itself
+     * (even hundreds of thousands of points, without using the app's memory).
      */
     fun showPlaces(style: Style, url: String, visible: Set<PlaceKind>, dark: Boolean) {
         val src = style.getSourceAs<GeoJsonSource>(PLACES)
         if (src == null) {
             style.addSource(GeoJsonSource(PLACES, java.net.URI(url)))
             for (k in PlaceKind.entries) style.addImage(iconId(k), mapIcon(k))
-            // Wichtige Orte zuletzt, damit sie oben liegen
+            // Important places last so that they are on top
             for (k in PlaceKind.entries.reversed()) {
                 val layer = SymbolLayer(layerId(k), PLACES)
                     .withFilter(eq(get("k"), literal(k.code)))
                     .withProperties(
                         PropertyFactory.iconImage(iconId(k)),
-                        // etwa 18 dp weit weg bis 34 dp ganz nah
+                        // about 18 dp far away to 34 dp very close
                         PropertyFactory.iconSize(interpolate(linear(), zoom(), stop(5, 0.45f), stop(10, 0.55f), stop(13, 0.65f), stop(15, 0.75f), stop(17, 0.85f))),
-                        // Weit weg verdecken sich nahe Orte gegenseitig; ab Zoom 12 werden alle gezeigt
+                        // Far away nearby places hide each other; from zoom 12 all are shown
                         PropertyFactory.iconAllowOverlap(step(zoom(), literal(false), stop(12, literal(true)))),
                         PropertyFactory.iconIgnorePlacement(step(zoom(), literal(false), stop(15, literal(true)))),
                         PropertyFactory.textField(step(zoom(), literal(""), stop(13, get("n")))),
@@ -254,7 +254,7 @@ object MapLayers {
         }
     }
 
-    /** Stecknadel für einen Suchtreffer (zuoberst) */
+    /** Pin for a search hit (on top) */
     fun showPin(style: Style, lat: Double, lon: Double) {
         val feature = Feature.fromGeometry(Point.fromLngLat(lon, lat))
         val src = style.getSourceAs<GeoJsonSource>(PIN)
@@ -304,7 +304,7 @@ object MapLayers {
         return bmp
     }
 
-    /** Länder einfärben (Verbreitung einer Art). Unter den Ortsnamen, damit sie lesbar bleiben. */
+    /** Colour countries (distribution of a species). Below the place names so that they stay readable. */
     fun showRange(style: Style, regions: List<RegionDef>) {
         val features = regions.map { r ->
             val polys = r.area.polygons.map { ring ->

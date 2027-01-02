@@ -1,6 +1,6 @@
-# Notfall-Orte für alle Länder einmal im Monat vorbereiten und als Release «places» veröffentlichen.
-# Kostenlos bei öffentlichen Repos. Die App lädt danach pro Land eine kleine Datei von hier
-# statt jedes Handy einzeln die überlasteten Overpass-Server zu fragen.
+# Prepares the emergency places of all countries once a month and publishes them as the release «places».
+# Free for public repositories. The app then loads one small file per country from here
+# instead of every phone asking the overloaded Overpass servers.
 name: places
 
 on:
@@ -19,14 +19,14 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Release «places» anlegen (falls nötig)
+      - name: Create the release «places» (if needed)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view places -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create places -R "$GITHUB_REPOSITORY" --title "Notfall-Orte (OpenStreetMap)" \
               --notes "Emergency places per country, rebuilt every month. Data © OpenStreetMap contributors, ODbL. Source: planet.openstreetmap.org." --latest=false
-          # Tag auf den aktuellen Stand setzen
+          # Move the tag to the current commit
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/places" -f sha="$GITHUB_SHA" -F force=true > /dev/null
 
   build:
@@ -39,8 +39,8 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
           pip install "osmium>=4" shapely numpy
-      - name: Orte aus der Weltdatei filtern
-        # Weltdatei (~85 GB) von planet.openstreetmap.org bzw. Amazon S3, gestreamt in bis zu drei Durchgängen
+      - name: Filter places from the planet file
+        # Planet file (~85 GB) from planet.openstreetmap.org or Amazon S3, streamed in up to three passes
         run: |
           python3 tools/places/build_places.py --planet \
             --regions app/src/main/assets/maps/regions.json --out out --tmp "$RUNNER_TEMP/osm"

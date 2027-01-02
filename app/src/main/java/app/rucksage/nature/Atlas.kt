@@ -8,8 +8,8 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Wo welche Arten vorkommen: pro Land die Arten mit Beobachtungen seit 2000 (Daten: GBIF.org),
- * häufigste zuerst. Liegt als kleine Datei in der App, funktioniert also offline.
+ * Where which species occur: per country the species observed since 2000 (data: GBIF.org),
+ * most common first. A small file inside the app, so it works offline.
  */
 class SpeciesRange private constructor(
     val regionIds: List<String>,
@@ -19,7 +19,7 @@ class SpeciesRange private constructor(
 ) {
     private val regionIndex = regionIds.withIndex().associate { it.value to it.index }
 
-    /** Region-IDs (z.B. «CHE»), in denen die Art nachgewiesen ist */
+    /** Region IDs (e.g. «CHE») where the species has been recorded */
     fun regionsOf(speciesIndex: Int): List<String> {
         if (speciesIndex < 0 || (speciesIndex + 1) * words > bits.size) return emptyList()
         val out = ArrayList<String>()
@@ -34,10 +34,10 @@ class SpeciesRange private constructor(
         return out
     }
 
-    /** Artindizes in einer Region, häufigste zuerst */
+    /** Species indices in a region, most common first */
     fun speciesIn(regionId: String): IntArray = regionIndex[regionId]?.let { perRegion[it] } ?: IntArray(0)
 
-    /** Zuschlag je Art für ein Land (siehe [Atlas.locationBonus]) */
+    /** Bonus per species for a country (see [Atlas.locationBonus]) */
     fun bonus(region: RegionDef, all: List<RegionDef>, n: Int): FloatArray {
         val b = FloatArray(n)
         for (r in all) {
@@ -58,9 +58,9 @@ class SpeciesRange private constructor(
         fun read(data: ByteArray, speciesCount: Int): SpeciesRange {
             val b = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN)
             val magic = String(data, 0, 4, Charsets.US_ASCII)
-            require(magic == "RKRG") { "Ungültige Verbreitungsdaten" }
+            require(magic == "RKRG") { "Invalid distribution data" }
             b.position(4)
-            // Version 1: Artindex mit 2 Bytes, Version 2: mit 3 Bytes (mehr als 65 000 Arten)
+            // Version 1: species index with 2 bytes, version 2: with 3 bytes (more than 65,000 species)
             val version = b.short.toInt()
             require(version == 1 || version == 2)
             val n = b.short.toInt() and 0xFFFF
@@ -96,12 +96,12 @@ class SpeciesRange private constructor(
     }
 }
 
-/** Artenliste und Verbreitung, bei Bedarf geladen (ohne die grossen Bilddaten der Arterkennung). */
+/** Species list and distribution, loaded when needed (without the large image data of the recognition). */
 class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>) {
     @Volatile
     private var loaded: Pair<List<Species>, SpeciesRange>? = null
 
-    /** Lädt beim ersten Aufruf (ca. eine halbe Sekunde) – nicht im UI-Thread aufrufen. */
+    /** Loads on the first call (about half a second) – do not call on the UI thread. */
     @Synchronized
     fun data(): Pair<List<Species>, SpeciesRange> = loaded ?: run {
         val list = ctx.assets.open("nature/species.tsv").bufferedReader().use { SpeciesTable.readList(it) }
@@ -116,7 +116,7 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
 
     fun regionById(id: String): RegionDef? = regions().firstOrNull { it.id == id }
 
-    /** Land an einer Stelle (für «Was lebt hier?») */
+    /** Country at a place (for «What lives here?») */
     fun regionAt(lon: Double, lat: Double): RegionDef? = regions().firstOrNull { it.area.contains(lon, lat) }
 
     fun regionsOf(s: Species): List<RegionDef> {
@@ -124,7 +124,7 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
         return regions().filter { it.id in ids }
     }
 
-    /** Arten in einem Land, häufigste zuerst; optional nur eine Gruppe oder nur gefährliche */
+    /** Species in a country, most common first; optionally only one group or only dangerous ones */
     fun speciesIn(regionId: String, filter: (Species) -> Boolean = { true }): List<Species> {
         val all = species
         return range.speciesIn(regionId).asSequence().map { all[it] }.filter(filter).toList()
@@ -133,9 +133,9 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
     private var bonusCache: Pair<String, FloatArray>? = null
 
     /**
-     * Zuschlag für die Arterkennung: Arten, die im Land des Fotos nachgewiesen sind, werden bevorzugt,
-     * Arten des gleichen Kontinents etwas weniger. So verwechselt die App eine Schweizer Pflanze nicht mit
-     * einer ähnlichen aus Australien, erkennt aber auf Reisen trotzdem fremde Arten.
+     * Bonus for the recognition: species recorded in the photo's country are preferred,
+     * species of the same continent a little less. So the app does not mistake a local plant for
+     * a similar one from Australia, but still recognises foreign species when travelling.
      */
     @Synchronized
     fun locationBonus(region: RegionDef): FloatArray {
@@ -145,7 +145,7 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
         return b
     }
 
-    /** Kurztext zur Verbreitung, z.B. für die KI: «Nachgewiesen in 34 Ländern – Europa: Schweiz, …» */
+    /** Short text about the distribution, e.g. for the AI: «Recorded in 34 countries – Europe: Switzerland, …» */
     fun summary(s: Species, maxPerContinent: Int = 8): String {
         val rs = regionsOf(s)
         if (rs.isEmpty()) return tr("No records in the distribution data.")
@@ -159,7 +159,7 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
     }
 
     companion object {
-        /** Beide Zuschläge, LOGIT_SCALE und PRIOR_WEIGHT: benchmark/v3/calibrate.py */
+        /** Both bonuses, LOGIT_SCALE and PRIOR_WEIGHT: benchmark/v3/calibrate.py */
         const val COUNTRY_BONUS = 3.5f
         const val CONTINENT_BONUS = 0.5f
     }

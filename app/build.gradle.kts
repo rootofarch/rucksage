@@ -22,7 +22,7 @@ android {
         buildConfigField("String", "PLACES_URL", "\"$placesUrl\"")
 
         ndk {
-            abiFilters += listOf("arm64-v8a")
+            abiFilters += listOf("x86_64")
         }
         externalNativeBuild {
             cmake {

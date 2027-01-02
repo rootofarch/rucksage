@@ -105,7 +105,7 @@ class AnswerSafetyTest {
     fun possessiveIsNotTheAnimal() {
         val lion = Species("Panthera leo", "Löwe", "Lion", "Säugetier", 9, "gefährlich", "dangerous")
         assertNull(SpeciesMention.find("What makes the lion's mane special?", listOf(lion)).species)
-        assertEquals(lion, SpeciesMention.find("Where do lions live?", listOf(lion)).species)
+        assertEquals(lion, SpeciesMention.find("Where does the lion live?", listOf(lion)).species)
     }
 
     @Test

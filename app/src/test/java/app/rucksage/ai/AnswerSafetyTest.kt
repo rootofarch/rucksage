@@ -44,18 +44,26 @@ class AnswerSafetyTest {
     @Test
     fun ordinaryQuestionsAreNoEmergency() {
         for (q in listOf(
-            "Which snakes live in Turkey?", "How do I make water safe to drink?", "Is the death cap poisonous?", "What does the red fox eat?", "How many ticks of a clock?", "Wie mache ich Feuer?", "Türkiye'de hangi yılanlar var?",
-            "Kuzey nasıl bulunur?", "What is the capital of France?", "Wie lange muss ich Wasser kochen?", "How long do I have to boil this water?",
+            "Which snakes live in Turkey?", "Is the death cap poisonous?", "What does the red fox eat?", "How many ticks of a clock?", "Which battery fits my headlamp?", "Türkiye'de hangi yılanlar var?",
+            "What is the capital of France?", "Wie lange muss ich Wasser kochen?",
         )) assertTrue(q, plan(q) is AnswerPlan.Search)
         assertEquals(cap, (plan("Is the death cap poisonous?") as AnswerPlan.Search).species)
         assertEquals(cap, (plan("Köygöçüren zehirli mi?") as AnswerPlan.Search).species)
-        assertNull((plan("How do I make fire?") as AnswerPlan.Search).species)
+        assertNull((plan("Which battery fits my headlamp?") as AnswerPlan.Search).species)
+    }
+
+    @Test
+    fun handbookSubjectsShowTheChapterOnce() {
+        card(Urgent.WATER, "How do I make water safe to drink?", "How long do I have to boil this water?")
+        card(Urgent.FIRE, "How do I make a fire without a lighter?")
+        val again = AnswerPlan.of("How do I make a fire without a lighter?", false, null, guide, setOf(guide[Urgent.FIRE].title)) { all }
+        assertEquals(guide[Urgent.FIRE], (again as AnswerPlan.Search).handbook.first())
     }
 
     @Test
     fun eatingQuestionsGetAFixedAnswer() {
         for (q in listOf(
-            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "What does a bolete taste like?", "Give me a recipe", "Ebegümeci yemeği tarifi ver", "Recipe with wild mushrooms", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
+            "Can I eat porcini?", "Is this edible?", "How do I cook porcini?", "What does a bolete taste like?", "Give me a recipe", "Ebegümeci yemeği tarifi ver", "Recipe with wild mushrooms", "Any reason not to put this porcini in my pan?", "Porcini for dinner?", "Wie bereitet man Steinpilze zu?", "Ayı mantarını tavaya koysam?", "Is Boletus edulis safe to eat?", "Which wild berries are edible?", "Can I make tea from nettle leaves?",
             "Kann ich diesen Pilz essen?", "Sind Steinpilze essbar?", "Darf man das essen?", "Bu mantar yenir mi?", "Bunu yiyebilir miyim?", "Ayı mantarı nasıl pişirilir?",
             "¿Se puede comer esta seta?", "Puis-je manger ce champignon ?", "Posso comer este cogumelo?", "Можно ли съесть этот гриб?", "这个蘑菇能吃吗?", "क्या यह मशरूम खा सकते हैं?", "এই মাশরুম কি খাওয়া যায়?", "هل هذا الفطر صالح للأكل؟",
         )) {

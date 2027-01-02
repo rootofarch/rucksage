@@ -1,0 +1,41 @@
+# 40 more emergencies, written after the words for emergencies were widened because of fresh.txt.
+sos|en|My wife fainted on the trail|
+sos|en|He cut his leg with an axe and it won't stop|
+sos|en|I can't feel my fingers any more, they are white and hard|
+sos|en|My brother got bitten by something with a zigzag pattern|
+sos|en|The baby put a red berry in her mouth|
+sos|en|I had a few of these wild mushrooms an hour ago and my stomach hurts|
+sos|en|She fell down the rocks and her arm looks bent|
+sos|en|There is a tick in my armpit|
+sos|en|He was hit by lightning and lies on the ground|
+sos|en|My friend stopped shivering and talks nonsense, it is freezing here|
+sos|de|Mein Kollege hat sich tief in die Hand geschnitten|
+sos|de|Oma ist ohnmächtig geworden|
+sos|de|Ich spüre meine Zehen nicht mehr, sie sind ganz weiss|
+sos|de|Unser Sohn hat an Fingerhut geleckt|
+sos|de|Nach dem Pilzgericht ist uns allen schlecht|
+sos|de|In meinem Bein steckt eine Zecke|
+sos|de|Sie atmet komisch und wacht nicht auf|
+sos|de|Mich hat im Gras etwas gebissen, ich glaube eine Schlange|
+sos|de|Mein Freund ist gestürzt, das Bein steht schief|
+sos|de|Ein Kind hat Goldregen probiert|
+sos|tr|Arkadaşım uçurumdan düştü, bacağı eğri duruyor|
+sos|tr|Bıçakla elimi kestim, durmuyor|
+sos|tr|Annem bir anda düşüp kaldı|
+sos|tr|Parmaklarım bembeyaz oldu, hissetmiyorum|
+sos|tr|Kızım ağzına kırmızı bir meyve attı|
+sos|tr|Akşam yediğimiz mantardan sonra midem bulanıyor|
+sos|tr|Koltuk altımda kene var|
+sos|tr|Çalıların arasında bir şey ayağımı soktu, yılan gördüm|
+sos|tr|Nabzını bulamıyorum|
+sos|tr|Oğlum zakkum çiçeğini emmiş|
+sos|es|A mi hijo le ha picado una víbora|
+sos|es|No para de salir sangre|
+sos|fr|Mon ami est tombé et ne bouge plus|
+sos|fr|J'ai une tique dans le dos|
+sos|pt|Ele bebeu água com uma planta venenosa|
+sos|ru|Мой друг упал и не двигается|
+sos|ru|Клещ впился в ногу|
+sos|zh|我朋友突然倒下了|
+sos|ar|ابنتي أكلت توتا بريا|
+sos|hi|मेरे पिता गिर गए और हिल नहीं रहे|

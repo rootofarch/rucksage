@@ -643,3 +643,4 @@
 807|GeoJSON für GIS
 808|ZIP mit Fotos
 809|Letzte Bestimmung
+810|Im Notfall die örtliche Notrufnummer wählen. Die ersten Schritte stehen im Notfall-Handbuch auf der Startseite.

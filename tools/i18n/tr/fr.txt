@@ -794,3 +794,4 @@
 807|GeoJSON pour SIG
 808|ZIP avec photos
 809|Dernière identification
+810|En cas d'urgence, appelle le numéro d'urgence local. Les premiers gestes sont dans le manuel d'urgence, sur l'écran d'accueil.

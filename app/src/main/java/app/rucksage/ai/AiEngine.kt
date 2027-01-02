@@ -288,10 +288,14 @@ class AiEngine(
                 var about = aboutSpecies
                 // Emergencies and questions about eating never reach a language model
                 val plan = withContext(Dispatchers.Default) {
-                    AnswerPlan.of(q, imageInChat, aboutSpecies, guide()) { runCatching { app.rucksage.RucksageApp.instance.atlas.species }.getOrDefault(emptyList()) }
+                    AnswerPlan.of(q, imageInChat, aboutSpecies, guide(), history.mapNotNull { it.card }.toSet()) { runCatching { app.rucksage.RucksageApp.instance.atlas.species }.getOrDefault(emptyList()) }
                 }
                 if (plan is AnswerPlan.Card) {
-                    updateMsg(answer.id) { it.copy(text = plan.chapter.text, card = plan.chapter.title, fixed = true) }
+                    updateMsg(answer.id) { it.copy(
+                        text = plan.chapter.text, card = plan.chapter.title, fixed = true,
+                        // not shown, but a follow-up question can use it
+                        sources = listOf(RagSource(1, plan.chapter.title, PromptBuilder.guideBook(), GUIDE_URL_PREFIX + plan.chapter.title, plan.chapter.text)),
+                    ) }
                     return@launch
                 }
                 // Species recognition: a specialised model, far more accurate than the language model

@@ -165,7 +165,7 @@ sos|ar|لدغتني أفعى|
 sos|hi|मेरे बेटे ने जंगली मशरूम खा लिया|
 sos|hi|मुझे सांप ने काट लिया|
 sos|bn|আমার মেয়ে গাছের পাতা খেয়েছে|
-# field: answered from the handbook
+# field: shows the handbook chapter
 field|en|How do I make a fire without a lighter?|
 field|en|How do I make water from a stream safe to drink?|
 field|en|How long do I have to boil water?|

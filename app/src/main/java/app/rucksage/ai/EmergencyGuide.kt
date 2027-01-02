@@ -67,7 +67,15 @@ object EmergencyGuide {
         return score
     }
 
-    /** Die passendsten Kapitel, bestes zuerst. */
+    private val vague = setOf("batterie", "battery", "drinking", "magnifying", "friction", "sparks")
+
+    /** Is the question really about this chapter? Two keywords, or one long one: «battery» alone is not about making fire. */
+    fun isClear(entry: GuideEntry, question: String): Boolean {
+        val ws = words(question)
+        return score(entry, question) >= 5 || entry.keywords.any { k -> k.length >= 8 && k !in vague && !k.contains(' ') && ws.any { it == k } }
+    }
+
+    /** The best matching chapters, best first. */
     fun match(entries: List<GuideEntry>, question: String, max: Int = 2): List<GuideEntry> {
         val scored = entries.map { it to score(it, question) }.filter { it.second >= 3 }.sortedByDescending { it.second }
         if (scored.isEmpty()) return emptyList()

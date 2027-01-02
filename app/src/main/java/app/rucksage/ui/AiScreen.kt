@@ -328,6 +328,8 @@ private fun ChatView(onManageModels: () -> Unit) {
     var photoMenu by remember { mutableStateOf(false) }
     var cameraUri by remember { mutableStateOf<Uri?>(null) }
     var preparing by remember { mutableStateOf(false) }
+    var handbook by rememberSaveable { mutableStateOf(false) }
+    if (handbook) HandbookDialog { handbook = false }
 
     fun usePhoto(uri: Uri) {
         preparing = true
@@ -380,6 +382,8 @@ private fun ChatView(onManageModels: () -> Unit) {
                     color = if (onlineNow) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            // always in reach, whatever the AI makes of a question
+            TextButton(onClick = { handbook = true }) { Text(tr("Handbook")) }
             TextButton(onClick = { app.ai.newChat() }, enabled = messages.isNotEmpty()) { Text(tr("New")) }
             TextButton(onClick = onManageModels) { Text(tr("Models")) }
         }

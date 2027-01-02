@@ -81,7 +81,7 @@ Güvenilir değil: Ağaçlardaki yosun, dalların büyüme yönü.
 Kaybolduysan: Sakin kal ve amaçsızca yürümeye devam etme. Mümkünse geldiğin yoldan geri dön. Dağda dereyi körlemesine aşağı izleme – dereler çoğu zaman uçurumlardan geçer. Güvenli bir yerde kalmak, yardım çağırmak ve iyi görünür olmak daha iyidir.
 
 # Acil barınak ve açıkta geceleme
-Anahtar kelimeler: barınak, barınağı, sığınak, gecelemek, geceyi, açıkta uyumak, dışarıda uyumak, uyumak, kulübe, çadır, çadırım, çadırsız, acil durum battaniyesi, kar mağarası, rüzgâr, rüzgar
+Anahtar kelimeler: barınak, barınağı, barınak yap, nasıl barınak, sığınak, gecelemek, geceyi, açıkta uyumak, dışarıda uyumak, uyumak, kulübe, çadır, çadırım, çadırsız, acil durum battaniyesi, kar mağarası, rüzgâr, rüzgar
 Wikipedia: Bivak, Kar mağarası, Bivouac shelter, Space blanket, Quinzhee
 En önemli kural: Rüzgârı, ıslaklığı ve soğuk zemini uzak tut. Zemin, vücuttan havadan daha çok ısı çeker.
 

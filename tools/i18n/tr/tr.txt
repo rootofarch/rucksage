@@ -795,3 +795,4 @@
 807|CBS için GeoJSON
 808|Fotoğraflı ZIP
 809|Son tanımlama
+810|Acil durumda yerel acil numarayı ara. İlk adımlar ana sayfadaki acil durum el kitabında.

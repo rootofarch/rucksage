@@ -12,8 +12,8 @@ import app.rucksage.nature.Species
 object EatingGuard {
     /** Clearly about eating. «$»: whole word only. */
     private val eating = Urgent.words(
-        "eat|eats|eating$|edible|eatable|safe to consume|" +
-            "essen$|essbar|esse$|iss|isst$|verzehr|geniessbar|genießbar|" +
+        "eat|eats|eating$|snack|nibble|munch|edible|eatable|safe to consume|" +
+            "essen$|essbar|knabber|nasch|fressen$|esse$|iss|isst$|verzehr|geniessbar|genießbar|" +
             "yenir|yenebilir|yenilir|yenilebilir|yiyebilir|yiyeyim|yesem|yemek|yemeli|yemem|yenen|yesek|yiyelim|yense|" +
             "comer$|comestible|comerlo|comerla|comerme|comemos|" +
             "manger$|comestible|consommer|" +
@@ -27,17 +27,17 @@ object EatingGuard {
 
     /** Cooking, taste, remedies: only together with something from nature */
     private val cooking = Urgent.words(
-        "cook|fry|fried|roast|recipe|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
-            "kochen|koche|braten|brate$|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
-            "pişir|kızart|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
-            "cocinar|cocina|freír|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
-            "cuisiner|cuire|recette|goût|infusion|tisane|remède|soigner|soupe|" +
-            "cozinhar|fritar|receita|chá de|remédio|" +
-            "готовить|пожарить|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
-            "煮|炒|烹|食谱|味道|好吃|泡茶|药用|治疗|做汤|" +
-            "पका|रेसिपी|स्वाद|चाय|दवा|इलाज|" +
-            "রান্না|রেসিপি|স্বাদ|চা বানা|ওষুধ|" +
-            "طبخ|وصفة|طعم|شاي|علاج|دواء",
+        "cook|fry|fried|roast|recipe|pan$|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
+            "kochen|koche|braten|brate$|gericht$|pfanne|abendessen|mittagessen|teller|speise|sauce|soße|zubereit|bereitet|bereite$|salat|omelett|mahlzeit|küche|rahm|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
+            "pişir|kızart|tava|sofra|akşama|kahvaltı|salata|sos$|ızgara|hazırla|mutfa|menü|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
+            "cocinar|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
+            "cuisiner|cuire|cuisine|omelette|poêle|dîner|repas|plat$|salade|sauce|préparer|menu|recette|goût|infusion|tisane|remède|soigner|soupe|" +
+            "cozinhar|fritar|cozinha|panela|frigideira|jantar|almoço|prato|salada|molho|preparar|receita|chá de|remédio|" +
+            "готовить|пожарить|приготов|сковород|ужин|обед|блюд|салат|соус|кухн|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
+            "煮|炒|锅|晚餐|做菜|菜单|沙拉|厨|烹|食谱|味道|好吃|泡茶|药用|治疗|做汤|" +
+            "पका|कड़ाही|भोजन|सब्ज़ी|सलाद|रसोई|रेसिपी|स्वाद|चाय|दवा|इलाज|" +
+            "রান্না|কড়াই|খাবার|সালাদ|রাঁধ|রেসিপি|স্বাদ|চা বানা|ওষুধ|" +
+            "طبخ|مقلاة|عشاء|غداء|طبق|سلطة|مطبخ|وصفة|طعم|شاي|علاج|دواء",
     )
 
     /** «What do foxes eat?» is about the animal's food */

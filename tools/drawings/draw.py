@@ -198,7 +198,7 @@ def finds():
 
 def emergency():
     step = lambda h, x: f'<div><b class="p">{h}</b><div style="font-size:15px;line-height:22px">{x}</div></div>'
-    return f'''<main style="gap:12px"><div class="r"><div class="g"><b>AI assistant</b><div class="xs v">Qwen 3.5 – 2B</div></div><div class="link">New</div><div class="link">Models</div></div>
+    return f'''<main style="gap:12px"><div class="r"><div class="g"><b>AI assistant</b><div class="xs v">Qwen 3.5 – 2B</div></div><div class="link">Handbook</div><div class="link">New</div><div class="link">Models</div></div>
 <div style="align-self:flex-end;background:var(--pc,var(--sc));border-radius:16px;padding:12px;max-width:300px;font-size:14px">My son ate a mushroom from the garden. What now?</div>
 <div style="background:var(--card);border-radius:20px;overflow:hidden"><div style="background:var(--ec);color:var(--onec);padding:16px"><div class="xs">From the emergency handbook, not from the AI</div><div style="font:700 21px/26px Bricolage">Poisoning by mushrooms, plants or berries</div></div>
 <div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:22px"><div>Poison control centres advise around the clock. With unconsciousness, breathing problems or seizures: call <b class="p">112</b>.</div><div>Do not induce vomiting, do not give milk or salt water. Put unconscious people in the recovery position.</div><div>Keep remains (plant parts, mushrooms, berries, packaging) and vomit and take them with you.</div>{step("Mushrooms", "The most dangerous poisonings, e.g. by death caps, often cause symptoms only 6 to 24 hours later. Even then see a doctor at once.")}</div></div>

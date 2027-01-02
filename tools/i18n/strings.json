@@ -5087,5 +5087,11 @@
   "files": [
    "HomeContent.kt"
   ]
+ },
+ {
+  "en": "In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.",
+  "files": [
+   "AnswerPlan.kt"
+  ]
  }
 ]

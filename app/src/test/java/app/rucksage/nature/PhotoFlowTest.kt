@@ -90,4 +90,46 @@ class PhotoFlowTest {
         assertEquals("Allium ursinum", r.top?.species?.scientific)
         assertEquals("Bärlauch", r.top?.species?.german)
     }
+
+    private fun engine(): NatureEngine {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        return NatureEngine(ctx, scope, Downloads(ctx, scope), WikiLibrary(ctx, scope))
+    }
+
+    private fun waitFor(ms: Long = 120_000, done: () -> Boolean) {
+        val end = System.currentTimeMillis() + ms
+        while (!done() && System.currentTimeMillis() < end) Thread.sleep(50)
+        assertTrue("dauert zu lange", done())
+    }
+
+    /** Update von 0.3: das grosse Modell bleibt, nur die Tabellen fehlen */
+    @Test
+    fun updateFrom03KeepsTheModel() {
+        val model = File(Storage.modelDir(ctx), "bioclip2-vision-int8.onnx").apply { writeText("x") }
+        ctx.getSharedPreferences("nature", Context.MODE_PRIVATE).edit().putBoolean("verified", true).commit()
+        val e = engine()
+        assertEquals(Pack.FULL, e.wanted.value)
+        assertEquals(false, e.installed.value)
+        assertEquals(listOf(e.packs.table(Pack.FULL).name, e.packs.plants(Pack.FULL)!!.name), e.missing(Pack.FULL).map { it.name })
+        assertTrue(model.exists())
+    }
+
+    /** Lite fertig heruntergeladen: prüfen, umschalten, altes Modell löschen, Foto bestimmen */
+    @Test
+    fun liteReplacesFullAndIdentifies() {
+        val list = PackList.load(ctx)
+        val src = list.files(Pack.LITE).map { File("../packs/" + it.name) }
+        assumeTrue("tools/packs.py fetch fehlt", src.all { it.exists() })
+        val old = list.files(Pack.FULL).map { File(Storage.modelDir(ctx), it.name).apply { writeText("x") } }
+        val p = ctx.getSharedPreferences("nature", Context.MODE_PRIVATE).edit().putString("pack", Pack.LITE.name)
+        list.files(Pack.FULL).forEach { p.putBoolean("ok:" + it.name, true) }
+        p.commit()
+        src.forEach { it.copyTo(File(Storage.modelDir(ctx), it.name), overwrite = true) }
+        val e = engine()
+        waitFor { e.pack.value == Pack.LITE && old.none { it.exists() } }
+        e.identifyPhoto(Uri.fromFile(fixture()))
+        waitFor { e.error.value != null || e.current.value?.let { it.ranking != null || it.error != null } == true }
+        assertEquals(null, e.error.value ?: e.current.value?.error)
+        assertEquals("Allium ursinum", e.current.value?.ranking?.top?.species?.scientific)
+    }
 }

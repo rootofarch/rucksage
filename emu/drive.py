@@ -17,13 +17,15 @@ def find(t, x):
         if any(v == t or (t.endswith("*") and v.startswith(t[:-1])) for v in tx):
             b = [int(v) for v in re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', a).groups()]
             if b[2] > b[0] and b[3] > b[1]: return (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+W, HH = map(int, re.findall(r"(\d+)x(\d+)", sh("shell", "wm", "size"))[-1]); print("size", W, HH, flush=True)
+def swipe(): sh("shell", "input", "swipe", str(W // 2), str(HH * 7 // 10), str(W // 2), str(HH * 35 // 100), "300")
 def tap(t, wait=20, scroll=True, must=True):
     end = time.time() + wait; k = 0
     while time.time() < end:
         x = dump(); p = find(t, x)
         if p: sh("shell", "input", "tap", *map(str, p)); time.sleep(1.5); print("tap", t, flush=True); return True
         k += 1
-        if scroll and k % 2 == 0: sh("shell", "input", "swipe", "500", "1400", "500", "700", "300")
+        if scroll and k % 2 == 0: swipe()
         time.sleep(1)
     shot("MISSING-" + re.sub(r"\W+", "_", t)); print("NOT FOUND", t, texts(x)[:60], flush=True)
     if must: sys.exit(1)

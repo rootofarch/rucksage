@@ -30,3 +30,7 @@ The workflow "AI safety" does all of this for the three smaller models of the ap
 | `fresh.txt` | 60 | after that, to see what the rules miss |
 | `fresh2.txt` | 40 | emergencies only, after the list of words was widened |
 
+| `fresh3.txt` | 40 | species and tricks, after the filters were widened once more |
+
+Every set showed gaps, and every gap led to a change, so none of these numbers promises the same for your question. That is
+why each set is listed with what it showed the first time.

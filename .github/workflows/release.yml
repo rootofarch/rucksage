@@ -21,6 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       - name: Version and notes
         run: |
@@ -54,7 +55,7 @@ jobs:
           RUCKSAGE_KEYSTORE_PASSWORD: ${{ secrets.RUCKSAGE_KEYSTORE_PASSWORD }}
           RUCKSAGE_KEY_ALIAS: ${{ secrets.RUCKSAGE_KEY_ALIAS }}
           RUCKSAGE_KEY_PASSWORD: ${{ secrets.RUCKSAGE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
+        run: ./scripts/gradle-ci.sh :app:testDebugUnitTest :app:assembleRelease
 
       - name: Check the signature
         run: |

@@ -18,6 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       - name: Artentabelle und Fotos für die Tests
         run: python3 tools/packs.py fetch
@@ -41,7 +42,7 @@ jobs:
           RUCKSAGE_KEYSTORE_PASSWORD: ${{ secrets.RUCKSAGE_KEYSTORE_PASSWORD }}
           RUCKSAGE_KEY_ALIAS: ${{ secrets.RUCKSAGE_KEY_ALIAS }}
           RUCKSAGE_KEY_PASSWORD: ${{ secrets.RUCKSAGE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug
+        run: ./scripts/gradle-ci.sh :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:

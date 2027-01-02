@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - run: ./scripts/fetch-llama.sh
       - run: python3 tools/packs.py fetch
       - name: NDK and CMake
@@ -32,7 +33,7 @@ jobs:
       - name: Draw
         env:
           SHOT_DIR: ${{ github.workspace }}/shots
-        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "app.rucksage.ui.DesignShotTest"
+        run: ./scripts/gradle-ci.sh :app:testDebugUnitTest --tests "app.rucksage.ui.DesignShotTest"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

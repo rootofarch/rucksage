@@ -46,8 +46,8 @@ sh("shell", "am", "start", "-n", P + "/.MainActivity"); time.sleep(12); shot("st
 tap("I have read this notice and agree.", 60); tap("Agree and continue"); time.sleep(3); shot("setup")
 tap("Lite*", must=False); tap("Download", 30); time.sleep(5); shot("after-setup")
 # photo with a known species into the gallery
-print(sh("push", "emu/fly.jpg", "/sdcard/DCIM/fly.jpg"), sh("shell", "ls", "-la", "/sdcard/DCIM"))
-for u in ("file:///storage/emulated/0/DCIM/fly.jpg", "file:///sdcard/DCIM/fly.jpg"): print(sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", u))
+print(sh("push", "emu/fly.jpg", "/sdcard/Download/fly.jpg"), sh("shell", "ls", "-la", "/sdcard/Download"))
+for u in ("file:///storage/emulated/0/Download/fly.jpg", "file:///sdcard/Download/fly.jpg"): print(sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", u))
 print(sh("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary"))
 time.sleep(5); print("MEDIA", sh("shell", "content", "query", "--uri", "content://media/external/images/media", "--projection", "_id:_display_name:_data"))
 tap("Nature"); 
@@ -57,7 +57,7 @@ for i in range(40):
     time.sleep(5)
 shot("nature-ready")
 tap("From gallery"); time.sleep(5); shot("picker")
-tap("Show roots", 10, False, False); time.sleep(2); shot("roots"); tap("Images", 10, False, False); time.sleep(2); tap("DCIM", 10, False, False); time.sleep(2); shot("album"); tap("fly*", 10, False, False) or tap("Photo*", 5, False, False)
+tap("Show roots", 10, False, False); time.sleep(2); shot("roots"); tap("Downloads", 10, False, False); time.sleep(2); shot("album"); tap("fly*", 10, False, False) or tap("Photo*", 5, False, False)
 time.sleep(3); shot("picked")
 see("Save this find", 60) or tap("Save this find", 30)
 shot("result"); tap("Save this find", 30); time.sleep(2); shot("saved")

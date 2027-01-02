@@ -429,7 +429,6 @@
 "Shelter": "Barınak",
 "South America": "Güney Amerika",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "Bu seçkinin en akıllısı. Yalnızca güçlü telefonlar için, daha yavaş cevap verir.",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "Çok küçük ve hızlı. Basit sorular için, özellikle Wikipedia kaynak olduğunda.",
 "berries poisonous": "meyveleri zehirli",
 "berries poisonous when raw": "meyveleri çiğken zehirli",
 "can be dangerous": "tehlikeli olabilir",
@@ -752,5 +751,7 @@
 "GeoJSON for GIS": "CBS için GeoJSON",
 "ZIP with photos": "Fotoğraflı ZIP",
 "Last identification": "Son tanımlama",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "Acil durumda yerel acil numarayı ara. İlk adımlar ana sayfadaki acil durum el kitabında."
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "Acil durumda yerel acil numarayı ara. İlk adımlar ana sayfadaki acil durum el kitabında.",
+"If no warning is known, that does not mean that something is harmless.": "Bilinen bir uyarı olmaması, bir şeyin zararsız olduğu anlamına gelmez.",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "Çok küçük ve hızlı ama sık yanılır. Yalnızca telefonunda daha büyüğü çalışmıyorsa seç."
 }

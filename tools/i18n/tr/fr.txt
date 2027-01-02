@@ -795,3 +795,5 @@
 808|ZIP avec photos
 809|Dernière identification
 810|En cas d'urgence, appelle le numéro d'urgence local. Les premiers gestes sont dans le manuel d'urgence, sur l'écran d'accueil.
+811|L'absence d'avertissement connu ne veut pas dire que c'est sans danger.
+812|Très petit et rapide, mais souvent dans l'erreur. Seulement si rien de plus grand ne tourne sur ton téléphone.

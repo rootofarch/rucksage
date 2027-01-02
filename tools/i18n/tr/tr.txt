@@ -796,3 +796,5 @@
 808|Fotoğraflı ZIP
 809|Son tanımlama
 810|Acil durumda yerel acil numarayı ara. İlk adımlar ana sayfadaki acil durum el kitabında.
+811|Bilinen bir uyarı olmaması, bir şeyin zararsız olduğu anlamına gelmez.
+812|Çok küçük ve hızlı ama sık yanılır. Yalnızca telefonunda daha büyüğü çalışmıyorsa seç.

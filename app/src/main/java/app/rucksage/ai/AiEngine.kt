@@ -339,7 +339,7 @@ class AiEngine(
                     }
                     // Question about one species (from the species list) or about species in a country
                     val species = plan.species
-                    about = species
+                    about = species ?: plan.deadly
                     if (species != null) {
                         if (_useWiki.value && wiki.books.value.isNotEmpty()) {
                             wiki.findArticle(speciesNames(species, english), SOURCE_CHARS)?.let { sources = sources + it.copy(index = sources.size + 1) }

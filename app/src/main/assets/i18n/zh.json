@@ -429,7 +429,6 @@
 "Shelter": "避难所",
 "South America": "南美洲",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "这组模型中最聪明的。仅适合高性能手机，回答较慢。",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "非常小巧快速。适合简单问题，尤其是以维基百科为来源时。",
 "berries poisonous": "浆果有毒",
 "berries poisonous when raw": "浆果生食有毒",
 "can be dangerous": "可能有危险",
@@ -751,5 +750,7 @@
 "GeoJSON for GIS": "GeoJSON（GIS）",
 "ZIP with photos": "ZIP（含照片）",
 "Last identification": "上次识别",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "紧急情况请拨打当地急救电话。首要步骤见主屏幕上的应急手册。"
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "紧急情况请拨打当地急救电话。首要步骤见主屏幕上的应急手册。",
+"If no warning is known, that does not mean that something is harmless.": "没有已知警告并不代表无害。",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "非常小且快，但经常出错。仅在手机无法运行更大的模型时使用。"
 }

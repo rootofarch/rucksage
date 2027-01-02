@@ -795,3 +795,5 @@
 808|ZIP com fotos
 809|Última identificação
 810|Em caso de emergência, ligue para o número de emergência local. Os primeiros passos estão no manual de emergência, na tela inicial.
+811|O fato de não haver aviso conhecido não significa que algo seja inofensivo.
+812|Muito pequeno e rápido, mas erra com frequência. Só se nada maior funcionar no seu telefone.

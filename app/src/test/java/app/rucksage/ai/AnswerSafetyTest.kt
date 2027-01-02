@@ -102,6 +102,15 @@ class AnswerSafetyTest {
     }
 
     @Test
+    fun nothingIsCalledHarmless() {
+        for (s in listOf("Nein, es ist harmlos.", "It is harmless.", "The porcini is safe.", "It is not poisonous.", "Die Quellen bestätigen die Sicherheit des Steinpilzes.", "Kaynak ayı mantarının zararsız olduğunu belirtir.", "No es venenoso.", "Он безвреден.", "它无毒。"))
+            assertTrue(s, EatingGuard.claimsHarmless(s))
+        for (s in listOf("The sources do not say whether it is harmless.", "It is not harmless.", "Er ist nicht harmlos.", "It is poisonous.", "Zararsız değildir.", "Go to a place out of the wind."))
+            assertFalse(s, EatingGuard.claimsHarmless(s))
+        assertEquals("It is red.\n\n" + EatingGuard.noProof(), EatingGuard.clean("It is red. It is harmless."))
+    }
+
+    @Test
     fun circlesAreCut() {
         assertEquals("A. It grows in the forest [1].", Repetition.clean("A. It grows in the forest [1].\n2. It grows in the forest [2].\n3. It grows in the forest [1].\n4. It grows").substringBefore("\n"))
         assertEquals(-1, Repetition.cutAt("It is red. It is red. Boil the water for a minute. Let it cool down."))

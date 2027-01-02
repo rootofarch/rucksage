@@ -429,7 +429,6 @@
 "Shelter": "Refugio",
 "South America": "América del Sur",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "El más inteligente de esta selección. Solo para teléfonos potentes, responde más despacio.",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "Muy pequeño y rápido. Para preguntas sencillas, sobre todo con Wikipedia como fuente.",
 "berries poisonous": "bayas venenosas",
 "berries poisonous when raw": "bayas venenosas en crudo",
 "can be dangerous": "puede ser peligroso",
@@ -751,5 +750,7 @@
 "GeoJSON for GIS": "GeoJSON para SIG",
 "ZIP with photos": "ZIP con fotos",
 "Last identification": "Última identificación",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "En una emergencia, llama al número de emergencias local. Los primeros pasos están en el manual de emergencias de la pantalla de inicio."
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "En una emergencia, llama al número de emergencias local. Los primeros pasos están en el manual de emergencias de la pantalla de inicio.",
+"If no warning is known, that does not mean that something is harmless.": "Que no se conozca ninguna advertencia no significa que algo sea inofensivo.",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "Muy pequeño y rápido, pero se equivoca a menudo. Solo si tu teléfono no puede con uno mayor."
 }

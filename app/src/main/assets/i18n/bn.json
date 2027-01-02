@@ -429,7 +429,6 @@
 "Shelter": "আশ্রয়কেন্দ্র",
 "South America": "দক্ষিণ আমেরিকা",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "এই বাছাইয়ে সবচেয়ে বুদ্ধিমান। শুধু শক্তিশালী ফোনের জন্য, ধীরে উত্তর দেয়।",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "খুব ছোট ও দ্রুত। সহজ প্রশ্নের জন্য, বিশেষ করে উইকিপিডিয়াকে উৎস হিসেবে নিলে।",
 "berries poisonous": "বেরি বিষাক্ত",
 "berries poisonous when raw": "কাঁচা বেরি বিষাক্ত",
 "can be dangerous": "বিপজ্জনক হতে পারে",
@@ -751,5 +750,7 @@
 "GeoJSON for GIS": "GIS-এর জন্য GeoJSON",
 "ZIP with photos": "ছবিসহ ZIP",
 "Last identification": "সর্বশেষ শনাক্তকরণ",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "জরুরি অবস্থায় স্থানীয় জরুরি নম্বরে ফোন করুন। প্রথম পদক্ষেপগুলো হোম স্ক্রিনের জরুরি হ্যান্ডবুকে আছে।"
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "জরুরি অবস্থায় স্থানীয় জরুরি নম্বরে ফোন করুন। প্রথম পদক্ষেপগুলো হোম স্ক্রিনের জরুরি হ্যান্ডবুকে আছে।",
+"If no warning is known, that does not mean that something is harmless.": "কোনো সতর্কতা জানা না থাকা মানে এই নয় যে জিনিসটি নিরাপদ।",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "খুব ছোট ও দ্রুত, কিন্তু প্রায়ই ভুল করে। ফোনে বড় কিছু না চললে তবেই নিন।"
 }

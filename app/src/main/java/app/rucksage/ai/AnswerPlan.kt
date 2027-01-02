@@ -16,8 +16,8 @@ sealed interface AnswerPlan {
     /** Fixed text, no model */
     class Fixed(val text: String, val species: Species? = null) : AnswerPlan
 
-    /** Look for sources. [species]: the one the question is about, [handbook]: chapters that fit (none for a question about a species) */
-    class Search(val species: Species?, val handbook: List<GuideEntry>) : AnswerPlan
+    /** Look for sources. [deadly]: a deadly species that the question may mean («Knollenblätterpilz»). [species]: the one the question is about, [handbook]: chapters that fit (none for a question about a species) */
+    class Search(val species: Species?, val handbook: List<GuideEntry>, val deadly: Species? = null) : AnswerPlan
 
     companion object {
         /** [shown]: chapters already shown in this conversation. Follow-up questions about them go to the model, with the chapter as a source. */
@@ -32,7 +32,7 @@ sealed interface AnswerPlan {
             // «Which snakes live in Turkey?» is about the animals, not about a bite
             val subjects = if (named != null) emptyList() else chapters.filter { guide.indexOf(it) != Urgent.POISONING }
             subjects.firstOrNull { guide.indexOf(it) != Urgent.SNAKE && guide.indexOf(it) != Urgent.TICK }?.let { c -> if (c.title !in shown && EmergencyGuide.isClear(c, question)) return Card(c) }
-            return Search(named, subjects)
+            return Search(named, subjects, mention?.deadly)
         }
 
         fun noSource(libraryInstalled: Boolean): String = PromptBuilder.dontKnow() + "\n\n" + (if (libraryInstalled) tr(

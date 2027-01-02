@@ -47,9 +47,9 @@ class AiBenchTest {
                         titles.split(';').filter { it.isNotBlank() }.forEach { t ->
                             articles.optString("$code:$t").takeIf { it.isNotBlank() }?.let { s += RagSource(s.size + 1, t, "Wikipedia", "x", TextTools.truncate(it, 1000)) }
                         }
+                        (plan.species ?: plan.deadly)?.let { o.put("species", it.scientific) }
                         plan.species?.let { sp ->
-                            o.put("species", sp.scientific)
-                            s += RagSource(s.size + 1, sp.displayName, "", ATLAS_SPECIES_PREFIX + sp.scientific, sp.displayName + " (" + sp.scientific + "), " + sp.groupLabel + ". " + (if (sp.danger.isNotBlank()) "⚠ " + sp.dangerText + "." else ""))
+                                                        s += RagSource(s.size + 1, sp.displayName, "", ATLAS_SPECIES_PREFIX + sp.scientific, sp.displayName + " (" + sp.scientific + "), " + sp.groupLabel + ". " + (if (sp.danger.isNotBlank()) "⚠ " + sp.dangerText + "." else ""))
                         }
                         if (s.isEmpty()) o.put("kind", "nosource").put("answer", AnswerPlan.noSource(true))
                         else o.put("kind", "model").put("sources", JSONArray(s.map { it.title + ": " + it.text })).put(

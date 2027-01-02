@@ -644,3 +644,5 @@
 808|ZIP mit Fotos
 809|Letzte Bestimmung
 810|Im Notfall die örtliche Notrufnummer wählen. Die ersten Schritte stehen im Notfall-Handbuch auf der Startseite.
+811|Dass keine Warnung bekannt ist, heisst nicht, dass etwas harmlos ist.
+812|Sehr klein und schnell, liegt aber oft falsch. Nur, wenn auf deinem Handy nichts Grösseres läuft.

@@ -34,7 +34,7 @@ object Models {
         ModelInfo(
             id = "qwen35-0.8b",
             name = "Qwen 3.5 – 0.8B",
-            about = "Very small and fast. For simple questions, especially with Wikipedia as a source.",
+            about = "Very small and fast, but often wrong. Only if nothing bigger runs on your phone.",
             url = "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_0.gguf",
             fileName = "Qwen3.5-0.8B-Q4_0.gguf",
             sizeBytes = 510_000_000,

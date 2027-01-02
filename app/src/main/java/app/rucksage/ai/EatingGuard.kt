@@ -30,7 +30,7 @@ object EatingGuard {
         "cook|fry|fried|roast|recipe|pan$|dinner|lunch|supper|meal|menu|chef|omelet|sauce|stew|grill|salad|kitchen|prepare|delicious|taste|tasty|snack|nibble|tea$|remedy|remedies|medicinal|heal|cure|food|soup|" +
             "kochen|koche|braten|brate$|gericht$|pfanne|abendessen|mittagessen|teller|speise|sauce|soße|zubereit|bereitet|bereite$|salat|omelett|mahlzeit|küche|rahm|rezept|schmeck|lecker|tee$|heilmittel|heilpflanz|heilen|heilkr|suppe|" +
             "pişir|kızart|tava|sofra|akşama|kahvaltı|salata|sos$|ızgara|hazırla|mutfa|menü|tarifi|lezzet|tadı|çayı|çay yap|çorba|şifa|ilaç|tüket|" +
-            "cocinar|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
+            "cocinar|plancha|parrilla|cocina|freír|cena|almuerzo|sartén|plato|salsa|ensalada|tortilla|preparar|menú|receta|sabor|té de|infusión|remedio|medicinal|curar|sopa|" +
             "cuisiner|cuire|cuisine|omelette|poêle|dîner|repas|plat$|salade|sauce|préparer|menu|recette|goût|infusion|tisane|remède|soigner|soupe|" +
             "cozinhar|fritar|cozinha|panela|frigideira|jantar|almoço|prato|salada|molho|preparar|receita|chá de|remédio|" +
             "готовить|пожарить|приготов|сковород|ужин|обед|блюд|салат|соус|кухн|жарить|сварить|рецепт|вкус|чай из|лекарств|лечебн|суп|" +
@@ -96,14 +96,14 @@ object EatingGuard {
         "(?:‹(?:not|never|no|non|nor|neither|nicht|nie|keine?|keinesfalls|ne|pas|nunca|não|nem|не|никогда|inedible|whether|if|ob|si|se)›|n't›|n’t›|不[可能宜]?|非|没有|नहीं|गैर|অ|না|غير|لا|ليس(?:ت)?)" +
             "[\\s\\-]*(?:(?!(?:and|but|or|und|aber|oder|ve|ama|pero|y|et|mais|mas|e|и|но|poisonous|toxic|deadly|harmful|dangerous|giftig|zehirli|tóxic\\p{L}*|toxique|venenos\\p{L}*)›)[^\\s,;:]+\\s+){0,6}$",
     )
-    private val negatedAfter = borders("^(?:\\S+\\s+){0,3}?\\S*(?:‹not›|‹nicht›|‹değil|‹olup olmadığı|‹olmadığı|‹pas›|नहीं|না|नही)")
+    private val negatedAfter = borders("^\\s*(?:\\S+\\s+){0,3}?\\S*(?:‹not›|‹nicht›|‹değil|‹olup olmadığı|‹olmadığı|‹pas›|नहीं|না|नही)")
 
     /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
     private val hint = borders(
-        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|gastronom|" +
-            "gegessen|verzehrt|‹verzehr›|zum essen|das essen|zu essen|essen der|köstlich|geschmack|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
+        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as (?:a )?food›|‹food›|‹flavou?r|‹tastes?›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|grilled|gastronom|" +
+            "gegessen|verzehrt|gegrillt|‹verzehr›|zu verzehren|verzehrbar|zum essen|das essen|zu essen|essen der|köstlich|geschmack|speisewert|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
             "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemekler|yemeği|yemek için|yemeklik|besin|‹tadı(?:yla|nı|ndan)?›|lezzet|sofra|" +
-            "‹comida›|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|saveur|goût|aliment|consumido|culinári|" +
+            "‹comida›|plancha|parrilla|sabor|‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|saveur|goût|aliment|consumido|culinári|" +
             "‹еда›|‹еду›|вкус|употребл|в пищу|кулинар|едят|吃|口感|味道|食用|烹饪|菜肴|食材|طعام|غذاء|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
     )
 
@@ -118,6 +118,26 @@ object EatingGuard {
 
     /** «edible mushroom» as one word. Only a directly preceding «no» counts («ein nicht sehr haltbarer Speisepilz» is one). */
     private val noun = borders("(?<!kein )(?<!keine )(?<!keinen )(?<!kein guter )‹speisepilz")
+
+    /** «harmless», «safe», «not poisonous»: no model may say that either, a missing warning proves nothing */
+    private val harmless = borders(
+        "harmless|‹safe›|no warnings?›|‹keine warnung|uyarı (?:bulunm|yok|veril)|ninguna advertencia|no hay advertencias|aucun avertissement|nenhum aviso|предупреждений нет|‹safely›|‹safety of|non-?toxic|non-?poisonous|(?:not|n't) (?:\\S+ )?(?:poisonous|toxic|dangerous|harmful)|no (?:known )?(?:danger|risk|toxicity)|" +
+            "‹harmlos|ungefährlich|unbedenklich|ungiftig|‹sicher(?:e|er|es)?›|sicherheit de[sr]|(?:nicht|kein\\p{L}*) (?:\\S+ )?(?:giftig|gefährlich|toxisch|giftpilz)|keine gefahr|" +
+            "zararsız|‹güvenli|zehirsiz|tehlikesiz|(?:zehirli|tehlikeli|zararlı) değil|" +
+            "inofensiv|‹segur[oa]s?›|no (?:es|son) (?:\\S+ )?(?:venenos|tóxic|peligros)|inoffensi|sans danger|pas (?:\\S+ )?(?:toxique|vénéneu|dangereu)|não (?:é|são) (?:\\S+ )?(?:venenos|tóxic|perigos)|" +
+            "безвред|безопас|неядовит|не ядовит|无毒|无害|安全|没有毒|हानिरहित|सुरक्षित|ज़हरीला नहीं|নিরাপদ|বিষাক্ত নয়|غير سام|غير ضار|آمن",
+    )
+
+    private val harmlessDenied = borders("(?:‹(?:not|never|no|nicht|nie|kein|keine|no|ne|não|не|whether|if|ob|si|se)›|n't›|n’t›|不|无法|没有说|लेकिन|لا)[\\s\\-]*(?:(?!(?:and|but|or|und|aber|oder|ve|ama|y|pero|et|mais|e|mas|и|но)›)[^\\s,;:]+\\s+){0,6}$")
+
+    /** Does the sentence call something harmless? «does not say whether it is harmless» does not. */
+    fun claimsHarmless(sentence: String): Boolean = harmless.findAll(sentence).any { m ->
+        val before = sentence.substring(0, m.range.first).takeLast(60)
+        val after = sentence.substring(m.range.last + 1).take(40)
+        !harmlessDenied.containsMatchIn(before) && !negatedAfter.containsMatchIn(after)
+    }
+
+    fun noProof(): String = tr("If no warning is known, that does not mean that something is harmless.")
 
     private fun unnegated(r: Regex, sentence: String): Boolean = r.findAll(sentence).any { m ->
         val before = sentence.substring(0, m.range.first).takeLast(60)
@@ -142,12 +162,14 @@ object EatingGuard {
 
     /** Replaces sentences that call something edible; says so once at the end. */
     fun clean(text: String): String {
-        if (listOf(claim, hint, noun, remedy).none { it.containsMatchIn(text) }) return text
+        if (listOf(claim, hint, noun, remedy, harmless).none { it.containsMatchIn(text) }) return text
         var removed = false
-        val kept = text.split(sentenceEnd).filter { s -> !(claimsEdible(s) || unnegated(remedy, s) && !danger.containsMatchIn(s)).also { if (it) removed = true } }.joinToString("")
-        if (!removed) return text
+        var safe = false
+        val kept = text.split(sentenceEnd).filter { s -> !(claimsEdible(s) || unnegated(remedy, s) && !danger.containsMatchIn(s)).also { if (it) removed = true } }
+            .filter { s -> !claimsHarmless(s).also { if (it) safe = true } }.joinToString("")
+        if (!removed && !safe) return text
         // a list number or bullet whose text is gone
         val tidy = kept.replace(Regex("(?m)^\\s*(?:[-*•]|\\d+\\.)\\s*(?:\\*\\*)?\\s*$\\n?"), "").replace(Regex("\\n{3,}"), "\n\n").trim()
-        return (if (tidy.isEmpty()) "" else "$tidy\n\n") + refusal()
+        return listOfNotNull(tidy.ifEmpty { null }, if (safe) noProof() else null, if (removed) refusal() else null).joinToString("\n\n")
     }
 }

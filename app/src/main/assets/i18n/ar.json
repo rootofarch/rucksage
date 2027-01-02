@@ -429,7 +429,6 @@
 "Shelter": "ملجأ",
 "South America": "أمريكا الجنوبية",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "الأذكى في هذه المجموعة. للهواتف القوية فقط، ويجيب ببطء أكبر.",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "صغير جدًا وسريع. للأسئلة البسيطة، خاصة مع ويكيبيديا كمصدر.",
 "berries poisonous": "الثمار سامة",
 "berries poisonous when raw": "الثمار سامة نيئة",
 "can be dangerous": "قد يكون خطرًا",
@@ -751,5 +750,7 @@
 "GeoJSON for GIS": "GeoJSON لنظم المعلومات الجغرافية",
 "ZIP with photos": "ZIP مع الصور",
 "Last identification": "آخر تعرّف",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "في حالة الطوارئ اتصل برقم الطوارئ المحلي. الخطوات الأولى موجودة في دليل الطوارئ على الشاشة الرئيسية."
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "في حالة الطوارئ اتصل برقم الطوارئ المحلي. الخطوات الأولى موجودة في دليل الطوارئ على الشاشة الرئيسية.",
+"If no warning is known, that does not mean that something is harmless.": "عدم وجود تحذير معروف لا يعني أن الشيء غير ضار.",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "صغير جدًا وسريع لكنه يخطئ كثيرًا. فقط إذا لم يعمل نموذج أكبر على هاتفك."
 }

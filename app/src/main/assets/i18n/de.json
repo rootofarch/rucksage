@@ -429,7 +429,6 @@
 "Shelter": "Schutzraum",
 "South America": "Südamerika",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "Das klügste der Auswahl. Nur für starke Handys, antwortet langsamer.",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "Sehr klein und schnell. Für einfache Fragen, besonders mit Wikipedia als Quelle.",
 "The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.": "The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.",
 "Ambulance station": "Rettungswache",
 "Fire station": "Feuerwehr",
@@ -644,5 +643,7 @@
 "GeoJSON for GIS": "GeoJSON für GIS",
 "ZIP with photos": "ZIP mit Fotos",
 "Last identification": "Letzte Bestimmung",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "Im Notfall die örtliche Notrufnummer wählen. Die ersten Schritte stehen im Notfall-Handbuch auf der Startseite."
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "Im Notfall die örtliche Notrufnummer wählen. Die ersten Schritte stehen im Notfall-Handbuch auf der Startseite.",
+"If no warning is known, that does not mean that something is harmless.": "Dass keine Warnung bekannt ist, heisst nicht, dass etwas harmlos ist.",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "Sehr klein und schnell, liegt aber oft falsch. Nur, wenn auf deinem Handy nichts Grösseres läuft."
 }

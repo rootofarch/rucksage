@@ -13,8 +13,8 @@ object SpeciesMention {
 
     private fun fold(s: String) = EmergencyGuide.fold(s).replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
-    /** [species]: the one named. [partly]: only part of a name fits («Steinpilz», «chanterelle»), possibly of several species. */
-    class Result(val species: Species?, val partly: Boolean)
+    /** [species]: the one named. [partly]: only part of a name fits («Steinpilz», «chanterelle»), possibly of several species. [deadly]: a deadly one among them. */
+    class Result(val species: Species?, val partly: Boolean, val deadly: Species? = null)
 
     fun find(question: String, species: List<Species>): Result {
         val words = fold(question).split(' ').filter { it.isNotEmpty() }
@@ -37,6 +37,7 @@ object SpeciesMention {
         var bestLength = 0
         var part: Species? = null
         var parts = 0
+        var deadly: Species? = null
         for (s in species) {
             var partHit = false
             var plain = false
@@ -64,11 +65,12 @@ object SpeciesMention {
             if (partHit) {
                 parts++
                 if (plain && part == null) part = s
+                if (deadly == null && s.severity == Species.Severity.DEADLY) deadly = s
             }
         }
         best?.let { return Result(it, false) }
         // words such as «spider» end hundreds of names and say nothing about one species
-        return Result(part, parts in 1..MANY)
+        return Result(part, parts in 1..MANY, deadly.takeIf { parts in 1..MANY })
     }
 
     private const val MANY = 40

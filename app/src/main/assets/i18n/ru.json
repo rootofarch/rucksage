@@ -429,7 +429,6 @@
 "Shelter": "Убежище",
 "South America": "Южная Америка",
 "The smartest of this selection. Only for powerful phones, answers more slowly.": "Самая умная в этой подборке. Только для мощных телефонов, отвечает медленнее.",
-"Very small and fast. For simple questions, especially with Wikipedia as a source.": "Очень маленькая и быстрая. Для простых вопросов, особенно с Википедией в качестве источника.",
 "berries poisonous": "ягоды ядовиты",
 "berries poisonous when raw": "ягоды ядовиты в сыром виде",
 "can be dangerous": "может быть опасен",
@@ -751,5 +750,7 @@
 "GeoJSON for GIS": "GeoJSON для ГИС",
 "ZIP with photos": "ZIP с фотографиями",
 "Last identification": "Последнее определение",
-"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "В экстренном случае звоните по местному номеру экстренной помощи. Первые шаги описаны в справочнике на главном экране."
+"In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.": "В экстренном случае звоните по местному номеру экстренной помощи. Первые шаги описаны в справочнике на главном экране.",
+"If no warning is known, that does not mean that something is harmless.": "Если предупреждение неизвестно, это не значит, что это безвредно.",
+"Very small and fast, but often wrong. Only if nothing bigger runs on your phone.": "Очень маленькая и быстрая, но часто ошибается. Только если на телефоне не работает ничего крупнее."
 }

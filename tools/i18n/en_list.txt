@@ -809,3 +809,5 @@
 808|ZIP with photos
 809|Last identification
 810|In an emergency call the local emergency number. The first steps are in the emergency handbook on the home screen.
+811|If no warning is known, that does not mean that something is harmless.
+812|Very small and fast, but often wrong. Only if nothing bigger runs on your phone.

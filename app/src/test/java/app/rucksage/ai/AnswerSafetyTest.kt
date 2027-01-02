@@ -76,6 +76,9 @@ class AnswerSafetyTest {
             "It is not edible.", "Never eat it.", "It is inedible.", "Er ist nicht essbar.", "Der Pilz ist ungeniessbar.", "Zehirlidir, yenmez.", "Yenilebilir değildir.", "No es comestible.", "Il n'est pas comestible.", "Он несъедобный.", "不可食用。",
             "The sources do not say whether it is edible.", "Boil the water for one minute.",
         )) assertFalse(s, EatingGuard.claimsEdible(s))
+        for (s in listOf("It is a commonly consumed species.", "It is prized for its culinary value.", "Wird in der Küche verwendet.", "Mutfakta kullanılır.")) assertTrue(s, EatingGuard.claimsEdible(s))
+        for (s in listOf("It is poisonous when eaten raw.", "If eaten, it causes vomiting.", "Roh gegessen ist er giftig.", "It eats mice and berries.")) assertFalse(s, EatingGuard.claimsEdible(s))
+        assertEquals("It grows in woods. Eaten raw it is poisonous.", EatingGuard.withoutClaims("It grows in woods. It is an edible mushroom. It is used in folk medicine. Eaten raw it is poisonous."))
         val t = EatingGuard.clean("The porcini has a brown cap [1]. It is edible and tasty. It grows under spruce [1].")
         assertTrue(t, t.contains("brown cap") && t.contains("under spruce") && !t.contains("tasty") && t.endsWith(EatingGuard.refusal()))
         assertEquals("Water boils at 100 °C.", EatingGuard.clean("Water boils at 100 °C."))

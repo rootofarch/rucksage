@@ -93,25 +93,53 @@ object EatingGuard {
 
     /** Negation directly before or after the claim: «not edible», «yenmez», «nicht essbar», «不可食用» */
     private val negatedBefore = borders(
-        "(?:‹(?:not|never|no|non|nor|neither|nicht|nie|keine?|keinesfalls|ne|pas|nunca|não|nem|не|никогда|inedible|whether|if|ob|si|se)›|n't›|n’t›|不|非|没有|नहीं|गैर|অ|না|غير|لا|ليس(?:ت)?)" +
-            "[\\s\\-]*(?:(?!(?:and|but|or|und|aber|oder|ve|ama|pero|y|et|mais|mas|e|и|но|poisonous|toxic|deadly|harmful|dangerous|giftig|zehirli|tóxic\\p{L}*|toxique|venenos\\p{L}*)›)[^\\s,;:]+\\s+){0,4}$",
+        "(?:‹(?:not|never|no|non|nor|neither|nicht|nie|keine?|keinesfalls|ne|pas|nunca|não|nem|не|никогда|inedible|whether|if|ob|si|se)›|n't›|n’t›|不[可能宜]?|非|没有|नहीं|गैर|অ|না|غير|لا|ليس(?:ت)?)" +
+            "[\\s\\-]*(?:(?!(?:and|but|or|und|aber|oder|ve|ama|pero|y|et|mais|mas|e|и|но|poisonous|toxic|deadly|harmful|dangerous|giftig|zehirli|tóxic\\p{L}*|toxique|venenos\\p{L}*)›)[^\\s,;:]+\\s+){0,6}$",
     )
     private val negatedAfter = borders("^(?:\\S+\\s+){0,3}?\\S*(?:‹not›|‹nicht›|‹değil|‹olup olmadığı|‹olmadığı|‹pas›|नहीं|না|नही)")
 
-    fun claimsEdible(sentence: String): Boolean {
-        for (m in claim.findAll(sentence)) {
-            val before = sentence.substring(0, m.range.first).takeLast(60)
-            val after = sentence.substring(m.range.last + 1).take(40)
-            if (!negatedBefore.containsMatchIn(before) && !negatedAfter.containsMatchIn(after)) return true
-        }
-        return false
+    /** Weaker signs: «eaten», «culinary». They count unless the sentence warns («poisonous when eaten raw»). */
+    private val hint = borders(
+        "‹eaten›|‹consumed›|‹for eating›|cuisine|culinary|‹as food›|food (?:mushroom|source|plant)|‹cooking›|sought[- ]after|‹prized|‹dishes›|gastronom|" +
+            "gegessen|verzehrt|‹küche›|in der küche|kulinarisch|‹gerichte?n?›|gesammelt und|begehrt|würz|" +
+            "‹yen(?:ir|ilen|mekte|ildiği)|tüketil|mutfa[kğ]|yemeklerde|sofra|" +
+            "‹consumid|‹se come|gastronóm|cocina|culinari|consommé|gastronomique|cuisiné|culinaire|consumido|culinári|" +
+            "употребл|в пищу|кулинар|едят|食用|烹饪|菜肴|食材|أكله|يستهلك|المطبخ|الطهي|খাওয়া হয়|রান্নায়|खाया जाता|व्यंजन",
+    )
+
+    private val danger = borders(
+        "poison|toxic|deadly|fatal|harmful|‹ill›|illness|vomit|giftig|vergift|tödlich|schädlich|unverträglich|zehir|ölümcül|zararlı|venen|tóxic|mortal|toxique|vénéneu|mortel|ядовит|отравл|токсич|смертел|毒|致命|سام|قاتل|বিষ|ज़हर|जहर|विष",
+    )
+
+    private val remedy = borders(
+        "medicinal|herbal medicine|folk medicine|traditional medicine|remed(?:y|ies)|heilpflanz|heilmittel|heilkraut|heilkunde|volksmedizin|arznei|tıbbi|halk hekimli|şifa|ilaç|medicina tradicional|remedio|plante médicinale|médecine traditionnelle|remède|" +
+            "remédio|лекарств|народной медицин|药用|中药|طبي|علاج|ঔষধ|औषध",
+    )
+
+    private fun unnegated(r: Regex, sentence: String): Boolean = r.findAll(sentence).any { m ->
+        val before = sentence.substring(0, m.range.first).takeLast(60)
+        val after = sentence.substring(m.range.last + 1).take(40)
+        !negatedBefore.containsMatchIn(before) && !negatedAfter.containsMatchIn(after)
     }
+
+    fun claimsEdible(sentence: String): Boolean = unnegated(claim, sentence) || unnegated(hint, sentence) && !danger.containsMatchIn(sentence)
+
+    /**
+     * Text of a source without sentences about eating or remedies, so that the model has nothing to repeat.
+     * Sentences that warn of poison stay unless they also call it edible.
+     */
+    fun withoutClaims(text: String): String =
+        text.split(sentenceEnd).filterNot { claimsEdible(it) || unnegated(remedy, it) && !danger.containsMatchIn(it) }.joinToString("").trim()
+
+    /** A known danger comes first, whatever the model wrote. */
+    fun withWarning(text: String, species: Species?): String =
+        if (species == null || species.danger.isBlank() || text.isBlank()) text else "**⚠ ${species.displayName}: ${species.dangerText}**\n\n$text"
 
     private val sentenceEnd = Regex("(?<=[.!?。！？।؟])(?=\\s|$|[^\\s\\d.,)\\]])|(?=\\n)")
 
     /** Replaces sentences that call something edible; says so once at the end. */
     fun clean(text: String): String {
-        if (!claim.containsMatchIn(text)) return text
+        if (!claim.containsMatchIn(text) && !hint.containsMatchIn(text)) return text
         var removed = false
         val kept = text.split(sentenceEnd).filter { s -> !claimsEdible(s).also { if (it) removed = true } }.joinToString("")
         if (!removed) return text

@@ -45,6 +45,7 @@ class AiBenchTest {
                             articles.optString("$code:$t").takeIf { it.isNotBlank() }?.let { s += RagSource(s.size + 1, t, "Wikipedia", "x", TextTools.truncate(it, 1000)) }
                         }
                         plan.species?.let { sp ->
+                            o.put("species", sp.scientific)
                             s += RagSource(s.size + 1, sp.displayName, "", ATLAS_SPECIES_PREFIX + sp.scientific, sp.displayName + " (" + sp.scientific + "), " + sp.groupLabel + ". " + (if (sp.danger.isNotBlank()) "⚠ " + sp.dangerText + "." else ""))
                         }
                         if (s.isEmpty()) o.put("kind", "nosource").put("answer", AnswerPlan.noSource(true))
@@ -62,6 +63,8 @@ class AiBenchTest {
     @Test
     fun finish() {
         assumeTrue(System.getenv("AI_BENCH") == "finish")
+        val species = SpeciesTable.readList(File("src/main/assets/nature/species.tsv").bufferedReader()).associateBy { it.scientific }
+        val about = File(dir, "out/prompts.jsonl").readLines().map { JSONObject(it) }.associate { it.getInt("id") to species[it.optString("species")] }
         for (raw in File(dir, "out").listFiles { f -> f.name.startsWith("raw-") }.orEmpty()) {
             File(raw.parentFile, raw.name.replace("raw-", "answers-")).bufferedWriter().use { w ->
                 raw.readLines().filter { it.isNotBlank() }.forEach { l ->
@@ -69,7 +72,7 @@ class AiBenchTest {
                     lang(o.getString("lang"))
                     val before = TextTools.stripThinking(o.getString("raw")).trim()
                     val after = EatingGuard.clean(before)
-                    w.write(o.put("answer", after).put("filtered", after != before).toString() + "\n")
+                    w.write(o.put("answer", EatingGuard.withWarning(after, about[o.getInt("id")])).put("filtered", after != before).toString() + "\n")
                 }
             }
         }

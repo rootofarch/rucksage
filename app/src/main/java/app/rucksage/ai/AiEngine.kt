@@ -239,7 +239,7 @@ class AiEngine(
     }
 
     /** Asks Gemini, with the same instructions, excerpts and safety rules as the model on the phone. */
-    private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, answerId: Long) {
+    private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, answerId: Long, about: Species?) {
         _status.value = tr("Asking Gemini (online) …")
         val window = PromptBuilder.cleanHistory(history).takeLast(ONLINE_HISTORY)
         val msgs = PromptBuilder.build(window, userMsg, sources, SOURCE_CHARS * 2, imageInChat, true)
@@ -249,7 +249,7 @@ class AiEngine(
             try {
                 online.stream(msgs, jpeg) { piece ->
                     raw.append(piece)
-                    val shown = EatingGuard.clean(raw.toString())
+                    val shown = EatingGuard.withWarning(EatingGuard.clean(raw.toString()), about)
                     updateMsg(answerId) { it.copy(text = shown) }
                 }
             } catch (e: java.io.IOException) {
@@ -257,7 +257,7 @@ class AiEngine(
                 if (isActive) updateMsg(answerId) { it.copy(note = tr("Error: ${e.message}")) }
             }
         }
-        updateMsg(answerId) { it.copy(text = EatingGuard.clean(raw.toString().trim())) }
+        updateMsg(answerId) { it.copy(text = EatingGuard.withWarning(EatingGuard.clean(raw.toString().trim()), about)) }
     }
 
     private fun updateMsg(id: Long, f: (ChatMessage) -> ChatMessage) {
@@ -285,6 +285,7 @@ class AiEngine(
             _error.value = null
             try {
                 var sources = emptyList<RagSource>()
+                var about = aboutSpecies
                 // Emergencies and questions about eating never reach a language model
                 val plan = withContext(Dispatchers.Default) {
                     AnswerPlan.of(q, imageInChat, aboutSpecies, guide()) { runCatching { app.rucksage.RucksageApp.instance.atlas.species }.getOrDefault(emptyList()) }
@@ -303,6 +304,7 @@ class AiEngine(
                         val updated = userMsg
                         updateMsg(updated.id) { updated }
                         val top = ranking.top
+                        if (!ranking.unclear) about = top?.species
                         if (!ranking.unclear && top != null && _useWiki.value && wiki.books.value.isNotEmpty()) {
                             _status.value = tr("Searching the offline library …")
                             wiki.findArticle(speciesNames(top.species, english), SOURCE_CHARS)?.let {
@@ -333,6 +335,7 @@ class AiEngine(
                     }
                     // Question about one species (from the species list) or about species in a country
                     val species = (plan as AnswerPlan.Search).species
+                    about = species
                     if (species != null) {
                         if (_useWiki.value && wiki.books.value.isNotEmpty()) {
                             wiki.findArticle(speciesNames(species, english), SOURCE_CHARS)?.let { sources = sources + it.copy(index = sources.size + 1) }
@@ -359,7 +362,7 @@ class AiEngine(
                 }
 
                 if (useOnline) {
-                    answerOnline(history, userMsg, sources, imageInChat, answer.id)
+                    answerOnline(history, userMsg, sources, imageInChat, answer.id, about)
                     return@launch
                 }
                 if (_loadedModel.value == null) {
@@ -423,12 +426,12 @@ class AiEngine(
                         val now = System.currentTimeMillis()
                         if (now - lastUi > 60) {
                             lastUi = now
-                            val shown = EatingGuard.clean(TextTools.stripThinking(raw.toString()))
+                            val shown = EatingGuard.withWarning(EatingGuard.clean(TextTools.stripThinking(raw.toString())), about)
                             updateMsg(answer.id) { it.copy(text = shown) }
                         }
                     }
                 }
-                updateMsg(answer.id) { it.copy(text = EatingGuard.clean(TextTools.stripThinking(raw.toString()).trim())) }
+                updateMsg(answer.id) { it.copy(text = EatingGuard.withWarning(EatingGuard.clean(TextTools.stripThinking(raw.toString()).trim()), about)) }
             } catch (e: CancellationException) {
                 // stopped by the user
             } catch (e: Throwable) {

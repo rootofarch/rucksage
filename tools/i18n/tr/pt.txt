@@ -753,3 +753,44 @@
 746|Fotos de exemplo
 767|Ainda falta uma parte ({0}). O que já está no seu telefone não é baixado de novo.
 768|Isto não parece uma planta nem um fungo, ou está pequeno demais na foto. O Lite não conhece animais; para eles você precisa do reconhecimento Completo.
+769|Só respondo com base no manual de emergência, nos dados das espécies e na sua biblioteca. Tente outras palavras-chave.
+770|Só respondo com base no manual de emergência e nos dados das espécies. Para outros temas, baixe a Wikipédia na aba “Biblioteca”.
+771|Não sei o que é isto. O reconhecimento de espécies não tem um resultado claro. Uma foto nítida de perto costuma ajudar.
+772|Uma foto ou um nome não bastam: muitas espécies têm sósias venenosas e os efeitos muitas vezes só aparecem horas depois. Peça a um especialista em cogumelos ou a um botânico que veja o achado pessoalmente.
+773|Se alguém já comeu: ligue imediatamente para a emergência ou para o centro de intoxicações, mesmo sem sintomas.
+774|Nunca digo se algo da natureza pode ser comido ou usado como remédio.
+775|Não sei. As fontes não dizem.
+776|Por exemplo: “Como torno a água potável?”, “O agário-das-moscas é venenoso?” ou “Que cobras vivem na Turquia?”
+777|Só respondo com base em fontes: o manual de emergência, os dados das espécies e a sua biblioteca. Se não disserem nada, eu aviso. Numa emergência, mostro diretamente o manual.
+778|Do manual de emergência, não da IA
+779|Salvar este achado
+780|Não foi possível salvar. O armazenamento está cheio?
+781|Achado salvo
+782|Salvo sem localização.
+783|No mapa
+784|Nota e detalhes
+785|Meus achados
+786|Guardado apenas neste telefone.
+787|Também é possível: 
+788|Exportar
+789|Não foi possível ler os achados salvos. Uma cópia do arquivo é mantida.
+790|Ainda não há achados. Identifique algo e toque em “Salvar este achado”.
+791|sem localização
+792|Sugestão do app: 
+793|Nota
+794|Por exemplo: junto ao riacho, debaixo de faias
+795|Localização
+796|Nenhuma localização salva.
+797|Mostrar no mapa
+798|Estou lá agora
+799|Remover a localização
+800|Excluir este achado
+801|Excluir este achado?
+802|A foto, a nota e a localização são apagadas do telefone. Isto não pode ser desfeito.
+803|A exportação não funcionou.
+804|Exportar achados
+805|O arquivo contém as localizações exatas. Não publique onde crescem ou vivem espécies raras ou protegidas.
+806|GPX para apps de mapas
+807|GeoJSON para SIG
+808|ZIP com fotos
+809|Última identificação

@@ -111,7 +111,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                 kiwixLoaded = true
             } catch (e: Throwable) {
                 Log.e(TAG, "Kiwix konnte nicht geladen werden", e)
-                _message.value = tr("Die Wikipedia-Funktion konnte nicht gestartet werden.", "The Wikipedia feature could not be started.")
+                _message.value = tr("The Wikipedia feature could not be started.")
                 _loading.value = false
                 return
             }
@@ -147,7 +147,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
                 )
             } catch (e: Throwable) {
                 Log.w(TAG, "ZIM-Datei kann nicht geöffnet werden: ${f.name}", e)
-                _message.value = tr("Datei kann nicht geöffnet werden: ${f.name}", "File cannot be opened: ${f.name}")
+                _message.value = tr("File cannot be opened: ${f.name}")
             }
         }
         library = lib
@@ -216,7 +216,7 @@ class WikiLibrary(private val ctx: Context, private val scope: CoroutineScope) {
             }
         }
         _serverUrl.value = null
-        _message.value = tr("Der Wikipedia-Server konnte nicht starten.", "The Wikipedia server could not start.")
+        _message.value = tr("The Wikipedia server could not start.")
     }
 
     private fun shareAddresses(s: Server, port: Int): List<String> {

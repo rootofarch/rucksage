@@ -266,7 +266,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         val m = map
         val s = style
         if (m == null || s == null) {
-            locStatus = tr("Die Karte lädt noch …", "The map is still loading …")
+            locStatus = tr("The map is still loading …")
             return
         }
         if (!device.isEnabled()) {
@@ -274,7 +274,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             return
         }
         val lc = activateLocation(ctx, m, s) ?: run {
-            locStatus = tr("Standort kann nicht angezeigt werden.", "Location cannot be shown.")
+            locStatus = tr("Location cannot be shown.")
             return
         }
         wantLocation = true
@@ -286,7 +286,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             m.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(last.latitude, last.longitude), maxOf(m.cameraPosition.zoom, 14.0)))
         }
         gotFix = false
-        locStatus = tr("Standort wird gesucht …", "Finding your location …")
+        locStatus = tr("Finding your location …")
         device.start { loc ->
             try {
                 if (lc.isLocationComponentActivated) lc.forceLocationUpdate(loc)
@@ -309,7 +309,6 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         if (wantLocation && !gotFix && locStatus != null) {
             kotlinx.coroutines.delay(25_000)
             if (!gotFix) locStatus = tr(
-                "Noch kein Standort. Im Freien klappt es mit GPS am besten – das braucht kein Internet.",
                 "No location yet. GPS works best outdoors – it does not need internet.",
             )
         }
@@ -322,7 +321,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
 
     val locationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
         if (res.values.any { it }) startLocation()
-        else locStatus = tr("Ohne Erlaubnis kann die App den Standort nicht zeigen.", "Without permission the app cannot show your location.")
+        else locStatus = tr("Without permission the app cannot show your location.")
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -332,13 +331,13 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         Column(Modifier.align(Alignment.TopStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 androidx.compose.material3.FilledTonalIconButton(onClick = { searchOpen = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = tr("Suchen", "Search"))
+                    Icon(Icons.Filled.Search, contentDescription = tr("Search"))
                 }
                 Box {
                     FilledTonalButton(onClick = { placesMenu = true }, contentPadding = PaddingValues(horizontal = 12.dp)) {
                         PlaceIcon(PlaceKind.HOSPITAL, 18)
                         Spacer(Modifier.width(6.dp))
-                        Text(tr("Orte", "Places"))
+                        Text(tr("Places"))
                     }
                     PlacesMenu(expanded = placesMenu, onDismiss = { placesMenu = false }, onManage = onOpenManager)
                 }
@@ -351,11 +350,11 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                         else -> null
                     }
                     if (r != null) speciesRegion = r
-                    else locStatus = tr("Verschiebe die Karte so, dass die Mitte in einem Land liegt.", "Move the map so that its centre is inside a country.")
+                    else locStatus = tr("Move the map so that its centre is inside a country.")
                 }, contentPadding = PaddingValues(horizontal = 12.dp)) {
                     Icon(LeafIcon, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(tr("Was lebt hier?", "What lives here?"))
+                    Text(tr("What lives here?"))
                 }
             }
             pin?.let { h ->
@@ -367,7 +366,7 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                             Text(h.name, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             if (h.context.isNotBlank()) Text(h.context, style = MaterialTheme.typography.bodySmall, maxLines = 1)
                         }
-                        IconButton(onClick = { pin = null }) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                        IconButton(onClick = { pin = null }) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                     }
                 }
             }
@@ -377,10 +376,10 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                         Box(Modifier.size(14.dp).background(androidx.compose.ui.graphics.Color(0xFF2E9E6A)))
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(tr("Verbreitung: ", "Distribution: ") + f.title, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                            Text(f.subtitle + tr(" (Beobachtungen seit 2000, GBIF)", " (observations since 2000, GBIF)"), style = MaterialTheme.typography.bodySmall)
+                            Text(tr("Distribution: ") + f.title, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(f.subtitle + tr(" (observations since 2000, GBIF)"), style = MaterialTheme.typography.bodySmall)
                         }
-                        IconButton(onClick = { app.mapFocus.value = null }) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                        IconButton(onClick = { app.mapFocus.value = null }) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                     }
                 }
             }
@@ -405,13 +404,13 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
 
         if (files.isEmpty() && !searchOpen && !online) {
             InfoCard(Modifier.align(Alignment.Center).padding(24.dp)) {
-                Text(tr("Noch keine Offline-Karten", "No offline maps yet"), fontWeight = FontWeight.SemiBold)
+                Text(tr("No offline maps yet"), fontWeight = FontWeight.SemiBold)
                 Text(
-                    tr("Lade die Weltkarte als Übersicht und die Länder, die du brauchst. Danach funktioniert die Karte ohne Internet.", "Download the world overview and the countries you need. After that the map works without internet."),
+                    tr("Download the world overview and the countries you need. After that the map works without internet."),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                Button(onClick = onOpenManager) { Text(tr("Karten herunterladen", "Download maps")) }
-                if (!AppSettings.onlineMap) TextButton(onClick = { askOnline = true }) { Text(tr("Online-Karte nutzen", "Use the online map")) }
+                Button(onClick = onOpenManager) { Text(tr("Download maps")) }
+                if (!AppSettings.onlineMap) TextButton(onClick = { askOnline = true }) { Text(tr("Use the online map")) }
             }
         }
 
@@ -419,18 +418,18 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         if (running != null) {
             InfoCard(Modifier.align(Alignment.TopCenter).padding(start = 12.dp, end = 12.dp, top = if (focus != null) 150.dp else 64.dp)) {
                 Text(
-                    (if (running.state == JobState.PLANNING) tr("${running.name}: wird vorbereitet …", "${running.name}: preparing …") else tr("${running.name} wird geladen", "Loading ${running.name}")) +
+                    (if (running.state == JobState.PLANNING) tr("${running.name}: preparing …") else tr("Loading ${running.name}")) +
                         if (running.parts > 1) " (Teil ${running.part}/${running.parts})" else "",
                     fontWeight = FontWeight.SemiBold,
                 )
                 if (running.total > 0) {
                     ProgressBar({ running.progress }, Modifier.fillMaxWidth())
-                    Text(tr("${formatBytes(running.done)} von ${formatBytes(running.total)}", "${formatBytes(running.done)} of ${formatBytes(running.total)}"), style = MaterialTheme.typography.bodySmall)
+                    Text(tr("${formatBytes(running.done)} of ${formatBytes(running.total)}"), style = MaterialTheme.typography.bodySmall)
                 } else {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
                 val waiting = jobs.count { it.state == JobState.WAITING }
-                if (waiting > 0) Text(tr("Danach noch $waiting weitere", "Then $waiting more"), style = MaterialTheme.typography.bodySmall)
+                if (waiting > 0) Text(tr("Then $waiting more"), style = MaterialTheme.typography.bodySmall)
             }
         }
 
@@ -447,13 +446,13 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         locStatus?.let { msg ->
             InfoCard(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 72.dp, bottom = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (wantLocation && !gotFix && msg == tr("Standort wird gesucht …", "Finding your location …")) {
+                    if (wantLocation && !gotFix && msg == tr("Finding your location …")) {
                         CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(8.dp))
                     }
                     Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f, fill = false))
                     IconButton(onClick = { locStatus = null }, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close"), modifier = Modifier.size(16.dp))
+                        Icon(Icons.Filled.Close, contentDescription = tr("Close"), modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -462,9 +461,8 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
         if (askEnable) {
             AlertDialog(
                 onDismissRequest = { askEnable = false },
-                title = { Text(tr("Standort ist ausgeschaltet", "Location is off")) },
+                title = { Text(tr("Location is off")) },
                 text = { Text(tr(
-                    "Schalte den Standort in den Einstellungen des Handys ein. GPS funktioniert auch ohne Internet. Die App sendet deinen Standort nirgends hin.",
                     "Turn on location in the phone settings. GPS also works without internet. The app does not send your location anywhere.",
                 )) },
                 confirmButton = {
@@ -473,9 +471,9 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
                         try {
                             ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
                         } catch (_: Exception) {}
-                    }) { Text(tr("Einstellungen öffnen", "Open settings")) }
+                    }) { Text(tr("Open settings")) }
                 },
-                dismissButton = { TextButton(onClick = { askEnable = false }) { Text(tr("Abbrechen", "Cancel")) } },
+                dismissButton = { TextButton(onClick = { askEnable = false }) { Text(tr("Cancel")) } },
             )
         }
 
@@ -487,11 +485,11 @@ private fun OfflineMapView(onOpenManager: () -> Unit, onBounds: (ViewBounds) -> 
             SmallFloatingActionButton(onClick = {
                 if (hasLocationPermission(ctx)) startLocation()
                 else locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-            }) { Icon(Icons.Filled.LocationOn, contentDescription = tr("Mein Standort", "My location")) }
+            }) { Icon(Icons.Filled.LocationOn, contentDescription = tr("My location")) }
             if (online) androidx.compose.material3.Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(50), color = MaterialTheme.colorScheme.errorContainer) {
-                TextButton(onClick = { AppSettings.selectOnlineMap(false) }) { Text(tr("Online · ausschalten", "Online · turn off"), color = MaterialTheme.colorScheme.onErrorContainer) }
+                TextButton(onClick = { AppSettings.selectOnlineMap(false) }) { Text(tr("Online · turn off"), color = MaterialTheme.colorScheme.onErrorContainer) }
             }
-            ExtendedFloatingActionButton(onClick = onOpenManager) { Text(tr("Karten verwalten", "Manage maps")) }
+            ExtendedFloatingActionButton(onClick = onOpenManager) { Text(tr("Manage maps")) }
         }
     }
 }

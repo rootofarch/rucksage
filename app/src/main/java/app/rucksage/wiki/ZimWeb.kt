@@ -158,14 +158,14 @@ a{color:$link;text-decoration:none}
         dark: Boolean,
     ): String {
         val sb = StringBuilder()
-        sb.append("<h1>").append(esc(tr("Suche: «$query»", "Search: “$query”"))).append("</h1>")
+        sb.append("<h1>").append(esc(tr("Search: “$query”"))).append("</h1>")
         sb.append("<div class=\"muted\">").append(esc(bookTitle)).append(" · ")
         sb.append(
             esc(
                 when {
-                    hits.isEmpty() && start == 0 -> tr("Keine Treffer", "No results")
-                    total > 0 -> tr("etwa $total Treffer", "about $total results")
-                    else -> tr("Treffer", "Results")
+                    hits.isEmpty() && start == 0 -> tr("No results")
+                    total > 0 -> tr("about $total results")
+                    else -> tr("Results")
                 },
             ),
         ).append("</div>")
@@ -176,12 +176,11 @@ a{color:$link;text-decoration:none}
         }
         if (hits.isEmpty() && start == 0) {
             sb.append("<p>").append(esc(tr(
-                "Versuche ein anderes oder kürzeres Wort.",
                 "Try a different or shorter word.",
             ))).append("</p>")
         }
-        if (nextUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(nextUrl)).append("\">").append(esc(tr("Weitere Treffer", "More results"))).append("</a>")
-        return page(tr("Suche", "Search"), dark, sb.toString())
+        if (nextUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(nextUrl)).append("\">").append(esc(tr("More results"))).append("</a>")
+        return page(tr("Search"), dark, sb.toString())
     }
 
     /** Ausschnitte der Volltextsuche enthalten <b>…</b> um die Suchwörter: nur das erlauben. */
@@ -190,18 +189,17 @@ a{color:$link;text-decoration:none}
 
     fun notFound(bookTitle: String?, mainUrl: String?, randomUrl: String?, dark: Boolean): String {
         val sb = StringBuilder()
-        sb.append("<h1>").append(esc(tr("Seite nicht gefunden", "Page not found"))).append("</h1>")
+        sb.append("<h1>").append(esc(tr("Page not found"))).append("</h1>")
         sb.append("<p>").append(esc(
-            if (bookTitle != null) tr("Diese Seite gibt es in «$bookTitle» nicht.", "This page does not exist in “$bookTitle”.")
-            else tr("Dieses Buch ist nicht (mehr) auf dem Handy.", "This book is not (or no longer) on the phone."),
+            if (bookTitle != null) tr("This page does not exist in “$bookTitle”.")
+            else tr("This book is not (or no longer) on the phone."),
         )).append("</p>")
         sb.append("<p class=\"muted\">").append(esc(tr(
-            "Wenn das bei vielen Seiten passiert, ist die Datei vielleicht beschädigt. Unter «Bibliothek» kannst du sie prüfen.",
             "If this happens with many pages, the file may be damaged. You can check it under “Library”.",
         ))).append("</p>")
-        if (mainUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(mainUrl)).append("\">").append(esc(tr("Startseite", "Main page"))).append("</a>")
-        if (randomUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(randomUrl)).append("\">").append(esc(tr("Zufälliger Artikel", "Random article"))).append("</a>")
-        return page(tr("Nicht gefunden", "Not found"), dark, sb.toString())
+        if (mainUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(mainUrl)).append("\">").append(esc(tr("Main page"))).append("</a>")
+        if (randomUrl != null) sb.append("<a class=\"btn\" href=\"").append(esc(randomUrl)).append("\">").append(esc(tr("Random article"))).append("</a>")
+        return page(tr("Not found"), dark, sb.toString())
     }
 
     /**

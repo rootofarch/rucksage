@@ -43,34 +43,34 @@ data class DownloadInfo(
     val paused: Boolean get() = status == DownloadManager.STATUS_PAUSED || status == DownloadManager.STATUS_PENDING
 
     fun statusText(): String = when (status) {
-        DownloadManager.STATUS_PENDING -> note ?: tr("Wartet …", "Waiting …")
+        DownloadManager.STATUS_PENDING -> note ?: tr("Waiting …")
         DownloadManager.STATUS_PAUSED -> when (reason) {
-            DownloadManager.PAUSED_WAITING_FOR_NETWORK -> tr("Wartet auf Internet", "Waiting for internet")
-            DownloadManager.PAUSED_QUEUED_FOR_WIFI -> tr("Wartet auf WLAN", "Waiting for Wi-Fi")
-            DownloadManager.PAUSED_WAITING_TO_RETRY -> tr("Neuer Versuch gleich …", "Retrying shortly …")
-            else -> tr("Pausiert – öffne die App zum Fortsetzen", "Paused – open the app to continue")
+            DownloadManager.PAUSED_WAITING_FOR_NETWORK -> tr("Waiting for internet")
+            DownloadManager.PAUSED_QUEUED_FOR_WIFI -> tr("Waiting for Wi-Fi")
+            DownloadManager.PAUSED_WAITING_TO_RETRY -> tr("Retrying shortly …")
+            else -> tr("Paused – open the app to continue")
         }
         DownloadManager.STATUS_RUNNING -> note ?: buildString {
-            append(formatBytes(downloaded)).append(tr(" von ", " of ")).append(formatBytes(total))
+            append(formatBytes(downloaded)).append(tr(" of ")).append(formatBytes(total))
             if (bytesPerSecond > 0) {
                 append(" · ").append(formatBytes(bytesPerSecond)).append("/s")
                 val rest = (total - downloaded) / bytesPerSecond
-                if (rest > 0) append(tr(" · noch ", " · ")).append(formatDuration(rest))
+                if (rest > 0) append(tr(" · ")).append(formatDuration(rest))
             }
         }
-        DownloadManager.STATUS_FAILED -> note?.let { tr("Fehler: $it", "Error: $it") } ?: when (reason) {
-            DownloadManager.ERROR_INSUFFICIENT_SPACE -> tr("Fehler: zu wenig Speicher", "Error: not enough storage")
-            DownloadManager.ERROR_HTTP_DATA_ERROR, DownloadManager.ERROR_CANNOT_RESUME -> tr("Fehler: Verbindung abgebrochen", "Error: connection lost")
-            else -> tr("Fehler ($reason)", "Error ($reason)")
+        DownloadManager.STATUS_FAILED -> note?.let { tr("Error: $it") } ?: when (reason) {
+            DownloadManager.ERROR_INSUFFICIENT_SPACE -> tr("Error: not enough storage")
+            DownloadManager.ERROR_HTTP_DATA_ERROR, DownloadManager.ERROR_CANNOT_RESUME -> tr("Error: connection lost")
+            else -> tr("Error ($reason)")
         }
         else -> ""
     }
 }
 
 fun formatDuration(seconds: Long): String = when {
-    seconds < 60 -> tr("< 1 Min.", "< 1 min left")
-    seconds < 3600 -> tr("${(seconds + 59) / 60} Min.", "${(seconds + 59) / 60} min left")
-    else -> String.format(Locale.GERMAN, tr("%d Std. %d Min.", "%d h %d min left"), seconds / 3600, (seconds % 3600) / 60)
+    seconds < 60 -> tr("< 1 min left")
+    seconds < 3600 -> tr("${(seconds + 59) / 60} min left")
+    else -> String.format(Locale.GERMAN, tr("%d h %d min left"), seconds / 3600, (seconds % 3600) / 60)
 }
 
 /**
@@ -237,7 +237,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
         val flag = AtomicBoolean(false)
         cancelFlag = flag
         runningId = job.id
-        updateFast(job.id) { it.copy(state = FastState.RUNNING, error = null, note = tr("Verbindet …", "Connecting …"), speed = 0) }
+        updateFast(job.id) { it.copy(state = FastState.RUNNING, error = null, note = tr("Connecting …"), speed = 0) }
         try {
             var sources = listOf(job.url)
             var pieceLength = 0
@@ -254,7 +254,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
             if (!target.exists()) {
                 val free = try { StatFs(dir.path).availableBytes } catch (e: Exception) { Long.MAX_VALUE }
                 if (free < size + 100_000_000L) {
-                    throw IOException(tr("zu wenig Speicher (${formatBytes(size)} nötig, ${formatBytes(free)} frei)", "not enough storage (${formatBytes(size)} needed, ${formatBytes(free)} free)"))
+                    throw IOException(tr("not enough storage (${formatBytes(size)} needed, ${formatBytes(free)} free)"))
                 }
             }
             val d = SegmentedDownload(sources, size, target, stateFile, pieceLength, hashes)
@@ -274,7 +274,7 @@ class Downloads(private val ctx: Context, private val scope: CoroutineScope) {
                 ok && stillWanted -> {
                     val final = File(dir, job.fileName)
                     final.delete()
-                    if (!target.renameTo(final)) throw IOException(tr("Datei konnte nicht umbenannt werden", "File could not be renamed"))
+                    if (!target.renameTo(final)) throw IOException(tr("File could not be renamed"))
                     stateFile.delete()
                     fast.update { l -> l.filter { it.id != job.id } }
                     saveFastJobs()

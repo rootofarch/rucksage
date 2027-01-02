@@ -1,30 +1,24 @@
-"""Texte, die nicht direkt in tr("…", "…") stehen: Aufzählungen, Kontinente, Tiergruppen, KI-Modelle, Warnhinweise."""
-import json, os, re
-J = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/java/app/rucksage/")
-A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../app/src/main/assets/")
-out = set()
-src = open(J + "ui/Root.kt").read()
-out |= {m.group(2) for m in re.finditer(r'^\s+[A-Z]+\("([^"]+)", "([^"]+)", ', src, re.M)}
-src = open(J + "places/Places.kt").read()
-out |= {m.group(2) for m in re.finditer(r'^\s+[A-Z]+\("[a-z]", [\d.]+f, 0x[0-9A-Fa-f]+\.toInt\(\), "([^"]+)", "([^"]+)"\)', src, re.M)}
-src = open(J + "ui/SpeciesUi.kt").read()
-out |= {m.group(2) for m in re.finditer(r'^\s+[A-Z_]+\("([^"]+)", "([^"]+)", (?:true, |false, )?\{', src, re.M)}
-src = open(J + "maps/Regions.kt").read()
-for m in re.finditer(r'\n\s+"([^"]+)" to "([^"]+)"\),', src):   # zweites Paar je Detailstufe = englisch
-    out |= {m.group(1), m.group(2)}
-out |= set(re.findall(r'"[^"]+" -> "([^"]+)"', src))
-src = open(J + "nature/SpeciesTable.kt").read()
-out |= set(re.findall(r'"[^"]+" to "([^"]+)"', src[src.index("GROUP_EN"):]))
-src = open(J + "ai/Models.kt").read()
-out |= set(re.findall(r'descriptionEn = "([^"]+)"', src))
-for line in open(A + "nature/species.tsv", encoding="utf-8"):
-    c = line.rstrip("\n").split("\t")
-    if len(c) > 6 and c[6]:
-        out.add(c[6])
-s = json.load(open("strings.json"))
-have = {r["en"] for r in s}
-add = sorted(x.replace("{", "{{").replace("}", "}}") for x in out if x.replace("{", "{{").replace("}", "}}") not in have)
-s += [{"en": x, "de": None, "files": ["extras"]} for x in add]
-json.dump(s, open("strings.json", "w"), ensure_ascii=False, indent=1)
-print(len(add), "zusätzlich,", len(s), "insgesamt")
-print(add[:30])
+"""Texts that are not written as tr("…") in the code: labels of enums, continents, groups, AI models, warnings."""
+import os, re
+R = os.path.dirname(os.path.abspath(__file__)) + "/../../app/src/main/"
+J, A = R + "java/app/rucksage/", R + "assets/"
+
+def warnings():
+    out = set()
+    for line in open(A + "nature/species.tsv", encoding="utf-8"):
+        c = line.rstrip("\n").split("\t")
+        if len(c) > 6 and c[6]: out.add(c[6])
+    return out
+
+def texts():
+    read = lambda f: open(J + f, encoding="utf-8").read()
+    find = lambda rx, s: {x for m in re.finditer(rx, s, re.M) for x in m.groups()}
+    out = find(r'^\s+[A-Z]+\("([^"]+)", ', read("ui/Root.kt"))
+    out |= find(r'^\s+[A-Z]+\("[a-z]", [\d.]+f, 0x[0-9A-Fa-f]+\.toInt\(\), "([^"]+)"\)', read("places/Places.kt"))
+    out |= find(r'^\s+[A-Z_]+\("([^"]+)", (?:true, |false, )?\{', read("ui/SpeciesUi.kt"))
+    s = read("maps/Regions.kt")
+    out |= find(r'^\s+[A-Z]+\(\d+, "([^"]+)", "([^"]+)"\),', s) | find(r'"[^"]+" -> "([^"]+)"', s)
+    s = read("nature/SpeciesTable.kt")
+    out |= find(r'"[^"]+" to "([^"]+)"', s[s.index("GROUP_EN"):])
+    out |= find(r'about = "([^"]+)"', read("ai/Models.kt"))
+    return out | warnings()

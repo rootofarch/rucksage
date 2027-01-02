@@ -182,7 +182,7 @@ object MapLayers {
             else -> {
                 val letter = when (k) {
                     PlaceKind.HOSPITAL -> "H"
-                    PlaceKind.CHEMIST -> tr("D", "C")
+                    PlaceKind.CHEMIST -> tr("C")
                     PlaceKind.HELP -> "!"
                     PlaceKind.BUNKER -> "B"
                     PlaceKind.DOCTOR -> "Dr"

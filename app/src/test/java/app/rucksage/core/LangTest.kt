@@ -39,12 +39,13 @@ class LangTest {
         val list = org.json.JSONArray(File("../tools/i18n/strings.json").readText())
         val strings = (0 until list.length()).map { list.getJSONObject(it) }.filter { !it.optBoolean("unused") }
         assertTrue(strings.size > 500)
-        for (l in Language.entries.filter { it != Language.DE && it != Language.EN }) {
+        for (l in Language.entries.filter { it != Language.EN }) {
             val f = File(assets, "i18n/${l.code}.json")
             assertTrue("fehlt: $f", f.exists())
             val o = JSONObject(f.readText())
             val keys = o.keys().asSequence().toSet()
-            val needed = strings.filter { it.optString("only", l.code) == l.code }.map { it.getString("en") }.toSet()
+            // the species list has its own German warnings
+            val needed = strings.filter { l != Language.DE || !it.optBoolean("data") }.filter { it.optString("only", l.code) == l.code }.map { it.getString("en") }.toSet()
             assertEquals(l.code, needed, keys)
             for (k in keys) {
                 val v = o.getString(k)
@@ -57,41 +58,40 @@ class LangTest {
 
     @Test
     fun trUsesSelectedLanguage() {
-        for (l in listOf("fr", "ru", "zh", "ar")) I18n.load(l, File(assets, "i18n/$l.json").readText())
+        for (l in listOf("de", "fr", "ru", "zh", "ar")) I18n.load(l, File(assets, "i18n/$l.json").readText())
 
         Lang.select(Lang.Choice.DE)
-        assertEquals("Bibliothek", tr("Bibliothek", "Library"))
+        assertEquals("Bibliothek", tr("Library"))
         Lang.select(Lang.Choice.EN)
-        assertEquals("Library", tr("Bibliothek", "Library"))
-        assertEquals("Library", tx("Library"))
+        assertEquals("Library", tr("Library"))
 
         Lang.select(Lang.Choice.FR)
-        assertEquals("Bibliothèque", tr("Bibliothek", "Library"))
-        assertEquals("1 234 articles", tr("1 234 Artikel", "1 234 articles"))
-        assertEquals("Langue", tr("Sprache", "Language"))
+        assertEquals("Bibliothèque", tr("Library"))
+        assertEquals("1 234 articles", tr("1 234 articles"))
+        assertEquals("Langue", tr("Language"))
         assertTrue(Lang.english)
         assertFalse(Lang.current.rtl)
 
         I18n.load("tr", File(assets, "i18n/tr.json").readText())
         Lang.select(Lang.Choice.TR)
-        assertEquals("Kütüphane", tr("Bibliothek", "Library"))
-        assertEquals("ölümcül zehirli", tr("tödlich giftig", "deadly poisonous"))
-        assertEquals("42 madde", tr("42 Artikel", "42 articles"))
+        assertEquals("Kütüphane", tr("Library"))
+        assertEquals("ölümcül zehirli", tr("deadly poisonous"))
+        assertEquals("42 madde", tr("42 articles"))
         assertTrue(Lang.english)
 
         Lang.select(Lang.Choice.RU)
-        assertEquals("Статей: 42", tr("42 Artikel", "42 articles"))
-        assertEquals("5 МБ из 20 МБ", "5 МБ" + tr(" von ", " of ") + "20 МБ")
+        assertEquals("Статей: 42", tr("42 articles"))
+        assertEquals("5 МБ из 20 МБ", "5 МБ" + tr(" of ") + "20 МБ")
 
         Lang.select(Lang.Choice.ZH)
-        assertEquals("图书馆", tr("Bibliothek", "Library"))
-        assertEquals("剩余 3 小时 12 分钟", String.format(tr("noch %d h %d min", "%d h %d min left"), 3, 12))
+        assertEquals("图书馆", tr("Library"))
+        assertEquals("剩余 3 小时 12 分钟", String.format(tr("%d h %d min left"), 3, 12))
 
         Lang.select(Lang.Choice.AR)
         assertTrue(Lang.current.rtl)
-        assertEquals("المكتبة", tr("Bibliothek", "Library"))
+        assertEquals("المكتبة", tr("Library"))
         // Gefahrenhinweise aus der Artenliste
-        assertEquals("سام قاتل", tr("tödlich giftig", "deadly poisonous"))
+        assertEquals("سام قاتل", tr("deadly poisonous"))
     }
 
     @Test

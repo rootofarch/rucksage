@@ -23,18 +23,18 @@ import java.net.URL
 import java.net.URLEncoder
 
 /** Arten von Notfall-Orten auf der Karte. [code] steht in den Kartendaten. */
-enum class PlaceKind(val code: String, val minZoom: Float, val color: Int, private val de: String, private val en: String) {
-    HOSPITAL("h", 6f, 0xFFD32F2F.toInt(), "Spital", "Hospital"),
-    HELP("n", 8f, 0xFF1565C0.toInt(), "Notfalltreffpunkt", "Emergency meeting point"),
-    SHELTER("s", 8f, 0xFFF57C00.toInt(), "Schutzraum", "Shelter"),
-    PHARMACY("p", 10f, 0xFF2E7D32.toInt(), "Apotheke", "Pharmacy"),
-    CHEMIST("c", 11f, 0xFF00897B.toInt(), "Drogerie", "Drugstore"),
-    DOCTOR("d", 11f, 0xFF7B1FA2.toInt(), "Arztpraxis", "Doctor"),
-    AED("a", 12f, 0xFF00A651.toInt(), "Defibrillator", "Defibrillator (AED)"),
-    RESCUE("r", 9f, 0xFF283593.toInt(), "Rettung, Feuerwehr, Polizei", "Ambulance, fire, police"),
-    BUNKER("b", 10f, 0xFF616161.toInt(), "Bunker", "Bunker");
+enum class PlaceKind(val code: String, val minZoom: Float, val color: Int, private val en: String) {
+    HOSPITAL("h", 6f, 0xFFD32F2F.toInt(), "Hospital"),
+    HELP("n", 8f, 0xFF1565C0.toInt(), "Emergency meeting point"),
+    SHELTER("s", 8f, 0xFFF57C00.toInt(), "Shelter"),
+    PHARMACY("p", 10f, 0xFF2E7D32.toInt(), "Pharmacy"),
+    CHEMIST("c", 11f, 0xFF00897B.toInt(), "Drugstore"),
+    DOCTOR("d", 11f, 0xFF7B1FA2.toInt(), "Doctor"),
+    AED("a", 12f, 0xFF00A651.toInt(), "Defibrillator (AED)"),
+    RESCUE("r", 9f, 0xFF283593.toInt(), "Ambulance, fire, police"),
+    BUNKER("b", 10f, 0xFF616161.toInt(), "Bunker");
 
-    val label: String get() = tr(de, en)
+    val label: String get() = tr(en)
 
     companion object {
         fun of(code: String) = entries.firstOrNull { it.code == code }
@@ -102,34 +102,34 @@ object PlaceParser {
         if (addr.isNotBlank()) out += addr
         if (kind == PlaceKind.HOSPITAL) {
             when (t["emergency"]) {
-                "yes" -> out += tr("Mit Notfallstation", "With emergency department")
-                "no" -> out += tr("Ohne Notfallstation", "No emergency department")
+                "yes" -> out += tr("With emergency department")
+                "no" -> out += tr("No emergency department")
             }
         }
         if (kind == PlaceKind.BUNKER || kind == PlaceKind.SHELTER) {
             val closed = t["abandoned"] == "yes" || t["disused"] == "yes" || t.keys.any { it.startsWith("disused:") || it.startsWith("abandoned:") }
-            if (closed) out += tr("Stillgelegt oder verlassen", "Disused or abandoned")
-            else if (t["historic"] != null || t["historic:military"] != null) out += tr("Historische Anlage", "Historic site")
-            if (kind == PlaceKind.BUNKER) out += tr("Meist militärisch, oft nicht öffentlich zugänglich", "Mostly military, often not publicly accessible")
-            t["access"]?.let { if (it == "private" || it == "no") out += tr("Kein öffentlicher Zugang", "No public access") }
+            if (closed) out += tr("Disused or abandoned")
+            else if (t["historic"] != null || t["historic:military"] != null) out += tr("Historic site")
+            if (kind == PlaceKind.BUNKER) out += tr("Mostly military, often not publicly accessible")
+            t["access"]?.let { if (it == "private" || it == "no") out += tr("No public access") }
         }
         if (kind == PlaceKind.RESCUE) {
             when {
-                t["emergency"] == "ambulance_station" -> out += tr("Rettungswache", "Ambulance station")
-                t["amenity"] == "fire_station" -> out += tr("Feuerwehr", "Fire station")
-                t["amenity"] == "police" -> out += tr("Polizei", "Police")
+                t["emergency"] == "ambulance_station" -> out += tr("Ambulance station")
+                t["amenity"] == "fire_station" -> out += tr("Fire station")
+                t["amenity"] == "police" -> out += tr("Police")
             }
         }
         if (kind == PlaceKind.AED) {
             (t["defibrillator:location"] ?: t["defibrillator:location:${app.rucksage.core.Lang.code}"] ?: t["description"])
-                ?.takeIf { it.length < 200 }?.let { out += tr("Standort: ", "Location: ") + it }
-            if (t["indoor"] == "yes") out += tr("Im Gebäude", "Indoors")
-            t["access"]?.let { if (it == "private" || it == "no" || it == "customers") out += tr("Kein öffentlicher Zugang", "No public access") }
+                ?.takeIf { it.length < 200 }?.let { out += tr("Location: ") + it }
+            if (t["indoor"] == "yes") out += tr("Indoors")
+            t["access"]?.let { if (it == "private" || it == "no" || it == "customers") out += tr("No public access") }
         }
         if (kind == PlaceKind.HELP && t["description"] != null) out += t["description"]!!
-        t["opening_hours"]?.let { out += tr("Öffnungszeiten: ", "Opening hours: ") + it }
-        t["operator"]?.let { if (it.length < 80) out += tr("Betreiber: ", "Operator: ") + it }
-        (t["phone"] ?: t["contact:phone"])?.let { out += tr("Tel. ", "Phone ") + it }
+        t["opening_hours"]?.let { out += tr("Opening hours: ") + it }
+        t["operator"]?.let { if (it.length < 80) out += tr("Operator: ") + it }
+        (t["phone"] ?: t["contact:phone"])?.let { out += tr("Phone ") + it }
         return out
     }
 
@@ -456,7 +456,6 @@ class PlacesLibrary(private val ctx: Context, private val scope: CoroutineScope)
         if (failed == parts.size || found.isEmpty() && failed > 0) {
             _status.update {
                 it + (r.id to Status.Failed(tr(
-                    "Laden fehlgeschlagen ($lastError). Die öffentlichen Server sind oft überlastet – später nochmals versuchen.",
                     "Download failed ($lastError). The public servers are often overloaded – try again later.",
                 )))
             }

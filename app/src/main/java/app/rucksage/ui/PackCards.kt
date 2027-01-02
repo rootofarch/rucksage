@@ -61,12 +61,12 @@ data class DeviceFacts(val ram: Long, val free: Long) {
     }
 }
 
-private val Pack.label: String get() = if (this == Pack.FULL) tr("Voll", "Full") else tr("Lite", "Lite")
+private val Pack.label: String get() = if (this == Pack.FULL) tr("Full") else tr("Lite")
 
 private val Pack.about: String
     get() = when (this) {
-        Pack.FULL -> tr("Rund 90 000 Pflanzen, Pilze und Tiere. Am genauesten.", "About 90,000 plants, fungi and animals. The most accurate.")
-        Pack.LITE -> tr("Nur Pflanzen und Pilze, rund 38 000 Arten. Klein und schnell, auf älteren Handys besser. Etwas weniger genau.",
+        Pack.FULL -> tr("About 90,000 plants, fungi and animals. The most accurate.")
+        Pack.LITE -> tr(
             "Plants and fungi only, about 38,000 species. Small and fast, better on older phones. Somewhat less accurate.")
     }
 
@@ -87,7 +87,7 @@ fun PackChoice(options: List<Pair<Pack, Long>>, selected: Pack, recommended: Pac
                         Text(p.label + " · " + formatBytes(bytes), fontWeight = FontWeight.SemiBold)
                         Text(p.about, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (p == recommended) Text(
-                            tr("Empfohlen für dein Handy", "Recommended for your phone"),
+                            tr("Recommended for your phone"),
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
                         )
                     }
@@ -98,7 +98,7 @@ fun PackChoice(options: List<Pair<Pack, Long>>, selected: Pack, recommended: Pac
 }
 
 private fun spaceProblem(free: Long, need: Long): List<String> = if (free in 0 until need + 200_000_000) listOf(
-    tr("Nur noch ${formatBytes(free)} frei, gebraucht werden ${formatBytes(need)}. Trotzdem versuchen?",
+    tr(
         "Only ${formatBytes(free)} free, ${formatBytes(need)} needed. Try anyway?"),
 ) else emptyList()
 
@@ -117,11 +117,11 @@ private fun packProgress(): Boolean {
     val failed = mine.filter { it.failed }
     if (failed.isNotEmpty()) FilledTonalButton(onClick = {
         gate.request(failed.sumOf { app.nature.packs.byName(it.fileName)?.bytes ?: 0 }) { app.nature.retryOtherSource(failed, it) }
-    }) { Text(tr("Nochmals versuchen", "Try again")) }
+    }) { Text(tr("Try again")) }
     if (verifying) Row(verticalAlignment = Alignment.CenterVertically) {
         CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
         Spacer(Modifier.width(8.dp))
-        Text(tr("Download wird geprüft …", "Checking download …"), style = MaterialTheme.typography.bodySmall)
+        Text(tr("Checking download …"), style = MaterialTheme.typography.bodySmall)
     }
     return true
 }
@@ -138,20 +138,20 @@ fun PackSetupCard() {
     val packs = app.nature.packs
     var choice by rememberSaveable { mutableStateOf(facts.recommended.takeIf { it in packs.available } ?: packs.available.first()) }
     InfoCard {
-        Text(tr("Arterkennung einrichten", "Set up species recognition"), fontWeight = FontWeight.SemiBold)
+        Text(tr("Set up species recognition"), fontWeight = FontWeight.SemiBold)
         if (!packProgress()) {
             val rest = wanted?.let { p -> app.nature.missing(p).takeIf { it.isNotEmpty() && it.size < packs.files(p).size } }
             if (rest != null) {
                 val bytes = rest.sumOf { it.bytes }
                 Text(
-                    tr("Es fehlt noch ein Teil (${formatBytes(bytes)}). Was schon auf dem Handy ist, wird nicht nochmals geladen.",
+                    tr(
                         "One part is still missing (${formatBytes(bytes)}). What is already on your phone is not downloaded again."),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                FilledTonalButton(onClick = { gate.request(bytes, spaceProblem(facts.free, bytes)) { app.nature.download(wanted!!, it) } }) { Text(tr("Herunterladen", "Download")) }
+                FilledTonalButton(onClick = { gate.request(bytes, spaceProblem(facts.free, bytes)) { app.nature.download(wanted!!, it) } }) { Text(tr("Download")) }
             } else {
                 Text(
-                    tr("Läuft komplett auf dem Handy, ohne Internet. Dafür wird einmalig ein Erkennungsmodell geladen.",
+                    tr(
                         "Runs entirely on the phone, without internet. A recognition model is downloaded once."),
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -159,7 +159,7 @@ fun PackSetupCard() {
                 FilledTonalButton(onClick = {
                     val need = packs.bytes(choice)
                     gate.request(need, spaceProblem(facts.free, need)) { app.nature.download(choice, it) }
-                }) { Text(if (error != null) tr("Nochmals herunterladen", "Download again") else tr("Herunterladen", "Download")) }
+                }) { Text(if (error != null) tr("Download again") else tr("Download")) }
             }
         }
         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
@@ -177,12 +177,12 @@ fun PackSwitch() {
     val now = pack ?: return
     val other = app.nature.packs.available.firstOrNull { it != now } ?: return
     Column {
-        Text(tr("Erkennung", "Recognition") + ": " + now.label, fontWeight = FontWeight.SemiBold)
+        Text(tr("Recognition") + ": " + now.label, fontWeight = FontWeight.SemiBold)
         if (wanted != now && packProgress()) return@Column
         val need = app.nature.packs.bytes(other)
         Text(other.label + ": " + other.about, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { gate.request(need, spaceProblem(Storage.freeBytes(ctx), need)) { app.nature.download(other, it) } }) {
-            Text(tr("Zu ${other.label} wechseln", "Switch to ${other.label}") + " (${formatBytes(need)})")
+            Text(tr("Switch to ${other.label}") + " (${formatBytes(need)})")
         }
     }
 }
@@ -197,21 +197,21 @@ fun PhotosCard() {
     val packs = app.nature.packs.photos
     if (packs.isEmpty()) return
     InfoCard {
-        Text(tr("Beispielfotos", "Example photos"), fontWeight = FontWeight.SemiBold)
+        Text(tr("Example photos"), fontWeight = FontWeight.SemiBold)
         Text(
-            tr("Ein kleines Foto zu jeder vorgeschlagenen Art, zum Vergleichen ohne Internet.", "A small photo next to each suggested species, to compare without internet."),
+            tr("A small photo next to each suggested species, to compare without internet."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         packs.forEachIndexed { i, f ->
             val d = downloads.firstOrNull { it.fileName == f.name }
-            val title = if (i == 0) tr("Häufige Arten", "Common species") else tr("Weitere Arten", "More species")
+            val title = if (i == 0) tr("Common species") else tr("More species")
             when {
                 f.name in have -> Text("✓ $title (${formatBytes(f.bytes)})", style = MaterialTheme.typography.bodyMedium)
                 d != null -> DownloadRow(d) { app.downloads.cancel(d.id) }
                 else -> OutlinedButton(onClick = { gate.request(f.bytes) { app.nature.downloadPhotos(f, it) } }) { Text("$title (${formatBytes(f.bytes)})") }
             }
         }
-        if (have.isNotEmpty()) TextButton(onClick = { app.nature.deletePhotos() }) { Text(tr("Beispielfotos löschen", "Delete example photos")) }
+        if (have.isNotEmpty()) TextButton(onClick = { app.nature.deletePhotos() }) { Text(tr("Delete example photos")) }
     }
 }
 
@@ -249,21 +249,21 @@ fun SetupContent(facts: DeviceFacts, options: List<Pair<Pack, Long>>, photoBytes
     val offered = options.map { it.first }
     var choice by rememberSaveable { mutableStateOf(facts.recommended.takeIf { it in offered } ?: offered.first()) }
     var photos by rememberSaveable { mutableStateOf(photoBytes > 0) }
-    Text(tr("Pflanzen und Pilze ohne Internet bestimmen", "Identify plants and fungi without internet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Text(tr("Dafür lädst du einmal ein Erkennungsmodell. Alles andere in der App geht auch ohne.", "For this you download a recognition model once. Everything else in the app works without it."))
+    Text(tr("Identify plants and fungi without internet"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    Text(tr("For this you download a recognition model once. Everything else in the app works without it."))
     Text(
-        tr("Dein Handy: ${formatBytes(facts.ram)} Arbeitsspeicher, ${formatBytes(facts.free)} frei", "Your phone: ${formatBytes(facts.ram)} memory, ${formatBytes(facts.free)} free"),
+        tr("Your phone: ${formatBytes(facts.ram)} memory, ${formatBytes(facts.free)} free"),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     PackChoice(options, choice, facts.recommended.takeIf { offered.size > 1 }) { choice = it }
     if (photoBytes > 0) Row(Modifier.fillMaxWidth().toggleable(photos, role = Role.Checkbox) { photos = it }, verticalAlignment = Alignment.CenterVertically) {
         Checkbox(photos, onCheckedChange = null)
-        Text(tr("Beispielfotos", "Example photos") + " (${formatBytes(photoBytes)})", Modifier.padding(start = 10.dp))
+        Text(tr("Example photos") + " (${formatBytes(photoBytes)})", Modifier.padding(start = 10.dp))
     }
     // beide Wege gleich gross: niemand muss etwas laden
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedButton(onClick = onLater, modifier = Modifier.weight(1f)) { Text(tr("Jetzt nicht", "Not now")) }
-        OutlinedButton(onClick = { onDownload(choice, photos) }, modifier = Modifier.weight(1f)) { Text(tr("Herunterladen", "Download")) }
+        OutlinedButton(onClick = onLater, modifier = Modifier.weight(1f)) { Text(tr("Not now")) }
+        OutlinedButton(onClick = { onDownload(choice, photos) }, modifier = Modifier.weight(1f)) { Text(tr("Download")) }
     }
-    Text(tr("Ändern kannst du das jederzeit im Bereich «Natur».", "You can change this at any time in the Nature section."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(tr("You can change this at any time in the Nature section."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

@@ -99,14 +99,14 @@ fun rememberFindSpecies(finds: List<Find>): Map<String, Species> {
 }
 
 fun findTitle(f: Find, s: Species?): String =
-    if (f.scientific.isBlank()) tr("Nicht bestimmt", "Not identified") else s?.displayName ?: f.scientific
+    if (f.scientific.isBlank()) tr("Not identified") else s?.displayName ?: f.scientific
 
 private fun findDate(f: Find): String = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale(app.rucksage.core.Lang.code)).format(Date(f.time))
 
 private fun confidenceText(f: Find): String = when (f.confidence) {
-    Confidence.SURE -> tr("Ziemlich sicher", "Quite sure")
-    Confidence.POSSIBLE -> tr("Wahrscheinlich", "Likely")
-    Confidence.UNKNOWN -> tr("Ich weiss es nicht", "I do not know")
+    Confidence.SURE -> tr("Quite sure")
+    Confidence.POSSIBLE -> tr("Likely")
+    Confidence.UNKNOWN -> tr("I do not know")
 }
 
 @Composable
@@ -176,29 +176,29 @@ fun SaveFindContent(saved: Boolean, saving: Boolean, failed: Boolean, place: Pla
             Button(onClick = onSave, enabled = !saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Icon(Icons.Filled.Place, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(tr("Fund speichern", "Save this find"))
+                Text(tr("Save this find"))
             }
-            if (failed) Text(tr("Speichern hat nicht geklappt. Ist der Speicher voll?", "Saving did not work. Is the storage full?"), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            if (failed) Text(tr("Saving did not work. Is the storage full?"), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         }
         return
     }
     InfoCard {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(tr("Fund gespeichert", "Find saved"), fontWeight = FontWeight.SemiBold)
+            Text(tr("Find saved"), fontWeight = FontWeight.SemiBold)
         }
         when (place) {
             PlaceState.SEARCHING -> Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(8.dp))
-                Text(tr("Standort wird gesucht …", "Finding your location …"), style = MaterialTheme.typography.bodySmall)
+                Text(tr("Finding your location …"), style = MaterialTheme.typography.bodySmall)
             }
-            PlaceState.NONE -> Text(tr("Ohne Ort gespeichert.", "Saved without a place."), style = MaterialTheme.typography.bodySmall)
+            PlaceState.NONE -> Text(tr("Saved without a location."), style = MaterialTheme.typography.bodySmall)
             PlaceState.KNOWN -> {}
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (place == PlaceState.KNOWN) FilledTonalButton(onClick = onMap) { Text(tr("Auf der Karte", "On the map")) }
-            OutlinedButton(onClick = onOpen) { Text(tr("Notiz und Details", "Note and details")) }
+            if (place == PlaceState.KNOWN) FilledTonalButton(onClick = onMap) { Text(tr("On the map")) }
+            OutlinedButton(onClick = onOpen) { Text(tr("Note and details")) }
         }
     }
 }
@@ -213,10 +213,10 @@ fun FindsCard() {
     InfoCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("Meine Funde", "My finds") + " (${finds.size})", fontWeight = FontWeight.SemiBold)
-                Text(tr("Nur auf diesem Handy gespeichert.", "Stored on this phone only."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("My finds") + " (${finds.size})", fontWeight = FontWeight.SemiBold)
+                Text(tr("Stored on this phone only."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            FilledTonalButton(onClick = { open = true }) { Text(tr("Öffnen", "Open")) }
+            FilledTonalButton(onClick = { open = true }) { Text(tr("Open")) }
         }
     }
     if (open) FindsDialog { open = false }
@@ -245,7 +245,7 @@ fun FindRow(title: String, subtitle: String, note: String, photo: ImageBitmap?, 
 private fun dangerOf(f: Find, species: Map<String, Species>): String {
     species[f.scientific]?.takeIf { it.danger.isNotBlank() }?.let { return it.dangerText }
     val risk = f.risks.firstNotNullOfOrNull { species[it] } ?: return ""
-    return tr("Auch möglich: ", "Also possible: ") + risk.displayName + " – " + risk.dangerText
+    return tr("Also possible: ") + risk.displayName + " – " + risk.dangerText
 }
 
 @Composable
@@ -255,24 +255,24 @@ fun FindsDialog(onClose: () -> Unit) {
     val species = rememberFindSpecies(finds)
     var open by remember { mutableStateOf<Long?>(null) }
     var export by remember { mutableStateOf(false) }
-    FullDialog(tr("Meine Funde", "My finds"), onClose, actions = {
-        if (finds.isNotEmpty()) IconButton(onClick = { export = true }) { Icon(Icons.Filled.Share, contentDescription = tr("Exportieren", "Export")) }
+    FullDialog(tr("My finds"), onClose, actions = {
+        if (finds.isNotEmpty()) IconButton(onClick = { export = true }) { Icon(Icons.Filled.Share, contentDescription = tr("Export")) }
     }) {
         LazyColumn(Modifier.fillMaxSize()) {
             if (app.finds.store.damaged) item {
                 Text(
-                    tr("Die gespeicherten Funde konnten nicht gelesen werden. Eine Kopie der Datei bleibt erhalten.", "The saved finds could not be read. A copy of the file is kept."),
+                    tr("The saved finds could not be read. A copy of the file is kept."),
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(20.dp),
                 )
             }
             if (finds.isEmpty()) item {
-                Text(tr("Noch keine Funde. Bestimme etwas und tippe auf «Fund speichern».", "No finds yet. Identify something and tap “Save this find”."), modifier = Modifier.padding(20.dp))
+                Text(tr("No finds yet. Identify something and tap “Save this find”."), modifier = Modifier.padding(20.dp))
             }
             items(finds, key = { it.id }) { f ->
                 FindRow(
                     findTitle(f, species[f.scientific]),
-                    findDate(f) + if (f.place == null) " · " + tr("ohne Ort", "no place") else "",
+                    findDate(f) + if (f.place == null) " · " + tr("no location") else "",
                     f.note,
                     rememberFindPhoto(f, 240),
                     dangerOf(f, species),
@@ -294,7 +294,7 @@ private fun FullDialog(title: String, onClose: () -> Unit, actions: @Composable 
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         actions()
-                        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                     }
                     content()
                 }
@@ -339,11 +339,11 @@ fun FindDialog(id: Long, onLeave: () -> Unit = {}, onClose: () -> Unit) {
     FullDialog(findTitle(f, s), { close() }) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (f.photos.size == 1) {
-                rememberFindPhoto(f, 900)?.let { Image(it, contentDescription = tr("Foto", "Photo"), contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) }
+                rememberFindPhoto(f, 900)?.let { Image(it, contentDescription = tr("Photo"), contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) }
             } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(f.photos.size) { i ->
                     Box(Modifier.size(240.dp).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                        rememberFindPhoto(f, 600, i)?.let { Image(it, contentDescription = tr("Foto", "Photo"), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                        rememberFindPhoto(f, 600, i)?.let { Image(it, contentDescription = tr("Photo"), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
                     }
                 }
             }
@@ -353,28 +353,28 @@ fun FindDialog(id: Long, onLeave: () -> Unit = {}, onClose: () -> Unit) {
             Column {
                 if (f.scientific.isNotBlank()) Text(f.scientific, fontStyle = FontStyle.Italic)
                 Text(
-                    tr("Vorschlag der App: ", "The app's suggestion: ") + confidenceText(f) + if (f.scientific.isBlank()) "" else " (${percent(f.probability)})",
+                    tr("The app's suggestion: ") + confidenceText(f) + if (f.scientific.isBlank()) "" else " (${percent(f.probability)})",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(findDate(f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (s != null) TextButton(onClick = { detail = true }) { Text(tr("Mehr zur Art", "More about it")) }
+            if (s != null) TextButton(onClick = { detail = true }) { Text(tr("More about it")) }
 
             OutlinedTextField(
                 value = note,
                 onValueChange = { note = it.take(2000) },
-                label = { Text(tr("Notiz", "Note")) },
-                placeholder = { Text(tr("Zum Beispiel: am Bach, unter Buchen", "For example: by the stream, under beech trees")) },
+                label = { Text(tr("Note")) },
+                placeholder = { Text(tr("For example: by the stream, under beech trees")) },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth(),
             )
 
             InfoCard {
                 val p = f.place
-                Text(tr("Ort", "Place"), fontWeight = FontWeight.SemiBold)
+                Text(tr("Location"), fontWeight = FontWeight.SemiBold)
                 if (p == null) Text(
-                    if (searching == id) tr("Standort wird gesucht …", "Finding your location …")
-                    else tr("Kein Ort gespeichert.", "No place saved."),
+                    if (searching == id) tr("Finding your location …")
+                    else tr("No location saved."),
                     style = MaterialTheme.typography.bodySmall,
                 ) else Text(
                     "%.5f, %.5f".format(Locale.ROOT, p.lat, p.lon) + if (p.accuracy > 0) " (± ${Math.round(p.accuracy)} m)" else "",
@@ -384,28 +384,28 @@ fun FindDialog(id: Long, onLeave: () -> Unit = {}, onClose: () -> Unit) {
                     app.showFind.value = id
                     close()
                     onLeave()
-                }) { Text(tr("Auf der Karte zeigen", "Show on the map")) }
+                }) { Text(tr("Show on the map")) }
                 else if (searching != id) OutlinedButton(onClick = {
                     if (app.finds.hasPermission()) app.finds.locate(id)
                     else permission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                }) { Text(tr("Ich stehe gerade dort", "I am standing there now")) }
-                if (p != null) TextButton(onClick = { scope.launch(Dispatchers.IO) { runCatching { store.update(id) { it.copy(place = null) } } } }) { Text(tr("Ort entfernen", "Remove the place")) }
+                }) { Text(tr("I am standing there now")) }
+                if (p != null) TextButton(onClick = { scope.launch(Dispatchers.IO) { runCatching { store.update(id) { it.copy(place = null) } } } }) { Text(tr("Remove the location")) }
             }
-            TextButton(onClick = { confirmDelete = true }) { Text(tr("Fund löschen", "Delete this find"), color = MaterialTheme.colorScheme.error) }
+            TextButton(onClick = { confirmDelete = true }) { Text(tr("Delete this find"), color = MaterialTheme.colorScheme.error) }
         }
     }
     if (detail && s != null) SpeciesDetailDialog(s, onClose = { detail = false }, onLeave = { close(); onLeave() })
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },
-        title = { Text(tr("Fund löschen?", "Delete this find?")) },
-        text = { Text(tr("Foto, Notiz und Ort werden vom Handy gelöscht. Das lässt sich nicht rückgängig machen.", "The photo, note and place are deleted from the phone. This cannot be undone.")) },
+        title = { Text(tr("Delete this find?")) },
+        text = { Text(tr("The photo, note and location are deleted from the phone. This cannot be undone.")) },
         confirmButton = {
             TextButton(onClick = {
                 confirmDelete = false
                 app.scope.launch(Dispatchers.IO) { runCatching { store.delete(id) } }
-            }) { Text(tr("Löschen", "Delete")) }
+            }) { Text(tr("Delete")) }
         },
-        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr("Abbrechen", "Cancel")) } },
+        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr("Cancel")) } },
     )
 }
 
@@ -420,9 +420,9 @@ fun FindMapCard(f: Find, s: Species?, onClose: () -> Unit, modifier: Modifier = 
                 if (s != null && s.danger.isNotBlank()) Text("⚠ " + s.dangerText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, maxLines = 2)
                 Text(findDate(f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
         }
-        TextButton(onClick = { open = true }) { Text(tr("Notiz und Details", "Note and details")) }
+        TextButton(onClick = { open = true }) { Text(tr("Note and details")) }
     }
     if (open) FindDialog(f.id) { open = false }
 }
@@ -442,7 +442,7 @@ private fun ExportDialog(finds: List<Find>, species: Map<String, Species>, onClo
                 onClose()
             } catch (e: Exception) {
                 android.util.Log.w("Finds", "export", e)
-                Toast.makeText(ctx, tr("Der Export hat nicht geklappt.", "The export did not work."), Toast.LENGTH_LONG).show()
+                Toast.makeText(ctx, tr("The export did not work."), Toast.LENGTH_LONG).show()
             } finally {
                 busy = false
             }
@@ -450,19 +450,19 @@ private fun ExportDialog(finds: List<Find>, species: Map<String, Species>, onClo
     }
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(tr("Funde exportieren", "Export finds")) },
+        title = { Text(tr("Export finds")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    tr("Die Datei enthält die genauen Orte. Gib die Fundorte seltener oder geschützter Arten nicht öffentlich weiter.", "The file contains the exact places. Do not publish where rare or protected species grow or live."),
+                    tr("The file contains the exact locations. Do not publish where rare or protected species grow or live."),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                FilledTonalButton(enabled = !busy && placed > 0, onClick = { run(FindExport.Format.GPX) }, modifier = Modifier.fillMaxWidth()) { Text(tr("GPX für Karten-Apps", "GPX for map apps") + " ($placed)") }
-                FilledTonalButton(enabled = !busy, onClick = { run(FindExport.Format.GEOJSON) }, modifier = Modifier.fillMaxWidth()) { Text(tr("GeoJSON für GIS", "GeoJSON for GIS") + " (${finds.size})") }
-                FilledTonalButton(enabled = !busy, onClick = { run(FindExport.Format.ZIP) }, modifier = Modifier.fillMaxWidth()) { Text(tr("ZIP mit Fotos", "ZIP with photos") + " (${finds.size})") }
+                FilledTonalButton(enabled = !busy && placed > 0, onClick = { run(FindExport.Format.GPX) }, modifier = Modifier.fillMaxWidth()) { Text(tr("GPX for map apps") + " ($placed)") }
+                FilledTonalButton(enabled = !busy, onClick = { run(FindExport.Format.GEOJSON) }, modifier = Modifier.fillMaxWidth()) { Text(tr("GeoJSON for GIS") + " (${finds.size})") }
+                FilledTonalButton(enabled = !busy, onClick = { run(FindExport.Format.ZIP) }, modifier = Modifier.fillMaxWidth()) { Text(tr("ZIP with photos") + " (${finds.size})") }
             }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Abbrechen", "Cancel")) } },
+        confirmButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } },
     )
 }
 
@@ -479,5 +479,5 @@ private suspend fun shareFinds(ctx: Context, format: FindExport.Format, finds: L
     val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", file)
     val send = Intent(Intent.ACTION_SEND).setType(format.mime).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = android.content.ClipData.newRawUri(file.name, uri)
-    ctx.startActivity(Intent.createChooser(send, tr("Funde exportieren", "Export finds")))
+    ctx.startActivity(Intent.createChooser(send, tr("Export finds")))
 }

@@ -119,15 +119,15 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
         val free = Storage.freeBytes(ctx)
         val needed = totalMbRequested * 1_000_000L
         val problems = if (free in 0 until needed + 300_000_000L) listOf(
-            tr("Auf dem Handy ist dafür wahrscheinlich nicht genug Speicher frei (${formatBytes(free)}).", "There is probably not enough free storage on the phone (${formatBytes(free)})."),
+            tr("There is probably not enough free storage on the phone (${formatBytes(free)})."),
         ) else emptyList()
         gate.request(needed, problems, action)
     }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Offline-Karten", "Offline maps"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            TextButton(onClick = onClose) { Text(tr("Zur Karte", "To map")) }
+            Text(tr("Offline maps"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = onClose) { Text(tr("To map")) }
         }
 
         LazyColumn(
@@ -144,11 +144,11 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                             FilledTonalButton(onClick = {
                                 val open = jobs.filter { it.state == JobState.PAUSED || it.state == JobState.FAILED || it.state == JobState.WAIT_WIFI }
                                 gate.request(open.sumOf { j -> if (j.total > 0) (j.total - j.done).coerceAtLeast(0) else j.estimateMb * 1_000_000L }) { lib.resumeAll(it) }
-                            }) { Text(tr("Fortsetzen", "Resume")) }
+                            }) { Text(tr("Resume")) }
                             Spacer(Modifier.width(8.dp))
                         }
                         if (jobs.any { it.state == JobState.DOWNLOADING || it.state == JobState.PLANNING || it.state == JobState.WAITING }) {
-                            TextButton(onClick = { lib.pauseAll() }) { Text(tr("Pausieren", "Pause")) }
+                            TextButton(onClick = { lib.pauseAll() }) { Text(tr("Pause")) }
                         }
                     }
                 }
@@ -158,15 +158,15 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                 item {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) {
-                            SectionTitle(tr("Auf dem Handy (${formatBytes(files.sumOf { it.bytes })})", "On the phone (${formatBytes(files.sumOf { it.bytes })})"))
+                            SectionTitle(tr("On the phone (${formatBytes(files.sumOf { it.bytes })})"))
                         }
                         if (selecting) {
                             TextButton(onClick = {
                                 if (marked.size == files.size) marked.clear() else { marked.clear(); marked.addAll(files.map { it.id }) }
-                            }) { Text(tr("Alle", "All")) }
-                            TextButton(onClick = { selecting = false; marked.clear() }) { Text(tr("Fertig", "Done")) }
+                            }) { Text(tr("All")) }
+                            TextButton(onClick = { selecting = false; marked.clear() }) { Text(tr("Done")) }
                         } else {
-                            TextButton(onClick = { selecting = true }) { Text(tr("Auswählen", "Select")) }
+                            TextButton(onClick = { selecting = true }) { Text(tr("Select")) }
                         }
                     }
                 }
@@ -174,7 +174,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     item {
                         val bytes = files.filter { it.id in marked }.sumOf { it.bytes }
                         Button(onClick = { deleteMarked = true }, modifier = Modifier.fillMaxWidth()) {
-                            Text(tr("${marked.size} Karten löschen (${formatBytes(bytes)})", "Delete ${marked.size} maps (${formatBytes(bytes)})"))
+                            Text(tr("Delete ${marked.size} maps (${formatBytes(bytes)})"))
                         }
                     }
                 }
@@ -196,7 +196,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        if (!selecting) TextButton(onClick = { toDelete = f }) { Text(tr("Löschen", "Delete")) }
+                        if (!selecting) TextButton(onClick = { toDelete = f }) { Text(tr("Delete")) }
                     }
                 }
             }
@@ -206,9 +206,9 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                 PlacesSection(mapRegions)
             }
 
-            item { SectionTitle(tr("Karten hinzufügen", "Add maps")) }
+            item { SectionTitle(tr("Add maps")) }
             item {
-                Text(tr("Detailstufe", "Detail level"), style = MaterialTheme.typography.labelLarge)
+                Text(tr("Detail level"), style = MaterialTheme.typography.labelLarge)
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Detail.entries.forEachIndexed { i, d ->
                         SegmentedButton(
@@ -223,19 +223,19 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
 
             item {
                 InfoCard {
-                    Text(tr("Weltkarte als Übersicht", "World overview map"), fontWeight = FontWeight.SemiBold)
+                    Text(tr("World overview map"), fontWeight = FontWeight.SemiBold)
                     Text(
-                        tr("Alle Länder, grosse Städte und Hauptverbindungen. Gut als Grundlage, damit die Karte überall etwas zeigt.", "All countries, major cities and main roads. A good base so the map shows something everywhere."),
+                        tr("All countries, major cities and main roads. A good base so the map shows something everywhere."),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     val have = files.any { it.id == "WORLD-$WORLD_ZOOM" } || jobs.any { it.id == "WORLD-$WORLD_ZOOM" }
-                    if (have) Text(tr("✓ Vorhanden", "✓ Installed"), color = MaterialTheme.colorScheme.primary)
+                    if (have) Text(tr("✓ Installed"), color = MaterialTheme.colorScheme.primary)
                     else FilledTonalButton(onClick = {
                         requestStart(worldMb.toLong()) { allow ->
                             if (needsNotificationPermission(ctx)) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                             lib.enqueueWorld(WORLD_ZOOM, worldMb, allow)
                         }
-                    }) { Text(if (worldMb > 0) tr("Herunterladen (ca. ${mb(worldMb.toLong())})", "Download (approx. ${mb(worldMb.toLong())})") else tr("Herunterladen", "Download")) }
+                    }) { Text(if (worldMb > 0) tr("Download (approx. ${mb(worldMb.toLong())})") else tr("Download")) }
                 }
             }
 
@@ -247,18 +247,18 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     // grob: 15 KB pro Kachel bei vollem Detail
                     val estMb = (tiles * (if (detail == Detail.MAXIMUM) 25_000L else 14_000L) / 1_000_000L).coerceAtLeast(1)
                     InfoCard {
-                        Text(tr("Aktueller Kartenausschnitt", "Current map view"), fontWeight = FontWeight.SemiBold)
+                        Text(tr("Current map view"), fontWeight = FontWeight.SemiBold)
                         Text(
-                            tr("Genau den Bereich, der gerade auf der Karte zu sehen ist (grob ${mb(estMb)}).", "Exactly the area currently visible on the map (roughly ${mb(estMb)})."),
+                            tr("Exactly the area currently visible on the map (roughly ${mb(estMb)})."),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         FilledTonalButton(onClick = {
                             requestStart(estMb) { allow ->
                                 if (needsNotificationPermission(ctx)) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 val id = "AREA" + (System.currentTimeMillis() / 1000)
-                                lib.enqueue(tr("Eigener Ausschnitt", "Custom area"), id, area, detail, estMb.toInt(), allow)
+                                lib.enqueue(tr("Custom area"), id, area, detail, estMb.toInt(), allow)
                             }
-                        }) { Text(tr("Ausschnitt herunterladen", "Download area")) }
+                        }) { Text(tr("Download area")) }
                     }
                 }
             }
@@ -267,7 +267,7 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text(tr("Land suchen", "Search country")) },
+                    label = { Text(tr("Search country")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -286,10 +286,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                         TextButton(onClick = {
                             if (all) selected.removeAll(shown.map { it.id }.toSet())
                             else shown.forEach { if (it.id !in selected) selected += it.id }
-                        }) { Text(if (all) tr("Keine auswählen", "Select none") else tr("Alle in $continent auswählen", "Select all in ${continentLabel(continent)}")) }
+                        }) { Text(if (all) tr("Select none") else tr("Select all in ${continentLabel(continent)}")) }
                         Spacer(Modifier.weight(1f))
                         Text(
-                            tr("zusammen ca. ${mb(shown.sumOf { estimate(it).toLong() })}", "together approx. ${mb(shown.sumOf { estimate(it).toLong() })}"),
+                            tr("together approx. ${mb(shown.sumOf { estimate(it).toLong() })}"),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -310,21 +310,19 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     Column(Modifier.weight(1f)) {
                         Text(r.displayName)
                         val extra = when {
-                            queued -> tr("in der Warteschlange", "queued")
-                            existing != null -> tr("vorhanden: ${existing.detail}", "installed: ${existing.detail}")
+                            queued -> tr("queued")
+                            existing != null -> tr("installed: ${existing.detail}")
                             else -> null
                         }
                         if (extra != null) Text(extra, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
                     val e = estimate(r)
-                    Text(if (e > 0) tr("ca. ${mb(e.toLong())}", "approx. ${mb(e.toLong())}") else "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(if (e > 0) tr("approx. ${mb(e.toLong())}") else "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             item {
                 Text(
                     tr(
-                        "Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps. Die Grössen sind Schätzungen; " +
-                            "die genaue Grösse steht nach dem Start des Downloads fest. Ländergrenzen: Natural Earth.",
                         "Map data © OpenStreetMap contributors, prepared by Protomaps. Sizes are estimates; " +
                             "the exact size is known once the download has started. Borders: Natural Earth.",
                     ),
@@ -340,10 +338,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
             Surface(tonalElevation = 3.dp) {
                 Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(tr("${selected.size} ausgewählt · ${detail.label}", "${selected.size} selected · ${detail.label}"), fontWeight = FontWeight.SemiBold)
-                        Text(tr("ca. ${mb(totalMb)} · frei: ${formatBytes(Storage.freeBytes(ctx))}", "approx. ${mb(totalMb)} · free: ${formatBytes(Storage.freeBytes(ctx))}"), style = MaterialTheme.typography.bodySmall)
+                        Text(tr("${selected.size} selected · ${detail.label}"), fontWeight = FontWeight.SemiBold)
+                        Text(tr("approx. ${mb(totalMb)} · free: ${formatBytes(Storage.freeBytes(ctx))}"), style = MaterialTheme.typography.bodySmall)
                     }
-                    Button(onClick = { requestStart(totalMb) { startSelected(it) } }) { Text(tr("Herunterladen", "Download")) }
+                    Button(onClick = { requestStart(totalMb) { startSelected(it) } }) { Text(tr("Download")) }
                 }
             }
         }
@@ -354,10 +352,10 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
         val bytes = list.sumOf { it.bytes }
         AlertDialog(
             onDismissRequest = { deleteMarked = false },
-            title = { Text(tr("Karten löschen?", "Delete maps?")) },
+            title = { Text(tr("Delete maps?")) },
             text = {
                 Text(
-                    tr("${list.size} Karten (${formatBytes(bytes)}) werden vom Handy gelöscht: ", "${list.size} maps (${formatBytes(bytes)}) will be deleted from the phone: ") +
+                    tr("${list.size} maps (${formatBytes(bytes)}) will be deleted from the phone: ") +
                         list.joinToString(", ") { it.name },
                 )
             },
@@ -367,24 +365,24 @@ fun MapManager(currentView: ViewBounds?, onClose: () -> Unit) {
                     marked.clear()
                     selecting = false
                     deleteMarked = false
-                }) { Text(tr("Löschen", "Delete")) }
+                }) { Text(tr("Delete")) }
             },
-            dismissButton = { TextButton(onClick = { deleteMarked = false }) { Text(tr("Abbrechen", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { deleteMarked = false }) { Text(tr("Cancel")) } },
         )
     }
 
     toDelete?.let { f ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            title = { Text(tr("Karte löschen?", "Delete map?")) },
-            text = { Text(tr("${f.name} (${formatBytes(f.bytes)}) wird vom Handy gelöscht.", "${f.name} (${formatBytes(f.bytes)}) will be deleted from the phone.")) },
+            title = { Text(tr("Delete map?")) },
+            text = { Text(tr("${f.name} (${formatBytes(f.bytes)}) will be deleted from the phone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     lib.delete(f)
                     toDelete = null
-                }) { Text(tr("Löschen", "Delete")) }
+                }) { Text(tr("Delete")) }
             },
-            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Abbrechen", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -396,16 +394,16 @@ private fun JobRow(j: MapJob) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "${j.name} · ${j.detailLabel}" + if (j.parts > 1) tr(" · Teil ${j.part} von ${j.parts}", " · part ${j.part} of ${j.parts}") else "",
+                    "${j.name} · ${j.detailLabel}" + if (j.parts > 1) tr(" · part ${j.part} of ${j.parts}") else "",
                     fontWeight = FontWeight.Medium,
                 )
                 val status = when (j.state) {
-                    JobState.WAITING -> tr("Wartet", "Waiting") + if (j.estimateMb > 0) tr(" · ca. ${mb(j.estimateMb.toLong())}", " · approx. ${mb(j.estimateMb.toLong())}") else ""
-                    JobState.PLANNING -> tr("Wird vorbereitet …", "Preparing …")
-                    JobState.DOWNLOADING -> tr("${formatBytes(j.done)} von ${formatBytes(j.total)}", "${formatBytes(j.done)} of ${formatBytes(j.total)}")
-                    JobState.PAUSED -> tr("Pausiert", "Paused") + if (j.total > 0) " bei ${(j.progress * 100).toInt()} %" else ""
-                    JobState.WAIT_WIFI -> tr("Wartet auf WLAN", "Waiting for Wi-Fi")
-                    JobState.FAILED -> tr("Fehler: ${j.error}", "Error: ${j.error}")
+                    JobState.WAITING -> tr("Waiting") + if (j.estimateMb > 0) tr(" · approx. ${mb(j.estimateMb.toLong())}") else ""
+                    JobState.PLANNING -> tr("Preparing …")
+                    JobState.DOWNLOADING -> tr("${formatBytes(j.done)} of ${formatBytes(j.total)}")
+                    JobState.PAUSED -> tr("Paused") + if (j.total > 0) " bei ${(j.progress * 100).toInt()} %" else ""
+                    JobState.WAIT_WIFI -> tr("Waiting for Wi-Fi")
+                    JobState.FAILED -> tr("Error: ${j.error}")
                 }
                 Text(
                     status,
@@ -413,7 +411,7 @@ private fun JobRow(j: MapJob) {
                     color = if (j.state == JobState.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TextButton(onClick = { lib.remove(j) }) { Text(tr("Entfernen", "Remove")) }
+            TextButton(onClick = { lib.remove(j) }) { Text(tr("Remove")) }
         }
         when (j.state) {
             JobState.DOWNLOADING -> ProgressBar({ j.progress }, Modifier.fillMaxWidth())

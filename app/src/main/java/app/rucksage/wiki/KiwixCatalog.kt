@@ -24,9 +24,9 @@ data class CatalogEntry(
 
     val flavourText: String
         get() = when (flavour) {
-            "mini" -> tr("Kurzfassung (nur Einleitungen)", "Short version (introductions only)")
-            "nopic" -> tr("Ohne Bilder", "Without images")
-            "maxi" -> tr("Komplett mit Bildern", "Complete with images")
+            "mini" -> tr("Short version (introductions only)")
+            "nopic" -> tr("Without images")
+            "maxi" -> tr("Complete with images")
             "" -> ""
             else -> flavour
         }

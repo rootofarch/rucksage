@@ -120,9 +120,9 @@ class NatureEngine(
     }
 
     private fun title(f: PackFile) = when (f) {
-        in packs.photos -> tr("Beispielfotos", "Example photos")
-        PackList.BIOCLIP -> tr("Arterkennung (BioCLIP 2)", "Species recognition (BioCLIP 2)")
-        else -> tr("Arterkennung", "Species recognition")
+        in packs.photos -> tr("Example photos")
+        PackList.BIOCLIP -> tr("Species recognition (BioCLIP 2)")
+        else -> tr("Species recognition")
     }
 
     private fun startDownload(f: PackFile, allowMetered: Boolean) {
@@ -185,7 +185,7 @@ class NatureEngine(
                 Log.w(TAG, "Prüfsumme stimmt nicht: $hash")
                 file.delete()
                 prefs.edit().putInt(KEY_MIRROR, prefs.getInt(KEY_MIRROR, 0) + 1).apply()
-                _error.value = tr("Die heruntergeladene Datei ist beschädigt oder unvollständig. Bitte nochmals herunterladen.", "The downloaded file is damaged or incomplete. Please download it again.")
+                _error.value = tr("The downloaded file is damaged or incomplete. Please download it again.")
             }
         } finally {
             _verifying.value = false
@@ -273,7 +273,7 @@ class NatureEngine(
 
     /** Mehrere Fotos desselben Exemplars: Mittelwert der normierten Bildvektoren (wie in benchmark/5_multi_photo.py). */
     suspend fun identify(photos: List<File>, topK: Int = 5, latLon: DoubleArray? = null): Ranking {
-        check(_installed.value) { tr("Arterkennung ist nicht installiert", "Species recognition is not installed") }
+        check(_installed.value) { tr("Species recognition is not installed") }
         releaseJob?.cancel()
         try {
             return withContext(worker) {
@@ -298,7 +298,7 @@ class NatureEngine(
     }
 
     private fun embed(enc: Encoder, photo: File): FloatArray {
-        val bmp = BitmapFactory.decodeFile(photo.absolutePath) ?: error(tr("Das Foto kann nicht gelesen werden", "The photo cannot be read"))
+        val bmp = BitmapFactory.decodeFile(photo.absolutePath) ?: error(tr("The photo cannot be read"))
         val px = IntArray(bmp.width * bmp.height)
         bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
         val w = bmp.width
@@ -314,7 +314,7 @@ class NatureEngine(
         identifyJob = scope.launch {
             val photo = withContext(Dispatchers.IO) { runCatching { ImagePrep.prepare(ctx, uri, File(ctx.filesDir, "nature-images")) }.getOrNull() }
             if (photo == null) {
-                _error.value = tr("Das Foto konnte nicht geöffnet werden.", "The photo could not be opened.")
+                _error.value = tr("The photo could not be opened.")
                 return@launch
             }
             val more = before.more + photo
@@ -360,7 +360,7 @@ class NatureEngine(
             throw e
         } catch (e: Throwable) {
             Log.e(TAG, "identify", e)
-            _current.update { it?.copy(busy = false, error = tr("Die Bestimmung ist fehlgeschlagen: ${e.message}", "Identification failed: ${e.message}")) }
+            _current.update { it?.copy(busy = false, error = tr("Identification failed: ${e.message}")) }
         }
     }
 
@@ -413,7 +413,7 @@ class NatureEngine(
             val photo = withContext(Dispatchers.IO) { runCatching { ImagePrep.prepare(ctx, uri, dir) }.getOrNull() }
             if (photo == null) {
                 _current.value = null
-                _error.value = tr("Das Foto konnte nicht geöffnet werden.", "The photo could not be opened.")
+                _error.value = tr("The photo could not be opened.")
                 return@launch
             }
             _current.value = Identification(photo, latLon = latLon, fromCamera = fromCamera)

@@ -48,18 +48,18 @@ fun rememberDownloadGate(): DownloadGate {
         }
         AlertDialog(
             onDismissRequest = { close(null) },
-            title = { Text(tr("Herunterladen?", "Download?")) },
+            title = { Text(tr("Download?")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     a.problems.forEach { Text(it) }
                     if (a.metered) {
                         Text(
-                            if (a.bytes > 0) tr("Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Der Download ist etwa ${formatBytes(a.bytes)} gross.",
+                            if (a.bytes > 0) tr(
                                 "You are on mobile data or a metered connection. The download is about ${formatBytes(a.bytes)}.")
-                            else tr("Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Die Grösse ist vorher nicht bekannt.",
+                            else tr(
                                 "You are on mobile data or a metered connection. The size is not known in advance."),
                         )
-                        Text(tr("Wartende Downloads laufen im WLAN weiter. Falls nicht, öffne kurz die App.",
+                        Text(tr(
                             "Waiting downloads continue on Wi-Fi. If they do not, open the app briefly."))
                     }
                 }
@@ -67,16 +67,16 @@ fun rememberDownloadGate(): DownloadGate {
             confirmButton = {
                 if (a.metered) {
                     Column(horizontalAlignment = Alignment.End) {
-                        TextButton(onClick = { close(false) }) { Text(tr("Auf WLAN warten", "Wait for Wi-Fi")) }
-                        TextButton(onClick = { close(true) }) { Text(tr("Mobile Daten nutzen", "Use mobile data")) }
-                        TextButton(onClick = { close(null) }) { Text(tr("Abbrechen", "Cancel")) }
+                        TextButton(onClick = { close(false) }) { Text(tr("Wait for Wi-Fi")) }
+                        TextButton(onClick = { close(true) }) { Text(tr("Use mobile data")) }
+                        TextButton(onClick = { close(null) }) { Text(tr("Cancel")) }
                     }
                 } else {
-                    TextButton(onClick = { close(false) }) { Text(tr("Ja, starten", "Yes, start")) }
+                    TextButton(onClick = { close(false) }) { Text(tr("Yes, start")) }
                 }
             },
             dismissButton = if (a.metered) null else {
-                { TextButton(onClick = { close(null) }) { Text(tr("Abbrechen", "Cancel")) } }
+                { TextButton(onClick = { close(null) }) { Text(tr("Cancel")) } }
             },
         )
     }

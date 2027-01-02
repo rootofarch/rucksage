@@ -145,18 +145,17 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
         val free = Storage.freeBytes(ctx)
         val problems = buildList {
             if (free in 0 until m.sizeBytes + 300_000_000) add(
-                tr("Nur noch ${formatBytes(free)} frei, das Modell braucht ${formatBytes(m.sizeBytes)}. Trotzdem versuchen?",
+                tr(
                     "Only ${formatBytes(free)} free, the model needs ${formatBytes(m.sizeBytes)}. Try anyway?"),
             )
             if (ram + 0.5 < m.minRamGb) add(
                 tr(
-                    "Dein Handy hat etwa ${"%.0f".format(Locale.GERMAN, ram)} GB Arbeitsspeicher. Für dieses Modell werden ${m.minRamGb} GB empfohlen – es kann abstürzen oder sehr langsam sein. Trotzdem herunterladen?",
-                    "Your phone has about ${"%.0f".format(Locale.ENGLISH, ram)} GB of memory. This model needs ${m.minRamGb} GB – it may crash or be very slow. Download anyway?",
+                    "Your phone has about ${Math.round(ram)} GB of memory. This model needs ${m.minRamGb} GB – it may crash or be very slow. Download anyway?",
                 ),
             )
         }
         gate.request(m.sizeBytes, problems) { allow ->
-            app.downloads.start(m.url, DownloadKind.MODEL, m.fileName, tr("KI-Modell: ${m.name}", "AI model: ${m.name}"), allow)
+            app.downloads.start(m.url, DownloadKind.MODEL, m.fileName, tr("AI model: ${m.name}"), allow)
         }
     }
 
@@ -167,15 +166,13 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("KI-Assistent", "AI assistant"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                if (onClose != null) TextButton(onClick = onClose) { Text(tr("Zum Chat", "To chat")) }
+                Text(tr("AI assistant"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (onClose != null) TextButton(onClick = onClose) { Text(tr("To chat")) }
             }
             Text(
                 tr(
-                    "Das Sprachmodell läuft direkt auf deinem Handy. Deine Fragen verlassen das Gerät nicht. " +
-                        "Dein Handy hat etwa ${"%.0f".format(Locale.GERMAN, ram)} GB Arbeitsspeicher.",
                     "The language model runs directly on your phone. Your questions never leave the device. " +
-                        "Your phone has about ${"%.0f".format(Locale.ENGLISH, ram)} GB of memory.",
+                        "Your phone has about ${Math.round(ram)} GB of memory.",
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -186,14 +183,14 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
             val onlineOn by app.ai.online.enabled.collectAsState()
             var ask by remember { mutableStateOf(false) }
             InfoCard {
-                Text(tr("Online-KI (freiwillig)", "Online AI (optional)"), fontWeight = FontWeight.SemiBold)
+                Text(tr("Online AI (optional)"), fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (onlineOn) tr("Eingeschaltet: Der Chat geht an Google (Gemini), sobald Internet da ist.", "On: the chat goes to Google (Gemini) whenever there is internet.")
-                    else tr("Kein Modell laden, stattdessen Gemini von Google nutzen. Dann ist der Chat nicht mehr offline.", "Use Google's Gemini instead of downloading a model. The chat is then no longer offline."),
+                    if (onlineOn) tr("On: the chat goes to Google (Gemini) whenever there is internet.")
+                    else tr("Use Google's Gemini instead of downloading a model. The chat is then no longer offline."),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                if (onlineOn) OutlinedButton(onClick = { app.ai.online.disable() }) { Text(tr("Ausschalten", "Turn off")) }
-                else OutlinedButton(onClick = { ask = true }) { Text(tr("Einrichten", "Set up")) }
+                if (onlineOn) OutlinedButton(onClick = { app.ai.online.disable() }) { Text(tr("Turn off")) }
+                else OutlinedButton(onClick = { ask = true }) { Text(tr("Set up")) }
             }
             if (ask) OnlineAiDialog { ask = false; if (app.ai.online.enabled.value) onLoaded() }
         }
@@ -202,14 +199,14 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
         if (modelDownloads.isNotEmpty()) {
             item {
                 InfoCard {
-                    Text(tr("Wird heruntergeladen", "Downloading"), fontWeight = FontWeight.SemiBold)
+                    Text(tr("Downloading"), fontWeight = FontWeight.SemiBold)
                     modelDownloads.forEach { d -> DownloadRow(d) { app.downloads.cancel(d.id) } }
                 }
             }
         }
 
         if (local.isNotEmpty()) {
-            item { SectionTitle(tr("Auf dem Handy", "On the phone")) }
+            item { SectionTitle(tr("On the phone")) }
             items(local, key = { it.absolutePath }) { f ->
                 val info = Models.byFile(f.name)
                 val isLoaded = loaded == f
@@ -222,9 +219,9 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 when {
-                                    vf.exists() -> tr("✓ Bilderkennung installiert", "✓ Image recognition installed")
-                                    vRunning -> tr("Bilderkennung wird geladen …", "Loading image recognition …")
-                                    else -> tr("Bilderkennung: Fotos an die KI schicken (${formatBytes(info.visionBytes)})", "Image recognition: send photos to the AI (${formatBytes(info.visionBytes)})")
+                                    vf.exists() -> tr("✓ Image recognition installed")
+                                    vRunning -> tr("Loading image recognition …")
+                                    else -> tr("Image recognition: send photos to the AI (${formatBytes(info.visionBytes)})")
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (vf.exists()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -233,27 +230,27 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
                             if (!vf.exists() && !vRunning) {
                                 TextButton(onClick = {
                                     gate.request(info.visionBytes) { allow ->
-                                        app.downloads.start(info.visionUrl, DownloadKind.MODEL, info.visionFile, tr("Bilderkennung: ${info.name}", "Image recognition: ${info.name}"), allow)
+                                        app.downloads.start(info.visionUrl, DownloadKind.MODEL, info.visionFile, tr("Image recognition: ${info.name}"), allow)
                                     }
-                                }) { Text(tr("Laden", "Get")) }
+                                }) { Text(tr("Get")) }
                             }
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (isLoaded) {
-                            Text(tr("✓ Aktiv", "✓ Active"), color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 12.dp))
-                            OutlinedButton(onClick = { app.ai.unload() }) { Text(tr("Beenden", "Stop")) }
+                            Text(tr("✓ Active"), color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 12.dp))
+                            OutlinedButton(onClick = { app.ai.unload() }) { Text(tr("Stop")) }
                         } else {
-                            Button(enabled = !busy, onClick = { app.ai.load(f) }) { Text(tr("Starten", "Start")) }
+                            Button(enabled = !busy, onClick = { app.ai.load(f) }) { Text(tr("Start")) }
                         }
                         Spacer(Modifier.weight(1f))
-                        TextButton(onClick = { toDelete = f }) { Text(tr("Löschen", "Delete")) }
+                        TextButton(onClick = { toDelete = f }) { Text(tr("Delete")) }
                     }
                 }
             }
         }
 
-        item { SectionTitle(if (local.isEmpty()) tr("Modell auswählen", "Choose a model") else tr("Weitere Modelle", "More models")) }
+        item { SectionTitle(if (local.isEmpty()) tr("Choose a model") else tr("More models")) }
         items(Models.recommended.filter { m -> local.none { it.name == m.fileName } }, key = { it.id }) { m ->
             val running = downloads.any { it.fileName == m.fileName && !it.failed }
             InfoCard {
@@ -261,7 +258,7 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
                     Text(m.name, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     if (m.id == Models.recommendedId(ram)) {
                         Text(
-                            tr("Empfohlen", "Recommended"),
+                            tr("Recommended"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp, vertical = 2.dp),
@@ -270,19 +267,17 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
                 }
                 Text(m.description, style = MaterialTheme.typography.bodySmall)
                 Text(
-                    tr("${formatBytes(m.sizeBytes)} · ab ${m.minRamGb} GB Arbeitsspeicher", "${formatBytes(m.sizeBytes)} · needs ${m.minRamGb} GB of memory"),
+                    tr("${formatBytes(m.sizeBytes)} · needs ${m.minRamGb} GB of memory"),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (ram + 0.5 < m.minRamGb) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (running) Text(tr("Wird heruntergeladen …", "Downloading …"), color = MaterialTheme.colorScheme.primary)
-                else FilledTonalButton(onClick = { requestDownload(m) }) { Text(tr("Herunterladen", "Download")) }
+                if (running) Text(tr("Downloading …"), color = MaterialTheme.colorScheme.primary)
+                else FilledTonalButton(onClick = { requestDownload(m) }) { Text(tr("Download")) }
             }
         }
         item {
             Text(
                 tr(
-                    "Die Modelle stammen von Hugging Face (Apache-2.0-Lizenz). Kleine Modelle machen mehr Fehler – " +
-                        "mit Wikipedia als Quelle werden die Antworten deutlich zuverlässiger.",
                     "The models come from Hugging Face (Apache 2.0 license). Small models make more mistakes – " +
                         "with Wikipedia as a source the answers become much more reliable.",
                 ),
@@ -295,16 +290,16 @@ private fun ModelManager(onClose: (() -> Unit)?, onLoaded: () -> Unit) {
     toDelete?.let { f ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            title = { Text(tr("Modell löschen?", "Delete model?")) },
-            text = { Text(tr("${f.name} (${formatBytes(f.length())}) wird vom Handy gelöscht.", "${f.name} (${formatBytes(f.length())}) will be deleted from the phone.")) },
+            title = { Text(tr("Delete model?")) },
+            text = { Text(tr("${f.name} (${formatBytes(f.length())}) will be deleted from the phone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     app.ai.deleteModel(f)
                     toDelete = null
                     version++
-                }) { Text(tr("Löschen", "Delete")) }
+                }) { Text(tr("Delete")) }
             },
-            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Abbrechen", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -377,23 +372,23 @@ private fun ChatView(onManageModels: () -> Unit) {
     Column(Modifier.fillMaxSize().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("KI-Assistent", "AI assistant"), fontWeight = FontWeight.SemiBold)
+                Text(tr("AI assistant"), fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (onlineNow) tr("● Online: Gemini – Fragen gehen an Google", "● Online: Gemini – questions go to Google")
-                    else Models.byFile(loaded?.name ?: "")?.name ?: loaded?.name ?: tr("Kein Internet, kein Modell gestartet", "No internet, no model running"),
+                    if (onlineNow) tr("● Online: Gemini – questions go to Google")
+                    else Models.byFile(loaded?.name ?: "")?.name ?: loaded?.name ?: tr("No internet, no model running"),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (onlineNow) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TextButton(onClick = { app.ai.newChat() }, enabled = messages.isNotEmpty()) { Text(tr("Neu", "New")) }
-            TextButton(onClick = onManageModels) { Text(tr("Modelle", "Models")) }
+            TextButton(onClick = { app.ai.newChat() }, enabled = messages.isNotEmpty()) { Text(tr("New")) }
+            TextButton(onClick = onManageModels) { Text(tr("Models")) }
         }
         Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             FilterChip(
                 selected = useWiki && wikiAvailable,
                 enabled = wikiAvailable,
                 onClick = { app.ai.setUseWiki(!useWiki) },
-                label = { Text(if (wikiAvailable) tr("Wikipedia als Quelle", "Wikipedia as source") else tr("Wikipedia als Quelle (erst herunterladen)", "Wikipedia as source (download first)")) },
+                label = { Text(if (wikiAvailable) tr("Wikipedia as source") else tr("Wikipedia as source (download first)")) },
             )
         }
 
@@ -406,38 +401,34 @@ private fun ChatView(onManageModels: () -> Unit) {
             if (messages.isEmpty()) {
                 item {
                     InfoCard {
-                        Text(tr("Frag mich etwas", "Ask me something"), fontWeight = FontWeight.SemiBold)
+                        Text(tr("Ask me something"), fontWeight = FontWeight.SemiBold)
                         Text(
                             tr(
-                                "Zum Beispiel: «Wie mache ich Wasser trinkbar?», «Ist der Fliegenpilz giftig?» oder «Welche Schlangen gibt es in der Türkei?»",
                                 "For example: “How do I make water safe to drink?”, “Is the fly agaric poisonous?” or “Which snakes live in Turkey?”",
                             ),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         Text(
                             tr(
-                                "Ich antworte nur mit Quellen: Notfall-Handbuch, Artendaten und deine Bibliothek. Steht dort nichts, sage ich das. Bei Notfällen zeige ich direkt das Handbuch.",
                                 "I only answer from sources: the emergency handbook, the species data and your library. If they say nothing, I tell you. In an emergency I show the handbook directly.",
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (!wikiAvailable) TextButton(onClick = { app.openTab.value = "WIKI" }) { Text(tr("Wikipedia herunterladen", "Download Wikipedia")) }
+                        if (!wikiAvailable) TextButton(onClick = { app.openTab.value = "WIKI" }) { Text(tr("Download Wikipedia")) }
                         val ram = remember { app.ai.totalRamGb() }
                         val loadedId = Models.byFile(loaded?.name ?: "")?.id
                         val better = Models.recommendedId(ram)
                         if (loadedId != null && loadedId != better && loadedId != "qwen35-4b") {
                             Text(
                                 tr(
-                                    "Tipp: Auf deinem Handy läuft auch ${Models.recommended.first { it.id == better }.name}. " +
-                                        "Es antwortet auf Deutsch deutlich besser.",
                                     "Tip: your phone can also run ${Models.recommended.first { it.id == better }.name}. " +
                                         "It gives clearly better answers.",
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary,
                             )
-                            TextButton(onClick = onManageModels) { Text(tr("Modelle ansehen", "See models")) }
+                            TextButton(onClick = onManageModels) { Text(tr("See models")) }
                         }
                     }
                 }
@@ -452,7 +443,7 @@ private fun ChatView(onManageModels: () -> Unit) {
                         scope.launch { listState.scrollToItem(messages.size - 1, Int.MAX_VALUE / 2) }
                     },
                     modifier = Modifier.padding(4.dp),
-                ) { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("Nach unten", "Scroll down")) }
+                ) { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("Scroll down")) }
             }
         }
 
@@ -466,7 +457,7 @@ private fun ChatView(onManageModels: () -> Unit) {
 
         if (messages.isNotEmpty()) {
             Text(
-                tr("KI-Antworten können falsch sein. Bei Gesundheit und Sicherheit immer die Quellen prüfen.", "AI answers can be wrong. For health and safety, always check the sources."),
+                tr("AI answers can be wrong. For health and safety, always check the sources."),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -476,11 +467,11 @@ private fun ChatView(onManageModels: () -> Unit) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 val thumb = remember(p) { ImagePrep.thumbnail(p.absolutePath, 200)?.asImageBitmap() }
                 if (thumb != null) {
-                    Image(thumb, contentDescription = tr("Foto", "Photo"), modifier = Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)), contentScale = ContentScale.Crop)
+                    Image(thumb, contentDescription = tr("Photo"), modifier = Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)), contentScale = ContentScale.Crop)
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(tr("Foto wird mitgeschickt", "Photo will be sent"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                TextButton(onClick = { photo = null }) { Text(tr("Entfernen", "Remove")) }
+                Text(tr("Photo will be sent"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                TextButton(onClick = { photo = null }) { Text(tr("Remove")) }
             }
         }
         if (preparing) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 12.dp))
@@ -492,9 +483,9 @@ private fun ChatView(onManageModels: () -> Unit) {
                         enabled = !busy,
                         contentPadding = PaddingValues(horizontal = 12.dp),
                         modifier = Modifier.padding(end = 6.dp),
-                    ) { Text(tr("Foto", "Photo")) }
+                    ) { Text(tr("Photo")) }
                     DropdownMenu(expanded = photoMenu, onDismissRequest = { photoMenu = false }) {
-                        DropdownMenuItem(text = { Text(tr("Foto aufnehmen", "Take photo")) }, onClick = {
+                        DropdownMenuItem(text = { Text(tr("Take photo")) }, onClick = {
                             photoMenu = false
                             val f = ImagePrep.cameraFile(ctx)
                             val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
@@ -502,10 +493,10 @@ private fun ChatView(onManageModels: () -> Unit) {
                             try {
                                 cameraLauncher.launch(u)
                             } catch (e: Exception) {
-                                android.widget.Toast.makeText(ctx, tr("Keine Kamera-App gefunden", "No camera app found"), android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(ctx, tr("No camera app found"), android.widget.Toast.LENGTH_SHORT).show()
                             }
                         })
-                        DropdownMenuItem(text = { Text(tr("Aus der Galerie", "From gallery")) }, onClick = {
+                        DropdownMenuItem(text = { Text(tr("From gallery")) }, onClick = {
                             photoMenu = false
                             pickLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         })
@@ -515,19 +506,19 @@ private fun ChatView(onManageModels: () -> Unit) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
-                placeholder = { Text(if (photo != null) tr("Frage zum Foto (optional)", "Question about the photo (optional)") else tr("Deine Frage …", "Your question …")) },
+                placeholder = { Text(if (photo != null) tr("Question about the photo (optional)") else tr("Your question …")) },
                 modifier = Modifier.weight(1f),
                 maxLines = 5,
             )
             Spacer(Modifier.width(8.dp))
             if (busy) {
-                OutlinedButton(onClick = { app.ai.stop() }) { Text(tr("Stopp", "Stop")) }
+                OutlinedButton(onClick = { app.ai.stop() }) { Text(tr("Stop")) }
             } else {
                 Button(enabled = input.isNotBlank() || photo != null, onClick = {
                     app.ai.send(input, photo)
                     input = ""
                     photo = null
-                }) { Text(tr("Senden", "Send")) }
+                }) { Text(tr("Send")) }
             }
         }
     }
@@ -570,14 +561,14 @@ private fun MessageBubble(m: ChatMessage) {
             m.image?.let { path ->
                 val thumb = remember(path) { ImagePrep.thumbnail(path, 600)?.asImageBitmap() }
                 if (thumb != null) {
-                    Image(thumb, contentDescription = tr("Foto", "Photo"), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.FillWidth)
+                    Image(thumb, contentDescription = tr("Photo"), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.FillWidth)
                 }
             }
             if (m.species.isNotEmpty() || m.speciesUnclear) {
                 val shown = m.species.filterIndexed { i, h -> i == 0 || h.probability >= 0.05f }.take(3)
                 Text(
-                    if (m.speciesUnclear || shown.isEmpty()) tr("Arterkennung: kein eindeutiges Ergebnis", "Species recognition: no clear result")
-                    else tr("Arterkennung: ", "Species recognition: ") + shown.joinToString(" · ") { "${it.species.displayName} ${(it.probability * 100).toInt()} %" },
+                    if (m.speciesUnclear || shown.isEmpty()) tr("Species recognition: no clear result")
+                    else tr("Species recognition: ") + shown.joinToString(" · ") { "${it.species.displayName} ${(it.probability * 100).toInt()} %" },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -593,17 +584,17 @@ private fun MessageBubble(m: ChatMessage) {
             m.note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             if (m.aboutImage && !m.fixed && !m.pending && m.role == Role.ASSISTANT) {
                 Text(
-                    tr("⚠ Die Bilderkennung irrt sich oft, besonders bei Pflanzen und Pilzen. Wilde Pflanzen, Pilze und Beeren nie aufgrund dieser Antwort essen.", "⚠ Image recognition is often wrong, especially with plants and fungi. Never eat wild plants, mushrooms or berries based on this answer."),
+                    tr("⚠ Image recognition is often wrong, especially with plants and fungi. Never eat wild plants, mushrooms or berries based on this answer."),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error,
                 )
             }
             if (m.sources.isNotEmpty()) {
-                Text(tr("Quellen", "Sources"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr("Sources"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 m.sources.forEach { s ->
                     val isGuide = s.url.startsWith(GUIDE_URL_PREFIX)
                     Text(
-                        "[${s.index}] ${s.title}" + if (isGuide) tr(" · Notfall-Handbuch", " · Emergency handbook") else "",
+                        "[${s.index}] ${s.title}" + if (isGuide) tr(" · Emergency handbook") else "",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable(enabled = s.url.isNotBlank()) {
@@ -630,7 +621,7 @@ fun EmergencyCard(title: String, text: String) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer).padding(16.dp)) {
-            Text(tr("Aus dem Notfall-Handbuch, nicht von der KI", "From the emergency handbook, not from the AI"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+            Text(tr("From the emergency handbook, not from the AI"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onErrorContainer)
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onErrorContainer)
         }
         SelectionContainer {

@@ -109,70 +109,70 @@ object Distinguish {
             listOf("Lactarius deliciosus", "Lactarius deterrimus", "Lactarius salmonicolor", "Lactarius sanguifluus", "Lactarius semisanguifluus"),
             listOf("Lactarius torminosus"), listOf("Lactarius torminosus"),
         ) {
-            tr("Blutreizker und Edelreizker geben beim Anschneiden karottenroten bis weinroten Milchsaft ab. Der Zottige oder Birkenmilchling hat weisslichen Saft und einen wollig behaarten Hutrand.",
+            tr(
                 "Saffron milkcaps bleed carrot-orange to wine-red milk when cut. The woolly milkcap has whitish milk and a woolly, hairy cap edge.")
         },
         Rule(listOf("Cantharellus "), listOf("Omphalotus "), listOf("Omphalotus olearius", "Omphalotus illudens")) {
-            tr("Pfifferlinge haben stumpfe Leisten, die am Stiel herablaufen, und wachsen meist einzeln aus dem Boden. Ölbaumpilze haben dünne, scharfe Lamellen und wachsen in Büscheln an Holz oder vergrabenen Wurzeln.",
+            tr(
                 "Chanterelles have blunt ridges that run down the stem and mostly grow singly from the soil. Jack-o'-lantern mushrooms have thin, sharp gills and grow in clusters on wood or buried roots.")
         },
         Rule(
             listOf("Agaricus "), listOf("Amanita phalloides", "Amanita virosa", "Amanita verna", "Amanita bisporigera", "Amanita ocreata"),
             listOf("Amanita phalloides", "Amanita virosa"),
         ) {
-            tr("Champignons haben rosa, später braune Lamellen und keine Hülle am Stielgrund. Knollenblätterpilze behalten weisse Lamellen und stecken in einer sackartigen Hülle, oft im Boden verborgen: Stiel ganz ausgraben. Ganz junge Pilze lassen sich so nicht sicher unterscheiden.",
+            tr(
                 "Field mushrooms have pink, later brown gills and no cup at the base of the stem. Death caps and destroying angels keep white gills and have a sack-like cup at the base, often hidden in the soil: dig out the whole stem. Very young mushrooms cannot be told apart safely this way.")
         },
         Rule(listOf("Agaricus campestris", "Agaricus arvensis"), listOf("Agaricus xanthodermus"), listOf("Agaricus xanthodermus")) {
-            tr("Der Karbol-Champignon wird dort, wo man den Hut reibt, schnell leuchtend gelb.",
+            tr(
                 "The yellow stainer quickly turns bright yellow where the cap is rubbed.")
         },
         Rule(listOf("Morchella "), listOf("Gyromitra "), listOf("Gyromitra esculenta")) {
-            tr("Morcheln haben einen Hut mit Gruben und Rippen wie Bienenwaben und sind innen durchgehend hohl. Lorcheln sind gewunden wie ein Gehirn und innen gekammert oder gefüllt.",
+            tr(
                 "True morels have a cap with pits and ridges like a honeycomb and are hollow all the way through. False morels are folded like a brain and are chambered or stuffed inside.")
         },
         Rule(listOf("Allium ursinum"), listOf("Convallaria majalis", "Colchicum autumnale"), listOf("Colchicum autumnale", "Convallaria majalis")) {
-            tr("Bärlauchblätter riechen beim Zerreiben nach Knoblauch, Maiglöckchen und Herbstzeitlose nicht. Der Geruch bleibt an den Fingern haften: jedes Blatt einzeln prüfen und im Zweifel stehen lassen.",
+            tr(
                 "Wild garlic leaves smell of garlic when rubbed, lily of the valley and autumn crocus do not. The smell stays on your fingers: check every leaf separately and leave it if in doubt.")
         },
         Rule(listOf("Armillaria "), listOf("Galerina marginata"), listOf("Galerina marginata")) {
-            tr("Hallimasche streuen weisses Sporenpulver, oft als Belag auf den unteren Hüten zu sehen, und haben Schüppchen in der Hutmitte. Der Gifthäubling hat einen glatten Hut und rostbraunes Sporenpulver. Beide wachsen büschelig an Holz: jeden Pilz einzeln prüfen.",
+            tr(
                 "Honey mushrooms drop white spore powder, often seen as a dusting on the lower caps, and have small scales in the centre of the cap. The funeral bell has a smooth cap and rusty brown spore powder. Both grow in clusters on wood: check every single mushroom.")
         },
         Rule(listOf("Daucus carota"), listOf("Conium maculatum"), listOf("Conium maculatum")) {
-            tr("Die Wilde Möhre hat behaarte Stängel ohne Flecken. Der Gefleckte Schierling hat kahle, hohle Stängel mit purpurroten Flecken. Bei jungen Pflanzen sind die Flecken schwach und leicht zu übersehen.",
+            tr(
                 "Wild carrot has hairy stems without spots. Poison hemlock has hairless, hollow stems with purple spots. On young plants the spots are faint and easy to miss.")
         },
         Rule(listOf("Amanita rubescens"), listOf("Amanita pantherina"), listOf("Amanita pantherina")) {
-            tr("Der Perlpilz wird an verletzten Stellen rosa bis rot, und sein Ring ist oben gerieft. Der Pantherpilz bleibt weiss, sein Ring ist glatt, und die Flocken auf dem Hut sind reinweiss.",
+            tr(
                 "The blusher turns pink to red where it is damaged, and its ring is grooved on top. The panther cap stays white, its ring is smooth and the flecks on its cap are pure white.")
         },
         Rule(listOf("Macrolepiota "), listOf("Chlorophyllum molybdites"), listOf("Chlorophyllum molybdites")) {
-            tr("Der Parasol hat einen Stiel mit Schlangenhautmuster und weisses Sporenpulver. Der Grünsporschirmling hat einen glatten Stiel und grünes Sporenpulver. Seine Lamellen werden erst im Alter grün.",
+            tr(
                 "The parasol has a snakeskin pattern on its stem and white spore powder. The green-spored parasol has a smooth stem and green spore powder. Its gills turn green only with age.")
         },
         Rule(listOf("Chlorophyllum rhacodes", "Chlorophyllum olivieri", "Chlorophyllum brunneum"), listOf("Chlorophyllum molybdites"), listOf("Chlorophyllum molybdites")) {
-            tr("Sicher trennt sie nur das Sporenpulver: weiss bis cremefarben beim Safranschirmling, grün beim Grünsporschirmling. Die Lamellen werden erst im Alter grün. Ein Foto reicht dafür nicht.",
+            tr(
                 "Only the spore powder separates them reliably: white to cream in the shaggy parasol, green in the green-spored parasol. The gills turn green only with age. A photo is not enough for this.")
         },
         Rule(listOf("Symphytum "), listOf("Digitalis purpurea"), listOf("Digitalis purpurea")) {
-            tr("Beinwellblätter haben einen glatten Rand, Fingerhutblätter sind fein gezähnt. Vor der Blüte sind beide sehr schwer zu unterscheiden. Auch Beinwell kann die Leber schädigen: aus keinem von beiden Tee machen.",
+            tr(
                 "Comfrey leaves have a smooth edge, foxglove leaves are finely toothed. Before flowering the two are very hard to tell apart. Comfrey can harm the liver too: do not make tea from either.")
         },
         Rule(listOf("Vaccinium myrtillus"), listOf("Atropa bella-donna"), listOf("Atropa bella-donna")) {
-            tr("Heidelbeeren glänzen nicht und wachsen an einem niedrigen Strauch von höchstens 60 cm. Die Tollkirsche wird bis zu 2 m hoch, ihre schwarzen Beeren glänzen. Schon wenige davon können töten.",
+            tr(
                 "Bilberries are not shiny and grow on a low shrub of at most 60 cm. Deadly nightshade grows up to 2 m tall and its black berries are glossy. Just a few of them can kill.")
         },
         Rule(listOf("Sambucus nigra"), listOf("Sambucus ebulus"), listOf("Sambucus ebulus")) {
-            tr("Der Schwarze Holunder ist ein verholzter Strauch oder kleiner Baum mit hängenden Beerendolden. Der Zwergholunder verholzt nicht, wird etwa 1,5 m hoch, und seine Beerendolden stehen aufrecht.",
+            tr(
                 "Black elder is a woody shrub or small tree with hanging clusters of berries. Dwarf elder is not woody, grows to about 1.5 m, and its clusters of berries stand upright.")
         },
         Rule(listOf("Gentiana lutea"), listOf("Veratrum album", "Veratrum lobelianum"), listOf("Veratrum album")) {
-            tr("Beim Gelben Enzian stehen sich die Blätter am Stängel paarweise gegenüber. Beim Weissen Germer sitzen sie abwechselnd am Stängel und sind unten behaart. Vor der Blüte werden beide leicht verwechselt.",
+            tr(
                 "On yellow gentian the stem leaves sit in opposite pairs. On white hellebore they alternate along the stem and are hairy underneath. Before flowering the two are easily confused.")
         },
         Rule(listOf("Pleurotus ostreatus", "Pleurotus pulmonarius", "Pleurotus populinus"), listOf("Pleurocybella porrigens"), listOf("Pleurocybella porrigens")) {
-            tr("Austernseitlinge haben dickes Fleisch und wachsen fast immer an Laubholz. Der Ohrförmige Seitling hat sehr dünnes, biegsames Fleisch und wächst an Nadelholz.",
+            tr(
                 "Oyster mushrooms have thick flesh and almost always grow on broadleaf wood. Angel wings have very thin, pliable flesh and grow on conifer wood.")
         },
     )

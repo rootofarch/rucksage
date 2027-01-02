@@ -163,16 +163,16 @@ fun GuideDialog(title: String, text: String, wikiTitles: List<String> = emptyLis
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(tr("Notfall-Handbuch", "Emergency handbook"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(tr("Emergency handbook"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     }
-                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                 }
                 HorizontalDivider()
                 GuideBody(sections, Modifier.weight(1f)) {
                         if (articles.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(tr("Mehr dazu in der Bibliothek", "More in the library"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                                Text(tr("More in the library"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                                     articles.forEach { t ->
                                         AssistChip(onClick = {
@@ -288,8 +288,8 @@ fun HandbookDialog(onClose: () -> Unit) {
         AppDensity { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState())) {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Notfall-Handbuch", "Emergency handbook"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                    Text(tr("Emergency handbook"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                 }
                 chapters.forEach { c ->
                     Text(

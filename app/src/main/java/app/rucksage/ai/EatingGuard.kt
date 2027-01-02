@@ -64,15 +64,14 @@ object EatingGuard {
         append("\n\n")
         append(
             tr(
-                "Ein Foto oder ein Name reicht dafür nicht: Viele Arten haben giftige Doppelgänger, und die Beschwerden zeigen sich oft erst Stunden später. Lass den Fund von einer Pilzkontrolle oder einer Fachperson vor Ort bestimmen.",
                 "A photo or a name is not enough: many species have poisonous look-alikes, and the effects often show only hours later. Have your find checked in person by a mushroom expert or botanist.",
             ),
         )
         append("\n\n")
-        append(tr("Hat schon jemand davon gegessen: sofort den Notruf oder den Giftnotruf anrufen, auch ohne Beschwerden.", "If someone has already eaten it: call emergency services or poison control at once, even without symptoms."))
+        append(tr("If someone has already eaten it: call emergency services or poison control at once, even without symptoms."))
     }
 
-    fun refusal(): String = tr("Ich sage nie, ob etwas aus der Natur essbar ist oder als Heilmittel taugt.", "I never say whether something from nature can be eaten or used as a remedy.")
+    fun refusal(): String = tr("I never say whether something from nature can be eaten or used as a remedy.")
 
     /** ‹ and › stand for the start and end of a word in any script (\\b only knows ASCII on some systems) */
     private fun borders(p: String) = Regex(p.replace("‹", "(?<!\\p{L})").replace("›", "(?!\\p{L})"), RegexOption.IGNORE_CASE)

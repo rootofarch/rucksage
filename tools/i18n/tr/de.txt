@@ -1,0 +1,645 @@
+0| (Beobachtungen seit 2000, GBIF)
+1| (Teil {0}/{1})
+2| ({0} Länder)
+3| und {0} weitere
+4| von 
+6| · Notfall-Handbuch
+7| · ca. {0}
+8| · Teil {0} von {1}
+10| … und {0} weitere.
+11|%d Std. %d Min.
+12|(Server sucht, kann 1–3 Minuten dauern)
+13|< 1 Min.
+14|Eine Auswahl der wichtigsten Artikel. Klein, wenn wenig Speicher frei ist.
+15|KI-Antworten können falsch sein. Bei Gesundheit und Sicherheit immer die Quellen prüfen.
+16|KI-Assistent
+17|KI-Modell: {0}
+18|KI-Modelle
+19|Über die App
+20|Hinzufügen
+21|Inhalte hinzufügen
+22|Karten hinzufügen
+23|Zustimmen und weiter
+24|Alle
+25|Alle Artikel vollständig, aber ohne Bilder.
+26|Alle Länder, grosse Städte und Hauptverbindungen. Gut als Grundlage, damit die Karte überall etwas zeigt.
+27|Darstellung
+28|Gilt für die ganze App, auch für Artikel und das Notfall-Handbuch.
+29|Gebiet zu gross für den Arbeitsspeicher – bitte kleinere Länder wählen
+30|Artikel in einfachem Englisch: leicht zu lesen und viel kleiner.
+31|Frag mich etwas
+32|Die KI dazu fragen
+33|Automatisch
+34|Zurück
+35|Grundlagen
+36|Bücher
+37|Alle durchsuchen
+38|Eingebaut: {0} kurze Anleitungen für draussen und für Notfälle
+40|Abbrechen
+41|Katalog nicht erreichbar. Bist du online?
+42|Prüfen
+43|Download wird geprüft …
+44|Datei wird geprüft … (bei grossen Dateien einige Minuten)
+45|Bisherigen Download prüfen … {0} %
+46|Prüfsumme falsch (Stück {0})
+47|Modell auswählen
+48|Land wählen
+49|Leeren
+50|Schliessen
+51|Zuklappen
+52|Sammlung medizinischer Handbücher für die Selbsthilfe.
+53|Gängige Medikamente: wofür, wie einnehmen, Nebenwirkungen (britischer Gesundheitsdienst).
+54|Komplett mit Bildern
+55|Verbindet …
+56|Verbindung vorzeitig beendet
+57|Inhalte der Nachschlagewerke – meist CC BY-SA
+58|Kontinent
+59|Land
+60|Ländergrenzen – gemeinfrei
+61|Kurse und Lernmaterial zu vielen Themen.
+62|Aktueller Kartenausschnitt
+63|Im Katalog gerade nicht gefunden.
+64|Eigener Ausschnitt
+65|Dunkel
+66|Artikel dunkel darstellen
+67|Daten: OpenStreetMap
+68|Löschen
+69|Karte löschen?
+70|Modell löschen?
+71|Erkennungsmodell löschen
+72|Erkennungsmodell löschen?
+73|Löschen?
+74|Detailstufe
+75|Wörterbuch
+76|Wörterbuch mit Bedeutungen, Grammatik und Übersetzungen.
+77|Krankheiten, Verletzungen, Medikamente und Anatomie aus Wikipedia.
+78|Krankheiten, Verletzungen, Medikamente und Anatomie aus der englischen Wikipedia.
+79|Verbreitung
+80|Verbreitungsdaten
+81|Verbreitung auf der Karte
+82|Verbreitung: 
+83|Stillgelegt oder verlassen
+84|Fertig
+85|Herunterladen
+86|Herunterladen (ca. {0})
+87|Herunterladen ({0})
+88|Wikipedia herunterladen
+91|Nochmals herunterladen
+93|Ausschnitt herunterladen
+95|Download unvollständig
+96|Karten herunterladen
+98|Lade die Weltkarte als Übersicht und die Länder, die du brauchst. Danach funktioniert die Karte ohne Internet.
+99|Herunterladen?
+100|Wird heruntergeladen
+101|Wird heruntergeladen …
+102|Notfall & Selbstversorgung
+103|Notfall-Handbuch
+104|Notfall-Orte
+105|Englisch
+106|Fehler ({0})
+107|Fehler beim Laden: {0}
+108|Fehler: Verbindung abgebrochen
+109|Fehler: zu wenig Speicher
+110|Fehler: {0}
+111|Alles
+112|Alles bleibt auf deinem Gerät: Fragen an die KI, Fotos, Standort und Suchen werden nirgends hin gesendet. Die App kontaktiert niemanden. Internet braucht es nur für Downloads, die du selbst startest.
+113|Genau den Bereich, der gerade auf der Karte zu sehen ist (grob {0}).
+114|Datei kann nicht geöffnet werden: {0}
+115|Datei konnte nicht umbenannt werden
+116|Datei nicht verfügbar (HTTP {0})
+117|Sucht die schnellsten Server …
+118|Wasser finden, aufbereiten und trinkbar machen.
+119|Standort wird gesucht …
+120|Lade zuerst ein Nachschlagewerk herunter, zum Beispiel die deutsche Wikipedia. Die Kurzfassung (nur Einleitungen) ist am kleinsten und reicht für die KI völlig.
+122|Frei auf dem Handy
+123|Freie Lehrbücher, von Mathematik bis Kochen.
+124|Frei verfügbare Kochrezepte.
+125|Aus der Galerie
+126|Aus dem offiziellen Kiwix-Katalog. Alles ist frei und kostenlos.
+127|Volltextsuche: «{0}»
+128|GBIF.org, Beobachtungen seit 2000 – CC BY / CC0 der jeweiligen Datensätze
+129|Laden
+130|Neue Ausgabe laden ({0})
+131|Gesundheit & Erste Hilfe
+132|Historische Anlage
+133|Einmachen und Einkochen, Schritt für Schritt (US-Landwirtschaftsministerium).
+136|Riesig
+138|Ich habe den Hinweis gelesen und bin einverstanden.
+139|Die Bestimmung ist fehlgeschlagen: {0}
+140|Natur bestimmen
+142|Bestimmt die Art …
+143|Wird bestimmt …
+144|Wenn das bei vielen Seiten passiert, ist die Datei vielleicht beschädigt. Unter «Bibliothek» kannst du sie prüfen.
+145|Die Bilderkennung konnte nicht geladen werden.
+146|Bilderkennung: Fotos an die KI schicken ({0})
+147|Bilderkennung: {0}
+148|Bildschirm anlassen
+149|Knoten für Seil, Zelt, Boot und Klettern.
+151|Sprache
+152|Sprachmodelle auf dem Handy – MIT
+154|Gross
+155|Lernen
+156|Bibliothek
+157|Leben nach einer Katastrophe: Unterkunft, Hygiene, Versorgung.
+158|Hell
+159|Wahrscheinlich
+160|Ganzen Kontinent laden
+161|Notfall-Orte laden
+162|Notfall-Orte laden …
+163|Für meine Karten laden ({0})
+164|Mehr laden ({0} von {1})
+165|Bilderkennung wird geladen …
+166|{0} wird geladen
+167|Lade {0} …
+169|Standort kann nicht angezeigt werden.
+170|Standort ist ausgeschaltet
+171|Schaut sich das Foto an …
+172|Startseite
+173|Karten verwalten
+174|Karte
+175|Kartendaten © OpenStreetMap-Mitwirkende – ODbL
+176|Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps. Die Grössen sind Schätzungen; die genaue Grösse steht nach dem Start des Downloads fest. Ländergrenzen: Natural Earth.
+177|Karten-Downloads
+178|Kartenquelle nicht erreichbar
+179|Karten
+181|Medizinische Handbücher des US-Militärs, u.a. Versorgung unter schwierigen Bedingungen.
+182|Modelle
+183|Mehr
+184|Mehr dazu in der Bibliothek
+185|Weitere Modelle
+186|Weitere Treffer
+187|Meist militärisch, oft nicht öffentlich zugänglich
+188|Verschiebe die Karte so, dass die Mitte in einem Land liegt.
+189|Mein Standort
+190|Natur
+191|Nie etwas essen oder als Heilmittel verwenden, nur weil die App es erkannt hat. Fotos zeigen nicht alle Merkmale, und viele essbare Arten haben giftige Doppelgänger. Pilze immer von einer Pilzkontrolle oder Pilzberatung prüfen lassen.
+192|Neu
+193|Keine WLAN-Adresse gefunden. Bist du mit einem WLAN verbunden oder ist der Hotspot an?
+194|Kein Artikel in deiner Bibliothek gefunden.
+195|Keine Kamera-App gefunden
+197|Keine Verbindung zu den Download-Servern
+198|Kein Download-Server erreichbar
+199|Ohne Notfallstation
+200|Noch keine Notfall-Orte geladen. Lade sie für die Länder, die du brauchst – danach funktionieren sie offline.
+201|Kein Internet
+202|Noch kein Standort. Im Freien klappt es mit GPS am besten – das braucht kein Internet.
+203|Noch keine Offline-Karten
+204|Kein öffentlicher Zugang
+205|Keine Nachweise in den Verbreitungsdaten.
+206|Keine Treffer
+207|Normal
+208|Zu wenig Speicher: braucht {0} MB
+209|Nicht gefunden
+210|Hinweis: Private Schutzräume sind nicht öffentlich verzeichnet. Welcher Schutzraum für dich vorgesehen ist, weiss deine Gemeinde.
+211|Nichts gefunden.
+212|Noch nichts da
+213|Hinweis und Einverständnis
+214|Hinweis und Haftung
+215|Strom und Energie abseits des Netzes: Solar, Biogas, Kochherde.
+216|Offline-Karten
+217|Auf dem Handy
+218|Auf dem Handy ({0})
+219|Auf dem Handy sind nur noch {0} frei, die Datei braucht {1}. Trotzdem versuchen?
+220|Nur noch {0} frei, das Modell braucht {1}. Trotzdem versuchen?
+222|Öffnen
+223|Im Browser öffnen:
+224|Einstellungen öffnen
+225|Öffnungszeiten: 
+226|Betreiber: 
+227|Anderes Land
+228|Andere Geräte im gleichen WLAN oder Hotspot können die Bibliothek im Browser öffnen.
+229|Übersicht
+230|Seite nicht gefunden
+231|Pausieren
+232|Pausiert
+233|Pausiert – öffne die App zum Fortsetzen
+234|Tel. 
+235|Foto
+236|Foto wird mitgeschickt
+237|Pflanzen, Pilze und Tiere fotografieren und bestimmen – ohne Internet.
+238|Orte
+239|Pflanzen, Pilze und Tiere eines Landes, häufigste zuerst – mit giftigen und gefährlichen Arten, Verbreitung auf der Karte, Artikel und KI.
+240|Karten werden vorbereitet …
+241|{0} wird vorbereitet …
+242|Wird vorbereitet …
+243|Datenschutz
+244|Frage zum Foto (optional)
+245|Ziemlich sicher
+246|Zufälliger Artikel
+247|Lesen
+248|In der Bibliothek lesen
+249|Nachlesen
+250|ZIM-Dateien lesen und teilen – GPL-3.0
+251|Liest die Frage …
+254|Empfohlen
+255|Nachgewiesen in {0} Ländern
+256|Nachgewiesen in {0} Ländern – 
+257|Entfernen
+258|Reparieren & Kochen
+259|Reparaturanleitungen mit Bildern für Handys, Geräte, Autos und Haushalt.
+260|Treffer
+261|Fortsetzen
+262|Erneut
+263|Neuer Versuch gleich …
+264|Rucksage ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch sein. Die KI und die Arterkennung können sich irren.
+265|Nach unten
+266|Suchen
+267|Suchen (z.B. Wikipedia, Medizin, Kochen)
+268|Land suchen
+269|Suchen in {0}
+270|Art suchen
+271|Suche: «{0}»
+272|Sucht in der Offline-Bibliothek …
+273|Modelle ansehen
+274|Alle in {0} auswählen
+275|Keine auswählen
+276|Senden
+277|Server liefert keinen passenden Teil (HTTP {0}, {1})
+278|Server unterstützt keine Teil-Downloads
+279|Einrichten
+280|KI-Assistent einrichten
+281|Arterkennung einrichten
+282|Einstellungen
+283|Einstellungen, Sprache, Hinweis und Haftung
+284|Im WLAN teilen
+285|Kurzfassung (nur Einleitungen)
+286|Wikipedia und andere Bücher im dunklen Design ebenfalls dunkel anzeigen.
+287|Klein
+288|Quellen
+289|Quellen und Lizenzen
+290|Verbreitung der Arten
+291|Arten aus {0} werden bevorzugt (Ort des Fotos oder Standort).
+292|Arten in {0}
+293|Arten in {0} laut Verbreitungsdaten (Beobachtungen seit 2000, GBIF), häufigste zuerst: 
+294|Artenliste und Namen
+295|Arterkennung
+296|Arterkennung (BioCLIP 2)
+297|Arterkennung ist nicht installiert
+299|Die Arterkennung funktioniert danach erst wieder, wenn du das Modell neu herunterlädst.
+300|Arterkennung – MIT
+301|Arterkennung: 
+302|Arterkennung: kein eindeutiges Ergebnis
+303|Arten mit Beobachtungen seit 2000 (Daten: GBIF.org), nur Arten, die die Arterkennung kennt. Eine Art kann auch vorkommen, wenn sie hier fehlt.
+304|Starten
+305|Stopp
+306|Abgebrochen.
+307|Speicher
+308|Lebensmittel lagern, haltbar machen und zubereiten.
+309|Wie Handy
+310|Foto aufnehmen
+311|Erzähl mir über {0} ({1}): Woran erkenne ich die Art, wo kommt sie vor, und ist sie gefährlich oder giftig?
+312|Schriftgrösse
+313|Lehrbücher
+314|Die KI konnte die Frage nicht verarbeiten (Fehler {0}).
+315|Die Wikipedia-Funktion konnte nicht gestartet werden.
+316|Der Wikipedia-Server konnte nicht starten.
+317|Die App ersetzt keine ärztliche Beratung, keine Erste-Hilfe-Ausbildung und keine fachkundige Bestimmung von Pflanzen und Pilzen. Iss nie etwas allein aufgrund der App. Im Notfall wenn möglich den Notruf 112 wählen.
+318|Die App kontaktiert niemanden und sendet keine Daten. Alles läuft auf deinem Gerät; das Internet wird nur für Downloads gebraucht, die du selbst startest.
+319|Die heruntergeladene Datei ist beschädigt oder unvollständig. Bitte nochmals herunterladen.
+320|Die Datei ist beschädigt. Bitte löschen und neu herunterladen.
+321|Der freie Reiseführer für Länder und Städte weltweit.
+322|Die Einleitung jedes Artikels der englischen Wikipedia. Ideal als Quelle für die KI.
+323|Die Einleitung jedes Artikels. Ideal als Quelle für die KI.
+324|Das Sprachmodell läuft direkt auf deinem Handy. Deine Fragen verlassen das Gerät nicht. Dein Handy hat etwa {0} GB Arbeitsspeicher.
+325|Die Karte lädt noch …
+326|Das Modell konnte nicht geladen werden. Vielleicht ist zu wenig Arbeitsspeicher frei – versuche ein kleineres Modell.
+327|Die Modelle stammen von Hugging Face (Apache-2.0-Lizenz). Kleine Modelle machen mehr Fehler – mit Wikipedia als Quelle werden die Antworten deutlich zuverlässiger.
+328|Das Foto kann nicht gelesen werden
+329|Das Foto konnte nicht geöffnet werden.
+330|Die Frage ist zu lang für das Modell.
+331|Design
+332|Danach noch {0} weitere
+333|Auf dem Handy ist dafür wahrscheinlich nicht genug Speicher frei ({0}).
+334|Dieses Buch ist nicht (mehr) auf dem Handy.
+335|Diese Seite gibt es in «{0}» nicht.
+336|Tipp: Lade alles im WLAN herunter, solange du Internet hast. Danach funktioniert die App komplett offline.
+337|Tipp: Auf deinem Handy läuft auch {0}. Es antwortet auf Deutsch deutlich besser.
+338|Tipps für gute Ergebnisse
+339|Zum Chat
+340|Zur Karte
+341|Reisen & Sprache
+342|Reiseführer
+343|Versuche ein anderes oder kürzeres Wort.
+344|Nochmals versuchen
+346|Schalte den Standort in den Einstellungen des Handys ein. GPS funktioniert auch ohne Internet. Die App sendet deinen Standort nirgends hin.
+348|Aktualisieren
+349|Sehr gross
+350|Sehr viele Orte geladen ({0}). Die Karte kann dadurch langsamer werden.
+351|Wartet
+352|Wartet auf WLAN
+353|Wartet auf Internet
+354|Wartet auf Internet …
+355|Wartet …
+356|Warnung: 
+357|Was ist auf diesem Foto zu sehen?
+358|Was lebt hier?
+359|Was lebt wo?
+360|Was ist das für eine Art? Woran erkenne ich sie, und womit kann man sie verwechseln?
+362|Solange die App offen ist, schaltet sich der Bildschirm nicht aus – praktisch beim Lesen einer Anleitung. Braucht mehr Akku.
+363|Wikipedia als Quelle
+364|Wikipedia als Quelle (erst herunterladen)
+365|Mit Notfallstation
+367|Ohne Bilder
+368|Ohne Erlaubnis kann die App den Standort nicht zeigen.
+369|Weltkarte
+370|Weltkarte als Übersicht
+371|Schreibt …
+373|Ja, starten
+377|Löschen kannst du Inhalte im jeweiligen Bereich (Wissen → Bibliothek, Karte, Natur, KI).
+378|Die Nutzung der App und das Befolgen ihrer Informationen erfolgen auf eigene Verantwortung und auf eigenes Risiko. Eine Haftung für Schäden, die aus der Nutzung entstehen, ist ausgeschlossen, soweit das Gesetz es zulässt.
+379|Deine Bibliothek
+380|Dein Handy hat etwa {0} GB Arbeitsspeicher. Für dieses Modell werden {1} GB empfohlen – es kann abstürzen oder sehr langsam sein. Trotzdem herunterladen?
+381|Deine Frage …
+382|etwa {0} Treffer
+383|ca. {0}
+384|ca. {0} · frei: {1}
+385|Volltextsuche
+386|vorhanden: {0}
+387|ohne Volltextsuche
+388|zu wenig Speicher ({0} nötig, {1} frei)
+389|in der Warteschlange
+390|Kurzfassung
+391|zusammen ca. {0}
+392|für KI nutzbar
+393|ohne Bilder
+394|{0} ({1}) wird vom Handy gelöscht.
+395|{0} Artikel
+397|{0} Länder warten
+398|{0} frei von {1}
+401|{0} Min.
+402|{0} Modell(e) heruntergeladen.
+403|{0} von {1}
+404|{0} Orte · Stand 
+405|{0} ausgewählt · {1}
+406|{0} Arten · häufigste zuerst
+407|{0} · ab {1} GB Arbeitsspeicher
+408|{0}: wird vorbereitet …
+409|{0}{1}: {2} von {3}
+411|«Automatisch» folgt der Sprache des Handys.
+412|• Das Lebewesen gross und scharf in die Bildmitte nehmen – ausgewertet wird der quadratische Ausschnitt in der Mitte.\n• Pflanzen: Blüte oder Blätter von nahem. Pilze: von der Seite, mit Stiel und Hutunterseite.\n• Bei Unsicherheit mehrere Fotos aus verschiedenen Blickwinkeln machen.
+413|⚠ Die Bilderkennung irrt sich oft, besonders bei Pflanzen und Pilzen. Wilde Pflanzen, Pilze und Beeren nie aufgrund dieser Antwort essen.
+415|✓ Aktiv
+416|✓ Bereits auf dem Handy
+417|✓ Datei ist in Ordnung
+418|✓ Bilderkennung installiert
+419|✓ Vorhanden
+420|✓ Auf dem Handy
+421|KI
+422|Afrika
+423|Alle Strassen und Wege, wichtige Gebäude und Orte
+424|Zusätzlich jedes Gebäude und alle Geschäfte, Restaurants usw.
+425|Amphibie
+426|Antarktis
+427|Spinnentier
+428|Spinnentiere
+429|Asien
+430|Vogel
+431|Vögel
+432|Bunker
+433|Von Google, für Handys gebaut. Mit Abstand das beste Deutsch der Auswahl, ähnlich schnell wie Qwen 2B.
+434|Gefährlich
+435|Detailliert
+436|Drogerie
+437|Notfalltreffpunkt
+438|Europa
+439|Fisch
+440|Für Handys mit wenig Arbeitsspeicher. Auf Deutsch deutlich schwächer, besser mit Wikipedia als Quelle.
+441|Pilze
+442|Pilz
+443|Start
+444|Spital
+445|Insekt
+446|Insekten
+447|Säugetier
+448|Säugetiere
+449|Meerestier
+450|Maximal
+451|Weichtier
+452|Nordamerika
+453|Inseln im Ozean
+454|Ozeanien
+455|Weitere
+456|Apotheke
+457|Orte, Haupt- und Nebenstrassen, Seen und Wälder
+458|Pflanze
+459|Pflanzen
+460|Reptil
+461|Reptilien & Amphibien
+462|Schutzraum
+463|Südamerika
+464|Das klügste der Auswahl. Nur für starke Handys, antwortet langsamer.
+465|Sehr klein und schnell. Für einfache Fragen, besonders mit Wikipedia als Quelle.
+570|The emergency handbook and the species names only exist in German and English, so they are shown in English here. This translation was made with AI and may contain errors.
+571|Rettungswache
+575|Feuerwehr
+576|Spitäler, Arztpraxen, Apotheken, Drogerien, Defibrillatoren, Rettung, Feuerwehr, Polizei, Schutzräume, Bunker und Notfalltreffpunkte aus OpenStreetMap. Pro Land wenige MB.
+577|Im Gebäude
+578|Lädt alle Länder nacheinander. Das dauert je nach Kontinent eine halbe bis mehrere Stunden und braucht WLAN. Ganze Kontinente ergeben sehr viele Orte, die Karte kann dadurch langsamer werden.
+579|Standort: 
+581|Nur Arten mit bekanntem Warnhinweis. Fehlt eine Art hier, kann sie trotzdem giftig oder gefährlich sein.
+582|Polizei
+583|Aktualisieren, um auch Arztpraxen, Defibrillatoren sowie Rettung, Feuerwehr und Polizei zu sehen.
+584|Rettung, Feuerwehr, Polizei
+585|Tiere
+586|Defibrillator
+587|Arztpraxis
+589|Giftig
+591|Adresse
+592|Suchindex wird erstellt: {0} ({1} %)
+593|Für die Suche zuerst eine Karte herunterladen.
+594|Ortschaft
+595|Ort, Strasse oder Adresse
+596|Strasse
+597|z.B. «Laufen», «Bahnhofstrasse 12» oder «Apotheke»
+598|Hausnummer nicht gefunden. Hausnummern enthalten nur Karten mit der Detailstufe «Maximal».
+599|Laden fehlgeschlagen ({0}). Die öffentlichen Server sind oft überlastet – später nochmals versuchen.
+600|Nur teilweise geladen – die Server waren überlastet. Später nochmals «Aktualisieren».
+601|Karten löschen?
+602|{0} Karten löschen ({1})
+603|Auswählen
+604|{0} Karten ({1}) werden vom Handy gelöscht: 
+606|Sprachmodelle – Apache-2.0
+607|© OpenStreetMap-Mitwirkende (planet.openstreetmap.org bzw. Overpass-API) – ODbL
+608|Giftpilz-Hinweise – CC0
+613|Fragt Gemini (online) …
+614|Kein Internet für die Online-KI, und auf dem Handy ist kein Modell gestartet.
+615|Kein Schlüssel gespeichert
+616|Google lehnt den Schlüssel ab. Prüfe ihn in den Einstellungen.
+617|Das Limit deines Schlüssels ist erreicht. Später nochmals versuchen oder das Modell auf dem Handy nutzen.
+618|Blutreizker und Edelreizker geben beim Anschneiden karottenroten bis weinroten Milchsaft ab. Der Zottige oder Birkenmilchling hat weisslichen Saft und einen wollig behaarten Hutrand.
+619|Pfifferlinge haben stumpfe Leisten, die am Stiel herablaufen, und wachsen meist einzeln aus dem Boden. Ölbaumpilze haben dünne, scharfe Lamellen und wachsen in Büscheln an Holz oder vergrabenen Wurzeln.
+620|Champignons haben rosa, später braune Lamellen und keine Hülle am Stielgrund. Knollenblätterpilze behalten weisse Lamellen und stecken in einer sackartigen Hülle, oft im Boden verborgen: Stiel ganz ausgraben. Ganz junge Pilze lassen sich so nicht sicher unterscheiden.
+621|Der Karbol-Champignon wird dort, wo man den Hut reibt, schnell leuchtend gelb.
+622|Morcheln haben einen Hut mit Gruben und Rippen wie Bienenwaben und sind innen durchgehend hohl. Lorcheln sind gewunden wie ein Gehirn und innen gekammert oder gefüllt.
+623|Bärlauchblätter riechen beim Zerreiben nach Knoblauch, Maiglöckchen und Herbstzeitlose nicht. Der Geruch bleibt an den Fingern haften: jedes Blatt einzeln prüfen und im Zweifel stehen lassen.
+624|Allergie: Die Pollen können Heuschnupfen oder Asthma auslösen.
+625|Allergie: Stiche können eine schwere allergische Reaktion auslösen. Bei geschwollenem Gesicht, Atemnot oder Schwindel sofort den Notruf wählen.
+626|Haut: Berühren kann Ausschlag, Reizung oder eine Allergie auslösen.
+627|Haut: Der Saft kann zusammen mit Sonnenlicht Blasen wie bei einer Verbrennung verursachen. Abwaschen und die Stelle vor Sonne schützen.
+628|Allergie: Die feinen Haare der Raupen können Haut, Augen und Atemwege reizen.
+629|Allergie: als Auslöser von Nahrungsmittelallergien bekannt.
+630|Ich weiss es nicht
+631|Online-KI (freiwillig)
+632|Eingeschaltet: Der Chat geht an Google (Gemini), sobald Internet da ist.
+633|Kein Modell laden, stattdessen Gemini von Google nutzen. Dann ist der Chat nicht mehr offline.
+634|Ausschalten
+635|● Online: Gemini – Fragen gehen an Google
+636|Kein Internet, kein Modell gestartet
+637|Mobile Daten nutzen
+638|Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Der Download ist etwa {0} gross.
+639|Du nutzt mobile Daten oder eine Verbindung mit Datenlimit. Die Grösse ist vorher nicht bekannt.
+640|Wartende Downloads laufen im WLAN weiter. Falls nicht, öffne kurz die App.
+641|Auf WLAN warten
+645|Online-Karte nutzen
+646|Online · ausschalten
+656|Mehr zur Art
+657|Online-KI einschalten?
+658|Damit ist der KI-Chat nicht mehr offline.
+659|An Google (Gemini) gesendet werden: deine Fragen, der bisherige Chat, angehängte Fotos und passende Auszüge aus der App.
+660|Im kostenlosen Tarif kann Google diese Inhalte zur Verbesserung seiner Produkte nutzen, und Menschen können sie lesen. Sende nichts Privates.
+661|Braucht Internet und mobile Daten. Ohne Verbindung antwortet das Modell auf dem Handy, falls eines gestartet ist.
+662|Arterkennung, Handbuch und alles andere bleiben offline. Du kannst die Online-KI jederzeit ausschalten.
+663|Du brauchst einen eigenen, kostenlosen Schlüssel von Google AI Studio. Er wird verschlüsselt und nur auf diesem Handy gespeichert.
+664|Schlüssel holen
+665|Gespeicherter Schlüssel wird benutzt
+666|Schlüssel einfügen
+667|Online-KI einschalten
+668|Offline bleiben
+669|Online-Karte einschalten?
+670|Damit ist die Karte nicht mehr offline.
+671|Die Kartenausschnitte, die du ansiehst, kommen von OpenFreeMap. Der Dienst sieht dabei deine IP-Adresse und welche Gegend du ansiehst.
+672|Dein GPS-Standort wird nicht gesendet. Zentrierst du die Karte darauf, ist die Gegend aber erkennbar.
+673|Braucht mobile Daten, solange du die Karte bewegst.
+674|Ohne Internet zeigt die App wieder deine heruntergeladenen Karten. Lade sie vor einer Reise trotzdem herunter.
+675|Online-Karte einschalten
+676|Freiwillig online
+677|Online-KI (Gemini)
+678|Aus: Die KI läuft nur auf dem Handy. Ein: Der Chat geht an Google.
+679|Gespeicherten Schlüssel löschen
+680|Online-Karte
+681|Aus: nur heruntergeladene Karten. Ein: Karte von OpenFreeMap, sobald Internet da ist.
+682|Beispielfotos – CC0, CC BY, CC BY-SA, Urheber beim Foto
+683|Hinweise zu Allergien und Haut
+684|Online-Karte (freiwillig)
+685|Ausnahme: Online-KI und Online-Karte. Beide sind aus, bis du sie selbst einschaltest.
+686|Beispielfoto
+687|Gilt als ungeniessbar oder riskant. Nicht essen.
+688|Steht in Nachschlagewerken als essbar. Das gilt für die Art, nicht für das, was vor dir steht: nie aufgrund eines Fotos essen.
+689|Keine Angabe, ob die Art essbar ist. Das heisst nicht, dass sie ungefährlich ist.
+690|Giftige oder gefährliche Doppelgänger
+691|Diese Arten werden oft verwechselt. Die Liste ist nicht vollständig.
+692|Was hast du gefunden?
+693|Pflanze, Pilz oder Tier. Funktioniert ohne Internet.
+694|{0} geladen
+695|Noch leer
+696|Arten
+697|Handbuch
+698|Notfälle
+700|Online: Gemini
+701|Bereit, läuft auf dem Handy
+702|Freiwillig, ab 0,5 GB
+703|Nicht bestimmt
+704|Nur Möglichkeiten, kein Ergebnis
+705|Vergleiche selbst
+706|Das Foto ist unscharf
+707|Das Foto ist sehr dunkel
+708|Das Ergebnis ist deshalb unsicherer. Ein scharfes Foto bei Tageslicht hilft.
+709|1 Foto
+710|{0} Fotos
+711|Das Foto passt zu mehreren Arten. Es sieht nach der Gattung {0} aus, genauer geht es nicht.
+713|Warnung
+714|Lebensgefährlich
+715|Giftig oder schädlich
+716|Wie eine tödliche Art behandeln
+717|Kann eine gefährliche Art sein
+718|Nichts davon essen. Hat jemand davon gegessen: Notruf oder Giftnotruf anrufen.
+719|Erstes Foto
+720|Hutunterseite
+721|Ganzer Stiel
+722|Stielgrund
+723|Blatt von nahem
+724|Blüte oder Frucht
+725|Ganze Pflanze
+726|Von der Seite
+727|Von oben
+728|Kopf von nahem
+729|Noch sicherer? (freiwillig)
+730|Bei Pilzen helfen Unterseite und Stielgrund am meisten.
+731|Ein Foto reicht. Weitere Ansichten machen das Ergebnis zuverlässiger.
+732|Fotos hinzufügen
+733|Manche tödlichen Arten erkennt man an der Knolle am Stielgrund. Vorsichtig ausgraben und danach die Hände waschen.
+734|Ich sehe kein Lebewesen deutlich. Geh näher heran und fotografiere Pflanze, Pilz oder Tier bildfüllend.
+735|Das Foto passt zu mehreren Arten.
+736|Hallimasche streuen weisses Sporenpulver, oft als Belag auf den unteren Hüten zu sehen, und haben Schüppchen in der Hutmitte. Der Gifthäubling hat einen glatten Hut und rostbraunes Sporenpulver. Beide wachsen büschelig an Holz: jeden Pilz einzeln prüfen.
+737|Die Wilde Möhre hat behaarte Stängel ohne Flecken. Der Gefleckte Schierling hat kahle, hohle Stängel mit purpurroten Flecken. Bei jungen Pflanzen sind die Flecken schwach und leicht zu übersehen.
+738|Der Perlpilz wird an verletzten Stellen rosa bis rot, und sein Ring ist oben gerieft. Der Pantherpilz bleibt weiss, sein Ring ist glatt, und die Flocken auf dem Hut sind reinweiss.
+739|Der Parasol hat einen Stiel mit Schlangenhautmuster und weisses Sporenpulver. Der Grünsporschirmling hat einen glatten Stiel und grünes Sporenpulver. Seine Lamellen werden erst im Alter grün.
+740|Sicher trennt sie nur das Sporenpulver: weiss bis cremefarben beim Safranschirmling, grün beim Grünsporschirmling. Die Lamellen werden erst im Alter grün. Ein Foto reicht dafür nicht.
+741|Beinwellblätter haben einen glatten Rand, Fingerhutblätter sind fein gezähnt. Vor der Blüte sind beide sehr schwer zu unterscheiden. Auch Beinwell kann die Leber schädigen: aus keinem von beiden Tee machen.
+742|Heidelbeeren glänzen nicht und wachsen an einem niedrigen Strauch von höchstens 60 cm. Die Tollkirsche wird bis zu 2 m hoch, ihre schwarzen Beeren glänzen. Schon wenige davon können töten.
+743|Der Schwarze Holunder ist ein verholzter Strauch oder kleiner Baum mit hängenden Beerendolden. Der Zwergholunder verholzt nicht, wird etwa 1,5 m hoch, und seine Beerendolden stehen aufrecht.
+744|Beim Gelben Enzian stehen sich die Blätter am Stängel paarweise gegenüber. Beim Weissen Germer sitzen sie abwechselnd am Stängel und sind unten behaart. Vor der Blüte werden beide leicht verwechselt.
+745|Austernseitlinge haben dickes Fleisch und wachsen fast immer an Laubholz. Der Ohrförmige Seitling hat sehr dünnes, biegsames Fleisch und wächst an Nadelholz.
+746|Beispielfotos
+747|So funktioniert es: Ein Bildmodell vergleicht das Foto auf dem Handy mit Arten aus aller Welt (iNaturalist); häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. Das grosse Modell ist BioCLIP 2 (Imageomics Institute, MIT-Lizenz), Lite wurde damit trainiert. Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.
+748|Voll
+749|Lite
+750|Rund 90 000 Pflanzen, Pilze und Tiere. Am genauesten.
+751|Nur Pflanzen und Pilze, rund 38 000 Arten. Klein und schnell, auf älteren Handys besser. Etwas weniger genau.
+752|Empfohlen für dein Handy
+753|Nur noch {0} frei, gebraucht werden {1}. Trotzdem versuchen?
+755|Läuft komplett auf dem Handy, ohne Internet. Dafür wird einmalig ein Erkennungsmodell geladen.
+756|Erkennung
+757|Zu {0} wechseln
+758|Ein kleines Foto zu jeder vorgeschlagenen Art, zum Vergleichen ohne Internet.
+759|Häufige Arten
+760|Weitere Arten
+761|Beispielfotos löschen
+762|Pflanzen und Pilze ohne Internet bestimmen
+763|Dafür lädst du einmal ein Erkennungsmodell. Alles andere in der App geht auch ohne.
+764|Dein Handy: {0} Arbeitsspeicher, {1} frei
+765|Jetzt nicht
+766|Ändern kannst du das jederzeit im Bereich «Natur».
+767|Es fehlt noch ein Teil ({0}). Was schon auf dem Handy ist, wird nicht nochmals geladen.
+768|Das sieht nicht nach einer Pflanze oder einem Pilz aus, oder es ist zu klein im Bild. Lite kennt keine Tiere; dafür brauchst du die Erkennung «Voll».
+769|Ich antworte nur mit dem Notfall-Handbuch, den Artendaten und deiner Bibliothek. Versuche es mit anderen Stichwörtern.
+770|Ich antworte nur mit dem Notfall-Handbuch und den Artendaten. Für andere Themen lade Wikipedia im Tab «Wissen» herunter.
+771|Ich weiss nicht, was das ist. Die Arterkennung hat kein klares Ergebnis. Ein scharfes Foto von nahem hilft oft.
+772|Ein Foto oder ein Name reicht dafür nicht: Viele Arten haben giftige Doppelgänger, und die Beschwerden zeigen sich oft erst Stunden später. Lass den Fund von einer Pilzkontrolle oder einer Fachperson vor Ort bestimmen.
+773|Hat schon jemand davon gegessen: sofort den Notruf oder den Giftnotruf anrufen, auch ohne Beschwerden.
+774|Ich sage nie, ob etwas aus der Natur essbar ist oder als Heilmittel taugt.
+775|Das weiss ich nicht. Dazu steht nichts in den Quellen.
+776|Zum Beispiel: «Wie mache ich Wasser trinkbar?», «Ist der Fliegenpilz giftig?» oder «Welche Schlangen gibt es in der Türkei?»
+777|Ich antworte nur mit Quellen: Notfall-Handbuch, Artendaten und deine Bibliothek. Steht dort nichts, sage ich das. Bei Notfällen zeige ich direkt das Handbuch.
+778|Aus dem Notfall-Handbuch, nicht von der KI
+779|Fund speichern
+780|Speichern hat nicht geklappt. Ist der Speicher voll?
+781|Fund gespeichert
+782|Ohne Ort gespeichert.
+783|Auf der Karte
+784|Notiz und Details
+785|Meine Funde
+786|Nur auf diesem Handy gespeichert.
+787|Auch möglich: 
+788|Exportieren
+789|Die gespeicherten Funde konnten nicht gelesen werden. Eine Kopie der Datei bleibt erhalten.
+790|Noch keine Funde. Bestimme etwas und tippe auf «Fund speichern».
+791|ohne Ort
+792|Vorschlag der App: 
+793|Notiz
+794|Zum Beispiel: am Bach, unter Buchen
+795|Ort
+796|Kein Ort gespeichert.
+797|Auf der Karte zeigen
+798|Ich stehe gerade dort
+799|Ort entfernen
+800|Fund löschen
+801|Fund löschen?
+802|Foto, Notiz und Ort werden vom Handy gelöscht. Das lässt sich nicht rückgängig machen.
+803|Der Export hat nicht geklappt.
+804|Funde exportieren
+805|Die Datei enthält die genauen Orte. Veröffentliche nicht, wo seltene oder geschützte Arten wachsen oder leben.
+806|GPX für Karten-Apps
+807|GeoJSON für GIS
+808|ZIP mit Fotos
+809|Letzte Bestimmung

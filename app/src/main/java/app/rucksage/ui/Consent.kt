@@ -54,33 +54,24 @@ object Consent {
         ctx.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putBoolean(KEY, true).apply()
     }
 
-    val title: String get() = tr("Hinweis und Einverständnis", "Notice and consent")
+    val title: String get() = tr("Notice and consent")
 
     val paragraphs: List<String>
         get() = listOf(
             tr(
-                "Rucksage ist ein Hilfsmittel zur Selbsthilfe. Die Inhalte – Notfall-Handbuch, Wikipedia und andere " +
-                "Nachschlagewerke, Antworten der KI, Arterkennung und Karten – können unvollständig, veraltet oder falsch " +
-                "sein. Die KI und die Arterkennung können sich irren.",
                 "Rucksage is a tool for self-help. Its content – emergency handbook, Wikipedia and other reference works, " +
                 "AI answers, species recognition and maps – may be incomplete, outdated or wrong. The AI and the species " +
                 "recognition can make mistakes.",
             ),
             tr(
-                "Die Nutzung der App und das Befolgen ihrer Informationen erfolgen auf eigene Verantwortung und auf eigenes " +
-                "Risiko. Eine Haftung für Schäden, die aus der Nutzung entstehen, ist ausgeschlossen, soweit das Gesetz es zulässt.",
                 "You use the app and follow its information on your own responsibility and at your own risk. To the extent " +
                 "permitted by law, no liability is accepted for any damage resulting from its use.",
             ),
             tr(
-                "Die App ersetzt keine ärztliche Beratung, keine Erste-Hilfe-Ausbildung und keine fachkundige Bestimmung von " +
-                "Pflanzen und Pilzen. Iss nie etwas allein aufgrund der App. Im Notfall wenn möglich den Notruf 112 wählen.",
                 "The app does not replace medical advice, first-aid training or an expert identification of plants and " +
                 "mushrooms. Never eat anything based on the app alone. In an emergency, call 112 if you can.",
             ),
             tr(
-                "Die App kontaktiert niemanden und sendet keine Daten. Alles läuft auf deinem Gerät; das Internet wird nur " +
-                "für Downloads gebraucht, die du selbst startest.",
                 "The app never contacts anyone and sends no data. Everything runs on your device; the internet is only " +
                 "used for downloads you start yourself.",
             ) + " " + onlineException(),
@@ -94,14 +85,14 @@ fun LanguagePicker(modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     val system = Language.of(Locale.getDefault().language) ?: Language.EN
     fun label(c: Lang.Choice): String =
-        c.language?.nativeName ?: (tr("Automatisch", "Automatic") + " (" + system.nativeName + ")")
+        c.language?.nativeName ?: (tr("Automatic") + " (" + system.nativeName + ")")
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
         OutlinedTextField(
             value = label(Lang.choice),
             onValueChange = {},
             readOnly = true,
             singleLine = true,
-            label = { Text(tr("Sprache", "Language")) },
+            label = { Text(tr("Language")) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
             modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
@@ -140,12 +131,12 @@ fun ConsentScreen(onAccept: () -> Unit) {
             ) {
                 Checkbox(checked = checked, onCheckedChange = null)
                 Text(
-                    tr("Ich habe den Hinweis gelesen und bin einverstanden.", "I have read this notice and agree."),
+                    tr("I have read this notice and agree."),
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
             Button(onClick = onAccept, enabled = checked, modifier = Modifier.fillMaxWidth()) {
-                Text(tr("Zustimmen und weiter", "Agree and continue"))
+                Text(tr("Agree and continue"))
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -163,6 +154,6 @@ fun ConsentDialog(onClose: () -> Unit) {
                 Consent.paragraphs.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Schliessen", "Close")) } },
+        confirmButton = { TextButton(onClick = onClose) { Text(tr("Close")) } },
     )
 }

@@ -196,7 +196,7 @@ class MapLibrary(private val ctx: Context) {
     fun enqueueWorld(maxZoom: Int, estimateMb: Int, allowMetered: Boolean = false) {
         val id = "WORLD-$maxZoom"
         if (_jobs.value.any { it.id == id }) return
-        _jobs.update { it + MapJob(id, tr("Weltkarte", "World map"), tr("Übersicht", "Overview"), maxZoom, Area.WORLD.polygons, estimateMb, allowMetered = allowMetered) }
+        _jobs.update { it + MapJob(id, tr("World map"), tr("Overview"), maxZoom, Area.WORLD.polygons, estimateMb, allowMetered = allowMetered) }
         saveJobs()
         startService()
     }
@@ -295,7 +295,7 @@ class MapLibrary(private val ctx: Context) {
         } catch (e: Exception) {
             Log.w(TAG, "Build-Liste", e)
         }
-        return sizes.build.ifBlank { throw IllegalStateException(tr("Kartenquelle nicht erreichbar", "Map source not reachable")) }
+        return sizes.build.ifBlank { throw IllegalStateException(tr("Map source not reachable")) }
     }
 
     /** Führt einen Auftrag aus (im Hintergrund-Thread des Dienstes). */
@@ -332,7 +332,7 @@ class MapLibrary(private val ctx: Context) {
                         val free = (ctx.getExternalFilesDir(null) ?: ctx.filesDir).usableSpace
                         val already = if (part.exists()) part.length() else 0L
                         if (plan.dataBytes - already > free - 100_000_000L) {
-                            throw IllegalStateException(tr("Zu wenig Speicher: braucht ${plan.dataBytes / 1_000_000} MB", "Not enough storage: needs ${plan.dataBytes / 1_000_000} MB"))
+                            throw IllegalStateException(tr("Not enough storage: needs ${plan.dataBytes / 1_000_000} MB"))
                         }
                         updateJob(job.id) { it.copy(state = JobState.DOWNLOADING, total = plan.dataBytes) }
                         var lastUi = 0L
@@ -384,8 +384,8 @@ class MapLibrary(private val ctx: Context) {
         } catch (e: Throwable) {
             Log.e(TAG, "Download ${job.id}", e)
             val msg = when (e) {
-                is java.net.UnknownHostException -> tr("Kein Internet", "No internet")
-                is OutOfMemoryError -> tr("Gebiet zu gross für den Arbeitsspeicher – bitte kleinere Länder wählen", "Area too large for the phone's memory – please choose smaller countries")
+                is java.net.UnknownHostException -> tr("No internet")
+                is OutOfMemoryError -> tr("Area too large for the phone's memory – please choose smaller countries")
                 else -> e.message ?: e.javaClass.simpleName
             }
             updateJob(job.id) { if (stoppedForWifi == job.id) it.copy(state = JobState.WAIT_WIFI) else it.copy(state = JobState.FAILED, error = msg) }

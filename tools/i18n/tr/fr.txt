@@ -753,3 +753,44 @@
 746|Photos d'exemple
 767|Il manque encore une partie ({0}). Ce qui est déjà sur votre téléphone n’est pas téléchargé à nouveau.
 768|Cela ne ressemble pas à une plante ni à un champignon, ou c’est trop petit sur la photo. Lite ne connaît pas les animaux ; pour eux, il faut la reconnaissance Complet.
+769|Je réponds uniquement à partir du manuel d'urgence, des données sur les espèces et de ta bibliothèque. Essaie d'autres mots-clés.
+770|Je réponds uniquement à partir du manuel d'urgence et des données sur les espèces. Pour d'autres sujets, télécharge Wikipédia dans l'onglet « Bibliothèque ».
+771|Je ne sais pas ce que c'est. La reconnaissance d'espèces ne donne pas de résultat clair. Une photo nette prise de près aide souvent.
+772|Une photo ou un nom ne suffit pas : beaucoup d'espèces ont des sosies toxiques, et les effets n'apparaissent souvent que des heures plus tard. Fais vérifier ta trouvaille sur place par un spécialiste des champignons ou un botaniste.
+773|Si quelqu'un en a déjà mangé : appelle tout de suite les urgences ou le centre antipoison, même sans symptômes.
+774|Je ne dis jamais si quelque chose de la nature peut se manger ou servir de remède.
+775|Je ne sais pas. Les sources ne le disent pas.
+776|Par exemple : « Comment rendre l'eau potable ? », « L'amanite tue-mouches est-elle toxique ? » ou « Quels serpents vivent en Turquie ? »
+777|Je réponds uniquement à partir de sources : le manuel d'urgence, les données sur les espèces et ta bibliothèque. Si elles ne disent rien, je te le dis. En cas d'urgence, j'affiche directement le manuel.
+778|Extrait du manuel d'urgence, pas de l'IA
+779|Enregistrer cette trouvaille
+780|L'enregistrement a échoué. Le stockage est-il plein ?
+781|Trouvaille enregistrée
+782|Enregistré sans position.
+783|Sur la carte
+784|Note et détails
+785|Mes trouvailles
+786|Conservé uniquement sur ce téléphone.
+787|Aussi possible : 
+788|Exporter
+789|Les trouvailles enregistrées n'ont pas pu être lues. Une copie du fichier est conservée.
+790|Pas encore de trouvailles. Identifie quelque chose et touche « Enregistrer cette trouvaille ».
+791|sans position
+792|Proposition de l'application : 
+793|Note
+794|Par exemple : au bord du ruisseau, sous des hêtres
+795|Position
+796|Aucune position enregistrée.
+797|Afficher sur la carte
+798|J'y suis en ce moment
+799|Supprimer la position
+800|Supprimer cette trouvaille
+801|Supprimer cette trouvaille ?
+802|La photo, la note et la position sont supprimées du téléphone. Cette action est irréversible.
+803|L'exportation a échoué.
+804|Exporter les trouvailles
+805|Le fichier contient les positions exactes. Ne publie pas les lieux où poussent ou vivent des espèces rares ou protégées.
+806|GPX pour applications de cartes
+807|GeoJSON pour SIG
+808|ZIP avec photos
+809|Dernière identification

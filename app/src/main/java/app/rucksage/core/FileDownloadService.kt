@@ -30,7 +30,7 @@ class FileDownloadService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         createChannel()
-        val n = notification("Downloads", tr("Wird vorbereitet …", "Preparing …"), null)
+        val n = notification("Downloads", tr("Preparing …"), null)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
@@ -51,15 +51,15 @@ class FileDownloadService : Service() {
             val job = dl.nextJob()
             if (job != null) {
                 waitedForNetwork = 0
-                update(job.title, tr("Verbindet …", "Connecting …"), null)
+                update(job.title, tr("Connecting …"), null)
                 dl.run(job) { j ->
                     val text = when {
                         j.note != null -> j.note
                         else -> buildString {
-                            append(formatBytes(j.done)).append(tr(" von ", " of ")).append(formatBytes(j.total))
+                            append(formatBytes(j.done)).append(tr(" of ")).append(formatBytes(j.total))
                             if (j.speed > 0) {
                                 append(" · ").append(formatBytes(j.speed)).append("/s")
-                                append(tr(" · noch ", " · ")).append(formatDuration((j.total - j.done) / j.speed))
+                                append(tr(" · ")).append(formatDuration((j.total - j.done) / j.speed))
                             }
                         }
                     }
@@ -69,7 +69,7 @@ class FileDownloadService : Service() {
             }
             // Ohne Internet eine Weile warten und dann weitermachen
             if (dl.hasJobsWaitingForNetwork() && waitedForNetwork < 30 * 60_000L) {
-                update("Downloads", if (dl.waitsForWifi()) tr("Wartet auf WLAN", "Waiting for Wi-Fi") else tr("Wartet auf Internet …", "Waiting for internet …"), null)
+                update("Downloads", if (dl.waitsForWifi()) tr("Waiting for Wi-Fi") else tr("Waiting for internet …"), null)
                 Thread.sleep(5000)
                 waitedForNetwork += 5000
                 continue

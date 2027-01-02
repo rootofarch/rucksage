@@ -92,13 +92,13 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
                 maps = mapFiles.size,
                 aiReady = loaded != null || onlineAi || models.isNotEmpty(),
                 aiText = when {
-                    onlineAi -> tr("Online: Gemini", "Online: Gemini")
-                    loaded != null -> tr("Bereit, läuft auf dem Handy", "Ready, runs on the phone")
-                    models.isNotEmpty() -> tr("${models.size} Modell(e) heruntergeladen.", "${models.size} model(s) downloaded.")
-                    else -> tr("Freiwillig, ab 0,5 GB", "Optional, from 0.5 GB")
+                    onlineAi -> tr("Online: Gemini")
+                    loaded != null -> tr("Ready, runs on the phone")
+                    models.isNotEmpty() -> tr("${models.size} model(s) downloaded.")
+                    else -> tr("Optional, from 0.5 GB")
                 },
                 lastPhoto = lastPhoto,
-                lastTitle = if (last?.scientific.isNullOrEmpty()) tr("Nicht bestimmt", "Not identified") else lastSpecies?.displayName ?: last?.scientific.orEmpty(),
+                lastTitle = if (last?.scientific.isNullOrEmpty()) tr("Not identified") else lastSpecies?.displayName ?: last?.scientific.orEmpty(),
                 lastNote = lastSpecies?.let { if (it.danger.isNotBlank()) it.dangerText else it.groupLabel }.orEmpty(),
                 lastSeverity = lastSpecies?.severity ?: Species.Severity.NONE,
                 finds = finds.size,
@@ -128,7 +128,7 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
         if (findsOpen) FindsDialog { findsOpen = false }
         if (handbook) HandbookDialog { handbook = false }
         speciesOf?.let { r -> SpeciesListDialog(r) { speciesOf = null } }
-        if (pickCountry) CountryPicker(tr("Land wählen", "Choose country"), onPick = { speciesOf = it; pickCountry = false }, onDismiss = { pickCountry = false })
+        if (pickCountry) CountryPicker(tr("Choose country"), onPick = { speciesOf = it; pickCountry = false }, onDismiss = { pickCountry = false })
 
         if (downloads.isNotEmpty()) {
             SectionTitle("Downloads")
@@ -138,11 +138,11 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
         }
 
         InfoCard {
-            Text(tr("Speicher", "Storage"), fontWeight = FontWeight.SemiBold)
+            Text(tr("Storage"), fontWeight = FontWeight.SemiBold)
             if (total > 0) {
                 ProgressBar({ (1f - free.toFloat() / total).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             }
-            Text(tr("${formatBytes(free)} frei von ${formatBytes(total)}", "${formatBytes(free)} free of ${formatBytes(total)}"), style = MaterialTheme.typography.bodySmall)
+            Text(tr("${formatBytes(free)} free of ${formatBytes(total)}"), style = MaterialTheme.typography.bodySmall)
         }
 
         Spacer(Modifier.height(4.dp))
@@ -150,11 +150,11 @@ fun HomeScreen(onOpen: (Tab) -> Unit) {
             Icon(Icons.Filled.Info, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(
-                tr("Tipp: Lade alles im WLAN herunter, solange du Internet hast. Danach funktioniert die App komplett offline.", "Tip: download everything over Wi-Fi while you have internet. After that the app works completely offline."),
+                tr("Tip: download everything over Wi-Fi while you have internet. After that the app works completely offline."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        TextButton(onClick = { settings = true }) { Text(tr("Einstellungen, Sprache, Hinweis und Haftung", "Settings, language, notice and liability")) }
+        TextButton(onClick = { settings = true }) { Text(tr("Settings, language, notice and liability")) }
     }
 }

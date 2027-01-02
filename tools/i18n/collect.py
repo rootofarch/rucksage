@@ -1,11 +1,11 @@
-"""Finds tr()/tx() texts in the Kotlin code that are not in strings.json yet and appends them
-(strings.json and en_list.txt). Never renumbers. Translate afterwards in tr/<lang>.txt, then run assemble.py."""
-import re, json, glob, os
+"""Finds the tr("…") texts in the Kotlin code and brings strings.json and en_list.txt up to date: new texts are appended
+(never renumbered), texts that are gone are marked "unused". Translate afterwards in tr/<lang>.txt, then run assemble.py."""
+import re, json, glob, os, extras
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open("strings.json")); known = {x["en"] for x in S}
 def calls(src):
-    for m in re.finditer(r"\b(tr|tx)\(", src):
-        i = m.end(); args = []; cur = ""; have = False; depth = 1
+    for m in re.finditer(r"(?<![\w.])tr\(", src):
+        i = m.end(); args = []; cur = ""; have = False; plain = True; depth = 1
         while depth and i < len(src):
             c = src[i]
             if c == '"':
@@ -28,25 +28,33 @@ def calls(src):
                         s += "\0"; j = k; continue
                     s += src[j]; j += 1
                 cur += s; have = True; i = j + 1; continue
-            if c == "(": depth += 1
+            if c == "(": depth += 1; plain = False
             elif c == ")": depth -= 1
             elif c == "," and depth == 1: args.append(cur if have else None); cur = ""; have = False
+            elif not c.isspace() and c != "+": plain = False
             i += 1
         if have: args.append(cur)
-        a = [x for x in args if x is not None]
-        if m[1] == "tr" and len(a) >= 2: yield a[0], a[1]
-        elif m[1] == "tx" and a: yield None, a[0]
+        if args and args[0] is not None and plain: yield args[0]
 def key(s):
     n = [-1]
     def f(_): n[0] += 1; return "{%d}" % n[0]
     return re.sub("\0", f, s).replace("\\n", "\n").replace('\\"', '"')
-new = []
+new = []; used = set()
 for f in sorted(glob.glob("../../app/src/main/java/**/*.kt", recursive=True)):
-    for de, en in calls(open(f, encoding="utf-8").read()):
+    for en in calls(open(f, encoding="utf-8").read()):
         k = key(en)
-        if k in known or not re.search("[A-Za-z]{3}", k): continue
-        known.add(k); new.append({"en": k, "de": key(de) if de else None, "files": ["v0.1"]})
+        if not re.search("[A-Za-z]{2}", k): continue
+        used.add(k)
+        if k in known: continue
+        known.add(k); new.append({"en": k, "files": [os.path.basename(f)]})
+used |= {x.replace("{", "{{").replace("}", "}}") for x in extras.texts()}
+for x in sorted(used - known): known.add(x); new.append({"en": x, "files": ["extras"]})
+danger = {x.replace("{", "{{").replace("}", "}}") for x in extras.warnings()}
+for x in S + new:
+    x.pop("unused", None); x.pop("data", None)
+    if x["en"] not in used: x["unused"] = True
+    elif x["en"] in danger: x["data"] = True   # German comes from the species list itself
 json.dump(S + new, open("strings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 with open("en_list.txt", "a", encoding="utf-8") as o:
     for i, x in enumerate(new): o.write(f"{len(S) + i}|" + x["en"].replace("\n", "\\n") + "\n")
-print(len(new), "new texts,", len(S) + len(new), "in total")
+print(len(new), "new,", sum(1 for x in S if x.get("unused")), "unused,", len(S) + len(new), "in total")

@@ -11,7 +11,7 @@ import app.rucksage.wiki.TextTools
  * language; the model answers in the language of the question. Pure Kotlin, so it can be tested without a phone.
  */
 object PromptBuilder {
-    fun guideBook() = tr("Notfall-Handbuch", "Emergency handbook")
+    fun guideBook() = tr("Emergency handbook")
 
     private fun isGuide(s: RagSource) = s.url.startsWith(GUIDE_URL_PREFIX)
     const val GUIDE_CHARS = 2400
@@ -123,7 +123,7 @@ object PromptBuilder {
     private fun languageName(): String = java.util.Locale(Lang.code).getDisplayLanguage(java.util.Locale.ENGLISH)
 
     /** What the model is told to write if the excerpts do not contain the answer */
-    fun dontKnow(): String = tr("Das weiss ich nicht. Dazu steht nichts in den Quellen.", "I do not know. The sources do not say.")
+    fun dontKnow(): String = tr("I do not know. The sources do not say.")
 
     const val SYSTEM =
         "You are «Rucksage», an assistant for nature, the outdoors and emergencies. You run on a phone that often has no internet. " +

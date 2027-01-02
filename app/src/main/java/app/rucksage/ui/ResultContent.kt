@@ -36,7 +36,7 @@ import app.rucksage.nature.Ranking
 import app.rucksage.nature.Species
 import app.rucksage.nature.SpeciesHit
 
-private fun photosText(n: Int) = if (n == 1) tr("1 Foto", "1 photo") else tr("$n Fotos", "$n photos")
+private fun photosText(n: Int) = if (n == 1) tr("1 photo") else tr("$n photos")
 
 /** Kopf des Ergebnisses: sicher und wahrscheinlich nennen die Art, «Ich weiss es nicht» höchstens die Gattung. */
 @Composable
@@ -44,19 +44,15 @@ fun ResultHeader(r: Ranking, photos: Int, name: (SpeciesHit) -> String) {
     val top = r.top
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         if (r.level == Ranking.Level.UNKNOWN || top == null) {
-            Text(tr("Ich weiss es nicht", "I do not know"), style = MaterialTheme.typography.headlineLarge)
+            Text(tr("I do not know"), style = MaterialTheme.typography.headlineLarge)
             Text(
                 if (r.noLife && r.plantsOnly) tr(
-                    "Das sieht nicht nach einer Pflanze oder einem Pilz aus, oder es ist zu klein im Bild. Lite kennt keine Tiere; dafür brauchst du die Erkennung «Voll».",
                     "This does not look like a plant or fungus, or it is too small in the photo. Lite does not know animals; for those you need the Full recognition.",
                 ) else if (r.noLife) tr(
-                    "Ich sehe kein Lebewesen deutlich. Geh näher heran und fotografiere Pflanze, Pilz oder Tier bildfüllend.",
                     "I cannot clearly see a living thing. Move closer so that the plant, mushroom or animal fills the photo.",
                 ) else if (r.genus.isNotEmpty() && r.genusProbability >= Ranking.GENUS_FROM) tr(
-                    "Das Foto passt zu mehreren Arten. Es sieht nach der Gattung ${r.genus} aus, genauer geht es nicht.",
                     "The photo fits several species. It looks like the genus ${r.genus}, but that is as far as I can go.",
                 ) else tr(
-                    "Das Foto passt zu mehreren Arten.",
                     "The photo fits several species.",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
@@ -96,14 +92,14 @@ fun DangerBanner(r: Ranking, name: (SpeciesHit) -> String) {
         Modifier.fillMaxWidth().background(bg, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(WarnIcon, contentDescription = tr("Warnung", "Warning"), tint = fg, modifier = Modifier.size(28.dp))
+        Icon(WarnIcon, contentDescription = tr("Warning"), tint = fg, modifier = Modifier.size(28.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 when {
-                    topHit != null && deadly -> tr("Lebensgefährlich", "Life-threatening")
-                    topHit != null -> if (plant) tr("Giftig oder schädlich", "Poisonous or harmful") else tr("Gefährlich", "Dangerous")
-                    deadly -> tr("Wie eine tödliche Art behandeln", "Treat it as deadly")
-                    else -> tr("Kann eine gefährliche Art sein", "It could be a dangerous species")
+                    topHit != null && deadly -> tr("Life-threatening")
+                    topHit != null -> if (plant) tr("Poisonous or harmful") else tr("Dangerous")
+                    deadly -> tr("Treat it as deadly")
+                    else -> tr("It could be a dangerous species")
                 },
                 style = MaterialTheme.typography.titleLarge,
                 color = fg,
@@ -112,7 +108,7 @@ fun DangerBanner(r: Ranking, name: (SpeciesHit) -> String) {
                 Text("${name(it)}: ${it.species.dangerText}", style = MaterialTheme.typography.bodyMedium, color = fg)
             }
             if (plant) Text(
-                tr("Nichts davon essen. Hat jemand davon gegessen: Notruf oder Giftnotruf anrufen.", "Do not eat any part of it. If someone has, call emergency services or poison control."),
+                tr("Do not eat any part of it. If someone has, call emergency services or poison control."),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = fg,
@@ -123,9 +119,9 @@ fun DangerBanner(r: Ranking, name: (SpeciesHit) -> String) {
 
 /** Ansichten, die bei dieser Gruppe am meisten helfen. Die erste ist das schon gemachte Foto. */
 fun viewsFor(s: Species?): List<String> = when {
-    s?.group == "Pilz" -> listOf(tr("Erstes Foto", "First photo"), tr("Hutunterseite", "Underside of the cap"), tr("Ganzer Stiel", "Whole stem"), tr("Stielgrund", "Base of the stem"))
-    s == null || s.group == "Pflanze" -> listOf(tr("Erstes Foto", "First photo"), tr("Blatt von nahem", "Leaf from close up"), tr("Blüte oder Frucht", "Flower or fruit"), tr("Ganze Pflanze", "Whole plant"))
-    else -> listOf(tr("Erstes Foto", "First photo"), tr("Von der Seite", "From the side"), tr("Von oben", "From above"), tr("Kopf von nahem", "Head from close up"))
+    s?.group == "Pilz" -> listOf(tr("First photo"), tr("Underside of the cap"), tr("Whole stem"), tr("Base of the stem"))
+    s == null || s.group == "Pflanze" -> listOf(tr("First photo"), tr("Leaf from close up"), tr("Flower or fruit"), tr("Whole plant"))
+    else -> listOf(tr("First photo"), tr("From the side"), tr("From above"), tr("Head from close up"))
 }
 
 /**
@@ -139,14 +135,14 @@ fun MorePhotos(s: Species?, photos: List<ImageBitmap?>, open: Boolean, onToggle:
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("Noch sicherer? (freiwillig)", "Want to be more certain? (optional)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr("Want to be more certain? (optional)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (s?.group == "Pilz") tr("Bei Pilzen helfen Unterseite und Stielgrund am meisten.", "For mushrooms, the underside and the base of the stem help most.")
-                    else tr("Ein Foto reicht. Weitere Ansichten machen das Ergebnis zuverlässiger.", "One photo is enough. More views make the result more reliable."),
+                    if (s?.group == "Pilz") tr("For mushrooms, the underside and the base of the stem help most.")
+                    else tr("One photo is enough. More views make the result more reliable."),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            TextButton(onClick = onToggle) { Text(if (open) tr("Zuklappen", "Collapse") else tr("Fotos hinzufügen", "Add photos")) }
+            TextButton(onClick = onToggle) { Text(if (open) tr("Collapse") else tr("Add photos")) }
         }
         if (open) {
             val views = viewsFor(s)
@@ -160,21 +156,21 @@ fun MorePhotos(s: Species?, photos: List<ImageBitmap?>, open: Boolean, onToggle:
                         i == photos.size -> Box(
                             Modifier.fillMaxWidth().aspectRatio(1f).clip(shape).border(2.dp, MaterialTheme.colorScheme.primary, shape).clickable(onClick = onCamera),
                             contentAlignment = Alignment.Center,
-                        ) { Icon(CameraIcon, contentDescription = tr("Foto aufnehmen", "Take photo"), tint = MaterialTheme.colorScheme.primary) }
+                        ) { Icon(CameraIcon, contentDescription = tr("Take photo"), tint = MaterialTheme.colorScheme.primary) }
                         else -> Box(Modifier.fillMaxWidth().aspectRatio(1f).border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape))
                     }
                     Text(views[i], style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (s?.group == "Pilz") Text(
-                tr("Manche tödlichen Arten erkennt man an der Knolle am Stielgrund. Vorsichtig ausgraben und danach die Hände waschen.",
+                tr(
                     "Some deadly species are recognised by the bulb at the base. Dig carefully and wash your hands afterwards."),
                 style = MaterialTheme.typography.bodySmall,
             )
             if (photos.size < NatureEngine.MAX_PHOTOS) Row {
-                OutlinedButton(onClick = onCamera) { Text(tr("Foto aufnehmen", "Take photo")) }
+                OutlinedButton(onClick = onCamera) { Text(tr("Take photo")) }
                 Spacer(Modifier.width(8.dp))
-                TextButton(onClick = onGallery) { Text(tr("Aus der Galerie", "From gallery")) }
+                TextButton(onClick = onGallery) { Text(tr("From gallery")) }
             }
         }
     }

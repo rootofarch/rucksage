@@ -86,23 +86,22 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
                 CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    tr("$name wird geladen", "Loading $name") +
-                        (if (st.parts > 1) tr(" (Teil ${st.part}/${st.parts})", " (part ${st.part}/${st.parts})") else "") +
-                        (if (waiting > 0) " · " + tr("$waiting Länder warten", "$waiting countries waiting") else ""),
+                    tr("Loading $name") +
+                        (if (st.parts > 1) tr(" (part ${st.part}/${st.parts})") else "") +
+                        (if (waiting > 0) " · " + tr("$waiting countries waiting") else ""),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
         }
         if (missing.isNotEmpty()) {
             DropdownMenuItem(
-                text = { Text(tr("Für meine Karten laden (${missing.size})", "Load for my maps (${missing.size})"), fontWeight = FontWeight.SemiBold) },
+                text = { Text(tr("Load for my maps (${missing.size})"), fontWeight = FontWeight.SemiBold) },
                 onClick = { gate.request(0) { places.downloadAll(missing, it) } },
             )
         }
         if (sets.isEmpty() && status.isEmpty()) {
             Text(
                 tr(
-                    "Noch keine Notfall-Orte geladen. Lade sie für die Länder, die du brauchst – danach funktionieren sie offline.",
                     "No emergency places loaded yet. Load them for the countries you need – after that they work offline.",
                 ),
                 style = MaterialTheme.typography.bodySmall,
@@ -115,7 +114,7 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
             val on = AppSettings.findsOnMap
             DropdownMenuItem(
                 leadingIcon = { Icon(LeafIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                text = { Text(tr("Meine Funde", "My finds") + " ($onMap)") },
+                text = { Text(tr("My finds") + " ($onMap)") },
                 trailingIcon = { Checkbox(checked = on, onCheckedChange = { AppSettings.selectFindsOnMap(it) }) },
                 onClick = { AppSettings.selectFindsOnMap(!on) },
             )
@@ -130,7 +129,7 @@ fun PlacesMenu(expanded: Boolean, onDismiss: () -> Unit, onManage: () -> Unit) {
             )
         }
         HorizontalDivider()
-        DropdownMenuItem(text = { Text(tr("Notfall-Orte laden …", "Load emergency places …")) }, onClick = {
+        DropdownMenuItem(text = { Text(tr("Load emergency places …")) }, onClick = {
             onDismiss()
             onManage()
         })
@@ -157,11 +156,11 @@ fun PlaceCard(place: Place, myLocation: Location?, onClose: () -> Unit, modifier
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
         }
         place.details.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         Text(
-            "%.5f, %.5f".format(java.util.Locale.ROOT, place.lat, place.lon) + " · " + tr("Daten: OpenStreetMap", "Data: OpenStreetMap"),
+            "%.5f, %.5f".format(java.util.Locale.ROOT, place.lat, place.lon) + " · " + tr("Data: OpenStreetMap"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -190,10 +189,9 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
     InfoCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("Notfall-Orte", "Emergency places"), fontWeight = FontWeight.SemiBold)
+                Text(tr("Emergency places"), fontWeight = FontWeight.SemiBold)
                 Text(
                     tr(
-                        "Spitäler, Arztpraxen, Apotheken, Drogerien, Defibrillatoren, Rettung, Feuerwehr, Polizei, Schutzräume, Bunker und Notfalltreffpunkte aus OpenStreetMap. Pro Land wenige MB.",
                         "Hospitals, doctors, pharmacies, drugstores, defibrillators, ambulance, fire and police stations, shelters, bunkers and emergency meeting points from OpenStreetMap. A few MB per country.",
                     ),
                     style = MaterialTheme.typography.bodySmall,
@@ -210,14 +208,13 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                 Column(Modifier.weight(1f)) {
                     Text(name, fontWeight = FontWeight.Medium)
                     Text(
-                        tr("${s.places.size} Orte · Stand ", "${s.places.size} places · as of ") + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(s.date)),
+                        tr("${s.places.size} places · as of ") + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(s.date)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (s.partial) {
                         Text(
                             tr(
-                                "Nur teilweise geladen – die Server waren überlastet. Später nochmals «Aktualisieren».",
                                 "Only partly loaded – the servers were overloaded. Tap “Update” again later.",
                             ),
                             style = MaterialTheme.typography.bodySmall,
@@ -226,7 +223,6 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                     } else if (s.format < PlaceParser.FORMAT) {
                         Text(
                             tr(
-                                "Aktualisieren, um auch Arztpraxen, Defibrillatoren sowie Rettung, Feuerwehr und Polizei zu sehen.",
                                 "Update to also see doctors, defibrillators and ambulance, fire and police stations.",
                             ),
                             style = MaterialTheme.typography.bodySmall,
@@ -234,15 +230,15 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                         )
                     }
                 }
-                TextButton(onClick = { regions.firstOrNull { it.id == s.id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Aktualisieren", "Update")) }
-                TextButton(onClick = { places.delete(s.id) }) { Text(tr("Löschen", "Delete")) }
+                TextButton(onClick = { regions.firstOrNull { it.id == s.id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Update")) }
+                TextButton(onClick = { places.delete(s.id) }) { Text(tr("Delete")) }
             }
         }
         val waiting = status.count { it.value is PlacesLibrary.Status.Waiting }
         if (waiting > 0) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("$waiting Länder warten", "$waiting countries waiting"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                TextButton(onClick = { places.cancelWaiting() }) { Text(tr("Abbrechen", "Cancel")) }
+                Text(tr("$waiting countries waiting"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                TextButton(onClick = { places.cancelWaiting() }) { Text(tr("Cancel")) }
             }
         }
         status.forEach { (id, st) ->
@@ -253,16 +249,16 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        tr("$name wird geladen", "Loading $name") +
-                            (if (st.parts > 1) tr(" (Teil ${st.part}/${st.parts})", " (part ${st.part}/${st.parts})") else "") + " … " +
-                            if (st.bytes > 0) formatBytes(st.bytes) else tr("(Server sucht, kann 1–3 Minuten dauern)", "(server is searching, may take 1–3 minutes)"),
+                        tr("Loading $name") +
+                            (if (st.parts > 1) tr(" (part ${st.part}/${st.parts})") else "") + " … " +
+                            if (st.bytes > 0) formatBytes(st.bytes) else tr("(server is searching, may take 1–3 minutes)"),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
                 is PlacesLibrary.Status.Failed -> Column {
                     Text("$name: ${st.message}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     Row {
-                        TextButton(onClick = { regions.firstOrNull { it.id == id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Nochmals versuchen", "Try again")) }
+                        TextButton(onClick = { regions.firstOrNull { it.id == id }?.let { r -> gate.request(0) { places.download(r, it) } } }) { Text(tr("Try again")) }
                         TextButton(onClick = { places.clearError(id) }) { Text("OK") }
                     }
                 }
@@ -271,22 +267,21 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (missing.isNotEmpty()) {
                 FilledTonalButton(onClick = { gate.request(0) { places.downloadAll(missing, it) } }) {
-                    Text(tr("Für meine Karten laden (${missing.size})", "Load for my maps (${missing.size})"))
+                    Text(tr("Load for my maps (${missing.size})"))
                 }
             }
-            OutlinedButton(onClick = { picker = true }) { Text(tr("Land", "Country")) }
-            OutlinedButton(onClick = { continentPicker = true }) { Text(tr("Kontinent", "Continent")) }
+            OutlinedButton(onClick = { picker = true }) { Text(tr("Country")) }
+            OutlinedButton(onClick = { continentPicker = true }) { Text(tr("Continent")) }
         }
         if (places.totalPlaces > 600_000) {
             Text(
-                tr("Sehr viele Orte geladen (${places.totalPlaces}). Die Karte kann dadurch langsamer werden.", "Very many places loaded (${places.totalPlaces}). The map may become slower."),
+                tr("Very many places loaded (${places.totalPlaces}). The map may become slower."),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error,
             )
         }
         Text(
             tr(
-                "Hinweis: Private Schutzräume sind nicht öffentlich verzeichnet. Welcher Schutzraum für dich vorgesehen ist, weiss deine Gemeinde.",
                 "Note: private shelters are not publicly listed. Your municipality knows which shelter is assigned to you.",
             ),
             style = MaterialTheme.typography.labelSmall,
@@ -298,19 +293,18 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
         val continents = regions.groupBy { it.continent }.filterKeys { it != "Antarktis" }
         AlertDialog(
             onDismissRequest = { continentPicker = false },
-            title = { Text(tr("Ganzen Kontinent laden", "Load a whole continent")) },
+            title = { Text(tr("Load a whole continent")) },
             text = {
                 Column {
                     Text(
                         tr(
-                            "Lädt alle Länder nacheinander. Das dauert je nach Kontinent eine halbe bis mehrere Stunden und braucht WLAN. Ganze Kontinente ergeben sehr viele Orte, die Karte kann dadurch langsamer werden.",
                             "Loads all countries one after another. Depending on the continent this takes half an hour to several hours and needs Wi-Fi. Whole continents add up to very many places, which can make the map slower.",
                         ),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     continents.toList().sortedBy { continentLabel(it.first) }.forEach { (c, list) ->
                         Text(
-                            continentLabel(c) + tr(" (${list.size} Länder)", " (${list.size} countries)"),
+                            continentLabel(c) + tr(" (${list.size} countries)"),
                             modifier = Modifier.fillMaxWidth().clickable {
                                 continentPicker = false
                                 val wanted = list.filter { r -> sets.none { it.id == r.id } }.sortedByDescending { it.population }
@@ -320,13 +314,13 @@ fun PlacesSection(mapRegions: List<RegionDef>) {
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { continentPicker = false }) { Text(tr("Abbrechen", "Cancel")) } },
+            confirmButton = { TextButton(onClick = { continentPicker = false }) { Text(tr("Cancel")) } },
         )
     }
 
     if (picker) {
         CountryPicker(
-            title = tr("Notfall-Orte laden", "Load emergency places"),
+            title = tr("Load emergency places"),
             onPick = { r ->
                 picker = false
                 gate.request(0) { places.download(r, it) }
@@ -354,7 +348,7 @@ fun CountryPicker(title: String, onPick: (RegionDef) -> Unit, onDismiss: () -> U
                     value = q,
                     onValueChange = { q = it },
                     singleLine = true,
-                    placeholder = { Text(tr("Land suchen", "Search country")) },
+                    placeholder = { Text(tr("Search country")) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 LazyColumn(Modifier.heightIn(max = 380.dp)) {
@@ -367,6 +361,6 @@ fun CountryPicker(title: String, onPick: (RegionDef) -> Unit, onDismiss: () -> U
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Abbrechen", "Cancel")) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } },
     )
 }

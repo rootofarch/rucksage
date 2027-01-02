@@ -100,7 +100,7 @@ fun NatureScreen() {
         try {
             cameraLauncher.launch(u)
         } catch (e: Exception) {
-            Toast.makeText(ctx, tr("Keine Kamera-App gefunden", "No camera app found"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(ctx, tr("No camera app found"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -137,9 +137,9 @@ fun NatureScreen() {
     ) {
         item {
             Column {
-                Text(tr("Natur bestimmen", "Identify nature"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text(tr("Identify nature"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("Pflanzen, Pilze und Tiere fotografieren und bestimmen – ohne Internet.", "Photograph and identify plants, fungi and animals – without internet."),
+                    tr("Photograph and identify plants, fungi and animals – without internet."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -151,10 +151,10 @@ fun NatureScreen() {
         } else {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { takePhoto() }, modifier = Modifier.weight(1f)) { Text(tr("Foto aufnehmen", "Take photo")) }
+                    Button(onClick = { takePhoto() }, modifier = Modifier.weight(1f)) { Text(tr("Take photo")) }
                     OutlinedButton(onClick = {
                         pickLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }, modifier = Modifier.weight(1f)) { Text(tr("Aus der Galerie", "From gallery")) }
+                    }, modifier = Modifier.weight(1f)) { Text(tr("From gallery")) }
                 }
             }
             error?.let { e ->
@@ -169,12 +169,9 @@ fun NatureScreen() {
             if (id == null) {
                 item {
                     InfoCard {
-                        Text(tr("Tipps für gute Ergebnisse", "Tips for good results"), fontWeight = FontWeight.SemiBold)
+                        Text(tr("Tips for good results"), fontWeight = FontWeight.SemiBold)
                         Text(
                             tr(
-                                "• Das Lebewesen gross und scharf in die Bildmitte nehmen – ausgewertet wird der quadratische Ausschnitt in der Mitte.\n" +
-                                    "• Pflanzen: Blüte oder Blätter von nahem. Pilze: von der Seite, mit Stiel und Hutunterseite.\n" +
-                                    "• Bei Unsicherheit mehrere Fotos aus verschiedenen Blickwinkeln machen.",
                                 "• Fill the frame with the organism and keep it sharp – the square area in the centre is analysed.\n" +
                                     "• Plants: flower or leaves up close. Mushrooms: from the side, with stem and underside of the cap.\n" +
                                     "• If unsure, take several photos from different angles.",
@@ -197,9 +194,6 @@ fun NatureScreen() {
         item {
             Text(
                 tr(
-                    "So funktioniert es: Ein Bildmodell vergleicht das Foto auf dem Handy mit Arten aus aller Welt (iNaturalist); " +
-                        "häufige Arten und Arten aus dem Land des Fotos werden bevorzugt. Das grosse Modell ist BioCLIP 2 (Imageomics Institute, " +
-                        "MIT-Lizenz), Lite wurde damit trainiert. Die Erkennung liegt oft richtig, ersetzt aber keine Bestimmung durch Fachleute.",
                     "How it works: an image model on your phone compares the photo with species from around the world (iNaturalist); " +
                         "common species and species from the photo's country are preferred. The full model is BioCLIP 2 (Imageomics Institute, " +
                         "MIT license), Lite was trained with it. It is often right, but it does not replace identification by an expert.",
@@ -210,22 +204,22 @@ fun NatureScreen() {
         }
         if (installed) item {
             PackSwitch()
-            TextButton(onClick = { confirmDelete = true }) { Text(tr("Erkennungsmodell löschen", "Delete recognition model") + " (${formatBytes(pack?.let { app.nature.packs.bytes(it) } ?: 0)})") }
+            TextButton(onClick = { confirmDelete = true }) { Text(tr("Delete recognition model") + " (${formatBytes(pack?.let { app.nature.packs.bytes(it) } ?: 0)})") }
         }
     }
 
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text(tr("Erkennungsmodell löschen?", "Delete recognition model?")) },
-            text = { Text(tr("Die Arterkennung funktioniert danach erst wieder, wenn du das Modell neu herunterlädst.", "Species recognition will only work again after you download the model again.")) },
+            title = { Text(tr("Delete recognition model?")) },
+            text = { Text(tr("Species recognition will only work again after you download the model again.")) },
             confirmButton = {
                 TextButton(onClick = {
                     app.nature.delete()
                     confirmDelete = false
-                }) { Text(tr("Löschen", "Delete")) }
+                }) { Text(tr("Delete")) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr("Abbrechen", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr("Cancel")) } },
         )
     }
 }
@@ -236,7 +230,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
         if (thumb != null) {
             Image(
                 thumb,
-                contentDescription = tr("Foto", "Photo"),
+                contentDescription = tr("Photo"),
                 modifier = Modifier.fillMaxWidth().aspectRatio(1.25f).clip(RoundedCornerShape(20.dp)),
                 contentScale = ContentScale.Crop,
             )
@@ -247,7 +241,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(10.dp))
-                Text(tr("Wird bestimmt …", "Identifying …"))
+                Text(tr("Identifying …"))
             }
         }
     }
@@ -271,13 +265,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
     item {
         Column {
             Text(
-                if (r.level == Ranking.Level.UNKNOWN) tr("Nur Möglichkeiten, kein Ergebnis", "Only possibilities, not a result") else tr("Vergleiche selbst", "Compare for yourself"),
+                if (r.level == Ranking.Level.UNKNOWN) tr("Only possibilities, not a result") else tr("Compare for yourself"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             r.region?.let { reg ->
                 Text(
-                    tr("Arten aus $reg werden bevorzugt (Ort des Fotos oder Standort).", "Species from $reg are preferred (photo location or your location)."),
+                    tr("Species from $reg are preferred (photo location or your location)."),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -293,8 +287,6 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(id: Ident
         item {
             Text(
                 tr(
-                    "Nie etwas essen oder als Heilmittel verwenden, nur weil die App es erkannt hat. Fotos zeigen nicht alle " +
-                        "Merkmale, und viele essbare Arten haben giftige Doppelgänger. Pilze immer von einer Pilzkontrolle oder Pilzberatung prüfen lassen.",
                     "Never eat anything or use it as a remedy just because the app recognised it. Photos do not show every " +
                         "feature, and many edible species have poisonous look-alikes. Always have mushrooms checked by a mushroom expert.",
                 ),
@@ -313,13 +305,13 @@ private fun QualityHint(q: PhotoQuality) {
     InfoCard {
         Text(
             when (q) {
-                PhotoQuality.BLURRY -> tr("Das Foto ist unscharf", "The photo is blurry")
-                PhotoQuality.DARK -> tr("Das Foto ist sehr dunkel", "The photo is very dark")
+                PhotoQuality.BLURRY -> tr("The photo is blurry")
+                PhotoQuality.DARK -> tr("The photo is very dark")
             },
             fontWeight = FontWeight.SemiBold,
         )
         Text(
-            tr("Das Ergebnis ist deshalb unsicherer. Ein scharfes Foto bei Tageslicht hilft.", "The result is less certain because of this. A sharp photo in daylight helps."),
+            tr("The result is less certain because of this. A sharp photo in daylight helps."),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -368,11 +360,11 @@ internal fun HitCard(h: SpeciesHit, article: RagSource?, showEdibility: Boolean)
         var detail by remember { mutableStateOf(false) }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = { detail = true }, contentPadding = PaddingValues(horizontal = 0.dp)) {
-                Text(tr("Mehr zur Art", "More about it"))
+                Text(tr("More about it"))
             }
             if (article != null && article.url.isNotBlank()) {
                 TextButton(onClick = { RucksageApp.instance.pendingArticle.value = article.url }, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                    Text(tr("Nachlesen", "Read more"))
+                    Text(tr("Read more"))
                 }
             }
         }
@@ -387,10 +379,9 @@ private fun AtlasCard() {
     var region by remember { mutableStateOf<app.rucksage.maps.RegionDef?>(null) }
     var picker by remember { mutableStateOf(false) }
     InfoCard {
-        Text(tr("Was lebt wo?", "What lives where?"), fontWeight = FontWeight.SemiBold)
+        Text(tr("What lives where?"), fontWeight = FontWeight.SemiBold)
         Text(
             tr(
-                "Pflanzen, Pilze und Tiere eines Landes, häufigste zuerst – mit giftigen und gefährlichen Arten, Verbreitung auf der Karte, Artikel und KI.",
                 "Plants, fungi and animals of a country, most common first – with poisonous and dangerous species, distribution on the map, articles and AI.",
             ),
             style = MaterialTheme.typography.bodySmall,
@@ -403,11 +394,11 @@ private fun AtlasCard() {
                     ?: app.mapLibrary.regions.firstOrNull { it.iso == "CH" }
             }
             if (home != null) FilledTonalButton(onClick = { region = home }) { Text(home.displayName) }
-            OutlinedButton(onClick = { picker = true }) { Text(tr("Anderes Land", "Other country")) }
+            OutlinedButton(onClick = { picker = true }) { Text(tr("Other country")) }
         }
     }
     region?.let { r -> SpeciesListDialog(r) { region = null } }
-    if (picker) CountryPicker(tr("Land wählen", "Choose country"), onPick = { region = it; picker = false }, onDismiss = { picker = false })
+    if (picker) CountryPicker(tr("Choose country"), onPick = { region = it; picker = false }, onDismiss = { picker = false })
 }
 
 @Composable
@@ -423,14 +414,14 @@ private fun AskAiButton(id: Identification) {
                 // Foto in den Chat übernehmen (der Natur-Ordner wird beim nächsten Foto geleert)
                 val copy = File(ImagePrep.chatDir(ctx), "natur_${System.currentTimeMillis()}.jpg")
                 runCatching { id.photo.copyTo(copy, overwrite = true) }
-                val question = if (id.ranking?.unclear == true) tr("Was ist auf diesem Foto zu sehen?", "What can be seen in this photo?")
-                else tr("Was ist das für eine Art? Woran erkenne ich sie, und womit kann man sie verwechseln?", "What species is this? How do I recognise it, and what can it be confused with?")
+                val question = if (id.ranking?.unclear == true) tr("What can be seen in this photo?")
+                else tr("What species is this? How do I recognise it, and what can it be confused with?")
                 app.ai.send(question, if (copy.exists()) copy else null, id.ranking)
             }
             app.openTab.value = "AI"
         },
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Text(if (ready) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant"))
+        Text(if (ready) tr("Ask the AI about it") else tr("Set up AI assistant"))
     }
 }

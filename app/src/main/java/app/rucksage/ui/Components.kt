@@ -72,9 +72,9 @@ fun DownloadRow(d: DownloadInfo, canRetry: Boolean = true, onCancel: () -> Unit)
                 )
             }
             Spacer(Modifier.width(8.dp))
-            if (d.waitsForWifi) TextButton(onClick = { downloads.retry(d.id, allowMetered = true) }) { Text(tr("Mobile Daten nutzen", "Use mobile data")) }
-            if (d.failed && canRetry && d.id < 0) TextButton(onClick = { gate.request(left) { allow -> downloads.retry(d.id, allow) } }) { Text(tr("Erneut", "Retry")) }
-            TextButton(onClick = onCancel) { Text(if (d.failed) tr("Entfernen", "Remove") else tr("Abbrechen", "Cancel")) }
+            if (d.waitsForWifi) TextButton(onClick = { downloads.retry(d.id, allowMetered = true) }) { Text(tr("Use mobile data")) }
+            if (d.failed && canRetry && d.id < 0) TextButton(onClick = { gate.request(left) { allow -> downloads.retry(d.id, allow) } }) { Text(tr("Retry")) }
+            TextButton(onClick = onCancel) { Text(if (d.failed) tr("Remove") else tr("Cancel")) }
         }
         if (!d.failed) {
             if (d.total > 0) ProgressBar({ d.progress }, Modifier.fillMaxWidth())

@@ -65,7 +65,7 @@ class OnlineAi(private val ctx: Context) {
 
     /** Antwort laufend holen (blockierend). [messages]: Rollen system, user, assistant. [jpeg]: Foto zur letzten Frage. */
     fun stream(messages: List<Pair<String, String>>, jpeg: ByteArray?, onText: (String) -> Unit) {
-        val key = decrypt(prefs.getString("key", null) ?: throw IOException(tr("Kein Schlüssel gespeichert", "No key saved")))
+        val key = decrypt(prefs.getString("key", null) ?: throw IOException(tr("No key saved")))
         val c = URL("$BASE/$MODEL:streamGenerateContent?alt=sse").openConnection() as HttpURLConnection
         connection = c
         try {
@@ -87,8 +87,8 @@ class OnlineAi(private val ctx: Context) {
     }
 
     private fun errorText(code: Int): String = when (code) {
-        400, 401, 403 -> tr("Google lehnt den Schlüssel ab. Prüfe ihn in den Einstellungen.", "Google rejected the key. Check it in the settings.")
-        429 -> tr("Das Limit deines Schlüssels ist erreicht. Später nochmals versuchen oder das Modell auf dem Handy nutzen.", "Your key has reached its limit. Try again later or use the model on your phone.")
+        400, 401, 403 -> tr("Google rejected the key. Check it in the settings.")
+        429 -> tr("Your key has reached its limit. Try again later or use the model on your phone.")
         else -> "Gemini: HTTP $code"
     }
 

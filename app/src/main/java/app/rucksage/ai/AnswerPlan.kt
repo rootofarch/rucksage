@@ -29,15 +29,12 @@ sealed interface AnswerPlan {
         }
 
         fun noSource(libraryInstalled: Boolean): String = PromptBuilder.dontKnow() + "\n\n" + if (libraryInstalled) tr(
-            "Ich antworte nur mit dem Notfall-Handbuch, den Artendaten und deiner Bibliothek. Versuche es mit anderen Stichwörtern.",
             "I only answer from the emergency handbook, the species data and your library. Try other keywords.",
         ) else tr(
-            "Ich antworte nur mit dem Notfall-Handbuch und den Artendaten. Für andere Themen lade Wikipedia im Tab «Wissen» herunter.",
             "I only answer from the emergency handbook and the species data. For other topics download Wikipedia in the “Library” tab.",
         )
 
         fun noPhotoResult(): String = tr(
-            "Ich weiss nicht, was das ist. Die Arterkennung hat kein klares Ergebnis. Ein scharfes Foto von nahem hilft oft.",
             "I do not know what this is. Species recognition has no clear result. A sharp photo from close up often helps.",
         )
     }

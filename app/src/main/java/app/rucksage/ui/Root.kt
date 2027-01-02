@@ -38,15 +38,15 @@ import androidx.compose.ui.unit.dp
 import app.rucksage.RucksageApp
 import app.rucksage.core.tr
 
-enum class Tab(private val de: String, private val en: String, val icon: ImageVector) {
-    HOME("Start", "Home", Icons.Filled.Home),
-    WIKI("Wissen", "Library", Icons.Filled.Search),
-    MAP("Karte", "Map", Icons.Filled.Place),
-    NATURE("Natur", "Nature", LeafIcon),
-    AI("KI", "AI", Icons.Filled.Face),
+enum class Tab(private val en: String, val icon: ImageVector) {
+    HOME("Home", Icons.Filled.Home),
+    WIKI("Library", Icons.Filled.Search),
+    MAP("Map", Icons.Filled.Place),
+    NATURE("Nature", LeafIcon),
+    AI("AI", Icons.Filled.Face),
     ;
 
-    val label: String get() = tr(de, en)
+    val label: String get() = tr(en)
 }
 
 /** Ob der Tab, in dem eine Ansicht liegt, gerade sichtbar ist (z.B. für die Zurück-Taste). */

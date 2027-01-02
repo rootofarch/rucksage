@@ -31,7 +31,7 @@ class MapDownloadService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         createChannel()
-        val n = notification(tr("Karten werden vorbereitet …", "Preparing maps …"), null)
+        val n = notification(tr("Preparing maps …"), null)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
@@ -54,16 +54,16 @@ class MapDownloadService : Service() {
             if (job == null) {
                 // Auf WLAN eine Weile warten und dann weitermachen
                 if (!lib.waitsForWifi() || waited >= 30 * 60_000L) break
-                if (waited == 0L) update(tr("Wartet auf WLAN", "Waiting for Wi-Fi"), null)
+                if (waited == 0L) update(tr("Waiting for Wi-Fi"), null)
                 Thread.sleep(5000)
                 waited += 5000
                 continue
             }
             waited = 0
-            update(tr("${job.name} wird vorbereitet …", "Preparing ${job.name} …"), null)
+            update(tr("Preparing ${job.name} …"), null)
             lib.run(job) { j ->
-                val part = if (j.parts > 1) tr(" (Teil ${j.part}/${j.parts})", " (part ${j.part}/${j.parts})") else ""
-                update(tr("${j.name}$part: ${formatBytes(j.done)} von ${formatBytes(j.total)}", "${j.name}$part: ${formatBytes(j.done)} of ${formatBytes(j.total)}"), (j.progress * 1000).toInt())
+                val part = if (j.parts > 1) tr(" (part ${j.part}/${j.parts})") else ""
+                update(tr("${j.name}$part: ${formatBytes(j.done)} of ${formatBytes(j.total)}"), (j.progress * 1000).toInt())
             }
         }
     }
@@ -104,7 +104,7 @@ class MapDownloadService : Service() {
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Karten-Downloads", "Map downloads"), NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Map downloads"), NotificationManager.IMPORTANCE_LOW))
         }
     }
 
@@ -115,7 +115,7 @@ class MapDownloadService : Service() {
         )
         val b = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(tr("Offline-Karten", "Offline maps"))
+            .setContentTitle(tr("Offline maps"))
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

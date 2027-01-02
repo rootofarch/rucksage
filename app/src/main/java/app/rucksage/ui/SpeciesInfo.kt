@@ -61,7 +61,7 @@ fun SpeciesThumb(s: Species, size: Dp = 76.dp) {
     val bmp = photoOf(s) ?: return
     Image(
         bmp,
-        contentDescription = tr("Beispielfoto", "Example photo") + ": " + s.displayName,
+        contentDescription = tr("Example photo") + ": " + s.displayName,
         contentScale = ContentScale.Crop,
         modifier = Modifier.size(size).clip(RoundedCornerShape(10.dp)).clickable { large = true },
     )
@@ -69,7 +69,7 @@ fun SpeciesThumb(s: Species, size: Dp = 76.dp) {
         onDismissRequest = { large = false },
         title = { Text(s.displayName) },
         text = { SpeciesPhoto(s) },
-        confirmButton = { TextButton(onClick = { large = false }) { Text(tr("Schliessen", "Close")) } },
+        confirmButton = { TextButton(onClick = { large = false }) { Text(tr("Close")) } },
     )
 }
 
@@ -80,12 +80,12 @@ fun SpeciesPhoto(s: Species) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Image(
             bmp,
-            contentDescription = tr("Beispielfoto", "Example photo") + ": " + s.displayName,
+            contentDescription = tr("Example photo") + ": " + s.displayName,
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(RoundedCornerShape(12.dp)),
         )
         Text(
-            tr("Beispielfoto", "Example photo") + " · " + extras()?.credit(s).orEmpty() + " · iNaturalist",
+            tr("Example photo") + " · " + extras()?.credit(s).orEmpty() + " · iNaturalist",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -105,12 +105,10 @@ fun AllergyNotes(s: Species) {
 fun EdibilityNote(s: Species) {
     if (!s.edibleRisk || s.danger.isNotBlank()) return
     Text(
-        if (s.inedible) tr("Gilt als ungeniessbar oder riskant. Nicht essen.", "Listed as inedible or risky. Do not eat it.")
+        if (s.inedible) tr("Listed as inedible or risky. Do not eat it.")
         else if (s.edible) tr(
-            "Steht in Nachschlagewerken als essbar. Das gilt für die Art, nicht für das, was vor dir steht: nie aufgrund eines Fotos essen.",
             "Listed as edible in reference works. This is about the species, not about what is in front of you: never eat it because of a photo.",
         ) else tr(
-            "Keine Angabe, ob die Art essbar ist. Das heisst nicht, dass sie ungefährlich ist.",
             "No information on whether it is edible. That does not mean it is safe.",
         ),
         style = MaterialTheme.typography.bodySmall,
@@ -127,7 +125,7 @@ fun Lookalikes(s: Species) {
     if (list.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            tr("Giftige oder gefährliche Doppelgänger", "Poisonous or dangerous look-alikes"),
+            tr("Poisonous or dangerous look-alikes"),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.error,
@@ -148,7 +146,7 @@ fun Lookalikes(s: Species) {
             }
         }
         Text(
-            tr("Diese Arten werden oft verwechselt. Die Liste ist nicht vollständig.", "These species are often confused. The list is not complete."),
+            tr("These species are often confused. The list is not complete."),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

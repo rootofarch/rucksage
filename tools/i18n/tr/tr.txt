@@ -754,3 +754,44 @@
 746|Örnek fotoğraflar
 767|Bir bölüm hâlâ eksik ({0}). Telefonunda zaten olanlar yeniden indirilmez.
 768|Bu bir bitkiye veya mantara benzemiyor ya da fotoğrafta çok küçük. Lite hayvanları tanımaz; onlar için Tam tanıma gerekir.
+769|Yalnızca acil durum el kitabından, tür verilerinden ve kitaplığından yanıt veririm. Başka anahtar kelimeler dene.
+770|Yalnızca acil durum el kitabından ve tür verilerinden yanıt veririm. Diğer konular için “Kitaplık” sekmesinden Vikipedi'yi indir.
+771|Bunun ne olduğunu bilmiyorum. Tür tanıma net bir sonuç vermedi. Yakından çekilmiş net bir fotoğraf çoğu zaman işe yarar.
+772|Bir fotoğraf ya da isim yeterli değil: Birçok türün zehirli benzeri vardır ve etkiler çoğu zaman saatler sonra ortaya çıkar. Bulduğunu bir mantar uzmanına veya botanikçiye yüz yüze göster.
+773|Biri bunu yediyse belirti olmasa bile hemen acil servisi veya zehir danışma hattını ara.
+774|Doğadan gelen bir şeyin yenip yenmeyeceğini ya da şifa olarak kullanılıp kullanılmayacağını asla söylemem.
+775|Bilmiyorum. Kaynaklarda bu konuda bilgi yok.
+776|Örneğin: “Suyu nasıl içilebilir hâle getiririm?”, “Sinek mantarı zehirli mi?” veya “Türkiye'de hangi yılanlar yaşar?”
+777|Yalnızca kaynaklardan yanıt veririm: acil durum el kitabı, tür verileri ve kitaplığın. Kaynaklarda yoksa bunu söylerim. Acil durumda doğrudan el kitabını gösteririm.
+778|Acil durum el kitabından, yapay zekâdan değil
+779|Bu buluntuyu kaydet
+780|Kaydedilemedi. Depolama alanı dolu olabilir mi?
+781|Buluntu kaydedildi
+782|Konumsuz kaydedildi.
+783|Haritada
+784|Not ve ayrıntılar
+785|Buluntularım
+786|Yalnızca bu telefonda saklanır.
+787|Bu da olabilir: 
+788|Dışa aktar
+789|Kayıtlı buluntular okunamadı. Dosyanın bir kopyası saklanıyor.
+790|Henüz buluntu yok. Bir şey tanımla ve “Bu buluntuyu kaydet” düğmesine dokun.
+791|konum yok
+792|Uygulamanın önerisi: 
+793|Not
+794|Örneğin: dere kenarında, kayınların altında
+795|Konum
+796|Kayıtlı konum yok.
+797|Haritada göster
+798|Şu an oradayım
+799|Konumu kaldır
+800|Bu buluntuyu sil
+801|Bu buluntu silinsin mi?
+802|Fotoğraf, not ve konum telefondan silinir. Bu işlem geri alınamaz.
+803|Dışa aktarılamadı.
+804|Buluntuları dışa aktar
+805|Dosyada tam konumlar yer alır. Nadir veya korunan türlerin nerede yaşadığını herkese açık paylaşma.
+806|Harita uygulamaları için GPX
+807|CBS için GeoJSON
+808|Fotoğraflı ZIP
+809|Son tanımlama

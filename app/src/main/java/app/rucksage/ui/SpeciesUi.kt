@@ -58,19 +58,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Gruppen für die Artenliste eines Landes */
-enum class SpeciesFilter(private val de: String, private val en: String, val test: (Species) -> Boolean) {
-    ALL("Alle", "All", { true }),
-    PLANTS("Pflanzen", "Plants", { it.group == "Pflanze" }),
-    FUNGI("Pilze", "Fungi", { it.group == "Pilz" }),
-    ANIMALS("Tiere", "Animals", { it.isAnimal }),
-    BIRDS("Vögel", "Birds", { it.group == "Vogel" }),
-    MAMMALS("Säugetiere", "Mammals", { it.group == "Säugetier" }),
-    REPTILES("Reptilien & Amphibien", "Reptiles & amphibians", { it.group == "Reptil" || it.group == "Amphibie" }),
-    INSECTS("Insekten", "Insects", { it.group == "Insekt" }),
-    SPIDERS("Spinnentiere", "Arachnids", { it.group == "Spinnentier" }),
-    OTHER("Weitere", "Other", { it.group == "Weichtier" || it.group == "Fisch" || it.group == "Meerestier" });
+enum class SpeciesFilter(private val en: String, val test: (Species) -> Boolean) {
+    ALL("All", { true }),
+    PLANTS("Plants", { it.group == "Pflanze" }),
+    FUNGI("Fungi", { it.group == "Pilz" }),
+    ANIMALS("Animals", { it.isAnimal }),
+    BIRDS("Birds", { it.group == "Vogel" }),
+    MAMMALS("Mammals", { it.group == "Säugetier" }),
+    REPTILES("Reptiles & amphibians", { it.group == "Reptil" || it.group == "Amphibie" }),
+    INSECTS("Insects", { it.group == "Insekt" }),
+    SPIDERS("Arachnids", { it.group == "Spinnentier" }),
+    OTHER("Other", { it.group == "Weichtier" || it.group == "Fisch" || it.group == "Meerestier" });
 
-    val label: String get() = tr(de, en)
+    val label: String get() = tr(en)
 
     /** Gruppe mit Pflanzen bzw. Pilzen (Kurzfilter giftig) oder mit Tieren (gefährlich) */
     val hasPlants: Boolean get() = this == ALL || this == PLANTS || this == FUNGI
@@ -81,11 +81,11 @@ enum class SpeciesFilter(private val de: String, private val en: String, val tes
  * Kurzfilter: bei Pflanzen und Pilzen giftig, bei Tieren gefährlich. Bewusst kein Filter «essbar» oder «ungefährlich»:
  * Ein fehlender Warnhinweis heisst nur, dass die App nichts weiss.
  */
-enum class SpeciesQuick(private val de: String, private val en: String, val forPlants: Boolean, val test: (Species) -> Boolean) {
-    POISONOUS("Giftig", "Poisonous", true, { !it.isAnimal && it.danger.isNotBlank() }),
-    DANGEROUS("Gefährlich", "Dangerous", false, { it.isAnimal && it.danger.isNotBlank() });
+enum class SpeciesQuick(private val en: String, val forPlants: Boolean, val test: (Species) -> Boolean) {
+    POISONOUS("Poisonous", true, { !it.isAnimal && it.danger.isNotBlank() }),
+    DANGEROUS("Dangerous", false, { it.isAnimal && it.danger.isNotBlank() });
 
-    val label: String get() = tr(de, en)
+    val label: String get() = tr(en)
 
     fun availableFor(g: SpeciesFilter) = if (forPlants) g.hasPlants else g.hasAnimals
 
@@ -93,7 +93,6 @@ enum class SpeciesQuick(private val de: String, private val en: String, val forP
     val note: String
         get() = when (this) {
             POISONOUS, DANGEROUS -> tr(
-                "Nur Arten mit bekanntem Warnhinweis. Fehlt eine Art hier, kann sie trotzdem giftig oder gefährlich sein.",
                 "Only species with a known warning. A species missing here can still be poisonous or dangerous.",
             )
         }
@@ -128,11 +127,11 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(tr("Was lebt hier?", "What lives here?"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            Text(tr("What lives here?"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                             Text(region.displayName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         }
-                        TextButton(onClick = { picker = true }) { Text(tr("Land", "Country")) }
-                        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close")) }
+                        TextButton(onClick = { picker = true }) { Text(tr("Country")) }
+                        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = tr("Close")) }
                     }
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(SpeciesFilter.entries) { f ->
@@ -166,14 +165,14 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                         onValueChange = { query = it },
                         singleLine = true,
                         leadingIcon = { Icon(Icons.Filled.Search, null) },
-                        placeholder = { Text(tr("Art suchen", "Search species")) },
+                        placeholder = { Text(tr("Search species")) },
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                     )
                     if (all == null) {
                         Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                     } else {
                         Text(
-                            tr("${shown.size} Arten · häufigste zuerst", "${shown.size} species · most common first"),
+                            tr("${shown.size} species · most common first"),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
@@ -186,7 +185,6 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
                             item {
                                 Text(
                                     tr(
-                                        "Arten mit Beobachtungen seit 2000 (Daten: GBIF.org), nur Arten, die die Arterkennung kennt. Eine Art kann auch vorkommen, wenn sie hier fehlt.",
                                         "Species with observations since 2000 (data: GBIF.org), only species known to the recognition. A species may occur even if it is missing here.",
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
@@ -201,7 +199,7 @@ fun SpeciesListDialog(start: RegionDef, onClose: () -> Unit) {
         }
     }
     open?.let { s -> SpeciesDetailDialog(s, onClose = { open = null }, onLeave = onClose) }
-    if (picker) CountryPicker(tr("Land wählen", "Choose country"), onPick = { region = it; picker = false }, onDismiss = { picker = false })
+    if (picker) CountryPicker(tr("Choose country"), onPick = { region = it; picker = false }, onDismiss = { picker = false })
 }
 
 @Composable
@@ -265,15 +263,15 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                 EdibilityNote(s)
                 AllergyNotes(s)
                 Lookalikes(s)
-                Text(tr("Verbreitung", "Distribution"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Distribution"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(summary ?: "…", style = MaterialTheme.typography.bodySmall)
-                if (noArticle) Text(tr("Kein Artikel in deiner Bibliothek gefunden.", "No article found in your library."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                if (noArticle) Text(tr("No article found in your library."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 HorizontalDivider()
                 if (regions.isNotEmpty()) {
                     TextButton(onClick = {
-                        app.mapFocus.value = MapFocus(s.displayName, tr("Nachgewiesen in ${regions.size} Ländern", "Recorded in ${regions.size} countries"), regions.map { it.id })
+                        app.mapFocus.value = MapFocus(s.displayName, tr("Recorded in ${regions.size} countries"), regions.map { it.id })
                         leave("MAP")
-                    }) { Text(tr("Verbreitung auf der Karte", "Distribution on the map")) }
+                    }) { Text(tr("Distribution on the map")) }
                 }
                 if (books.isNotEmpty()) {
                     TextButton(onClick = {
@@ -285,20 +283,19 @@ fun SpeciesDetailDialog(s: Species, onClose: () -> Unit, onLeave: () -> Unit = {
                                 onLeave()
                             } else noArticle = true
                         }
-                    }) { Text(tr("In der Bibliothek lesen", "Read in the library")) }
+                    }) { Text(tr("Read in the library")) }
                 }
                 TextButton(onClick = {
                     if (ready) {
                         val q = tr(
-                            "Erzähl mir über ${s.displayName} (${s.scientific}): Woran erkenne ich die Art, wo kommt sie vor, und ist sie gefährlich oder giftig?",
                             "Tell me about ${s.displayName} (${s.scientific}): how do I recognise it, where does it occur, and is it dangerous or poisonous?",
                         )
                         app.ai.send(q, aboutSpecies = s)
                     }
                     leave("AI")
-                }) { Text(if (ready) tr("Die KI dazu fragen", "Ask the AI about it") else tr("KI-Assistent einrichten", "Set up AI assistant")) }
+                }) { Text(if (ready) tr("Ask the AI about it") else tr("Set up AI assistant")) }
             }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Schliessen", "Close")) } },
+        confirmButton = { TextButton(onClick = onClose) { Text(tr("Close")) } },
     )
 }

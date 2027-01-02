@@ -148,14 +148,14 @@ class Atlas(private val ctx: Context, private val regions: () -> List<RegionDef>
     /** Kurztext zur Verbreitung, z.B. für die KI: «Nachgewiesen in 34 Ländern – Europa: Schweiz, …» */
     fun summary(s: Species, maxPerContinent: Int = 8): String {
         val rs = regionsOf(s)
-        if (rs.isEmpty()) return tr("Keine Nachweise in den Verbreitungsdaten.", "No records in the distribution data.")
+        if (rs.isEmpty()) return tr("No records in the distribution data.")
         val byContinent = rs.groupBy { it.continent }.toList().sortedByDescending { it.second.size }
         val parts = byContinent.joinToString("; ") { (c, list) ->
             val names = list.map { it.displayName }.sorted()
             continentLabel(c) + ": " + names.take(maxPerContinent).joinToString(", ") +
-                if (names.size > maxPerContinent) tr(" und ${names.size - maxPerContinent} weitere", " and ${names.size - maxPerContinent} more") else ""
+                if (names.size > maxPerContinent) tr(" and ${names.size - maxPerContinent} more") else ""
         }
-        return tr("Nachgewiesen in ${rs.size} Ländern – ", "Recorded in ${rs.size} countries – ") + parts
+        return tr("Recorded in ${rs.size} countries – ") + parts
     }
 
     companion object {

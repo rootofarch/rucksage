@@ -142,7 +142,7 @@ fun WikiScreen() {
     Column(Modifier.fillMaxSize()) {
         if (canRead) {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                val opts = listOf(WikiMode.READ to tr("Lesen", "Read"), WikiMode.LIBRARY to tr("Bibliothek", "Library"), WikiMode.CATALOG to tr("Hinzufügen", "Add"))
+                val opts = listOf(WikiMode.READ to tr("Read"), WikiMode.LIBRARY to tr("Library"), WikiMode.CATALOG to tr("Add"))
                 opts.forEachIndexed { i, (m, label) ->
                     SegmentedButton(
                         selected = effective == m,
@@ -302,7 +302,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
         onDispose { webView.destroy() }
     }
 
-    val bookTitle = books.firstOrNull { it.name == currentBook }?.title ?: tr("Bibliothek", "Library")
+    val bookTitle = books.firstOrNull { it.name == currentBook }?.title ?: tr("Library")
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
@@ -310,22 +310,22 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                 onValueChange = { query = it },
                 modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
                 singleLine = true,
-                placeholder = { Text(tr("Suchen in $bookTitle", "Search in $bookTitle"), maxLines = 1) },
+                placeholder = { Text(tr("Search in $bookTitle"), maxLines = 1) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = if (query.isNotEmpty()) {
-                    { IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Clear, contentDescription = tr("Leeren", "Clear")) } }
+                    { IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Clear, contentDescription = tr("Clear")) } }
                 } else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { submit() }),
             )
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Mehr", "More")) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = tr("More")) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(tr("Startseite", "Main page")) }, onClick = {
+                    DropdownMenuItem(text = { Text(tr("Main page")) }, onClick = {
                         menu = false
                         currentBook?.let { go(ZimUrls.main(it)) }
                     })
-                    DropdownMenuItem(text = { Text(tr("Zufälliger Artikel", "Random article")) }, onClick = {
+                    DropdownMenuItem(text = { Text(tr("Random article")) }, onClick = {
                         menu = false
                         currentBook?.let { go(ZimUrls.random(it)) }
                     })
@@ -366,7 +366,7 @@ private fun WikiReader(books: List<LocalBook>, openUrl: String?, onOpened: () ->
                         }
                         item {
                             Text(
-                                tr("Volltextsuche: «${query.trim()}»", "Full-text search: “${query.trim()}”"),
+                                tr("Full-text search: “${query.trim()}”"),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.fillMaxWidth().clickable {
@@ -398,7 +398,7 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Text(tr("Deine Bibliothek", "Your library"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(tr("Your library"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
         item { GuideCard() }
         message?.let { msg ->
@@ -413,7 +413,7 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
         if (zimDownloads.isNotEmpty()) {
             item {
                 InfoCard {
-                    Text(tr("Wird heruntergeladen", "Downloading"), fontWeight = FontWeight.SemiBold)
+                    Text(tr("Downloading"), fontWeight = FontWeight.SemiBold)
                     zimDownloads.forEach { d -> DownloadRow(d) { app.downloads.cancel(d.id) } }
                 }
             }
@@ -421,11 +421,9 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
         if (books.isEmpty() && zimDownloads.isEmpty()) {
             item {
                 InfoCard {
-                    Text(tr("Noch nichts da", "Nothing here yet"), fontWeight = FontWeight.SemiBold)
+                    Text(tr("Nothing here yet"), fontWeight = FontWeight.SemiBold)
                     Text(
                         tr(
-                            "Lade zuerst ein Nachschlagewerk herunter, zum Beispiel die deutsche Wikipedia. " +
-                                "Die Kurzfassung (nur Einleitungen) ist am kleinsten und reicht für die KI völlig.",
                             "First download a reference work, for example Wikipedia. " +
                                 "The short version (introductions only) is the smallest and fully sufficient for the AI.",
                         ),
@@ -440,9 +438,9 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
                 Text(
                     listOfNotNull(
                         b.language.uppercase().ifBlank { null },
-                        tr("${fmtNum(b.articleCount)} Artikel", "${fmtNum(b.articleCount)} articles"),
+                        tr("${fmtNum(b.articleCount)} articles"),
                         formatBytes(b.sizeBytes),
-                        if (b.hasFulltext) tr("Volltextsuche", "full-text search") else tr("ohne Volltextsuche", "no full-text search"),
+                        if (b.hasFulltext) tr("full-text search") else tr("no full-text search"),
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -453,35 +451,35 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
                     WikiLibrary.CheckState.RUNNING -> Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(8.dp))
-                        Text(tr("Datei wird geprüft … (bei grossen Dateien einige Minuten)", "Checking file … (a few minutes for large files)"), style = MaterialTheme.typography.bodySmall)
+                        Text(tr("Checking file … (a few minutes for large files)"), style = MaterialTheme.typography.bodySmall)
                     }
-                    WikiLibrary.CheckState.OK -> Text(tr("✓ Datei ist in Ordnung", "✓ File is OK"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    WikiLibrary.CheckState.OK -> Text(tr("✓ File is OK"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     WikiLibrary.CheckState.DAMAGED -> Text(
-                        tr("Die Datei ist beschädigt. Bitte löschen und neu herunterladen.", "The file is damaged. Please delete it and download it again."),
+                        tr("The file is damaged. Please delete it and download it again."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                     )
                     null -> {}
                 }
                 Row {
-                    Button(onClick = { onOpen(b) }) { Text(tr("Öffnen", "Open")) }
+                    Button(onClick = { onOpen(b) }) { Text(tr("Open")) }
                     Spacer(Modifier.width(8.dp))
-                    TextButton(onClick = { app.wiki.startCheck(b) }, enabled = check != WikiLibrary.CheckState.RUNNING) { Text(tr("Prüfen", "Check")) }
-                    TextButton(onClick = { toDelete = b }) { Text(tr("Löschen", "Delete")) }
+                    TextButton(onClick = { app.wiki.startCheck(b) }, enabled = check != WikiLibrary.CheckState.RUNNING) { Text(tr("Check")) }
+                    TextButton(onClick = { toDelete = b }) { Text(tr("Delete")) }
                 }
             }
         }
         item {
-            OutlinedButton(onClick = onAdd, modifier = Modifier.fillMaxWidth()) { Text(tr("Inhalte hinzufügen", "Add content")) }
+            OutlinedButton(onClick = onAdd, modifier = Modifier.fillMaxWidth()) { Text(tr("Add content")) }
         }
         if (books.isNotEmpty()) {
             item {
                 InfoCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(tr("Im WLAN teilen", "Share over Wi-Fi"), fontWeight = FontWeight.SemiBold)
+                            Text(tr("Share over Wi-Fi"), fontWeight = FontWeight.SemiBold)
                             Text(
-                                tr("Andere Geräte im gleichen WLAN oder Hotspot können die Bibliothek im Browser öffnen.", "Other devices on the same Wi-Fi or hotspot can open the library in a browser."),
+                                tr("Other devices on the same Wi-Fi or hotspot can open the library in a browser."),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -489,9 +487,9 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
                     }
                     if (sharing) {
                         if (shareUrls.isEmpty()) {
-                            Text(tr("Keine WLAN-Adresse gefunden. Bist du mit einem WLAN verbunden oder ist der Hotspot an?", "No Wi-Fi address found. Are you connected to Wi-Fi or is the hotspot on?"), style = MaterialTheme.typography.bodySmall)
+                            Text(tr("No Wi-Fi address found. Are you connected to Wi-Fi or is the hotspot on?"), style = MaterialTheme.typography.bodySmall)
                         } else {
-                            Text(tr("Im Browser öffnen:", "Open in a browser:"), style = MaterialTheme.typography.bodySmall)
+                            Text(tr("Open in a browser:"), style = MaterialTheme.typography.bodySmall)
                             shareUrls.forEach {
                                 Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                             }
@@ -505,27 +503,27 @@ private fun LibraryView(books: List<LocalBook>, onOpen: (LocalBook) -> Unit, onA
     toDelete?.let { b ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            title = { Text(tr("Löschen?", "Delete?")) },
-            text = { Text(tr("${b.title} (${formatBytes(b.sizeBytes)}) wird vom Handy gelöscht.", "${b.title} (${formatBytes(b.sizeBytes)}) will be deleted from the phone.")) },
+            title = { Text(tr("Delete?")) },
+            text = { Text(tr("${b.title} (${formatBytes(b.sizeBytes)}) will be deleted from the phone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     app.wiki.delete(b)
                     toDelete = null
-                }) { Text(tr("Löschen", "Delete")) }
+                }) { Text(tr("Delete")) }
             },
-            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Abbrechen", "Cancel")) } },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Cancel")) } },
         )
     }
 }
 
-private val languages get() = listOf("deu" to "Deutsch", "eng" to "English", "fra" to "Français", "ita" to "Italiano", "" to tr("Alle", "All"))
+private val languages get() = listOf("deu" to "Deutsch", "eng" to "English", "fra" to "Français", "ita" to "Italiano", "" to tr("All"))
 private val categories get() = listOf(
     "wikipedia" to "Wikipedia",
-    "wikivoyage" to tr("Reiseführer", "Travel guides"),
-    "wiktionary" to tr("Wörterbuch", "Dictionary"),
-    "wikibooks" to tr("Lehrbücher", "Textbooks"),
-    "gutenberg" to tr("Bücher", "Books"),
-    "" to tr("Alles", "Everything"),
+    "wikivoyage" to tr("Travel guides"),
+    "wiktionary" to tr("Dictionary"),
+    "wikibooks" to tr("Textbooks"),
+    "gutenberg" to tr("Books"),
+    "" to tr("Everything"),
 )
 
 @Composable
@@ -565,7 +563,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                     names.map { n -> async { n to runCatching { KiwixCatalog.fetchByName(n) }.getOrNull() } }.awaitAll()
                 }
             }
-            if (found.all { it.second == null }) recError = tr("Katalog nicht erreichbar. Bist du online?", "Catalog not reachable. Are you online?")
+            if (found.all { it.second == null }) recError = tr("Catalog not reachable. Are you online?")
             for (g in Recommendations.groups) for (r in g.items) {
                 val entries = found.firstOrNull { it.first == r.name }?.second ?: continue
                 val pick = r.flavours.firstNotNullOfOrNull { f -> entries.firstOrNull { it.flavour == f } }
@@ -587,7 +585,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
             results.addAll(page.entries)
             total = page.total
         } catch (e: Exception) {
-            error = tr("Katalog nicht erreichbar. Bist du online?", "Catalog not reachable. Are you online?")
+            error = tr("Catalog not reachable. Are you online?")
         } finally {
             busy = false
         }
@@ -608,7 +606,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
     fun requestDownload(e: CatalogEntry) {
         val free = Storage.freeBytes(ctx)
         val problems = if (free in 0 until e.sizeBytes + 200_000_000) listOf(
-            tr("Auf dem Handy sind nur noch ${formatBytes(free)} frei, die Datei braucht ${formatBytes(e.sizeBytes)}. Trotzdem versuchen?", "Only ${formatBytes(free)} free on the phone, the file needs ${formatBytes(e.sizeBytes)}. Try anyway?"),
+            tr("Only ${formatBytes(free)} free on the phone, the file needs ${formatBytes(e.sizeBytes)}. Try anyway?"),
         ) else emptyList()
         gate.request(e.sizeBytes, problems) { startDownload(e, it) }
     }
@@ -620,26 +618,26 @@ private fun CatalogView(onBack: (() -> Unit)?) {
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("Inhalte hinzufügen", "Add content"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                if (onBack != null) TextButton(onClick = onBack) { Text(tr("Fertig", "Done")) }
+                Text(tr("Add content"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (onBack != null) TextButton(onClick = onBack) { Text(tr("Done")) }
             }
             Text(
-                tr("Aus dem offiziellen Kiwix-Katalog. Alles ist frei und kostenlos.", "From the official Kiwix catalog. Everything is free."),
+                tr("From the official Kiwix catalog. Everything is free."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         item {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                SegmentedButton(selected = !showAll, onClick = { showAll = false }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text(tr("Empfohlen", "Recommended")) }
-                SegmentedButton(selected = showAll, onClick = { showAll = true }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text(tr("Alle durchsuchen", "Browse all")) }
+                SegmentedButton(selected = !showAll, onClick = { showAll = false }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text(tr("Recommended")) }
+                SegmentedButton(selected = showAll, onClick = { showAll = true }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text(tr("Browse all")) }
             }
         }
         if (!showAll) {
             recError?.let { err ->
                 item {
                     Text(err, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = { recKey++ }) { Text(tr("Nochmals versuchen", "Try again")) }
+                    TextButton(onClick = { recKey++ }) { Text(tr("Try again")) }
                 }
             }
             if (recBusy) item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
@@ -652,7 +650,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                             Text(r.title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                             if (r.english && Lang.current != Language.EN) {
                                 Text(
-                                    tr("Englisch", "English"),
+                                    tr("English"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                     modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp, vertical = 2.dp),
@@ -661,13 +659,13 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                         }
                         Text(r.description, style = MaterialTheme.typography.bodySmall)
                         if (e == null) {
-                            if (!recBusy) Text(tr("Im Katalog gerade nicht gefunden.", "Currently not found in the catalog."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+                            if (!recBusy) Text(tr("Currently not found in the catalog."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
                         } else {
                             Text(
                                 listOfNotNull(
                                     formatBytes(e.sizeBytes),
-                                    if (e.articleCount > 0) tr("${fmtNum(e.articleCount)} Artikel", "${fmtNum(e.articleCount)} articles") else null,
-                                    if (e.hasFulltextIndex) tr("für KI nutzbar", "usable by the AI") else null,
+                                    if (e.articleCount > 0) tr("${fmtNum(e.articleCount)} articles") else null,
+                                    if (e.hasFulltextIndex) tr("usable by the AI") else null,
                                 ).joinToString(" · "),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -677,10 +675,10 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                             val older = !exact && localFiles.any { Recommendations.baseOf(it) == base }
                             val running = downloads.any { it.fileName == e.fileName && !it.failed }
                             when {
-                                exact -> Text(tr("✓ Auf dem Handy", "✓ On the phone"), color = MaterialTheme.colorScheme.primary)
-                                running -> Text(tr("Wird heruntergeladen …", "Downloading …"), color = MaterialTheme.colorScheme.primary)
-                                older -> FilledTonalButton(onClick = { requestDownload(e) }) { Text(tr("Neue Ausgabe laden (${formatBytes(e.sizeBytes)})", "Get new edition (${formatBytes(e.sizeBytes)})")) }
-                                else -> Button(onClick = { requestDownload(e) }) { Text(tr("Herunterladen (${formatBytes(e.sizeBytes)})", "Download (${formatBytes(e.sizeBytes)})")) }
+                                exact -> Text(tr("✓ On the phone"), color = MaterialTheme.colorScheme.primary)
+                                running -> Text(tr("Downloading …"), color = MaterialTheme.colorScheme.primary)
+                                older -> FilledTonalButton(onClick = { requestDownload(e) }) { Text(tr("Get new edition (${formatBytes(e.sizeBytes)})")) }
+                                else -> Button(onClick = { requestDownload(e) }) { Text(tr("Download (${formatBytes(e.sizeBytes)})")) }
                             }
                         }
                     }
@@ -691,7 +689,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                label = { Text(tr("Suchen (z.B. Wikipedia, Medizin, Kochen)", "Search (e.g. Wikipedia, medicine, cooking)")) },
+                label = { Text(tr("Search (e.g. Wikipedia, medicine, cooking)")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -714,7 +712,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
         }
         if (showAll) error?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
         if (showAll && !busy && results.isEmpty() && error == null) {
-            item { Text(tr("Nichts gefunden.", "Nothing found."), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { Text(tr("Nothing found."), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         if (showAll) items(results, key = { it.id + it.fileName }) { e ->
             val exists = File(Storage.zimDir(ctx), e.fileName).exists()
@@ -727,16 +725,16 @@ private fun CatalogView(onBack: (() -> Unit)?) {
                     listOfNotNull(
                         e.language.uppercase().ifBlank { null },
                         formatBytes(e.sizeBytes),
-                        if (e.articleCount > 0) tr("${fmtNum(e.articleCount)} Artikel", "${fmtNum(e.articleCount)} articles") else null,
-                        if (e.hasFulltextIndex) tr("für KI nutzbar", "usable by the AI") else null,
+                        if (e.articleCount > 0) tr("${fmtNum(e.articleCount)} articles") else null,
+                        if (e.hasFulltextIndex) tr("usable by the AI") else null,
                     ).joinToString(" · "),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 when {
-                    exists -> Text(tr("✓ Bereits auf dem Handy", "✓ Already on the phone"), color = MaterialTheme.colorScheme.primary)
-                    running -> Text(tr("Wird heruntergeladen …", "Downloading …"), color = MaterialTheme.colorScheme.primary)
-                    else -> Button(onClick = { requestDownload(e) }) { Text(tr("Herunterladen (${formatBytes(e.sizeBytes)})", "Download (${formatBytes(e.sizeBytes)})")) }
+                    exists -> Text(tr("✓ Already on the phone"), color = MaterialTheme.colorScheme.primary)
+                    running -> Text(tr("Downloading …"), color = MaterialTheme.colorScheme.primary)
+                    else -> Button(onClick = { requestDownload(e) }) { Text(tr("Download (${formatBytes(e.sizeBytes)})")) }
                 }
             }
         }
@@ -745,7 +743,7 @@ private fun CatalogView(onBack: (() -> Unit)?) {
         } else if (showAll && results.size < total) {
             item {
                 OutlinedButton(onClick = { scope.launch { load(true) } }, modifier = Modifier.fillMaxWidth()) {
-                    Text(tr("Mehr laden (${results.size} von $total)", "Load more (${results.size} of $total)"))
+                    Text(tr("Load more (${results.size} of $total)"))
                 }
             }
         }
@@ -766,14 +764,14 @@ private fun GuideCard() {
     InfoCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr("Notfall-Handbuch", "Emergency handbook"), fontWeight = FontWeight.SemiBold)
+                Text(tr("Emergency handbook"), fontWeight = FontWeight.SemiBold)
                 Text(
-                    tr("Eingebaut: ${chapters.size} kurze Anleitungen für draussen und für Notfälle", "Built in: ${chapters.size} short guides for the outdoors and emergencies"),
+                    tr("Built in: ${chapters.size} short guides for the outdoors and emergencies"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) tr("Zuklappen", "Collapse") else tr("Öffnen", "Open")) }
+            TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) tr("Collapse") else tr("Open")) }
         }
         if (expanded) {
             chapters.forEachIndexed { i, c ->

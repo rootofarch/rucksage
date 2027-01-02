@@ -80,7 +80,7 @@ class SegmentedDownload(
             }
             if (cancel.get()) return false
             if (done.cardinality() < pieceCount) {
-                onProgress(Progress(doneBytes.get(), size, note = tr("Sucht die schnellsten Server …", "Finding the fastest servers …")))
+                onProgress(Progress(doneBytes.get(), size, note = tr("Finding the fastest servers …")))
                 probe()
                 download(ch, cancel, onProgress)
             }
@@ -90,7 +90,7 @@ class SegmentedDownload(
         fatal?.let { throw it }
         if (done.cardinality() < pieceCount) {
             if (cancel.get()) return false
-            throw IOException(tr("Download unvollständig", "Download incomplete"))
+            throw IOException(tr("Download incomplete"))
         }
         stateFile.delete()
         return true
@@ -117,7 +117,7 @@ class SegmentedDownload(
             }
             if (cancel.get()) stop.set(true)
             if (now - lastPieceAt > STALL_MS) {
-                fatal = IOException(tr("Keine Verbindung zu den Download-Servern", "No connection to the download servers"))
+                fatal = IOException(tr("No connection to the download servers"))
                 stop.set(true)
             }
         }
@@ -188,13 +188,13 @@ class SegmentedDownload(
                     while (pos < len) {
                         if (stop.get()) throw IOException("abgebrochen")
                         val n = input.read(buf, pos, len - pos)
-                        if (n < 0) throw IOException(tr("Verbindung vorzeitig beendet", "Connection closed early"))
+                        if (n < 0) throw IOException(tr("Connection closed early"))
                         pos += n
                     }
                     if (sha1 != null) {
                         sha1.reset()
                         sha1.update(buf, 0, len)
-                        if (!sha1.digest().contentEquals(pieceSha1[i])) throw IOException(tr("Prüfsumme falsch (Stück $i)", "Checksum mismatch (piece $i)"))
+                        if (!sha1.digest().contentEquals(pieceSha1[i])) throw IOException(tr("Checksum mismatch (piece $i)"))
                     }
                     val bb = ByteBuffer.wrap(buf, 0, len)
                     var p = i.toLong() * pieceLength
@@ -229,7 +229,7 @@ class SegmentedDownload(
         val cr = conn.getHeaderField("Content-Range")
         if (code != 206 || cr == null || !cr.startsWith("bytes $start-$end/")) {
             conn.disconnect()
-            throw IOException(tr("Server liefert keinen passenden Teil (HTTP $code, $cr)", "Server did not return the requested part (HTTP $code, $cr)"))
+            throw IOException(tr("Server did not return the requested part (HTTP $code, $cr)"))
         }
         return conn
     }
@@ -257,7 +257,7 @@ class SegmentedDownload(
         }
         threads.forEach { it.join(20_000) }
         if (synchronized(lock) { sources.none { it.speed > 0 } }) {
-            throw IOException(tr("Kein Download-Server erreichbar", "No download server reachable"))
+            throw IOException(tr("No download server reachable"))
         }
     }
 
@@ -295,7 +295,7 @@ class SegmentedDownload(
             val now = System.currentTimeMillis()
             if (now - lastUi > 500) {
                 lastUi = now
-                onProgress(Progress(doneBytes.get(), size, note = tr("Bisherigen Download prüfen … ${i * 100 / maxOf(1, count)} %", "Checking previous download … ${i * 100 / maxOf(1, count)} %")))
+                onProgress(Progress(doneBytes.get(), size, note = tr("Checking previous download … ${i * 100 / maxOf(1, count)} %")))
             }
         }
     }
@@ -362,8 +362,8 @@ class SegmentedDownload(
                 val code = c.responseCode
                 val cr = c.getHeaderField("Content-Range")
                 if (code == 206 && cr != null) return cr.substringAfterLast('/').trim().toLong()
-                if (code == 200 && c.contentLengthLong > 0) throw IOException(tr("Server unterstützt keine Teil-Downloads", "Server does not support partial downloads"))
-                throw IOException(tr("Datei nicht verfügbar (HTTP $code)", "File not available (HTTP $code)"))
+                if (code == 200 && c.contentLengthLong > 0) throw IOException(tr("Server does not support partial downloads"))
+                throw IOException(tr("File not available (HTTP $code)"))
             } finally {
                 c.disconnect()
             }

@@ -73,7 +73,7 @@ fun HomeContent(s: HomeState, a: HomeActions) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             BrandTitle(Modifier.weight(1f))
-            IconButton(onClick = a.settings) { Icon(Icons.Filled.Settings, contentDescription = tr("Einstellungen", "Settings")) }
+            IconButton(onClick = a.settings) { Icon(Icons.Filled.Settings, contentDescription = tr("Settings")) }
         }
 
         // Der Kern der App: fotografieren und wissen, was es ist
@@ -81,9 +81,9 @@ fun HomeContent(s: HomeState, a: HomeActions) {
             Modifier.fillMaxWidth().background(HeroGreen, RoundedCornerShape(26.dp)).padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(tr("Was hast du gefunden?", "What did you find?"), style = MaterialTheme.typography.headlineMedium, color = HeroButton)
+            Text(tr("What did you find?"), style = MaterialTheme.typography.headlineMedium, color = HeroButton)
             Text(
-                tr("Pflanze, Pilz oder Tier. Funktioniert ohne Internet.", "Plant, mushroom or animal. Works without internet."),
+                tr("Plant, mushroom or animal. Works without internet."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = HeroButton.copy(alpha = 0.85f),
             )
@@ -96,21 +96,21 @@ fun HomeContent(s: HomeState, a: HomeActions) {
                 Icon(CameraIcon, contentDescription = null, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    if (s.recognition) tr("Foto aufnehmen", "Take photo") else tr("Arterkennung einrichten", "Set up species recognition"),
+                    if (s.recognition) tr("Take photo") else tr("Set up species recognition"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
             }
             if (s.recognition) TextButton(onClick = a.gallery, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(tr("Aus der Galerie", "From gallery"), color = HeroButton, fontWeight = FontWeight.SemiBold)
+                Text(tr("From gallery"), color = HeroButton, fontWeight = FontWeight.SemiBold)
             } else Spacer(Modifier.height(8.dp))
         }
 
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val t = Modifier.weight(1f).fillMaxHeight()
-            Tile(MapIcon, tr("Karte", "Map"), if (s.maps > 0) tr("${s.maps} geladen", "${s.maps} loaded") else tr("Noch leer", "Still empty"), a.map, t)
-            Tile(LeafIcon, tr("Arten", "Species"), tr("Was lebt hier?", "What lives here?"), a.species, t)
-            Tile(BookIcon, tr("Handbuch", "Handbook"), tr("Notfälle", "Emergencies"), a.handbook, t)
+            Tile(MapIcon, tr("Map"), if (s.maps > 0) tr("${s.maps} loaded") else tr("Still empty"), a.map, t)
+            Tile(LeafIcon, tr("Species"), tr("What lives here?"), a.species, t)
+            Tile(BookIcon, tr("Handbook"), tr("Emergencies"), a.handbook, t)
         }
 
         Row(
@@ -120,7 +120,7 @@ fun HomeContent(s: HomeState, a: HomeActions) {
         ) {
             Icon(ChatIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
             Column(Modifier.weight(1f)) {
-                Text(tr("KI-Assistent", "AI assistant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(tr("AI assistant"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(s.aiText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             FilledTonalButton(
@@ -128,7 +128,7 @@ fun HomeContent(s: HomeState, a: HomeActions) {
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),
-            ) { Text(if (s.aiReady) tr("Öffnen", "Open") else tr("Einrichten", "Set up")) }
+            ) { Text(if (s.aiReady) tr("Open") else tr("Set up")) }
         }
 
         if (s.finds > 0) Row(
@@ -137,12 +137,12 @@ fun HomeContent(s: HomeState, a: HomeActions) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(Icons.Filled.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-            Text(tr("Meine Funde", "My finds"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text(tr("My finds"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text("${s.finds}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         }
 
         if (s.lastPhoto != null) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(tr("Letzte Bestimmung", "Last identification"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(tr("Last identification"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = a.last),
                 verticalAlignment = Alignment.CenterVertically,

@@ -140,7 +140,7 @@ class AiEngine(
         if (_busy.value) return
         scope.launch {
             _busy.value = true
-            _status.value = tr("Lade ${file.name} …", "Loading ${file.name} …")
+            _status.value = tr("Loading ${file.name} …")
             _error.value = null
             try {
                 val rc = withContext(worker) {
@@ -156,11 +156,11 @@ class AiEngine(
                     loadVisionIfAvailable()
                 } else {
                     _loadedModel.value = null
-                    _error.value = tr("Das Modell konnte nicht geladen werden. Vielleicht ist zu wenig Arbeitsspeicher frei – versuche ein kleineres Modell.", "The model could not be loaded. Maybe there is not enough free memory – try a smaller model.")
+                    _error.value = tr("The model could not be loaded. Maybe there is not enough free memory – try a smaller model.")
                 }
             } catch (e: Throwable) {
                 Log.e(TAG, "load", e)
-                _error.value = tr("Fehler beim Laden: ${e.message}", "Error while loading: ${e.message}")
+                _error.value = tr("Error while loading: ${e.message}")
             } finally {
                 _busy.value = false
                 _status.value = null
@@ -178,11 +178,11 @@ class AiEngine(
     suspend fun loadVisionIfAvailable() {
         val f = visionFileFor(_loadedModel.value) ?: return
         if (!f.exists() || _vision.value) return
-        _status.value = tr("Lade Bilderkennung …", "Loading image recognition …")
+        _status.value = tr("Loading image recognition …")
         try {
             val rc = withContext(worker) { LlamaNative.loadVision(f.absolutePath.toByteArray(Charsets.UTF_8), threads()) }
             _vision.value = rc == LlamaNative.OK
-            if (rc != LlamaNative.OK) _error.value = tr("Die Bilderkennung konnte nicht geladen werden.", "Image recognition could not be loaded.")
+            if (rc != LlamaNative.OK) _error.value = tr("Image recognition could not be loaded.")
         } catch (e: Throwable) {
             Log.e(TAG, "vision", e)
         } finally {
@@ -240,7 +240,7 @@ class AiEngine(
 
     /** Frage an Gemini, mit denselben Anweisungen, Auszügen und Sicherheitsregeln wie beim Modell auf dem Handy. */
     private suspend fun answerOnline(history: List<ChatMessage>, userMsg: ChatMessage, sources: List<RagSource>, imageInChat: Boolean, answerId: Long) {
-        _status.value = tr("Fragt Gemini (online) …", "Asking Gemini (online) …")
+        _status.value = tr("Asking Gemini (online) …")
         val window = PromptBuilder.cleanHistory(history).takeLast(ONLINE_HISTORY)
         val msgs = PromptBuilder.build(window, userMsg, sources, SOURCE_CHARS * 2, imageInChat, true)
         val jpeg = (window + userMsg).lastOrNull { it.image != null }?.image?.let { File(it) }?.takeIf { it.exists() }?.readBytes()
@@ -254,7 +254,7 @@ class AiEngine(
                 }
             } catch (e: java.io.IOException) {
                 // abgebrochen oder Verbindung verloren: bisherigen Text behalten
-                if (isActive) updateMsg(answerId) { it.copy(note = tr("Fehler: ${e.message}", "Error: ${e.message}")) }
+                if (isActive) updateMsg(answerId) { it.copy(note = tr("Error: ${e.message}")) }
             }
         }
         updateMsg(answerId) { it.copy(text = EatingGuard.clean(raw.toString().trim())) }
@@ -270,7 +270,7 @@ class AiEngine(
     fun send(question: String, image: File? = null, knownRanking: Ranking? = null, aboutSpecies: Species? = null) {
         val english = Lang.english
         var q = question.trim()
-        if (image != null && q.isEmpty()) q = tr("Was ist auf diesem Foto zu sehen?", "What can be seen in this photo?")
+        if (image != null && q.isEmpty()) q = tr("What can be seen in this photo?")
         if (q.isEmpty() || _busy.value || !ready.value) return
         val useOnline = online.usable()
         var userMsg = ChatMessage(ids.getAndIncrement(), Role.USER, q, image = image?.absolutePath)
@@ -295,7 +295,7 @@ class AiEngine(
                 }
                 // Arterkennung: spezialisiertes Modell, viel treffsicherer als das Sprachmodell
                 if (image != null && nature.installed.value) {
-                    _status.value = tr("Bestimmt die Art …", "Identifying the species …")
+                    _status.value = tr("Identifying the species …")
                     val ranking = knownRanking ?: runCatching { nature.identify(image) }
                         .onFailure { Log.w(TAG, "Arterkennung", it) }.getOrNull()
                     if (ranking != null) {
@@ -304,7 +304,7 @@ class AiEngine(
                         updateMsg(updated.id) { updated }
                         val top = ranking.top
                         if (!ranking.unclear && top != null && _useWiki.value && wiki.books.value.isNotEmpty()) {
-                            _status.value = tr("Sucht in der Offline-Bibliothek …", "Searching the offline library …")
+                            _status.value = tr("Searching the offline library …")
                             wiki.findArticle(speciesNames(top.species, english), SOURCE_CHARS)?.let {
                                 sources = listOf(it)
                                 updateMsg(answer.id) { a -> a.copy(sources = sources) }
@@ -342,7 +342,7 @@ class AiEngine(
                         atlasRegionSource(q, sources.size + 1)?.let { sources = sources + it }
                     }
                     if (species == null && _useWiki.value && wiki.books.value.isNotEmpty() && sources.size < MAX_SOURCES) {
-                        _status.value = tr("Sucht in der Offline-Bibliothek …", "Searching the offline library …")
+                        _status.value = tr("Searching the offline library …")
                         val wikiSources = wiki.searchForRag(q, MAX_SOURCES - sources.size, SOURCE_CHARS, guideHits.flatMap { it.wikiTitles })
                         sources = sources + wikiSources.mapIndexed { i, s -> s.copy(index = sources.size + i + 1) }
                     }
@@ -363,10 +363,10 @@ class AiEngine(
                     return@launch
                 }
                 if (_loadedModel.value == null) {
-                    updateMsg(answer.id) { it.copy(note = tr("Kein Internet für die Online-KI, und auf dem Handy ist kein Modell gestartet.", "No internet for online AI, and no model is running on the phone.")) }
+                    updateMsg(answer.id) { it.copy(note = tr("No internet for online AI, and no model is running on the phone.")) }
                     return@launch
                 }
-                _status.value = tr("Liest die Frage …", "Reading the question …")
+                _status.value = tr("Reading the question …")
                 var keepHistory = MAX_HISTORY
                 var chars = SOURCE_CHARS
                 var rc: Int
@@ -380,7 +380,7 @@ class AiEngine(
                     val imgIdx = all.indexOfLast { it.image != null }
                     val imgPath = if (imgIdx >= 0) all[imgIdx].image else null
                     rc = if (imgPath != null && _vision.value && File(imgPath).exists()) {
-                        _status.value = tr("Schaut sich das Foto an …", "Looking at the photo …")
+                        _status.value = tr("Looking at the photo …")
                         val bytes = File(imgPath).readBytes()
                         withContext(worker) { LlamaNative.startTurnImage(roles, contents, bytes, imgIdx + 1, MAX_ANSWER_TOKENS) }
                     } else {
@@ -397,16 +397,16 @@ class AiEngine(
                     LlamaNative.OK -> {}
                     LlamaNative.ABORTED -> return@launch
                     LlamaNative.TOO_LONG -> {
-                        updateMsg(answer.id) { it.copy(note = tr("Die Frage ist zu lang für das Modell.", "The question is too long for the model.")) }
+                        updateMsg(answer.id) { it.copy(note = tr("The question is too long for the model.")) }
                         return@launch
                     }
                     else -> {
-                        updateMsg(answer.id) { it.copy(note = tr("Die KI konnte die Frage nicht verarbeiten (Fehler $rc).", "The AI could not process the question (error $rc).")) }
+                        updateMsg(answer.id) { it.copy(note = tr("The AI could not process the question (error $rc).")) }
                         return@launch
                     }
                 }
 
-                _status.value = tr("Schreibt …", "Writing …")
+                _status.value = tr("Writing …")
                 val raw = StringBuilder()
                 val stops = stopSequences(sources)
                 withContext(worker) {
@@ -433,11 +433,11 @@ class AiEngine(
                 // vom Benutzer gestoppt
             } catch (e: Throwable) {
                 Log.e(TAG, "send", e)
-                updateMsg(answer.id) { it.copy(note = tr("Fehler: ${e.message}", "Error: ${e.message}")) }
+                updateMsg(answer.id) { it.copy(note = tr("Error: ${e.message}")) }
             } finally {
                 updateMsg(answer.id) {
                     val stopped = it.text.isBlank() && it.note == null
-                    it.copy(pending = false, note = if (stopped) tr("Abgebrochen.", "Stopped.") else it.note)
+                    it.copy(pending = false, note = if (stopped) tr("Stopped.") else it.note)
                 }
                 _busy.value = false
                 _status.value = null
@@ -452,10 +452,10 @@ class AiEngine(
             append(s.displayName)
             if (s.hasCommonName) append(" (").append(s.scientific).append(")")
             append(", ").append(s.groupLabel).append(". ")
-            if (s.danger.isNotBlank()) append(tr("Warnung: ", "Warning: ")).append(s.dangerText).append(". ")
+            if (s.danger.isNotBlank()) append(tr("Warning: ")).append(s.dangerText).append(". ")
             append(atlas.summary(s, 12)).append(".")
         }
-        RagSource(index, tr("Verbreitung: ", "Distribution: ") + s.displayName, ATLAS_BOOK, ATLAS_SPECIES_PREFIX + s.scientific, text)
+        RagSource(index, tr("Distribution: ") + s.displayName, ATLAS_BOOK, ATLAS_SPECIES_PREFIX + s.scientific, text)
     } catch (e: Exception) {
         Log.w(TAG, "Verbreitung", e)
         null
@@ -476,15 +476,15 @@ class AiEngine(
             val list = rk.atlas.speciesIn(region.id) { AtlasQuestion.fits(it, m.topics) }
             if (list.isEmpty()) null else {
                 val text = buildString {
-                    append(tr("Arten in ${region.displayName} laut Verbreitungsdaten (Beobachtungen seit 2000, GBIF), häufigste zuerst: ",
+                    append(tr(
                         "Species in ${region.displayName} according to distribution data (observations since 2000, GBIF), most common first: "))
                     append(list.take(25).joinToString("; ") { sp ->
                         sp.displayName + (if (sp.hasCommonName) " (${sp.scientific})" else "") + ", " + sp.groupLabel +
                             (if (sp.danger.isNotBlank()) " – " + sp.dangerText else "")
                     })
-                    if (list.size > 25) append(tr(" … und ${list.size - 25} weitere.", " … and ${list.size - 25} more."))
+                    if (list.size > 25) append(tr(" … and ${list.size - 25} more."))
                 }
-                RagSource(index, tr("Arten in ${region.displayName}", "Species in ${region.displayName}"), ATLAS_BOOK, ATLAS_REGION_PREFIX + region.id, text)
+                RagSource(index, tr("Species in ${region.displayName}"), ATLAS_BOOK, ATLAS_REGION_PREFIX + region.id, text)
             }
         }
     } catch (e: Exception) {
@@ -518,7 +518,7 @@ class AiEngine(
         private const val MAX_ANSWER_TOKENS = 768
         private const val MAX_HISTORY = 6
         private const val MAX_SOURCES = 3
-        val ATLAS_BOOK get() = tr("Verbreitungsdaten", "Distribution data")
+        val ATLAS_BOOK get() = tr("Distribution data")
         private const val ONLINE_HISTORY = 12
         private const val SOURCE_CHARS = 1000
     }

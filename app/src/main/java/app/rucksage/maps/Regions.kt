@@ -34,21 +34,18 @@ data class RegionDef(
 }
 
 /** Detailstufen der Offline-Karten. */
-enum class Detail(val maxZoom: Int, private val de: Pair<String, String>, private val en: Pair<String, String>) {
-    OVERVIEW(10, "Übersicht" to "Orte, Haupt- und Nebenstrassen, Seen und Wälder",
-        "Overview" to "Places, main and minor roads, lakes and forests"),
-    DETAILED(14, "Detailliert" to "Alle Strassen und Wege, wichtige Gebäude und Orte",
-        "Detailed" to "All roads and paths, important buildings and places"),
-    MAXIMUM(15, "Maximal" to "Zusätzlich jedes Gebäude und alle Geschäfte, Restaurants usw.",
-        "Maximum" to "Also every building and all shops, restaurants etc."),
+enum class Detail(val maxZoom: Int, private val title: String, private val text: String) {
+    OVERVIEW(10, "Overview", "Places, main and minor roads, lakes and forests"),
+    DETAILED(14, "Detailed", "All roads and paths, important buildings and places"),
+    MAXIMUM(15, "Maximum", "Also every building and all shops, restaurants etc."),
     ;
 
-    val label: String get() = tr(de.first, en.first)
-    val description: String get() = tr(de.second, en.second)
+    val label: String get() = tr(title)
+    val description: String get() = tr(text)
 }
 
 /** Kontinente: intern mit deutschem Namen, angezeigt in der gewählten Sprache. */
-fun continentLabel(c: String): String = tr(c, when (c) {
+fun continentLabel(c: String): String = tr(when (c) {
     "Europa" -> "Europe"
     "Asien" -> "Asia"
     "Afrika" -> "Africa"

@@ -2,6 +2,7 @@ package app.rucksage.nature
 
 import app.rucksage.core.Lang
 import app.rucksage.core.Language
+import app.rucksage.core.localized
 import app.rucksage.core.tr
 
 import java.io.BufferedReader
@@ -45,22 +46,22 @@ data class Species(
     val allergyTexts: List<String>
         get() = allergy.mapNotNull {
             when (it) {
-                'p' -> tr("Allergie: Die Pollen können Heuschnupfen oder Asthma auslösen.", "Allergy: its pollen can trigger hay fever or asthma.")
-                's' -> tr("Allergie: Stiche können eine schwere allergische Reaktion auslösen. Bei geschwollenem Gesicht, Atemnot oder Schwindel sofort den Notruf wählen.",
+                'p' -> tr("Allergy: its pollen can trigger hay fever or asthma.")
+                's' -> tr(
                     "Allergy: stings can cause a severe allergic reaction. With a swollen face, trouble breathing or dizziness, call the emergency number at once.")
-                'c' -> tr("Haut: Berühren kann Ausschlag, Reizung oder eine Allergie auslösen.", "Skin: touching it can cause a rash, irritation or an allergy.")
-                'u' -> tr("Haut: Der Saft kann zusammen mit Sonnenlicht Blasen wie bei einer Verbrennung verursachen. Abwaschen und die Stelle vor Sonne schützen.",
+                'c' -> tr("Skin: touching it can cause a rash, irritation or an allergy.")
+                'u' -> tr(
                     "Skin: its sap together with sunlight can cause burn-like blisters. Wash it off and keep the skin out of the sun.")
-                'h' -> tr("Allergie: Die feinen Haare der Raupen können Haut, Augen und Atemwege reizen.", "Allergy: the fine hairs of the caterpillars can irritate skin, eyes and airways.")
-                'f' -> tr("Allergie: als Auslöser von Nahrungsmittelallergien bekannt.", "Allergy: known to cause food allergies.")
+                'h' -> tr("Allergy: the fine hairs of the caterpillars can irritate skin, eyes and airways.")
+                'f' -> tr("Allergy: known to cause food allergies.")
                 else -> null
             }
         }
 
-    val groupLabel: String get() = tr(group, GROUP_EN[group] ?: group)
+    val groupLabel: String get() = tr(GROUP_EN[group] ?: group)
 
     val dangerText: String
-        get() = tr(danger, dangerEn.ifBlank { danger }).let { t ->
+        get() = localized(danger, dangerEn.ifBlank { danger }).let { t ->
             val first = t.take(1)
             (if (first == "i" && Lang.current == Language.TR) "İ" else first.uppercase()) + t.drop(1)
         }
@@ -131,9 +132,9 @@ data class Ranking(
 
     val verdict: String
         get() = when (level) {
-            Level.SURE -> tr("Ziemlich sicher", "Quite sure")
-            Level.POSSIBLE -> tr("Wahrscheinlich", "Likely")
-            Level.UNKNOWN -> tr("Ich weiss es nicht", "I do not know")
+            Level.SURE -> tr("Quite sure")
+            Level.POSSIBLE -> tr("Likely")
+            Level.UNKNOWN -> tr("I do not know")
         }
 
     companion object {

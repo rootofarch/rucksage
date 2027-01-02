@@ -12,7 +12,7 @@ for lang in sys.argv[1:]:
         got[int(i)] = t.replace("\\n", "\n")
     problems = []
     # "unused": Text kommt in der App nicht mehr vor (Nummern bleiben); "only": nur in dieser Sprache nötig
-    need = [i for i, r in enumerate(s) if not r.get("unused") and r.get("only", lang) == lang]
+    need = [i for i, r in enumerate(s) if not r.get("unused") and r.get("only", lang) == lang and not (lang == "de" and r.get("data"))]
     missing = [i for i in need if i not in got]
     if missing: problems.append(f"fehlt: {missing[:20]}")
     extra = [i for i in got if i >= len(s)]

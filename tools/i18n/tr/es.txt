@@ -753,3 +753,44 @@
 746|Fotos de ejemplo
 767|Todavía falta una parte ({0}). Lo que ya está en tu teléfono no se descarga de nuevo.
 768|Esto no parece una planta ni un hongo, o es demasiado pequeño en la foto. Lite no conoce animales; para ellos necesitas el reconocimiento Completo.
+769|Solo respondo con el manual de emergencias, los datos de especies y tu biblioteca. Prueba con otras palabras clave.
+770|Solo respondo con el manual de emergencias y los datos de especies. Para otros temas, descarga Wikipedia en la pestaña «Biblioteca».
+771|No sé qué es esto. El reconocimiento de especies no da un resultado claro. Una foto nítida de cerca suele ayudar.
+772|Una foto o un nombre no bastan: muchas especies tienen dobles venenosos y los efectos suelen aparecer horas después. Haz que un experto en setas o en botánica revise tu hallazgo en persona.
+773|Si alguien ya lo ha comido, llama enseguida a emergencias o a toxicología, aunque no haya síntomas.
+774|Nunca digo si algo de la naturaleza se puede comer o usar como remedio.
+775|No lo sé. Las fuentes no lo dicen.
+776|Por ejemplo: «¿Cómo hago potable el agua?», «¿Es venenosa la matamoscas?» o «¿Qué serpientes viven en Turquía?»
+777|Solo respondo con fuentes: el manual de emergencias, los datos de especies y tu biblioteca. Si no dicen nada, te lo digo. En una emergencia muestro directamente el manual.
+778|Del manual de emergencias, no de la IA
+779|Guardar este hallazgo
+780|No se ha podido guardar. ¿Está lleno el almacenamiento?
+781|Hallazgo guardado
+782|Guardado sin ubicación.
+783|En el mapa
+784|Nota y detalles
+785|Mis hallazgos
+786|Se guarda solo en este teléfono.
+787|También es posible: 
+788|Exportar
+789|No se han podido leer los hallazgos guardados. Se conserva una copia del archivo.
+790|Aún no hay hallazgos. Identifica algo y toca «Guardar este hallazgo».
+791|sin ubicación
+792|Propuesta de la app: 
+793|Nota
+794|Por ejemplo: junto al arroyo, bajo hayas
+795|Ubicación
+796|No hay ubicación guardada.
+797|Mostrar en el mapa
+798|Estoy allí ahora
+799|Quitar la ubicación
+800|Eliminar este hallazgo
+801|¿Eliminar este hallazgo?
+802|La foto, la nota y la ubicación se borran del teléfono. No se puede deshacer.
+803|La exportación no ha funcionado.
+804|Exportar hallazgos
+805|El archivo contiene las ubicaciones exactas. No publiques dónde crecen o viven especies raras o protegidas.
+806|GPX para apps de mapas
+807|GeoJSON para SIG
+808|ZIP con fotos
+809|Última identificación

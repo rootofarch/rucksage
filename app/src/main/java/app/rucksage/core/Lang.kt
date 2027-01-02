@@ -44,9 +44,9 @@ enum class Language(
 }
 
 /**
- * Sprache der App. Die Texte stehen als tr("Deutsch", "English") direkt im Code; die übrigen Sprachen
- * kommen aus Übersetzungstabellen (assets/i18n/<code>.json, Schlüssel = englischer Text).
- * «Automatisch» folgt der Handysprache (sonst Englisch). Compose-Zustand: die Oberfläche wechselt sofort.
+ * Language of the app. Texts are written in English in the code; all other languages, German included, come from
+ * translation tables (assets/i18n/<code>.json, key = English text). «System» follows the phone's language (English if
+ * there is no table). Compose state: the interface changes at once.
  */
 object Lang {
     enum class Choice(val language: Language?) {
@@ -179,15 +179,8 @@ object I18n {
     }
 }
 
-/** Text in der gewählten Sprache. */
-fun tr(de: String, en: String): String = when (Lang.current) {
-    Language.DE -> de
-    Language.EN -> en
-    else -> I18n.translate(en)
-}
+/** Text in the selected language. [en] is the English text; the other languages come from assets/i18n/<code>.json. */
+fun tr(en: String): String = if (Lang.current == Language.EN) en else I18n.translate(en)
 
-/** Englischer Text, für die weiteren Sprachen übersetzt (wo es keine deutsche Fassung gibt). */
-fun tx(en: String): String = when (Lang.current) {
-    Language.DE, Language.EN -> en
-    else -> I18n.translate(en)
-}
+/** For data that already comes in German and English (warnings in the species list). */
+fun localized(de: String, en: String): String = if (Lang.current == Language.DE) de else tr(en)

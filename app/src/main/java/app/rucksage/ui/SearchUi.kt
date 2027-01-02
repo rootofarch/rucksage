@@ -89,11 +89,11 @@ fun MapSearchPanel(
                 onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 singleLine = true,
-                placeholder = { Text(tr("Ort, Strasse oder Adresse", "Place, street or address")) },
+                placeholder = { Text(tr("Place, street or address")) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { if (query.isEmpty()) onClose() else query = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = tr("Schliessen", "Close"))
+                        Icon(Icons.Filled.Close, contentDescription = tr("Close"))
                     }
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -104,18 +104,17 @@ fun MapSearchPanel(
             )
             (state as? SearchIndex.State.Building)?.let { b ->
                 Text(
-                    tr("Suchindex wird erstellt: ${b.name} (${(b.progress * 100).toInt()} %)", "Building search index: ${b.name} (${(b.progress * 100).toInt()} %)"),
+                    tr("Building search index: ${b.name} (${(b.progress * 100).toInt()} %)"),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 ProgressBar({ b.progress }, Modifier.fillMaxWidth())
             }
             when {
-                !hasMaps -> Hint(tr("Für die Suche zuerst eine Karte herunterladen.", "Download a map first to search it."))
-                hits == null -> Hint(tr("z.B. «Laufen», «Bahnhofstrasse 12» oder «Apotheke»", "e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”"))
+                !hasMaps -> Hint(tr("Download a map first to search it."))
+                hits == null -> Hint(tr("e.g. “Laufen”, “Bahnhofstrasse 12” or “pharmacy”"))
                 hits!!.isEmpty() -> {
-                    Hint(tr("Keine Treffer", "No results"))
+                    Hint(tr("No results"))
                     if (NUMBER.containsMatchIn(query)) Hint(tr(
-                        "Hausnummer nicht gefunden. Hausnummern enthalten nur Karten mit der Detailstufe «Maximal».",
                         "House number not found. Only maps with the detail level “Maximum” contain house numbers.",
                     ))
                 }
@@ -124,7 +123,6 @@ fun MapSearchPanel(
                     if (NUMBER.containsMatchIn(query) && hits!!.none { it.type == SearchIndex.Type.ADDRESS }) {
                         item {
                             Hint(tr(
-                                "Hausnummer nicht gefunden. Hausnummern enthalten nur Karten mit der Detailstufe «Maximal».",
                                 "House number not found. Only maps with the detail level “Maximum” contain house numbers.",
                             ))
                         }
@@ -171,9 +169,9 @@ private fun HitRow(h: SearchHit, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(h.name, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val type = when (h.type) {
-                SearchIndex.Type.PLACE -> tr("Ortschaft", "Place")
-                SearchIndex.Type.STREET -> tr("Strasse", "Street")
-                SearchIndex.Type.ADDRESS -> tr("Adresse", "Address")
+                SearchIndex.Type.PLACE -> tr("Place")
+                SearchIndex.Type.STREET -> tr("Street")
+                SearchIndex.Type.ADDRESS -> tr("Address")
                 SearchIndex.Type.POI, SearchIndex.Type.EMERGENCY -> ""
             }
             val sub = listOf(type, h.context).filter { it.isNotBlank() }.joinToString(" · ")

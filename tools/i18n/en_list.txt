@@ -767,3 +767,44 @@
 766|You can change this at any time in the Nature section.
 767|One part is still missing ({0}). What is already on your phone is not downloaded again.
 768|This does not look like a plant or fungus, or it is too small in the photo. Lite does not know animals; for those you need the Full recognition.
+769|I only answer from the emergency handbook, the species data and your library. Try other keywords.
+770|I only answer from the emergency handbook and the species data. For other topics download Wikipedia in the “Library” tab.
+771|I do not know what this is. Species recognition has no clear result. A sharp photo from close up often helps.
+772|A photo or a name is not enough: many species have poisonous look-alikes, and the effects often show only hours later. Have your find checked in person by a mushroom expert or botanist.
+773|If someone has already eaten it: call emergency services or poison control at once, even without symptoms.
+774|I never say whether something from nature can be eaten or used as a remedy.
+775|I do not know. The sources do not say.
+776|For example: “How do I make water safe to drink?”, “Is the fly agaric poisonous?” or “Which snakes live in Turkey?”
+777|I only answer from sources: the emergency handbook, the species data and your library. If they say nothing, I tell you. In an emergency I show the handbook directly.
+778|From the emergency handbook, not from the AI
+779|Save this find
+780|Saving did not work. Is the storage full?
+781|Find saved
+782|Saved without a location.
+783|On the map
+784|Note and details
+785|My finds
+786|Stored on this phone only.
+787|Also possible: 
+788|Export
+789|The saved finds could not be read. A copy of the file is kept.
+790|No finds yet. Identify something and tap “Save this find”.
+791|no location
+792|The app's suggestion: 
+793|Note
+794|For example: by the stream, under beech trees
+795|Location
+796|No location saved.
+797|Show on the map
+798|I am standing there now
+799|Remove the location
+800|Delete this find
+801|Delete this find?
+802|The photo, note and location are deleted from the phone. This cannot be undone.
+803|The export did not work.
+804|Export finds
+805|The file contains the exact locations. Do not publish where rare or protected species grow or live.
+806|GPX for map apps
+807|GeoJSON for GIS
+808|ZIP with photos
+809|Last identification
